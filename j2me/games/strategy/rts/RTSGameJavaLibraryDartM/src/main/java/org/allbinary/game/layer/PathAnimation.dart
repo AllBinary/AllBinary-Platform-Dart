@@ -13,66 +13,82 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Animation = org.allbinary.animation.Animation;
-using GPoint = org.allbinary.graphics.GPoint;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using CanvasStrings = org.allbinary.graphics.displayable.CanvasStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
-using SimpleGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/animation/Animation.dart';
+import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/CanvasStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/LinePathAnimation.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
 
-namespace org.allbinary.game.layer;
+class PathAnimation extends Animation {
+    late LogUtil logUtil;
+    late LinePathAnimation linePathAnimation;
+    late PathFindingLayerInterface pathFindingLayer;
+    late AllBinaryGameLayerManager allBinaryGameLayerManagerP;
+    late BasicColor startColor;
+    late BasicColor middleColor;
+    late BasicColor endColor;
 
-public class PathAnimation : Animation
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly LinePathAnimation linePathAnimation;
-    private readonly PathFindingLayerInterface pathFindingLayer;
-    public AllBinaryGameLayerManager allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance();
-    public PathAnimation(PathFindingLayerInterface pathFindingLayer, LinePathAnimation linePathAnimation)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPathAnimation() {
+    this.logUtil = LogUtil.getInstance();
+    
+    
+    this.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance();
+    this.startColor = BasicColorFactory.getInstance().RED;
+    this.middleColor = BasicColorFactory.getInstance().BLUE;
+    this.endColor = BasicColorFactory.getInstance().GREEN;
+    }
+    
+
+    PathAnimation(PathFindingLayerInterface pathFindingLayer, LinePathAnimation linePathAnimation) {
+        this.initFieldsPathAnimation();
         this.pathFindingLayer = pathFindingLayer;
         this.linePathAnimation = linePathAnimation;
     }
+    
 
-    // throws Exception
-    public virtual void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
-    {
+    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
         this.allBinaryGameLayerManagerP = allBinaryGameLayerManager;
     }
+    
 
-    // throws Exception
-    public override void nextFrame()
-    {
+    @override
+    void nextFrame() {
     }
+    
 
-    private readonly BasicColor startColor = BasicColorFactory.getInstance().RED;
-    private readonly BasicColor middleColor = BasicColorFactory.getInstance().BLUE;
-    private readonly BasicColor endColor = BasicColorFactory.getInstance().GREEN;
-    public override void paintXY(Graphics graphics, int x, int y)
-    {
+    @override
+    void paintXY(Graphics graphics, int x, int y) {
         try {
-            WaypointBehaviorBase waypointBehaviorBase = this.pathFindingLayer.getWaypointBehavior();
+            final WaypointBehaviorBase waypointBehaviorBase = this.pathFindingLayer.getWaypointBehavior();
             if (waypointBehaviorBase != null) {
-                GeographicMapCellHistory geographicMapCellHistory = waypointBehaviorBase.getCurrentGeographicMapCellHistory();
-                BasicArrayList list = geographicMapCellHistory.getTracked();
-                int size = list.size();
+                final GeographicMapCellHistory geographicMapCellHistory = waypointBehaviorBase.getCurrentGeographicMapCellHistory();
+                final BasicArrayList list = geographicMapCellHistory.getTracked();
+                final int size = list.size();
                 if (size > 0) {
-                    GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
-                    BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-                    AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
+                    final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
+                    final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
+                    final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
                     GeographicMapCellPosition geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-                    GPoint nextPoint = null;
-                    GPoint point = null;
+                    late GPoint nextPoint;
+                    late GPoint point;
                     int start = size - 2;
                     for (int index = 0; index < size - 1; index++) {
                         if (index == start) {
@@ -85,18 +101,20 @@ public class PathAnimation : Animation
                             this.setBasicColorP(this.middleColor);
                             this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
                         }
-                        geographicMapCellPosition = ((GeographicMapCellPosition) list.get(index));
+                        geographicMapCellPosition = (list.get(index) as GeographicMapCellPosition);
                         point = geographicMapCellPosition.getMidPoint();
-                        geographicMapCellPosition = ((GeographicMapCellPosition) list.get(index + 1));
+                        geographicMapCellPosition = (list.get(index + 1) as GeographicMapCellPosition);
                         nextPoint = geographicMapCellPosition.getMidPoint();
                         this.linePathAnimation.paint(graphics, point, nextPoint, tiledLayer);
                     }
                 }
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.putF("Cleared Target", this, CanvasStrings.getInstance().PAINT);
+            }
         }
     }
-
 }
 

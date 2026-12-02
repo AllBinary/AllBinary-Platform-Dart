@@ -13,70 +13,77 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.building
 
-using System;
-using System.Linq;
-using DamageFloaters = org.allbinary.game.combat.damage.DamageFloaters;
-using PtsDamageFloaters = org.allbinary.game.combat.damage.PtsDamageFloaters;
-using Features = org.allbinary.game.configuration.feature.Features;
-using GameFeatureFactory = org.allbinary.game.configuration.feature.GameFeatureFactory;
-using BasicHudFactory = org.allbinary.game.graphics.hud.BasicHudFactory;
-using HealthBar = org.allbinary.game.health.HealthBar;
-using HealthBarTwodAnimation = org.allbinary.game.health.HealthBarTwodAnimation;
-using TrackingEvent = org.allbinary.game.tracking.TrackingEvent;
-using NullPaintable = org.allbinary.graphics.paint.NullPaintable;
-using Paintable = org.allbinary.graphics.paint.Paintable;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using StdUtil = org.allbinary.logic.StdUtil;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/combat/damage/DamageFloaters.dart';
+import 'package:allbinary/org/allbinary/game/combat/damage/PtsDamageFloaters.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/GameFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/game/graphics/hud/BasicHudFactory.dart';
+import 'package:allbinary/org/allbinary/game/health/HealthBar.dart';
+import 'package:allbinary/org/allbinary/game/health/HealthBarTwodAnimation.dart';
+import 'package:allbinary/org/allbinary/game/tracking/TrackingEvent.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/NullPaintable.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/Paintable.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/BuildingLayer.dart';
 
-namespace org.allbinary.game.layer.building;
+class BuildingPropertiesFactory {
+    static final BuildingPropertiesFactory instance = BuildingPropertiesFactory();
+    late Paintable damageFloatersPaintableInterface;
 
-public class BuildingPropertiesFactory
-{
-    private static readonly BuildingPropertiesFactory instance = new BuildingPropertiesFactory();
-    public static BuildingPropertiesFactory getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsBuildingPropertiesFactory() {
+    this.damageFloatersPaintableInterface = NullPaintable.getInstance();
+    }
+
+    BuildingPropertiesFactory() {
+        this.initFieldsBuildingPropertiesFactory();
+    }
+    
+
+    static BuildingPropertiesFactory getInstance() {
         return BuildingPropertiesFactory.instance;
     }
+    
 
-    public virtual int getEfficiencyPerLevel(BuildingLayer buildingLayer)
-    {
-        return 10000 / buildingLayer.getMaxLevel() + 10000 % buildingLayer.getMaxLevel();
+    int getEfficiencyPerLevel(BuildingLayer buildingLayer) {
+        return 10000 ~/ buildingLayer.getMaxLevel() + (10000).remainder(buildingLayer.getMaxLevel());
     }
+    
 
-    public Paintable damageFloatersPaintableInterface = NullPaintable.getInstance();
-    public virtual DamageFloaters getDamageFloaters(BuildingLayer buildingLayer)
-    {
+    DamageFloaters getDamageFloaters(BuildingLayer buildingLayer) {
         DamageFloaters damageFloaters = DamageFloaters.getInstance();
         if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().DAMAGE_FLOATERS)) {
-            damageFloaters = new PtsDamageFloaters(buildingLayer);
+            damageFloaters = PtsDamageFloaters(buildingLayer);
             this.damageFloatersPaintableInterface = damageFloaters;
         } else {
-            damageFloaters = new DamageFloaters();
+            damageFloaters = DamageFloaters();
         }
         return damageFloaters;
     }
+    
 
-    // throws Exception
-    public virtual Paintable getHealthBar(BuildingLayer buildingLayer)
-    {
+    Paintable getHealthBar(BuildingLayer buildingLayer) {
         Paintable healthBar = NullPaintable.getInstance();
         if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().HEALTH_BARS)) {
-            healthBar = new HealthBar(buildingLayer, buildingLayer.getHealthInterface(), new HealthBarTwodAnimation(((AllBinaryLayer) buildingLayer), BasicHudFactory.getInstance().BOTTOMLEFT), -1);
+            healthBar = HealthBar(buildingLayer, buildingLayer.getHealthInterface(), HealthBarTwodAnimation((buildingLayer as AllBinaryLayer), BasicHudFactory.getInstance().BOTTOMLEFT), -1);
         }
         return healthBar;
     }
+    
 
-    public virtual ABHashtable<object, object> getHashtable()
-    {
+    ABHashtable getHashtable() {
         return StdUtil.getInstance().createHashtable();
     }
+    
 
-    public virtual TrackingEvent getTrackingEvent(BuildingLayer buildingLayer)
-    {
-        return new TrackingEvent(buildingLayer);
+    TrackingEvent getTrackingEvent(BuildingLayer buildingLayer) {
+        return TrackingEvent(buildingLayer);
     }
-
 }
 

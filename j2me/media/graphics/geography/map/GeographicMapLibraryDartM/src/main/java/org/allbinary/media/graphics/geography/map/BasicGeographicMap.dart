@@ -13,35 +13,51 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using Layer = org.allbinary.layer.Layer;
-using MathUtil = org.allbinary.logic.math.MathUtil;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
+import 'package:allbinary/org/allbinary/logic/math/MathUtil.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInterface {
+    static final List<BasicGeographicMap?> NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = List<BasicGeographicMap?>.filled(0, null);
+    late MathUtil mathUtil;
+    late BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
+    late GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface;
+    late GeographicMapCellTypeFactory geographicMapCellTypeFactory;
 
-public class BasicGeographicMap : SimpleGeographicMap, GeographicMapInterface
-{
-    public static readonly BasicGeographicMap[] NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = new BasicGeographicMap[0];
-    private readonly MathUtil mathUtil = MathUtil.getInstance();
-    private readonly BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
-    private readonly GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface;
-    private readonly GeographicMapCellTypeFactory geographicMapCellTypeFactory;
-    public BasicGeographicMap(int? id, string name, int[] cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer tiledLayer, BasicColor foregroundBasicColor, BasicColor backgroundBasicColor, GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory) : base(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
-    {
-        // base(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsBasicGeographicMap() {
+    this.mathUtil = MathUtil.getInstance();
+    
+    
+    
+    }
+    
+
+    BasicGeographicMap(int id, String name, List<int> cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer tiledLayer, BasicColor foregroundBasicColor, BasicColor backgroundBasicColor, GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory) : super(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor) {
+        this.initFieldsBasicGeographicMap();
+        
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
-        this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(this);
+        this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance1(this);
         this.geographicMapCellTypeFactory = geographicMapCellTypeFactory;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getCellPosition(int direction, GeographicMapCellPosition oldGeographicMapCellPosition)
-    {
+    GeographicMapCellPosition getCellPosition(int direction, GeographicMapCellPosition oldGeographicMapCellPosition) {
         switch (direction) {
             case 0:
                 return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow());
@@ -52,13 +68,12 @@ public class BasicGeographicMap : SimpleGeographicMap, GeographicMapInterface
             case 3:
                 return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1);
             default:
-                throw new Exception("Only Four Directions");
+                throw JException('Exception', "Only Four Directions");
         }
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getCellPositionNoThrow(int direction, GeographicMapCellPosition oldGeographicMapCellPosition)
-    {
+    GeographicMapCellPosition getCellPositionNoThrow(int direction, GeographicMapCellPosition oldGeographicMapCellPosition) {
         switch (direction) {
             case 0:
                 if (oldGeographicMapCellPosition.getColumn() - 1 >= 0) {
@@ -88,65 +103,66 @@ public class BasicGeographicMap : SimpleGeographicMap, GeographicMapInterface
                 return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         }
     }
+    
 
-    // throws Exception
-    public virtual bool isOfFourDirections(GeographicMapCellPosition oldGeographicMapCellPosition, GeographicMapCellPosition newGeographicMapCellPosition)
-    {
+    bool isOfFourDirections(GeographicMapCellPosition oldGeographicMapCellPosition, GeographicMapCellPosition newGeographicMapCellPosition) {
         for (int index = 0; index < 4; index++) {
-            if (newGeographicMapCellPosition == this.getCellPositionNoThrow(index, oldGeographicMapCellPosition)) {
+            if (identical(newGeographicMapCellPosition, this.getCellPositionNoThrow(index, oldGeographicMapCellPosition))) {
                 return true;
             }
         }
         return false;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getCellPositionAtXY(int x, int y)
-    {
-        AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        int i_column = this.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight());
-        int i_row = this.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth());
+    @override
+    GeographicMapCellPosition getCellPositionAtXY(int x, int y) {
+        final AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
+        final int i_column = this.mathUtil.abs(x ~/ allBinaryTiledLayer.getCellHeight());
+        final int i_row = this.mathUtil.abs(y ~/ allBinaryTiledLayer.getCellWidth());
         return this.geographicMapCellPositionFactory.getAt(i_column, i_row);
     }
+    
 
-    public virtual GeographicMapCellPosition getCellPositionAtXYNoThrow(int x, int y)
-    {
-        AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        int i_column = this.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight());
-        int i_row = this.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth());
+    @override
+    GeographicMapCellPosition getCellPositionAtXYNoThrow(int x, int y) {
+        final AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
+        final int i_column = this.mathUtil.abs(x ~/ allBinaryTiledLayer.getCellHeight());
+        final int i_row = this.mathUtil.abs(y ~/ allBinaryTiledLayer.getCellWidth());
         if (allBinaryTiledLayer.getColumns() > i_column && allBinaryTiledLayer.getRows() > i_row) {
             try {
                 return this.geographicMapCellPositionFactory.getAt(i_column, i_row);
-            } catch (Exception e) {
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
                 return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                }
             }
         } else {
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         }
     }
+    
 
-    // throws Exception
-    public virtual bool isOnMap(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        int i_column = geographicMapCellPosition.getColumn();
-        int i_row = geographicMapCellPosition.getRow();
+    bool isOnMap(GeographicMapCellPosition geographicMapCellPosition) {
+        final AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
+        final int i_column = geographicMapCellPosition.getColumn();
+        final int i_row = geographicMapCellPosition.getRow();
         if (allBinaryTiledLayer.getColumns() > i_column && allBinaryTiledLayer.getRows() > i_row) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getCellPositionAtNoThrow(int x, int y, int x2, int y2, BasicArrayList geographicMapCellPositionList)
-    {
+    BasicArrayList getCellPositionAtNoThrow(int x, int y, int x2, int y2, BasicArrayList geographicMapCellPositionList) {
         geographicMapCellPositionList.clear();
-        AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        int i_columnMin = this.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight());
-        int i_rowMin = this.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth());
-        int i_columnMax = this.mathUtil.abs(x2 / allBinaryTiledLayer.getCellHeight()) + 1;
-        int i_rowMax = this.mathUtil.abs(y2 / allBinaryTiledLayer.getCellWidth()) + 1;
+        final AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
+        final int i_columnMin = this.mathUtil.abs(x ~/ allBinaryTiledLayer.getCellHeight());
+        final int i_rowMin = this.mathUtil.abs(y ~/ allBinaryTiledLayer.getCellWidth());
+        final int i_columnMax = this.mathUtil.abs(x2 ~/ allBinaryTiledLayer.getCellHeight()) + 1;
+        final int i_rowMax = this.mathUtil.abs(y2 ~/ allBinaryTiledLayer.getCellWidth()) + 1;
         for (int columnIndex = i_columnMin; columnIndex < i_columnMax; columnIndex++) {
             for (int rowIndex = i_rowMin; rowIndex < i_rowMax; rowIndex++) {
                 if (allBinaryTiledLayer.getColumns() > columnIndex && allBinaryTiledLayer.getRows() > rowIndex) {
@@ -156,90 +172,98 @@ public class BasicGeographicMap : SimpleGeographicMap, GeographicMapInterface
         }
         return geographicMapCellPositionList;
     }
+    
 
-    // throws Exception
-    public virtual bool getCellPositionsAt(Layer layer, GeographicMapCellPosition[][] currentCellPositionArray, GeographicMapCellPosition[][] cellPositionArray)
-    {
+    @override
+    bool getCellPositionsAt(Layer layer, List<List<GeographicMapCellPosition?>?> currentCellPositionArray, List<List<GeographicMapCellPosition?>?> cellPositionArray) {
         bool hasChanged = false;
-        int size = cellPositionArray.Length;
-        int size2 = cellPositionArray[0].Length;
-        int xPortion = layer.getXP() / (size - 1);
-        int yPortion = layer.getYP() / (size - 1);
+        final int size = cellPositionArray.length;
+        final int size2 = cellPositionArray[0]!.length;
+        final int xPortion = layer.getXP() / (size - 1);
+        final int yPortion = layer.getYP() / (size - 1);
         for (int index = 0; index < size; index++) {
             for (int index2 = 0; index2 < size2; index2++) {
-                int x = xPortion * index;
-                int y = yPortion * index;
-                cellPositionArray[index][index2] = this.getCellPositionAtXY(x, y);
-                if (currentCellPositionArray[index][index2] != cellPositionArray[index][index2]) {
+                final int x = xPortion * index;
+                final int y = yPortion * index;
+                cellPositionArray[index]![index2] = this.getCellPositionAtXY(x, y);
+                if (currentCellPositionArray[index]![index2]! != cellPositionArray[index]![index2]!) {
                     hasChanged = true;
                 }
             }
         }
         return hasChanged;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellType getCellTypeAtXY(int x, int y)
-    {
+    @override
+    GeographicMapCellType getCellTypeAtXY(int x, int y) {
         GeographicMapCellPosition cellPosition = this.getCellPositionAtXY(x, y);
         return this.getCellTypeAt(cellPosition);
     }
+    
 
-    public virtual BasicGeographicMapCellPositionFactory getGeographicMapCellPositionFactory()
-    {
+    @override
+    BasicGeographicMapCellPositionFactory getGeographicMapCellPositionFactory() {
         return this.geographicMapCellPositionFactory;
     }
+    
 
-    public virtual GeographicMapCellPositionFactoryInterface getGeographicMapCellPositionFactoryInterface()
-    {
+    @override
+    GeographicMapCellPositionFactoryInterface getGeographicMapCellPositionFactoryInterface() {
         return this.geographicMapCellPositionFactoryInterface;
     }
+    
 
-    public virtual GeographicMapCellTypeFactory getGeographicMapCellTypeFactory()
-    {
+    GeographicMapCellTypeFactory getGeographicMapCellTypeFactory() {
         return this.geographicMapCellTypeFactory;
     }
+    
 
-    public override int? getId()
-    {
-        return base.getId();
+    @override
+    int getId() {
+        return super.getId();
     }
+    
 
-    public override string getName()
-    {
-        return base.getName();
+    @override
+    String getName() {
+        return super.getName();
     }
+    
 
-    public override void reset()
-    {
-        base.reset();
+    @override
+    void reset() {
+        super.reset();
     }
+    
 
-    public override AllBinaryTiledLayer getAllBinaryTiledLayer()
-    {
-        return base.getAllBinaryTiledLayer();
+    @override
+    AllBinaryTiledLayer getAllBinaryTiledLayer() {
+        return super.getAllBinaryTiledLayer();
     }
+    
 
-    public override int getCellTypeFromMapCellTypeInt(int cellTypeId)
-    {
-        return base.getCellTypeFromMapCellTypeInt(cellTypeId);
+    @override
+    int getCellTypeFromMapCellTypeInt(int cellTypeId) {
+        return super.getCellTypeFromMapCellTypeInt(cellTypeId);
     }
+    
 
-    // throws Exception
-    public override GeographicMapCellType getCellTypeAt(GeographicMapCellPosition cellPosition)
-    {
-        return base.getCellTypeAt(cellPosition);
+    @override
+    GeographicMapCellType getCellTypeAt(GeographicMapCellPosition cellPosition) {
+        return super.getCellTypeAt(cellPosition);
     }
+    
 
-    public override BasicColor getForegroundBasicColor()
-    {
-        return base.getForegroundBasicColor();
+    @override
+    BasicColor getForegroundBasicColor() {
+        return super.getForegroundBasicColor();
     }
+    
 
-    public override BasicColor getBackgroundBasicColor()
-    {
-        return base.getBackgroundBasicColor();
+    @override
+    BasicColor getBackgroundBasicColor() {
+        return super.getBackgroundBasicColor();
     }
-
 }
 

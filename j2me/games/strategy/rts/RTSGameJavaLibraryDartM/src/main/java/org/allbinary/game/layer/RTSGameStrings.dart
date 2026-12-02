@@ -13,35 +13,57 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.game.layer;
+class RTSGameStrings {
+    static final RTSGameStrings instance = RTSGameStrings();
+    late String DRAG_TO_SPOT;
+    late String NOT_YOURS;
+    late String NEW_UNIT;
+    late String NEW_WAYPOINT;
+    late String BUILDING;
+    late String UPGRADE;
+    late String DOWNGRADE;
+    late String NO_MONEY;
+    late String SPOT_TAKEN;
+    late String BUILDING_COLLISION;
+    late String STRUCTURE_TO_CLOSE;
+    late String MAP_EDGE;
+    late String ROAD_COLLISION;
+    late String SELECT_BUILD_SPOT;
+    late String BUILD_ON_PATH;
+    late String DRAGGABLE;
 
-public class RTSGameStrings
-{
-    private static readonly RTSGameStrings instance = new RTSGameStrings();
-    public static RTSGameStrings getInstance()
-    {
-        return RTSGameStrings.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsRTSGameStrings() {
+    this.DRAG_TO_SPOT = "Please Drag";
+    this.NOT_YOURS = "Not Yours";
+    this.NEW_UNIT = "New Unit";
+    this.NEW_WAYPOINT = "New Waypoint";
+    this.BUILDING = "Building";
+    this.UPGRADE = "Upgrading";
+    this.DOWNGRADE = "Downgrading";
+    this.NO_MONEY = "Not Enough Money";
+    this.SPOT_TAKEN = "Spot Taken";
+    this.BUILDING_COLLISION = "Building Collision";
+    this.STRUCTURE_TO_CLOSE = "Building To Close";
+    this.MAP_EDGE = "Map Edge";
+    this.ROAD_COLLISION = "Road Collision";
+    this.SELECT_BUILD_SPOT = "Select Build Spot";
+    this.BUILD_ON_PATH = "Not On Path";
+    this.DRAGGABLE = "Draggable";
     }
 
-    public readonly string DRAG_TO_SPOT = "Please Drag";
-    public readonly string NOT_YOURS = "Not Yours";
-    public readonly string NEW_UNIT = "New Unit";
-    public readonly string NEW_WAYPOINT = "New Waypoint";
-    public readonly string BUILDING = "Building";
-    public readonly string UPGRADE = "Upgrading";
-    public readonly string DOWNGRADE = "Downgrading";
-    public readonly string NO_MONEY = "Not Enough Money";
-    public readonly string SPOT_TAKEN = "Spot Taken";
-    public readonly string BUILDING_COLLISION = "Building Collision";
-    public readonly string STRUCTURE_TO_CLOSE = "Building To Close";
-    public readonly string MAP_EDGE = "Map Edge";
-    public readonly string ROAD_COLLISION = "Road Collision";
-    public readonly string SELECT_BUILD_SPOT = "Select Build Spot";
-    public readonly string BUILD_ON_PATH = "Not On Path";
-    public readonly string DRAGGABLE = "Draggable";
+    RTSGameStrings() {
+        this.initFieldsRTSGameStrings();
+    }
+    
+
+    static RTSGameStrings getInstance() {
+        return RTSGameStrings.instance;
+    }
 }
 

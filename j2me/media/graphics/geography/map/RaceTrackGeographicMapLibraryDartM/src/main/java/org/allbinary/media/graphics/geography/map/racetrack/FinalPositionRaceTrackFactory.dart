@@ -13,32 +13,27 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using System.Runtime.CompilerServices;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class FinalPositionRaceTrackFactory {
+    static const int FIRST_POSITION = 1;
+    static int index = FinalPositionRaceTrackFactory.FIRST_POSITION;
+    
 
-public class FinalPositionRaceTrackFactory
-{
-    public const int FIRST_POSITION = 1;
-    private static int index = FinalPositionRaceTrackFactory.FIRST_POSITION;
-    private FinalPositionRaceTrackFactory()
-    {
+    FinalPositionRaceTrackFactory() {
     }
+    
 
-    [MethodImpl(MethodImplOptions.Synchronized)]
-    public static int getInstance()
-    {
+    static int getInstance() {
         return FinalPositionRaceTrackFactory.index++;
     }
+    
 
-    [MethodImpl(MethodImplOptions.Synchronized)]
-    public static void reset()
-    {
+    static void reset() {
         FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION;
     }
-
 }
 

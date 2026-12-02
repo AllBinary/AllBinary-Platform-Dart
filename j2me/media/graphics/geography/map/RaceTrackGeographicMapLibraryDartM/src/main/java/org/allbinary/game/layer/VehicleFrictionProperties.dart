@@ -13,47 +13,54 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using FrictionProperties = org.allbinary.game.physics.FrictionProperties;
-using FrictionData = org.allbinary.game.physics.friction.FrictionData;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/physics/FrictionProperties.dart';
+import 'package:allbinary/org/allbinary/game/physics/friction/FrictionData.dart';
 
-namespace org.allbinary.game.layer;
+class VehicleFrictionProperties extends FrictionProperties {
+    int TIRE_FRICTION_NOMINATOR = 0;
+    int BRAKE_FRICTION_NOMINATOR = 0;
+    int AIR_FRICTION_NOMINATOR = 0;
+    int CRASH_FRICTION_NOMINATOR = 0;
 
-public class VehicleFrictionProperties : FrictionProperties
-{
-    private readonly int TIRE_FRICTION_NOMINATOR;
-    private readonly int BRAKE_FRICTION_NOMINATOR;
-    private readonly int AIR_FRICTION_NOMINATOR;
-    private readonly int CRASH_FRICTION_NOMINATOR;
-    public VehicleFrictionProperties(int tireFriction, int brakeFriction, int airFriction, int crashFriction)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsVehicleFrictionProperties() {
+    
+    
+    
+    
+    }
+    
+
+    VehicleFrictionProperties(int tireFriction, int brakeFriction, int airFriction, int crashFriction) {
+        this.initFieldsVehicleFrictionProperties();
         this.TIRE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - tireFriction;
         this.BRAKE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - brakeFriction;
         this.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction;
         this.CRASH_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - crashFriction;
     }
+    
 
-    public virtual int getTireFrictionNominator()
-    {
+    int getTireFrictionNominator() {
         return this.TIRE_FRICTION_NOMINATOR;
     }
+    
 
-    public virtual int getBrakeFrictionNominator()
-    {
+    int getBrakeFrictionNominator() {
         return this.BRAKE_FRICTION_NOMINATOR;
     }
+    
 
-    public virtual int getAirFrictionNominator()
-    {
+    int getAirFrictionNominator() {
         return this.AIR_FRICTION_NOMINATOR;
     }
+    
 
-    public virtual int getCrashFrictionNominator()
-    {
+    int getCrashFrictionNominator() {
         return this.CRASH_FRICTION_NOMINATOR;
     }
-
 }
 

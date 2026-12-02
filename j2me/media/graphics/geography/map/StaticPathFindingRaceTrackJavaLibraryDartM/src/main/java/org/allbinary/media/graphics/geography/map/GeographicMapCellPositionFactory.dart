@@ -13,43 +13,53 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using StdUtil = org.allbinary.logic.StdUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFactory {
+    static final ABHashtable hashtable = StdUtil.getInstance().createHashtable();
+    late LogUtil logUtil;
 
-public class GeographicMapCellPositionFactory : GeographicMapCellPositionBaseFactory
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly ABHashtable<object, object> hashtable = StdUtil.getInstance().createHashtable();
-    // throws Exception
-    public override BasicGeographicMapCellPositionFactory getInstance(BasicGeographicMap geographicMapInterface)
-    {
-        CommonStrings commonStrings = CommonStrings.getInstance();
-        AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        object geographicMapCellPositionFactoryCanBeNull = GeographicMapCellPositionFactory.hashtable.get(allBinaryTiledLayer.getDataId());
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPositionFactory() {
+    this.logUtil = LogUtil.getInstance();
+    }
+
+    GeographicMapCellPositionFactory() {
+        this.initFieldsGeographicMapCellPositionFactory();
+    }
+    
+
+    @override
+    BasicGeographicMapCellPositionFactory getInstance1(BasicGeographicMap geographicMapInterface) {
+        final CommonStrings commonStrings = CommonStrings.getInstance();
+        final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
+        Object geographicMapCellPositionFactoryCanBeNull = GeographicMapCellPositionFactory.hashtable.get(allBinaryTiledLayer.getDataId());
         if (geographicMapCellPositionFactoryCanBeNull == null) {
-            this.logUtil.putF(new StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(((int) global::java.lang.JavaNumber.intValue(allBinaryTiledLayer.getDataId()))).ToString(), this, commonStrings.GET_INSTANCE);
-            geographicMapCellPositionFactoryCanBeNull = new BasicGeographicMapCellPositionFactory(geographicMapInterface);
+            this.logUtil.putF(StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint((allBinaryTiledLayer.getDataId()).toInt()).toString(), this, commonStrings.GET_INSTANCE);
+            geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory(geographicMapInterface);
             GeographicMapCellPositionFactory.hashtable.put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull);
-            return ((BasicGeographicMapCellPositionFactory) geographicMapCellPositionFactoryCanBeNull);
+            return (geographicMapCellPositionFactoryCanBeNull as BasicGeographicMapCellPositionFactory);
         } else {
-            this.logUtil.putF(new StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(((int) global::java.lang.JavaNumber.intValue(allBinaryTiledLayer.getDataId()))).ToString(), this, commonStrings.GET_INSTANCE);
-            return ((BasicGeographicMapCellPositionFactory) geographicMapCellPositionFactoryCanBeNull);
+            this.logUtil.putF(StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint((allBinaryTiledLayer.getDataId()).toInt()).toString(), this, commonStrings.GET_INSTANCE);
+            return (geographicMapCellPositionFactoryCanBeNull as BasicGeographicMapCellPositionFactory);
         }
     }
+    
 
-    public static ABHashtable<object, object> getHashtable()
-    {
+    static ABHashtable getHashtable() {
         return GeographicMapCellPositionFactory.hashtable;
     }
-
 }
 

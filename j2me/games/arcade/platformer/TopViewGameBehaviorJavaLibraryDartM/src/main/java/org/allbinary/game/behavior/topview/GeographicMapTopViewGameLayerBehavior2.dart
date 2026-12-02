@@ -13,41 +13,52 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview
 
-using System;
-using System.Linq;
-using MultiGeographicMapBehavior = org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using GravityUtil = org.allbinary.game.physics.acceleration.GravityUtil;
-using VelocityProperties = org.allbinary.game.physics.velocity.VelocityProperties;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using SimpleGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/game/physics/acceleration/GravityUtil.dart';
+import 'package:allbinary/org/allbinary/game/physics/velocity/VelocityProperties.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.dart';
+import 'package:allbinary/org/allbinary/game/behavior/topview/TopViewCharacterInterface.dart';
 
-namespace org.allbinary.game.behavior.topview;
+class GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopViewLayerBehavior {
+    late GravityUtil gravityUtil;
+    late MultiGeographicMapBehavior geographicMapBehavior;
+    bool autoStepBlocks = false;
+    int offsetY = 0;
+    late GeographicMapCellPosition previousGeographicMapCellPosition;
 
-public class GeographicMapTopViewGameLayerBehavior2 : GeographicMapTopViewLayerBehavior
-{
-    private readonly GravityUtil gravityUtil = GravityUtil.getInstance();
-    private readonly MultiGeographicMapBehavior geographicMapBehavior = new MultiGeographicMapBehavior();
-    private readonly bool autoStepBlocks;
-    private readonly int offsetY;
-    private GeographicMapCellPosition previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    public GeographicMapTopViewGameLayerBehavior2(int maxGravityActionIndex, bool autoStepBlocks, int offsetY) : base(maxGravityActionIndex)
-    {
-        // base(maxGravityActionIndex) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapTopViewGameLayerBehavior2() {
+    this.gravityUtil = GravityUtil.getInstance();
+    this.geographicMapBehavior = MultiGeographicMapBehavior();
+    
+    
+    this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    }
+    
+
+    GeographicMapTopViewGameLayerBehavior2(int maxGravityActionIndex, bool autoStepBlocks, int offsetY) : super(maxGravityActionIndex) {
+        this.initFieldsGeographicMapTopViewGameLayerBehavior2();
+        
         this.autoStepBlocks = autoStepBlocks;
         this.offsetY = offsetY;
     }
+    
 
-    // throws Exception
-    public override void gravity(VelocityProperties velocityProperties, BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    void gravity(VelocityProperties velocityProperties, List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition) {
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition);
-            bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
+            final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (!hasSolidBlock) {
                 this.gravityUtil.process(velocityProperties, this.gravityUtil.GAME_GRAVITY_VELOCITY);
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity();
@@ -56,92 +67,86 @@ public class GeographicMapTopViewGameLayerBehavior2 : GeographicMapTopViewLayerB
             }
         }
     }
+    
 
-    // throws Exception
-    private GeographicMapCellPosition getPositionTopLeft(BasicGeographicMap[] geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y)
-    {
-        int xCellPosition = layer.getXP() + -x;
-        int yCellPosition = layer.getYP() + -y;
-        return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+    GeographicMapCellPosition getPositionTopLeft(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y) {
+        final int xCellPosition = layer.getXP() + -x;
+        final int yCellPosition = layer.getYP() + -y;
+        return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
+    
 
-    // throws Exception
-    private GeographicMapCellPosition getPositionTopRight(BasicGeographicMap[] geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y)
-    {
-        int xCellPosition = layer.getXP() + -x + layer.getWidth();
-        int yCellPosition = layer.getYP() + -y;
-        return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+    GeographicMapCellPosition getPositionTopRight(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y) {
+        final int xCellPosition = layer.getXP() + -x + layer.getWidth();
+        final int yCellPosition = layer.getYP() + -y;
+        return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
+    
 
-    // throws Exception
-    private GeographicMapCellPosition getPositionBottomLeft(BasicGeographicMap[] geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y)
-    {
-        int xCellPosition = layer.getXP() + -x;
-        int yCellPosition = layer.getYP() + -y + layer.getHeight();
-        return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+    GeographicMapCellPosition getPositionBottomLeft(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y) {
+        final int xCellPosition = layer.getXP() + -x;
+        final int yCellPosition = layer.getYP() + -y + layer.getHeight();
+        return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
+    
 
-    // throws Exception
-    private GeographicMapCellPosition getPositionBottomRight(BasicGeographicMap[] geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y)
-    {
-        int xCellPosition = layer.getXP() + -x + layer.getWidth();
-        int yCellPosition = layer.getYP() + -y + layer.getHeight();
-        return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+    GeographicMapCellPosition getPositionBottomRight(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y) {
+        final int xCellPosition = layer.getXP() + -x + layer.getWidth();
+        final int yCellPosition = layer.getYP() + -y + layer.getHeight();
+        return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
+    
 
-    // throws Exception
-    private GeographicMapCellPosition getLeftPosition(BasicGeographicMap[] geographicMapInterfaceArray, AllBinaryLayer layer)
-    {
-        int xCellPosition = layer.getXP();
-        int yCellPosition = layer.getYP() + layer.getHeight();
-        return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+    GeographicMapCellPosition getLeftPosition(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer) {
+        final int xCellPosition = layer.getXP();
+        final int yCellPosition = layer.getYP() + layer.getHeight();
+        return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
+    
 
-    // throws Exception
-    private GeographicMapCellPosition getRightPosition(BasicGeographicMap[] geographicMapInterfaceArray, AllBinaryLayer layer)
-    {
-        int xCellPosition = layer.getXP() + layer.getWidth();
-        int yCellPosition = layer.getYP() + layer.getHeight();
-        return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+    GeographicMapCellPosition getRightPosition(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer) {
+        final int xCellPosition = layer.getXP() + layer.getWidth();
+        final int yCellPosition = layer.getYP() + layer.getHeight();
+        return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
+    
 
-    // throws Exception
-    public override GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y)
-    {
+    @override
+    GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y) {
         GeographicMapCellPosition geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-        GeographicMapCellPosition topLeftGeographicMapCellPosition = this.getPositionTopLeft(geographicMapInterfaceArray, layer, x, y);
+        final GeographicMapCellPosition topLeftGeographicMapCellPosition = this.getPositionTopLeft(geographicMapInterfaceArray, layer, x, y);
         geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topLeftGeographicMapCellPosition, velocityProperties, layer);
         if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         }
-        GeographicMapCellPosition topRightGeographicMapCellPosition = this.getPositionTopRight(geographicMapInterfaceArray, layer, x, y);
+        final GeographicMapCellPosition topRightGeographicMapCellPosition = this.getPositionTopRight(geographicMapInterfaceArray, layer, x, y);
         geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topRightGeographicMapCellPosition, velocityProperties, layer);
         if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         }
-        GeographicMapCellPosition bottomLeftGeographicMapCellPosition = this.getPositionBottomLeft(geographicMapInterfaceArray, layer, x, y);
+        final GeographicMapCellPosition bottomLeftGeographicMapCellPosition = this.getPositionBottomLeft(geographicMapInterfaceArray, layer, x, y);
         geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomLeftGeographicMapCellPosition, velocityProperties, layer);
         if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         }
-        GeographicMapCellPosition bottomRightGeographicMapCellPosition = this.getPositionBottomRight(geographicMapInterfaceArray, layer, x, y);
+        final GeographicMapCellPosition bottomRightGeographicMapCellPosition = this.getPositionBottomRight(geographicMapInterfaceArray, layer, x, y);
         geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomRightGeographicMapCellPosition, velocityProperties, layer);
         if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
         } else {
         }
         return geographicMapCellPosition;
     }
+    
 
-    // throws Exception
-    public override GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMap(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer)
-    {
+    @override
+    GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMap(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer) {
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapCellPosition;
-            AllBinaryTiledLayer tiledLayer = geographicMapInterfaceArray[0].getAllBinaryTiledLayer();
+            final GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapCellPosition;
+            final AllBinaryTiledLayer tiledLayer = geographicMapInterfaceArray[0]!.getAllBinaryTiledLayer();
             if (possibleStepGeographicMapCellPosition.getColumn() > 0 && possibleStepGeographicMapCellPosition.getRow() > 0 && possibleStepGeographicMapCellPosition.getColumn() < tiledLayer.getColumns() && possibleStepGeographicMapCellPosition.getRow() < tiledLayer.getRows()) {
                 this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
-                bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
-                bool hasOffMap = this.isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray);
+                final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
+                final bool hasOffMap = this.isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray);
                 if (hasSolidBlock || hasOffMap) {
                     this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
@@ -155,21 +160,21 @@ public class GeographicMapTopViewGameLayerBehavior2 : GeographicMapTopViewLayerB
         this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     }
+    
 
-    // throws Exception
-    public override void moveAndLand(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y)
-    {
+    @override
+    void moveAndLand(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y) {
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            TopViewCharacterInterface topViewCharacterInterface = (((TopViewCharacterInterface) layer));
+            final TopViewCharacterInterface topViewCharacterInterface = ((layer as TopViewCharacterInterface));
             topViewCharacterInterface.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y);
         } else {
         }
     }
+    
 
-    // throws Exception
-    public override bool move(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y)
-    {
-        GeographicMapCellPosition geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y);
+    @override
+    bool move(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y) {
+        final GeographicMapCellPosition geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y);
         this.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y);
         if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             return false;
@@ -177,50 +182,49 @@ public class GeographicMapTopViewGameLayerBehavior2 : GeographicMapTopViewLayerB
             return true;
         }
     }
+    
 
-    // throws Exception
-    public override void left(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer)
-    {
-        GeographicMapCellPosition geographicMapCellPosition = this.getLeftPosition(geographicMapInterfaceArray, layer);
+    @override
+    void left(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer) {
+        final GeographicMapCellPosition geographicMapCellPosition = this.getLeftPosition(geographicMapInterfaceArray, layer);
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
+            final GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
-            bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
+            final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (hasSolidBlock) {
                 if (this.autoStepBlocks) {
-                    TopViewCharacterInterface topViewCharacterInterface = (((TopViewCharacterInterface) layer));
+                    final TopViewCharacterInterface topViewCharacterInterface = ((layer as TopViewCharacterInterface));
                     topViewCharacterInterface.leftp();
                 } else {
                     velocityProperties.getVelocityXBasicDecimalP().setint(0);
                 }
             } else {
-                TopViewCharacterInterface topViewCharacterInterface = (((TopViewCharacterInterface) layer));
+                final TopViewCharacterInterface topViewCharacterInterface = ((layer as TopViewCharacterInterface));
                 topViewCharacterInterface.leftp();
             }
         }
     }
+    
 
-    // throws Exception
-    public override void right(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer)
-    {
-        GeographicMapCellPosition geographicMapCellPosition = this.getRightPosition(geographicMapInterfaceArray, layer);
+    @override
+    void right(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer) {
+        final GeographicMapCellPosition geographicMapCellPosition = this.getRightPosition(geographicMapInterfaceArray, layer);
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
+            final GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1);
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
-            bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
+            final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (hasSolidBlock) {
                 if (this.autoStepBlocks) {
-                    TopViewCharacterInterface topViewCharacterInterface = (((TopViewCharacterInterface) layer));
+                    final TopViewCharacterInterface topViewCharacterInterface = ((layer as TopViewCharacterInterface));
                     topViewCharacterInterface.rightp();
                 } else {
                     velocityProperties.getVelocityXBasicDecimalP().setint(0);
                 }
             } else {
-                TopViewCharacterInterface topViewCharacterInterface = (((TopViewCharacterInterface) layer));
+                final TopViewCharacterInterface topViewCharacterInterface = ((layer as TopViewCharacterInterface));
                 topViewCharacterInterface.rightp();
             }
         }
     }
-
 }
 

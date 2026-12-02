@@ -13,26 +13,26 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using GameKeyEvent = org.allbinary.game.input.@event.GameKeyEvent;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEvent.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/input/ScrollMapGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/ScrollMapPlayerGameInput.dart';
 
-namespace org.allbinary.game.input;
+class ScrollMapRightGameInputProcessor extends ScrollMapGameInputProcessor {
+    
 
-public class ScrollMapRightGameInputProcessor : ScrollMapGameInputProcessor
-{
-    public ScrollMapRightGameInputProcessor(ScrollMapPlayerGameInput scrollMapPlayerGameInput) : base(scrollMapPlayerGameInput)
-    {
-        // base(scrollMapPlayerGameInput) is called from the constructor declaration
+    ScrollMapRightGameInputProcessor(ScrollMapPlayerGameInput scrollMapPlayerGameInput) : super(scrollMapPlayerGameInput) {
+        
     }
+    
 
-    // throws Exception
-    public override void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent)
-    {
+    @override
+    void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
         this.scrollMapPlayerGameInput.right();
     }
-
 }
 

@@ -13,21 +13,36 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+abstract interface class PathFindingNodeCostInfoFactoryInterface implements PathFindingNodeCostInfoFactoryBaseInterface {
+    
 
-public interface PathFindingNodeCostInfoFactoryInterface : PathFindingNodeCostInfoFactoryBaseInterface
-{
-    // throws Exception
-    PathFindingNodeCostInfo getInstance(GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, long costFromStart, long costToEnd);
+    PathFindingNodeCostInfo getInstance4(GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd);
+    
 
-    PathFindingNodeCostInfo getInstance(GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition);
+    PathFindingNodeCostInfo getInstance2(GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition);
+    
 
-    long getTotalCost(GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition);
+    @override
+    int getTotalCost([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p1, jnone) && identical(p2, jnone) && p0 is GeographicMapCellPosition && p1 is GeographicMapCellPosition) {
+            return this.getTotalCost$2(p0, p1);
+        }
+        if (!identical(p2, jnone) && p1 is GeographicMapCellPosition && p2 is GeographicMapCellPosition) {
+            return this.getTotalCost$3(p0, p1, p2);
+        }
+        throw JException('NoSuchMethodError', 'getTotalCost');
+    }
 
+    dynamic getTotalCost$3(dynamic p0, dynamic p1, dynamic p2);
+
+    int getTotalCost$2(GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition);
 }
 

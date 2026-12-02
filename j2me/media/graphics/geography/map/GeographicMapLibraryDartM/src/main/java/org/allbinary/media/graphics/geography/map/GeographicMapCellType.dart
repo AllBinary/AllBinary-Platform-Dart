@@ -13,45 +13,52 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellType {
+    static final List<GeographicMapCellType?> NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = List<GeographicMapCellType?>.filled(0, null);
+    static final GeographicMapCellType NULL_GEOGRAPHIC_MAP_CELL_TYPE = GeographicMapCellType(Integer.MIN_VALUE, 0);
+    late LogUtil logUtil;
+    int type = 0;
 
-public class GeographicMapCellType
-{
-    public static readonly GeographicMapCellType[] NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = new GeographicMapCellType[0];
-    public static readonly GeographicMapCellType NULL_GEOGRAPHIC_MAP_CELL_TYPE = new GeographicMapCellType(int.MinValue, 0);
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly int type;
-    public GeographicMapCellType(int type, int reset)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellType() {
+    this.logUtil = LogUtil.getInstance();
+    
+    }
+    
+
+    GeographicMapCellType(int type, int reset) {
+        this.initFieldsGeographicMapCellType();
         this.type = type;
-        if (type != int.MinValue) {
-            GeographicMapCellTypeFactory geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
-            GeographicMapCellType[] geographicMapCellTypeArray = geographicMapCellTypeFactory.getGeographicMapCellTypeArray();
+        if (type != Integer.MIN_VALUE) {
+            final GeographicMapCellTypeFactory geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
+            final List<GeographicMapCellType?> geographicMapCellTypeArray = geographicMapCellTypeFactory.getGeographicMapCellTypeArray();
             if (geographicMapCellTypeArray[type] == null || reset == 1) {
                 geographicMapCellTypeArray[type] = this;
             } else {
                 if (reset != -1) {
-                    throw new SystemException();
+                    throw JException('RuntimeException', '');
                 }
             }
         }
     }
+    
 
-    public virtual int getType()
-    {
+    int getType() {
         return this.type;
     }
+    
 
-    public override string ToString()
-    {
-        return SmallIntegerSingletonFactory.getInstance().getAt(this.type).ToString();
+    @override
+    String toString() {
+        return SmallIntegerSingletonFactory.getInstance().getAt(this.type).toString();
     }
-
 }
 

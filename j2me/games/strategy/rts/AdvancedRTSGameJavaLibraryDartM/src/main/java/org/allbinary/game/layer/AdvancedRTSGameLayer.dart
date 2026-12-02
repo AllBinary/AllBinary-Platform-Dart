@@ -13,110 +13,126 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Canvas = javax.microedition.lcdui.Canvas;
-using AnimationInterfaceFactoryInterface = org.allbinary.animation.AnimationInterfaceFactoryInterface;
-using NullAnimationFactory = org.allbinary.animation.NullAnimationFactory;
-using NullIndexedAnimationFactory = org.allbinary.animation.NullIndexedAnimationFactory;
-using ProceduralAnimationInterfaceFactoryInterface = org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface;
-using ShakeAnimationListener = org.allbinary.animation.transition.shake.ShakeAnimationListener;
-using Direction = org.allbinary.direction.Direction;
-using DirectionFactory = org.allbinary.direction.DirectionFactory;
-using GameTypeFactory = org.allbinary.game.GameTypeFactory;
-using DestroyedEvent = org.allbinary.game.combat.destroy.@event.DestroyedEvent;
-using DestroyedEventHandler = org.allbinary.game.combat.destroy.@event.DestroyedEventHandler;
-using DestroyedEventListenerInterface = org.allbinary.game.combat.destroy.@event.DestroyedEventListenerInterface;
-using Health = org.allbinary.game.health.Health;
-using Group = org.allbinary.game.identification.Group;
-using GroupFactory = org.allbinary.game.identification.GroupFactory;
-using GameKeyEventFactory = org.allbinary.game.input.@event.GameKeyEventFactory;
-using NullRTSFormInputFactory = org.allbinary.game.input.form.NullRTSFormInputFactory;
-using RTSFormInput = org.allbinary.game.input.form.RTSFormInput;
-using BuildingEventHandler = org.allbinary.game.layer.building.@event.BuildingEventHandler;
-using Waypoint2LogHelper = org.allbinary.game.layer.waypoint.Waypoint2LogHelper;
-using Waypoint2SelectedLogHelper = org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper;
-using WaypointBase = org.allbinary.game.layer.waypoint.WaypointBase;
-using WaypointLogHelper = org.allbinary.game.layer.waypoint.WaypointLogHelper;
-using WaypointRunnableLogHelper = org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper;
-using WaypointRunnableSelectedLogHelper = org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper;
-using WaypointSelectedLogHelper = org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper;
-using RemoteInfo = org.allbinary.game.multiplayer.layer.RemoteInfo;
-using NullTickable = org.allbinary.game.tick.NullTickable;
-using TickableInterface = org.allbinary.game.tick.TickableInterface;
-using TileLayerPositionIntoViewPosition = org.allbinary.game.view.TileLayerPositionIntoViewPosition;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using RectangleFactory = org.allbinary.graphics.RectangleFactory;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using AngleInfo = org.allbinary.math.AngleInfo;
-using FrameUtil = org.allbinary.math.FrameUtil;
-using AllBinaryVibrationME = org.allbinary.media.AllBinaryVibrationME;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
-using GeographicMapDirectionUtil = org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using ViewPositionBase = org.allbinary.view.ViewPositionBase;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Canvas.dart';
+import 'package:allbinary/org/allbinary/animation/AnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/animation/NullAnimationFactory.dart';
+import 'package:allbinary/org/allbinary/animation/NullIndexedAnimationFactory.dart';
+import 'package:allbinary/org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/animation/transition/shake/ShakeAnimationListener.dart';
+import 'package:allbinary/org/allbinary/direction/Direction.dart';
+import 'package:allbinary/org/allbinary/direction/DirectionFactory.dart';
+import 'package:allbinary/org/allbinary/game/GameTypeFactory.dart';
+import 'package:allbinary/org/allbinary/game/combat/destroy/event/DestroyedEvent.dart';
+import 'package:allbinary/org/allbinary/game/combat/destroy/event/DestroyedEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/game/health/Health.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/identification/GroupFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEventFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/form/NullRTSFormInputFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/form/RTSFormInput.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/event/BuildingEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/Waypoint2LogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/Waypoint2SelectedLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointRunnableSelectedLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointSelectedLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/multiplayer/layer/RemoteInfo.dart';
+import 'package:allbinary/org/allbinary/game/tick/NullTickable.dart';
+import 'package:allbinary/org/allbinary/game/tick/TickableInterface.dart';
+import 'package:allbinary/org/allbinary/game/view/TileLayerPositionIntoViewPosition.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/graphics/RectangleFactory.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/math/AngleInfo.dart';
+import 'package:allbinary/org/allbinary/math/FrameUtil.dart';
+import 'package:allbinary/org/allbinary/media/AllBinaryVibrationME.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/view/ViewPositionBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSProperties.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerUtil.dart';
 
-namespace org.allbinary.game.layer;
+class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInterface {
+    late ShakeAnimationListener shakeListener;
+    late AllBinaryVibrationME vibration;
+    int duration = 0;
+    late PathFindingLayerInterface parentLayer;
+    late TickableInterface waypointBehaviorBase;
 
-public class AdvancedRTSGameLayer : RTSLayer, DestroyedEventListenerInterface
-{
-    // throws Exception
-    public static AdvancedRTSGameLayer createSimulated()
-    {
-        AnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance();
-        AnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance();
-        return new AdvancedRTSGameLayer(RemoteInfo.REMOTE_INFO, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, new TileLayerPositionIntoViewPosition());
+    // Java field initializers run after the base constructor
+    void initFieldsAdvancedRTSGameLayer() {
+    
+    
+    
+    this.parentLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    this.waypointBehaviorBase = NullTickable.getInstance();
     }
+    
 
-    public readonly ShakeAnimationListener shakeListener;
-    public readonly AllBinaryVibrationME vibration;
-    public readonly int duration;
-    private PathFindingLayerInterface parentLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    public TickableInterface waypointBehaviorBase = NullTickable.getInstance();
-    public AdvancedRTSGameLayer(RemoteInfo remoteInfo, PathFindingLayerInterface parentLayer, AdvancedRTSProperties advancedRTSProperties, Group[] groupInterface, string rootName, string name, Health healthInterface, RTSFormInput rtsFormInput, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y, ViewPositionBase viewPosition) : base(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
-    {
-        // base(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition) is called from the constructor declaration
+    static AdvancedRTSGameLayer createSimulated() {
+        final AnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance();
+        final AnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance();
+        return AdvancedRTSGameLayer(RemoteInfo.REMOTE_INFO, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition());
+    }
+    
+
+    AdvancedRTSGameLayer(RemoteInfo remoteInfo, PathFindingLayerInterface parentLayer, AdvancedRTSProperties advancedRTSProperties, List<Group?> groupInterface, String rootName, String name, Health healthInterface, RTSFormInput rtsFormInput, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y, ViewPositionBase viewPosition) : super(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition) {
+        this.initFieldsAdvancedRTSGameLayer();
+        
         this.setVisible(false);
-        this.setWaypointBehavior(new WaypointBehaviorBase());
+        this.setWaypointBehavior(WaypointBehaviorBase());
         this.shakeListener = advancedRTSProperties.shakeListener;
         this.vibration = advancedRTSProperties.vibration;
         this.duration = advancedRTSProperties.duration;
         this.setParentLayer(parentLayer);
     }
+    
 
-    // throws Exception
-    public override void updateWaypointBehavior(BasicGeographicMap geographicMapInterface)
-    {
-        base.updateWaypointBehavior(geographicMapInterface);
+    @override
+    void updateWaypointBehavior(BasicGeographicMap geographicMapInterface) {
+        super.updateWaypointBehavior(geographicMapInterface);
         this.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP);
     }
+    
 
-    public virtual void initVisibility(RTSPlayerLayerInterface rtsPlayerLayerInterface)
-    {
-        AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = ((AdvancedRTSPlayerLayerInterface) rtsPlayerLayerInterface);
+    void initVisibility(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+        AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = (rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface);
         if (advancedRTSPlayerLayerInterface.isLocalPlayer() || advancedRTSPlayerLayerInterface.getGameType() == GameTypeFactory.getInstance().BOT) {
             this.setVisible(true);
         } else {
             this.setVisible(false);
         }
     }
+    
 
-    // throws Exception
-    public override void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface)
-    {
-        base.construct(rtsPlayerLayerInterface);
+    @override
+    void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+        super.construct(rtsPlayerLayerInterface);
         this.initVisibility(rtsPlayerLayerInterface);
         BuildingEventHandler.getInstance().addListenerInterface(this.getWaypointBehavior().getWaypoint());
     }
+    
 
-    // throws Exception
-    public override void setDestroyed(bool destroyed)
-    {
-        base.setDestroyed(destroyed);
+    @override
+    void setDestroyed(bool destroyed) {
+        super.setDestroyed(destroyed);
         if (this.isDestroyed()) {
             BuildingEventHandler.getInstance().removeListener(this.getWaypointBehavior().getWaypoint());
             BuildingEventHandler.getInstance().removeListener(this);
@@ -124,69 +140,76 @@ public class AdvancedRTSGameLayer : RTSLayer, DestroyedEventListenerInterface
             RTSLayerUtil.getInstance().destroyAndClear(this.getWaypointBehavior().getOwnedWaypointList());
         }
     }
+    
 
-    public override PathFindingLayerInterface getParentLayer()
-    {
+    @override
+    PathFindingLayerInterface getParentLayer() {
         return this.parentLayer;
     }
+    
 
-    public virtual void setParentLayer(PathFindingLayerInterface parentLayer)
-    {
+    void setParentLayer(PathFindingLayerInterface parentLayer) {
         this.parentLayer = parentLayer;
     }
+    
 
-    public override WaypointBehaviorBase getWaypointBehavior()
-    {
-        return ((WaypointBehaviorBase) this.waypointBehaviorBase);
+    @override
+    WaypointBehaviorBase getWaypointBehavior() {
+        return (this.waypointBehaviorBase as WaypointBehaviorBase);
     }
+    
 
-    public virtual void setWaypointBehavior(WaypointBehaviorBase unitWaypointHelper)
-    {
+    void setWaypointBehavior(WaypointBehaviorBase unitWaypointHelper) {
         this.waypointBehaviorBase = unitWaypointHelper;
     }
+    
 
-    public override WaypointLogHelper getWaypointLogHelper()
-    {
+    @override
+    WaypointLogHelper getWaypointLogHelper() {
         return this.waypointLogHelperP;
     }
+    
 
-    public override Waypoint2LogHelper getWaypoint2LogHelper()
-    {
+    @override
+    Waypoint2LogHelper getWaypoint2LogHelper() {
         return this.waypoint2LogHelperP;
     }
+    
 
-    public override WaypointRunnableLogHelper getWaypointRunnableLogHelper()
-    {
+    @override
+    WaypointRunnableLogHelper getWaypointRunnableLogHelper() {
         return this.waypointRunnableLogHelperP;
     }
+    
 
-    public override bool shouldAddWaypointFromBuilding()
-    {
+    @override
+    bool shouldAddWaypointFromBuilding() {
         if (this.parentLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER) {
-            AdvancedRTSGameLayer parentAdvancedRTSGameLayer = ((AdvancedRTSGameLayer) this.parentLayer);
+            final AdvancedRTSGameLayer parentAdvancedRTSGameLayer = (this.parentLayer as AdvancedRTSGameLayer);
             if (parentAdvancedRTSGameLayer.getType() != 1) {
                 return true;
             }
         }
         return false;
     }
+    
 
-    public override bool isWaypointListEmptyOrOnlyTargets()
-    {
+    @override
+    bool isWaypointListEmptyOrOnlyTargets() {
         if (this.getType() != 1) {
             return true;
         }
         return false;
     }
+    
 
-    // throws Exception
-    public override bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition)
-    {
-        GeographicMapCellPosition geographicMapCellPosition = this.getCurrentGeographicMapCellPosition();
-        Direction buildingDirection = GeographicMapDirectionUtil.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition);
-        AngleInfo angleInfo = this.getRotationAnimationInterface().getAngleInfoP();
-        int angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() + 90);
-        GameKeyEventFactory gameKeyEventFactory = GameKeyEventFactory.getInstance();
+    @override
+    bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition) {
+        final GeographicMapCellPosition geographicMapCellPosition = this.getCurrentGeographicMapCellPosition();
+        final Direction buildingDirection = GeographicMapDirectionUtil.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition);
+        final AngleInfo angleInfo = this.getRotationAnimationInterface().getAngleInfoP();
+        final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() + 90);
+        final GameKeyEventFactory gameKeyEventFactory = GameKeyEventFactory.getInstance();
         if (buildingDirection == DirectionFactory.getInstance().UP) {
             this.rtsLayer2LogHelper.buildingAbove(this);
             if (angle > 180 && angle < 360) {
@@ -252,19 +275,20 @@ public class AdvancedRTSGameLayer : RTSLayer, DestroyedEventListenerInterface
         }
         return false;
     }
+    
 
-    // throws Exception
-    public override BasicArrayList getSurroundingGeographicMapCellPositionList()
-    {
-        GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
-        BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
+    @override
+    BasicArrayList getSurroundingGeographicMapCellPositionList() {
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
+        final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.geographicMapCellPositionAreaBase.update(geographicMapInterface);
         return this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
     }
+    
 
-    public override void setSelected(bool selected)
-    {
-        base.setSelected(selected);
+    @override
+    void setSelected(bool selected) {
+        super.setSelected(selected);
         if (this.debug) {
             if (selected) {
                 this.waypointLogHelperP = WaypointSelectedLogHelper.getInstance();
@@ -277,20 +301,23 @@ public class AdvancedRTSGameLayer : RTSLayer, DestroyedEventListenerInterface
             }
         }
     }
+    
 
-    public override void onDestroyed(DestroyedEvent destroyedEvent)
-    {
+    @override
+    void onDestroyed(DestroyedEvent destroyedEvent) {
         try {
             AllBinaryLayer layerInterface = destroyedEvent.getLayerInterface();
             if (layerInterface == this) {
                 DestroyedEventHandler.getInstance().removeListener(this);
-                WaypointBase waypoint = ((WaypointBase) this.getWaypointBehavior().getWaypoint());
+                WaypointBase waypoint = (this.getWaypointBehavior().getWaypoint() as WaypointBase);
                 waypoint.reset();
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "onDestroyed", e);
+            }
         }
     }
-
 }
 

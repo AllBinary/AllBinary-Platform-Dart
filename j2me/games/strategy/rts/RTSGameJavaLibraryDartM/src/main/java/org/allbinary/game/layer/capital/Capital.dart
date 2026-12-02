@@ -13,33 +13,37 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.capital
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.game.layer.capital;
+class Capital {
+    int value = 0;
 
-public class Capital
-{
-    private int value = 0;
-    public Capital()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsCapital() {
+    this.value = 0;
     }
+    
 
-    public virtual int getTotalMoney()
-    {
+    Capital() {
+        this.initFieldsCapital();
+    }
+    
+
+    int getTotalMoney() {
         return this.value;
     }
+    
 
-    public virtual void removeMoney(int points)
-    {
+    void removeMoney(int points) {
         this.value -= points;
     }
+    
 
-    public virtual void addMoney(int points)
-    {
+    void addMoney(int points) {
         this.value += points;
     }
-
 }
 

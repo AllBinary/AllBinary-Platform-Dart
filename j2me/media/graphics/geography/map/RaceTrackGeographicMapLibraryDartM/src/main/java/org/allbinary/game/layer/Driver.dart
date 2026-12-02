@@ -13,55 +13,62 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/Aggression.dart';
 
-namespace org.allbinary.game.layer;
+class Driver {
+    static final Driver NULL_DRIVER = Driver(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), Aggression(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)));
+    late int turnSpeed;
+    late int trackPathSelectionSkill;
+    late Aggression aggression;
 
-public class Driver
-{
-    public static readonly Driver NULL_DRIVER = new Driver(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), new Aggression(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)));
-    private int? turnSpeed = SmallIntegerSingletonFactory.getInstance().getAt(0);
-    private int? trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance().getAt(0);
-    private Aggression aggression;
-    public Driver(int? turnSpeed, int? trackPathSelectionSkill, Aggression aggression)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsDriver() {
+    this.turnSpeed = SmallIntegerSingletonFactory.getInstance().getAt(0);
+    this.trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance().getAt(0);
+    
+    }
+    
+
+    Driver(int turnSpeed, int trackPathSelectionSkill, Aggression aggression) {
+        this.initFieldsDriver();
         this.setTurnSpeed(turnSpeed);
         this.setTrackPathSelectionSkill(trackPathSelectionSkill);
         this.aggression = aggression;
     }
+    
 
-    public virtual int? getTurnSpeed()
-    {
+    int getTurnSpeed() {
         return this.turnSpeed;
     }
+    
 
-    public virtual void setTurnSpeed(int? turnSpeed)
-    {
+    void setTurnSpeed(int turnSpeed) {
         this.turnSpeed = turnSpeed;
     }
+    
 
-    public virtual int? getTrackPathSelectionSkill()
-    {
+    int getTrackPathSelectionSkill() {
         return this.trackPathSelectionSkill;
     }
+    
 
-    public virtual void setTrackPathSelectionSkill(int? trackPathSelectionSkill)
-    {
+    void setTrackPathSelectionSkill(int trackPathSelectionSkill) {
         this.trackPathSelectionSkill = trackPathSelectionSkill;
     }
+    
 
-    public virtual Aggression getAggression()
-    {
+    Aggression getAggression() {
         return this.aggression;
     }
+    
 
-    public virtual void setAggression(Aggression aggression)
-    {
+    void setAggression(Aggression aggression) {
         this.aggression = aggression;
     }
-
 }
 

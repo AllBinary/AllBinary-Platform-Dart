@@ -13,25 +13,31 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/SensorAction.dart';
 
-namespace org.allbinary.game.layer;
+class SensorActionFactory {
+    static final SensorActionFactory instance = SensorActionFactory();
+    late SensorAction ATTACK;
+    late SensorAction EVADE;
 
-public class SensorActionFactory
-{
-    private static readonly SensorActionFactory instance = new SensorActionFactory();
-    public static SensorActionFactory getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsSensorActionFactory() {
+    this.ATTACK = SensorAction("Attack");
+    this.EVADE = SensorAction("Evade");
+    }
+    
+
+    static SensorActionFactory getInstance() {
         return SensorActionFactory.instance;
     }
+    
 
-    private SensorActionFactory()
-    {
+    SensorActionFactory() {
+        this.initFieldsSensorActionFactory();
     }
-
-    public readonly SensorAction ATTACK = new SensorAction("Attack");
-    public readonly SensorAction EVADE = new SensorAction("Evade");
 }
 

@@ -13,27 +13,25 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using GPoint = org.allbinary.graphics.GPoint;
-using Layer = org.allbinary.layer.Layer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
 
-namespace org.allbinary.game.layer;
+class LinePathAnimation {
+    static final LinePathAnimation instance = LinePathAnimation();
+    
 
-public class LinePathAnimation
-{
-    private static readonly LinePathAnimation instance = new LinePathAnimation();
-    public static LinePathAnimation getInstance()
-    {
+    static LinePathAnimation getInstance() {
         return LinePathAnimation.instance;
     }
+    
 
-    public virtual void paint(Graphics graphics, GPoint point, GPoint nextPoint, Layer tiledLayer)
-    {
+    void paint(Graphics graphics, GPoint point, GPoint nextPoint, Layer tiledLayer) {
         graphics.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY());
     }
-
 }
 

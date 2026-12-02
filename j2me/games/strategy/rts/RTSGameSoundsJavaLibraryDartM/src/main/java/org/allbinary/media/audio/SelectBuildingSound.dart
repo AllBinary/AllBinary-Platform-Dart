@@ -12,26 +12,24 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.audio
 
-using System;
-using System.Linq;
-using CompositeSound = org.allbinary.media.audio.CompositeSound;
-using Sound = org.allbinary.media.audio.Sound;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/audio/CompositeSound.dart';
+import 'package:allbinary/org/allbinary/media/audio/Sound.dart';
 
-namespace org.allbinary.media.audio;
+class SelectBuildingSound extends CompositeSound {
+    static Sound soundInterface = SelectBuildingSound();
+    
 
-public class SelectBuildingSound : CompositeSound
-{
-    private static Sound soundInterface = new SelectBuildingSound();
-    private SelectBuildingSound() : base("resource:/wav/select_building.wav")
-    {
-        // base("resource:/wav/select_building.wav") is called from the constructor declaration
+    SelectBuildingSound() : super("resource:/wav/select_building.wav") {
+        
     }
+    
 
-    public static Sound getInstance()
-    {
+    static Sound getInstance() {
         return SelectBuildingSound.soundInterface;
     }
-
 }
 

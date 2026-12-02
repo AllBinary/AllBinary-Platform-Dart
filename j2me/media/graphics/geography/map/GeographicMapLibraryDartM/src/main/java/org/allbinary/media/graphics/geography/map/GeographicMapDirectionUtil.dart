@@ -13,32 +13,41 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using Direction = org.allbinary.direction.Direction;
-using DirectionFactory = org.allbinary.direction.DirectionFactory;
-using CellPosition = org.allbinary.graphics.CellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/direction/Direction.dart';
+import 'package:allbinary/org/allbinary/direction/DirectionFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapDirectionUtil {
+    static final GeographicMapDirectionUtil instance = GeographicMapDirectionUtil();
+    late String MESSAGE;
+    late String ERROR;
+    late String EQUAL;
 
-public class GeographicMapDirectionUtil
-{
-    private static readonly GeographicMapDirectionUtil instance = new GeographicMapDirectionUtil();
-    public static GeographicMapDirectionUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapDirectionUtil() {
+    this.MESSAGE = "Cell Position should have been cached!!!";
+    this.ERROR = "Error: ";
+    this.EQUAL = " == ";
+    }
+    
+
+    static GeographicMapDirectionUtil getInstance() {
         return GeographicMapDirectionUtil.instance;
     }
+    
 
-    private GeographicMapDirectionUtil()
-    {
+    GeographicMapDirectionUtil() {
+        this.initFieldsGeographicMapDirectionUtil();
     }
+    
 
-    private readonly string MESSAGE = "Cell Position should have been cached!!!";
-    // throws Exception
-    public virtual Direction getDirectionFromCellPositionToAdjacentCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition)
-    {
+    Direction getDirectionFromCellPositionToAdjacentCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition) {
         int fromColumn = fromGeographicMapCellPosition.getColumn();
         int fromRow = fromGeographicMapCellPosition.getRow();
         int goColumn = toGeographicMapCellPosition.getColumn();
@@ -52,17 +61,16 @@ public class GeographicMapDirectionUtil
             return directionFactory.UP;
         } else if (fromRow + 1 == goRow) {
             return directionFactory.DOWN;
-        } else if (fromGeographicMapCellPosition == toGeographicMapCellPosition) {
+        } else if (identical(fromGeographicMapCellPosition, toGeographicMapCellPosition)) {
             return directionFactory.NO_DIRECTION;
         } else if (fromRow == goRow && fromColumn == goColumn) {
-            throw new Exception(this.MESSAGE);
+            throw JException('Exception', this.MESSAGE);
         }
         return directionFactory.NOT_BORDERED_WITH;
     }
+    
 
-    // throws Exception
-    public virtual Direction getEightDirectionFromCellPositionToAdjacentCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition)
-    {
+    Direction getEightDirectionFromCellPositionToAdjacentCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition) {
         int fromColumn = fromGeographicMapCellPosition.getColumn();
         int fromRow = fromGeographicMapCellPosition.getRow();
         int goColumn = toGeographicMapCellPosition.getColumn();
@@ -92,17 +100,16 @@ public class GeographicMapDirectionUtil
             } else if (fromColumn + 1 == goColumn) {
                 return directionFactory.DOWN_RIGHT;
             }
-        } else if (fromGeographicMapCellPosition == toGeographicMapCellPosition) {
+        } else if (identical(fromGeographicMapCellPosition, toGeographicMapCellPosition)) {
             return directionFactory.NO_DIRECTION;
         } else if (fromRow == goRow && fromColumn == goColumn) {
-            throw new Exception(this.MESSAGE);
+            throw JException('Exception', this.MESSAGE);
         }
         return directionFactory.NOT_BORDERED_WITH;
     }
+    
 
-    // throws Exception
-    public virtual Direction getDirectionFromCellPositionToCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition)
-    {
+    Direction getDirectionFromCellPositionToCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition) {
         int fromColumn = fromGeographicMapCellPosition.getColumn();
         int fromRow = fromGeographicMapCellPosition.getRow();
         int goColumn = toGeographicMapCellPosition.getColumn();
@@ -117,23 +124,20 @@ public class GeographicMapDirectionUtil
         } else if (fromRow < goRow) {
             return directionFactory.DOWN;
         }
-        StringMaker stringMaker = new StringMaker();
-        string @string = stringMaker.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)).ToString();
+        final StringMaker stringMaker = StringMaker();
+        final String string = stringMaker.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)).toString();
         stringMaker.delete(0, stringMaker.length());
-        throw new Exception(stringMaker.append("Error: ").append(@string).ToString());
+        throw JException('Exception', stringMaker.append("Error: ").append(string).toString());
     }
+    
 
-    private readonly string ERROR = "Error: ";
-    private readonly string EQUAL = " == ";
-    // throws Exception
-    public virtual Direction getEightDirectionFromCellPositionToCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition)
-    {
+    Direction getEightDirectionFromCellPositionToCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition) {
         int fromColumn = fromGeographicMapCellPosition.getColumn();
         int fromRow = fromGeographicMapCellPosition.getRow();
         int goColumn = toGeographicMapCellPosition.getColumn();
         int goRow = toGeographicMapCellPosition.getRow();
         DirectionFactory directionFactory = DirectionFactory.getInstance();
-        if (fromGeographicMapCellPosition == toGeographicMapCellPosition) {
+        if (identical(fromGeographicMapCellPosition, toGeographicMapCellPosition)) {
             return directionFactory.NO_DIRECTION;
         } else if (fromRow == goRow) {
             if (fromColumn > goColumn) {
@@ -158,13 +162,12 @@ public class GeographicMapDirectionUtil
                 return directionFactory.DOWN;
             }
         }
-        StringMaker stringBuffer = new StringMaker();
+        StringMaker stringBuffer = StringMaker();
         stringBuffer.append(this.ERROR);
         stringBuffer.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition));
         stringBuffer.append(this.EQUAL);
         stringBuffer.append(CellPosition.toStringCellPosition(toGeographicMapCellPosition));
-        throw new Exception(stringBuffer.ToString());
+        throw JException('Exception', stringBuffer.toString());
     }
-
 }
 

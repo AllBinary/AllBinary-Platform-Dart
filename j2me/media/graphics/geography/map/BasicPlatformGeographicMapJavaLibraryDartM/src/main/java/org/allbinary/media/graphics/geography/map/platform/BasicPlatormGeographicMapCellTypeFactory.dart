@@ -13,86 +13,99 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.platform
 
-using System;
-using System.Linq;
-using java.util;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
-using org.allbinary.util;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using EnumerationUtil = org.allbinary.util.EnumerationUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/java/util/Enumeration.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/EnumerationUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.dart';
 
-namespace org.allbinary.media.graphics.geography.map.platform;
+class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory {
+    late EnumerationUtil enumerationUtil;
+    late BasicPlatormGeographicMapCellType BLOCK_CELL_TYPE;
+    late BasicPlatormGeographicMapCellType JUMP_THRU_CELL_TYPE;
+    late BasicPlatormGeographicMapCellType LADDER_CELL_TYPE;
+    int maxTileId = 0;
 
-public class BasicPlatormGeographicMapCellTypeFactory : GeographicMapCellTypeFactory
-{
-    private readonly EnumerationUtil enumerationUtil = EnumerationUtil.getInstance();
-    public readonly BasicPlatormGeographicMapCellType BLOCK_CELL_TYPE;
-    public readonly BasicPlatormGeographicMapCellType JUMP_THRU_CELL_TYPE;
-    public readonly BasicPlatormGeographicMapCellType LADDER_CELL_TYPE;
-    private readonly int maxTileId;
-    public BasicPlatormGeographicMapCellTypeFactory(ABHashtable<object, object> tileTypeToTileIdsMap, int maxTileId)
-    {
-        CommonStrings commonStrings = CommonStrings.getInstance();
+    // Java field initializers run after the base constructor
+    void initFieldsBasicPlatormGeographicMapCellTypeFactory() {
+    this.enumerationUtil = EnumerationUtil.getInstance();
+    
+    
+    
+    
+    }
+    
+
+    BasicPlatormGeographicMapCellTypeFactory(ABHashtable tileTypeToTileIdsMap, int maxTileId) {
+        this.initFieldsBasicPlatormGeographicMapCellTypeFactory();
+        final CommonStrings commonStrings = CommonStrings.getInstance();
         this.logUtil.putF(commonStrings.START, this, commonStrings.INIT);
         this.maxTileId = maxTileId;
-        new GeographicMapCellType(0, 0);
+        GeographicMapCellType(0, 0);
         BasicPlatormGeographicMapCellType BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType.createType(1);
         BasicPlatormGeographicMapCellType JUMP_THRU_CELL_TYPE = BLOCK_CELL_TYPE;
         BasicPlatormGeographicMapCellType LADDER_CELL_TYPE = BLOCK_CELL_TYPE;
-        string PLATFORM = "Platform";
-        string JUMP_TRHU = "JumpThru";
-        string LADDER = "Ladder";
-        Enumeration<object> enumeration = tileTypeToTileIdsMap.keys();
-        BasicArrayList idsWithTypeList = null;
-        string key = null;
-        BasicPlatormGeographicMapCellType basicPlatormGeographicMapCellType = null;
+        final String PLATFORM = "Platform";
+        final String JUMP_TRHU = "JumpThru";
+        final String LADDER = "Ladder";
+        final Enumeration enumeration = tileTypeToTileIdsMap.keys();
+        late BasicArrayList idsWithTypeList;
+        late String key;
+        late BasicPlatormGeographicMapCellType basicPlatormGeographicMapCellType;
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
-            key = ((string) this.enumerationUtil.nextElement(enumeration));
+            key = (this.enumerationUtil.nextElement(enumeration) as String);
             this.logUtil.putF(key, this, commonStrings.INIT);
-            idsWithTypeList = ((BasicArrayList) tileTypeToTileIdsMap.get(key));
-            basicPlatormGeographicMapCellType = new BasicPlatormGeographicMapCellType(idsWithTypeList);
-            if (key.Equals(PLATFORM)) {
+            idsWithTypeList = (tileTypeToTileIdsMap.get(key) as BasicArrayList);
+            basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType(idsWithTypeList);
+            if ((key == PLATFORM)) {
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType;
             }
-            if (key.Equals(JUMP_TRHU)) {
+            if ((key == JUMP_TRHU)) {
                 JUMP_THRU_CELL_TYPE = basicPlatormGeographicMapCellType;
             }
-            if (key.Equals(LADDER)) {
+            if ((key == LADDER)) {
                 LADDER_CELL_TYPE = basicPlatormGeographicMapCellType;
             }
         }
         this.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE;
         this.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE;
         this.LADDER_CELL_TYPE = LADDER_CELL_TYPE;
-        new GeographicMapCellType(this.maxTileId - 1, 0);
-        new GeographicMapCellType(this.maxTileId - 2, 0);
+        GeographicMapCellType(this.maxTileId - 1, 0);
+        GeographicMapCellType(this.maxTileId - 2, 0);
     }
+    
 
-    public override int getStartType()
-    {
+    @override
+    int getStartType() {
         return this.maxTileId - 1;
     }
+    
 
-    public override int getEndType()
-    {
+    @override
+    int getEndType() {
         return this.maxTileId - 2;
     }
+    
 
-    public override int getEmptyType()
-    {
+    @override
+    int getEmptyType() {
         return 0;
     }
+    
 
-    public override bool isPath(GeographicMapCellType cellType)
-    {
+    @override
+    bool isPath(GeographicMapCellType cellType) {
         if (cellType.getType() == 0) {
             return true;
         }
         return false;
     }
-
 }
 

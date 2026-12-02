@@ -13,59 +13,55 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.dart';
 
 //1.4.2
-public class PathFinderGraphHackVisitor : BasePathFinderGraphVisitor
-{
-    public PathFinderGraphHackVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight) : base(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-    {
-        // base(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight) is called from the constructor declaration
-    }
+class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
+    
 
-    // throws Exception
-    public override void visit(object graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
-    {
+    PathFinderGraphHackVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight) : super(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight) {
+        
+    }
+    
+
+    @override
+    void visit(Object graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
         this.fixOverPassEdges(graph);
     }
+    
 
-    // throws Exception
-    private void fixStart(object graph, BasicArrayList startPathFindingNodeList)
-    {
+    void fixStart(Object graph, BasicArrayList startPathFindingNodeList) {
     }
+    
 
-    // throws Exception
-    private void fixEnd(object graph, BasicArrayList endPathFindingNodeList)
-    {
+    void fixEnd(Object graph, BasicArrayList endPathFindingNodeList) {
     }
+    
 
-    // throws Exception
-    private void fixOverPassEdges(object graph)
-    {
+    void fixOverPassEdges(Object graph) {
     }
+    
 
-    // throws Exception
-    public override void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
-    {
+    @override
+    void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
     }
+    
 
-    // throws Exception
-    private void removeOverPassEdges(BasicArrayList pathList)
-    {
+    void removeOverPassEdges(BasicArrayList pathList) {
     }
+    
 
-    public override bool isValid(object graphPath)
-    {
+    @override
+    bool isValid(Object graphPath) {
         return false;
     }
-
 }
 

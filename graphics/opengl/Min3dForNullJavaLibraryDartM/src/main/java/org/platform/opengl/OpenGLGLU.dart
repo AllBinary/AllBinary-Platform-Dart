@@ -1,38 +1,36 @@
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.platform.opengl
 
-using System;
-using System.Linq;
-using GL10 = javax.microedition.khronos.opengles.GL10;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
 
-namespace org.platform.opengl;
+class OpenGLGLU {
+    static final OpenGLGLU instance = OpenGLGLU();
+    
 
-public class OpenGLGLU
-{
-    private static readonly OpenGLGLU instance = new OpenGLGLU();
-    public static OpenGLGLU getInstance()
-    {
+    static OpenGLGLU getInstance() {
         return OpenGLGLU.instance;
     }
+    
 
-    public virtual void gluLookAt(GL10 gl, float eyeX, float eyeY, float eyeZ, float centerX, float centerY, float centerZ, float upX, float upY, float upZ)
-    {
-        throw new SystemException();
+    void gluLookAt(GL10 gl, double eyeX, double eyeY, double eyeZ, double centerX, double centerY, double centerZ, double upX, double upY, double upZ) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int gluProject(GL10 gl, float objX, float objY, float objZ, float[] model, int modelOffset, float[] project, int projectOffset, int[] view, int viewOffset, float[] win, int winOffset)
-    {
-        throw new SystemException();
+    int gluProject(GL10 gl, double objX, double objY, double objZ, List<double> model, int modelOffset, List<double> project, int projectOffset, List<int> view, int viewOffset, List<double> win, int winOffset) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int gluUnProject(GL10 gl, float winX, float winY, float winZ, float[] model, int modelOffset, float[] project, int projectOffset, int[] view, int viewOffset, float[] obj, int objOffset)
-    {
-        throw new SystemException();
+    int gluUnProject(GL10 gl, double winX, double winY, double winZ, List<double> model, int modelOffset, List<double> project, int projectOffset, List<int> view, int viewOffset, List<double> obj, int objOffset) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void glFrustumf(GL10 gl, float lt, float rt, float btm, float top, float zNear, float zFar)
-    {
-        throw new SystemException();
+    void glFrustumf(GL10 gl, double lt, double rt, double btm, double top, double zNear, double zFar) {
+        throw JException('RuntimeException', '');
     }
-
 }
 

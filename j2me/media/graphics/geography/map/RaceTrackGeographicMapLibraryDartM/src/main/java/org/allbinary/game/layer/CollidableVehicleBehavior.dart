@@ -13,63 +13,75 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using PickedUpLayerInterface = org.allbinary.game.layer.pickup.PickedUpLayerInterface;
-using ForcedLogUtil = org.allbinary.logic.communication.log.ForcedLogUtil;
-using CollidableInterfaceCompositeInterface = org.allbinary.game.collision.CollidableInterfaceCompositeInterface;
-using CollisionType = org.allbinary.game.collision.CollisionType;
-using CollisionTypeFactory = org.allbinary.game.collision.CollisionTypeFactory;
-using CollidableDestroyableDamageableBehavior = org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/pickup/PickedUpLayerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/ForcedLogUtil.dart';
+import 'package:allbinary/org/allbinary/game/collision/CollidableInterfaceCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/collision/CollisionType.dart';
+import 'package:allbinary/org/allbinary/game/collision/CollisionTypeFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/VehiclePropertiesCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/CollidableCompositeLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/VehicleProperties.dart';
+import 'package:allbinary/org/allbinary/game/layer/VehicleFrictionProperties.dart';
 
-namespace org.allbinary.game.layer;
+class CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior {
+    int totalImpactVelocity = 0;
+    int halfImpactVelocityX = 0;
+    int halfImpactVelocityY = 0;
 
-public class CollidableVehicleBehavior : CollidableDestroyableDamageableBehavior
-{
-    public long totalImpactVelocity = 0L;
-    public CollidableVehicleBehavior(bool collidable) : base(collidable)
-    {
-        // base(collidable) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsCollidableVehicleBehavior() {
+    this.totalImpactVelocity = 0;
+    this.halfImpactVelocityX = 0;
+    this.halfImpactVelocityY = 0;
     }
+    
 
-    // throws Exception
-    public override void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
-    {
-        CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
-        CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
+    CollidableVehicleBehavior(bool collidable) : super(collidable) {
+        this.initFieldsCollidableVehicleBehavior();
+        
+    }
+    
+
+    @override
+    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+        final CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
+        final CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
-            CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = (((CollidableDestroyableDamageableLayer) ownerLayer));
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(((PickedUpLayerInterface) collidableInterfaceCompositeInterface));
+            final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = ((ownerLayer as CollidableDestroyableDamageableLayer));
+            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer((collidableInterfaceCompositeInterface as PickedUpLayerInterface));
         } else if (collisionType == collisionTypeFactory.COLLISION) {
-            base.collide(ownerLayer, collidableInterfaceCompositeInterface);
+            super.collide(ownerLayer, collidableInterfaceCompositeInterface);
         } else {
-            this.collideVehicle(ownerLayer, ((VehiclePropertiesCompositeInterface) collidableInterfaceCompositeInterface));
+            this.collideVehicle(ownerLayer, (collidableInterfaceCompositeInterface as VehiclePropertiesCompositeInterface));
         }
     }
+    
 
-    public override void collideInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface)
-    {
+    @override
+    void collideInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
         ForcedLogUtil.log("Don't Use Interface Version It Is Slower", this);
     }
+    
 
-    private long halfImpactVelocityX = 0L;
-    private long halfImpactVelocityY = 0L;
-    public virtual void collideVehicle(CollidableCompositeLayer ownerLayer, VehiclePropertiesCompositeInterface vehiclePropertiesCompositeInterface)
-    {
-        VehiclePropertiesCompositeInterface ownerVehicleLayerInterface = (((VehiclePropertiesCompositeInterface) ownerLayer));
-        VehicleProperties ownerVehicleProperties = ownerVehicleLayerInterface.getVehicleProperties();
-        VehicleProperties vehicleProperties = vehiclePropertiesCompositeInterface.getVehicleProperties();
-        long impactVelocityX = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
-        long impactVelocityY = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled();
-        if (impactVelocityX != 0L) {
+    void collideVehicle(CollidableCompositeLayer ownerLayer, VehiclePropertiesCompositeInterface vehiclePropertiesCompositeInterface) {
+        final VehiclePropertiesCompositeInterface ownerVehicleLayerInterface = ((ownerLayer as VehiclePropertiesCompositeInterface));
+        final VehicleProperties ownerVehicleProperties = ownerVehicleLayerInterface.getVehicleProperties();
+        final VehicleProperties vehicleProperties = vehiclePropertiesCompositeInterface.getVehicleProperties();
+        final int impactVelocityX = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
+        final int impactVelocityY = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled();
+        if (impactVelocityX != 0) {
             this.halfImpactVelocityX = (impactVelocityX >> 1);
             ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX);
             vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX);
         } else {
         }
-        if (impactVelocityY != 0L) {
+        if (impactVelocityY != 0) {
             this.halfImpactVelocityY = (impactVelocityY >> 1);
             ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().addlong(this.halfImpactVelocityY);
             vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityY);
@@ -79,12 +91,11 @@ public class CollidableVehicleBehavior : CollidableDestroyableDamageableBehavior
         this.collideFriction(vehiclePropertiesCompositeInterface);
         this.totalImpactVelocity = impactVelocityX + impactVelocityY;
     }
+    
 
-    private void collideFriction(VehiclePropertiesCompositeInterface vehiclePropertiesCompositeInterface)
-    {
-        VehicleFrictionProperties vehicleFrictionProperties = vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties();
+    void collideFriction(VehiclePropertiesCompositeInterface vehiclePropertiesCompositeInterface) {
+        final VehicleFrictionProperties vehicleFrictionProperties = vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties();
         vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator());
     }
-
 }
 

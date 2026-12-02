@@ -13,42 +13,49 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using AssignWaypointsUtil = org.allbinary.game.input.form.AssignWaypointsUtil;
-using AdvancedRTSGameLayer = org.allbinary.game.layer.AdvancedRTSGameLayer;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using BuildingLayer = org.allbinary.game.layer.building.BuildingLayer;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using UnitLayer = org.allbinary.game.layer.unit.UnitLayer;
-using NullUtil = org.allbinary.logic.NullUtil;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using Visitor = org.allbinary.logic.util.visitor.Visitor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/input/form/AssignWaypointsUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSGameLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/BuildingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/unit/UnitLayer.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/util/visitor/Visitor.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.dart';
 
-namespace org.allbinary.game.input;
+class SelectAdvancedRTSLayerVisitor extends Visitor {
+    late SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput;
 
-public class SelectAdvancedRTSLayerVisitor : Visitor
-{
-    private readonly SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput;
-    public SelectAdvancedRTSLayerVisitor(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsSelectAdvancedRTSLayerVisitor() {
+    
+    }
+    
+
+    SelectAdvancedRTSLayerVisitor(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput) {
+        this.initFieldsSelectAdvancedRTSLayerVisitor();
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput;
     }
+    
 
-    public override object visit(object anyType)
-    {
-        CollidableDestroyableDamageableLayer selectedLayer = ((CollidableDestroyableDamageableLayer) anyType);
+    @override
+    Object visit(Object anyType) {
+        final CollidableDestroyableDamageableLayer selectedLayer = (anyType as CollidableDestroyableDamageableLayer);
         if (selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance() && selectedLayer.getType() == BuildingLayer.getStaticType()) {
-            AdvancedRTSGameLayer rtsGameLayer = ((AdvancedRTSGameLayer) selectedLayer);
-            AssignWaypointsUtil assignWaypointsUtil = AssignWaypointsUtil.getInstance();
-            BasicArrayList list = this.selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList();
-            RTSLayer currentRTSLayer = null;
-            UnitLayer unitLayer = null;
+            final AdvancedRTSGameLayer rtsGameLayer = (selectedLayer as AdvancedRTSGameLayer);
+            final AssignWaypointsUtil assignWaypointsUtil = AssignWaypointsUtil.getInstance();
+            final BasicArrayList list = this.selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList();
+            late RTSLayer currentRTSLayer;
+            late UnitLayer unitLayer;
             for (int index = list.size() - 1; index >= 0; index--) {
-                currentRTSLayer = ((RTSLayer) list.get(index));
+                currentRTSLayer = (list.get(index) as RTSLayer);
                 if (currentRTSLayer.getType() == UnitLayer.getStaticType()) {
-                    unitLayer = ((UnitLayer) currentRTSLayer);
+                    unitLayer = (currentRTSLayer as UnitLayer);
                     unitLayer.setParentLayer(rtsGameLayer);
                     assignWaypointsUtil.set(unitLayer, rtsGameLayer);
                 }
@@ -56,6 +63,5 @@ public class SelectAdvancedRTSLayerVisitor : Visitor
         }
         return NullUtil.getInstance().NULL_OBJECT;
     }
-
 }
 

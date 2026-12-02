@@ -13,70 +13,76 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.form
 
-using System;
-using System.Linq;
-using RTSGameStrings = org.allbinary.game.layer.RTSGameStrings;
-using RTSInterface = org.allbinary.game.layer.RTSInterface;
-using RTSPlayerLayerInterface = org.allbinary.game.layer.RTSPlayerLayerInterface;
-using TechnologyRTSInterfaceImageItem = org.allbinary.game.layer.TechnologyRTSInterfaceImageItem;
-using Capital = org.allbinary.game.layer.capital.Capital;
-using TechEventHandler = org.allbinary.game.rts.technology.@event.TechEventHandler;
-using ABCustomItem = org.allbinary.graphics.form.item.ABCustomItem;
-using BuildingSound = org.allbinary.media.audio.BuildingSound;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using BooleanFactory = org.allbinary.logic.java.@bool.BooleanFactory;
-using Group = org.allbinary.game.identification.Group;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using GameNotificationEvent = org.allbinary.game.layer.hud.@event.GameNotificationEvent;
-using GameNotificationEventHandler = org.allbinary.game.layer.hud.@event.GameNotificationEventHandler;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using ErrorSound = org.allbinary.media.audio.ErrorSound;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSGameStrings.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/TechnologyRTSInterfaceImageItem.dart';
+import 'package:allbinary/org/allbinary/game/layer/capital/Capital.dart';
+import 'package:allbinary/org/allbinary/game/rts/technology/event/TechEventHandler.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItem.dart';
+import 'package:allbinary/org/allbinary/media/audio/BuildingSound.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/java/bool/BooleanFactory.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/hud/event/GameNotificationEvent.dart';
+import 'package:allbinary/org/allbinary/game/layer/hud/event/GameNotificationEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/audio/ErrorSound.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/form/RTSFormInput.dart';
 
-namespace org.allbinary.game.input.form;
+class TechRTSFormInput extends RTSFormInput {
+    late AllBinaryEventObject EVENT;
+    late GameNotificationEvent noMoneyGameNotificationEvent;
 
-public class TechRTSFormInput : RTSFormInput
-{
-    private readonly AllBinaryEventObject EVENT;
-    public readonly GameNotificationEvent noMoneyGameNotificationEvent;
-    public TechRTSFormInput(Group[] groupInterface) : base(groupInterface)
-    {
-        this.EVENT = new AllBinaryEventObject(this);
-        // base(groupInterface) is called from the constructor declaration
-        BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
-        this.noMoneyGameNotificationEvent = new GameNotificationEvent(this, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE);
+    // Java field initializers run after the base constructor
+    void initFieldsTechRTSFormInput() {
+    this.EVENT = AllBinaryEventObject(this);
+    
     }
+    
 
-    // throws Exception
-    public override void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
-    {
-        base.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) allBinaryGameLayerManager);
-        BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
+    TechRTSFormInput(List<Group?> groupInterface) : super(groupInterface) {
+        this.initFieldsTechRTSFormInput();
+        
+        final BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
+        this.noMoneyGameNotificationEvent = GameNotificationEvent(this, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE);
+    }
+    
+
+    @override
+    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+        super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
     }
+    
 
-    // throws Exception
-    public override void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int itemIndex)
-    {
-        base.process(layerManager);
-        CommonStrings commonStrings = CommonStrings.getInstance();
-        StringMaker stringMaker = new StringMaker();
-        TechnologyRTSInterfaceImageItem technologyRTSInterfaceImageItem = ((TechnologyRTSInterfaceImageItem) item);
-        RTSInterface rtsInterface = technologyRTSInterfaceImageItem.getRtsInterface();
-        this.logUtil.putF(stringMaker.append("isUpgradeable: ").appendboolean(rtsInterface.isUpgradeable()).ToString(), this, commonStrings.PROCESS);
+    @override
+    void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int itemIndex) {
+        super.process(layerManager);
+        final CommonStrings commonStrings = CommonStrings.getInstance();
+        final StringMaker stringMaker = StringMaker();
+        final TechnologyRTSInterfaceImageItem technologyRTSInterfaceImageItem = (item as TechnologyRTSInterfaceImageItem);
+        final RTSInterface rtsInterface = technologyRTSInterfaceImageItem.getRtsInterface();
+        this.logUtil.putF(stringMaker.append("isUpgradeable: ").appendboolean(rtsInterface.isUpgradeable()).toString(), this, commonStrings.PROCESS);
         if (rtsInterface.isUpgradeable()) {
-            int cost = rtsInterface.getUpgradeCost();
-            Capital capital = rtsPlayerLayerInterface.getCapital();
+            final int cost = rtsInterface.getUpgradeCost();
+            final Capital capital = rtsPlayerLayerInterface.getCapital();
             stringMaker.delete(0, stringMaker.length());
-            this.logUtil.putF(stringMaker.appendint(cost).append("<=").appendint(((int) capital.getTotalMoney())).ToString(), this, commonStrings.PROCESS);
+            this.logUtil.putF(stringMaker.appendint(cost).append("<=").appendint(capital.getTotalMoney()).toString(), this, commonStrings.PROCESS);
             if (cost <= capital.getTotalMoney()) {
                 rtsPlayerLayerInterface.add(BuildingSound.getInstance());
                 capital.removeMoney(cost);
@@ -91,6 +97,5 @@ public class TechRTSFormInput : RTSFormInput
             }
         }
     }
-
 }
 

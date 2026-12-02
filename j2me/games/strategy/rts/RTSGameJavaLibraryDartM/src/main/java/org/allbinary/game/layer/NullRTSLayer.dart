@@ -13,107 +13,121 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using GameNotificationHud = org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud;
-using DestroyedEvent = org.allbinary.game.combat.destroy.@event.DestroyedEvent;
-using PlayerGameInput = org.allbinary.game.input.PlayerGameInput;
-using NullRTSFormInputFactory = org.allbinary.game.input.form.NullRTSFormInputFactory;
-using RTSFormInput = org.allbinary.game.input.form.RTSFormInput;
-using Capital = org.allbinary.game.layer.capital.Capital;
-using ScrollSelectionForm = org.allbinary.graphics.form.ScrollSelectionForm;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using Sound = org.allbinary.media.audio.Sound;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.dart';
+import 'package:allbinary/org/allbinary/game/combat/destroy/event/DestroyedEvent.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInput.dart';
+import 'package:allbinary/org/allbinary/game/input/form/NullRTSFormInputFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/form/RTSFormInput.dart';
+import 'package:allbinary/org/allbinary/game/layer/capital/Capital.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollSelectionForm.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/media/audio/Sound.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/PlayerOwnedRTSLayers.dart';
 
-namespace org.allbinary.game.layer;
+class NullRTSLayer extends NullPathFindingLayer implements RTSPlayerLayerInterface {
+    static final NullRTSLayer NULL_RTS_LAYER = NullRTSLayer();
+    
 
-public class NullRTSLayer : NullPathFindingLayer, RTSPlayerLayerInterface
-{
-    public static readonly NullRTSLayer NULL_RTS_LAYER = new NullRTSLayer();
-    public override string getName()
-    {
-        throw new SystemException();
+    @override
+    String getName() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void processInput(AllBinaryLayerManager layerManager)
-    {
-        throw new SystemException();
+    @override
+    void processInput(AllBinaryLayerManager layerManager) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void initInputProcessors()
-    {
-        throw new SystemException();
+    @override
+    void initInputProcessors() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual GameNotificationHud getGameNotificationHud()
-    {
-        throw new SystemException();
+    @override
+    GameNotificationHud getGameNotificationHud() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual ScrollSelectionForm getCurrentScrollSelectionForm()
-    {
-        throw new SystemException();
+    @override
+    ScrollSelectionForm getCurrentScrollSelectionForm() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setCurrentScrollSelectionForm(ScrollSelectionForm currentScrollSelectionForm)
-    {
-        throw new SystemException();
+    @override
+    void setCurrentScrollSelectionForm(ScrollSelectionForm currentScrollSelectionForm) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual ScrollSelectionForm getBuildingScrollSelectionForm()
-    {
-        throw new SystemException();
+    @override
+    ScrollSelectionForm getBuildingScrollSelectionForm() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual PlayerGameInput getPlayerGameInput()
-    {
-        throw new SystemException();
+    @override
+    PlayerGameInput getPlayerGameInput() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void onEvent(AllBinaryEventObject eventObject)
-    {
-        throw new SystemException();
+    @override
+    void onEvent(AllBinaryEventObject eventObject) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void onDestroyed(DestroyedEvent destroyedEvent)
-    {
-        throw new SystemException();
+    @override
+    void onDestroyed(DestroyedEvent destroyedEvent) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void processTick(AllBinaryLayerManager allBinaryLayerManager)
-    {
-        throw new SystemException();
+    @override
+    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual Capital getCapital()
-    {
-        throw new SystemException();
+    @override
+    Capital getCapital() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual RTSFormInput getRTSFormInput()
-    {
+    @override
+    RTSFormInput getRTSFormInput() {
         return NullRTSFormInputFactory.getInstance();
     }
+    
 
-    public virtual void add(Sound sound)
-    {
-        throw new SystemException();
+    @override
+    void add(Sound sound) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual PlayerOwnedRTSLayers getPlayerOwnedRTSLayers()
-    {
-        throw new SystemException();
+    @override
+    PlayerOwnedRTSLayers getPlayerOwnedRTSLayers() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool implmentsArtificialIntelligenceCompositeInterface()
-    {
-        throw new SystemException();
+    @override
+    bool implmentsArtificialIntelligenceCompositeInterface() {
+        throw JException('RuntimeException', '');
     }
-
 }
 

@@ -13,26 +13,26 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using GameKeyEvent = org.allbinary.game.input.@event.GameKeyEvent;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEvent.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/input/RTSPlayerGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/RTSPlayerGameInput.dart';
 
-namespace org.allbinary.game.input;
+class RTSPlayerFireGameInputProcessor extends RTSPlayerGameInputProcessor {
+    
 
-public class RTSPlayerFireGameInputProcessor : RTSPlayerGameInputProcessor
-{
-    public RTSPlayerFireGameInputProcessor(RTSPlayerGameInput rtsPlayerGameInput) : base(rtsPlayerGameInput)
-    {
-        // base(rtsPlayerGameInput) is called from the constructor declaration
+    RTSPlayerFireGameInputProcessor(RTSPlayerGameInput rtsPlayerGameInput) : super(rtsPlayerGameInput) {
+        
     }
+    
 
-    // throws Exception
-    public override void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent)
-    {
+    @override
+    void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
         this.rtsPlayerGameInput.addForRemoval(gameKeyEvent);
     }
-
 }
 

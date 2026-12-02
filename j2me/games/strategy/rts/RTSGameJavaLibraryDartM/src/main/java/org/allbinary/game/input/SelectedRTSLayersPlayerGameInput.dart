@@ -13,91 +13,112 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using Canvas = javax.microedition.lcdui.Canvas;
-using RTSGameStrings = org.allbinary.game.layer.RTSGameStrings;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using RTSLayerInfoPaintable = org.allbinary.game.layer.RTSLayerInfoPaintable;
-using RTSPlayerLayerInterface = org.allbinary.game.layer.RTSPlayerLayerInterface;
-using Capital = org.allbinary.game.layer.capital.Capital;
-using DowngradeSound = org.allbinary.media.audio.DowngradeSound;
-using UpgradeSound = org.allbinary.media.audio.UpgradeSound;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BooleanFactory = org.allbinary.logic.java.@bool.BooleanFactory;
-using Features = org.allbinary.game.configuration.feature.Features;
-using InputFeatureFactory = org.allbinary.game.configuration.feature.InputFeatureFactory;
-using GameKeyEvent = org.allbinary.game.input.@event.GameKeyEvent;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using GameNotificationEvent = org.allbinary.game.layer.hud.@event.GameNotificationEvent;
-using GameNotificationEventHandler = org.allbinary.game.layer.hud.@event.GameNotificationEventHandler;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using Visitor = org.allbinary.logic.util.visitor.Visitor;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
-using ErrorSound = org.allbinary.media.audio.ErrorSound;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Canvas.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSGameStrings.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerInfoPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/capital/Capital.dart';
+import 'package:allbinary/org/allbinary/media/audio/DowngradeSound.dart';
+import 'package:allbinary/org/allbinary/media/audio/UpgradeSound.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/java/bool/BooleanFactory.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/InputFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEvent.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/hud/event/GameNotificationEvent.dart';
+import 'package:allbinary/org/allbinary/game/layer/hud/event/GameNotificationEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/logic/util/visitor/Visitor.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/media/audio/ErrorSound.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInput.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/InputFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/RTSPlayerGameInput.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectedRTSLayersPlayerUpgradeGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessorUtil.dart';
 
-namespace org.allbinary.game.input;
+class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
+    late List<GameInputProcessor?> inputProcessorArray;
+    late BasicArrayList list;
+    bool isSingleKeyProcessing = false;
+    dynamic selectedRTSLayersList;
+    late BasicArrayList preSelectedRTSLayersList;
+    late BasicArrayList paintSelectedRTSLayersList;
+    late RTSPlayerLayerInterface rtsPlayerLayerInterface;
+    late Visitor selectRTSLayerVisitorInterface;
+    late GameNotificationEvent upgradeGameNotificationEvent;
+    late GameNotificationEvent noMoneyGameNotificationEvent;
+    late GameNotificationEvent downgradeGameNotificationEvent;
 
-public class SelectedRTSLayersPlayerGameInput : PlayerGameInput
-{
-    public readonly GameInputProcessor[] inputProcessorArray = new GameInputProcessor[InputFactory.getInstance().MAX];
-    private readonly BasicArrayList list;
-    public readonly bool isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
-    private BasicArrayList selectedRTSLayersList = new BasicArrayListD();
-    private BasicArrayList preSelectedRTSLayersList = new BasicArrayListD();
-    private BasicArrayList paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
-    private RTSPlayerLayerInterface rtsPlayerLayerInterface;
-    private readonly Visitor selectRTSLayerVisitorInterface;
-    private readonly GameNotificationEvent upgradeGameNotificationEvent;
-    private readonly GameNotificationEvent noMoneyGameNotificationEvent;
-    private readonly GameNotificationEvent downgradeGameNotificationEvent;
-    public SelectedRTSLayersPlayerGameInput(RTSLayerInfoPaintable towerInfoPaintable, RTSPlayerLayerInterface rtsPlayerLayerInterface, BasicArrayList list, int playerInputId, SelectRTSLayerVisitorFactoryInterface selectRTSLayerVisitorFactoryInterface) : base(list, new BasicArrayListD(), playerInputId)
-    {
-        // base(list, new BasicArrayListD(), playerInputId) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsSelectedRTSLayersPlayerGameInput() {
+    this.inputProcessorArray = List<GameInputProcessor?>.filled(InputFactory.getInstance().MAX, null);
+    
+    this.isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
+    this.selectedRTSLayersList = BasicArrayListD();
+    this.preSelectedRTSLayersList = BasicArrayListD();
+    this.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
+    
+    
+    
+    
+    
+    }
+    
+
+    SelectedRTSLayersPlayerGameInput(RTSLayerInfoPaintable towerInfoPaintable, RTSPlayerLayerInterface rtsPlayerLayerInterface, BasicArrayList list, int playerInputId, SelectRTSLayerVisitorFactoryInterface selectRTSLayerVisitorFactoryInterface) : super(list, BasicArrayListD(), playerInputId) {
+        this.initFieldsSelectedRTSLayersPlayerGameInput();
+        
         this.initInputProcessors();
         this.rtsPlayerLayerInterface = rtsPlayerLayerInterface;
         this.list = list;
         this.selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface.create(this);
-        SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
-        BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
-        this.upgradeGameNotificationEvent = new GameNotificationEvent(this, RTSGameStrings.getInstance().UPGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
-        this.noMoneyGameNotificationEvent = new GameNotificationEvent(this, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
-        this.downgradeGameNotificationEvent = new GameNotificationEvent(this, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
+        final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
+        final BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
+        this.upgradeGameNotificationEvent = GameNotificationEvent(this, RTSGameStrings.getInstance().UPGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
+        this.noMoneyGameNotificationEvent = GameNotificationEvent(this, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
+        this.downgradeGameNotificationEvent = GameNotificationEvent(this, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE);
     }
+    
 
-    // throws Exception
-    public virtual void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
-    {
-        GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) allBinaryGameLayerManager);
-        BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
+    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.upgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
         this.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
         this.downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
     }
+    
 
-    public virtual bool isSelected(RTSLayer rtsLayer)
-    {
+    bool isSelected(RTSLayer rtsLayer) {
         if (this.selectedRTSLayersList.contains(rtsLayer)) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    // throws Exception
-    public virtual void upgrade()
-    {
+    void upgrade() {
         bool anyChanged = false;
         for (int index = this.selectedRTSLayersList.size() - 1; index >= 0; index--) {
-            RTSLayer rtsLayer = ((RTSLayer) this.selectedRTSLayersList.get(index));
+            RTSLayer rtsLayer = (this.selectedRTSLayersList.get(index) as RTSLayer);
             if (rtsLayer.isUpgradeable()) {
                 Capital capital = this.rtsPlayerLayerInterface.getCapital();
                 int upgradeCost = rtsLayer.getUpgradeCost();
@@ -118,17 +139,16 @@ public class SelectedRTSLayersPlayerGameInput : PlayerGameInput
             }
         }
         if (anyChanged) {
-            RTSPlayerGameInput rtsPlayerGameInput = (((RTSPlayerGameInput) this.rtsPlayerLayerInterface.getPlayerGameInput()));
+            final RTSPlayerGameInput rtsPlayerGameInput = ((this.rtsPlayerLayerInterface.getPlayerGameInput() as RTSPlayerGameInput));
             rtsPlayerGameInput.updatePaintable();
         }
     }
+    
 
-    // throws Exception
-    public virtual void downgrade()
-    {
+    void downgrade() {
         bool anyChanged = false;
         for (int index = this.selectedRTSLayersList.size(); --index >= 0; ) {
-            RTSLayer rtsLayer = ((RTSLayer) this.selectedRTSLayersList.get(index));
+            RTSLayer rtsLayer = (this.selectedRTSLayersList.get(index) as RTSLayer);
             if (rtsLayer.isDowngradeable()) {
                 anyChanged = true;
                 this.rtsPlayerLayerInterface.add(DowngradeSound.getInstance());
@@ -142,34 +162,32 @@ public class SelectedRTSLayersPlayerGameInput : PlayerGameInput
             }
         }
         if (anyChanged) {
-            RTSPlayerGameInput rtsPlayerGameInput = (((RTSPlayerGameInput) this.rtsPlayerLayerInterface.getPlayerGameInput()));
+            final RTSPlayerGameInput rtsPlayerGameInput = ((this.rtsPlayerLayerInterface.getPlayerGameInput() as RTSPlayerGameInput));
             rtsPlayerGameInput.updatePaintable();
         }
     }
+    
 
-    public virtual void initInputProcessors()
-    {
-        this.inputProcessorArray[Canvas.KEY_NUM1] = new SelectedRTSLayersPlayerUpgradeGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.KEY_NUM3] = new SelectedRTSLayersPlayerDowngradeGameInputProcessor(this);
+    void initInputProcessors() {
+        this.inputProcessorArray[Canvas.KEY_NUM1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor(this);
+        this.inputProcessorArray[Canvas.KEY_NUM3] = SelectedRTSLayersPlayerDowngradeGameInputProcessor(this);
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
+    
 
-    // throws Exception
-    public virtual void processInputKey(int key)
-    {
+    void processInputKey(int key) {
         if (this.selectedRTSLayersList != null) {
-            this.inputProcessorArray[key].processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE);
+            this.inputProcessorArray[key]!.processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE);
         }
     }
+    
 
-    // throws Exception
-    public virtual void processInput(AllBinaryLayerManager layerManager)
-    {
+    void processInput(AllBinaryLayerManager layerManager) {
         try {
             int size = this.list.size();
             int key = 0;
             for (int index = 0; index < size; index++) {
-                GameKeyEvent gameKeyEvent = ((GameKeyEvent) this.list.get(index));
+                GameKeyEvent gameKeyEvent = (this.list.get(index) as GameKeyEvent);
                 key = gameKeyEvent.getKey();
                 this.processInputKey(key);
             }
@@ -178,18 +196,21 @@ public class SelectedRTSLayersPlayerGameInput : PlayerGameInput
             } else {
                 this.update();
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.PROCESS_INPUT, e);
+            }
         }
     }
+    
 
-    public virtual BasicArrayList getSelectedBasicArrayList()
-    {
+    BasicArrayList getSelectedBasicArrayList() {
         return this.selectedRTSLayersList;
     }
+    
 
-    public virtual void addSelectedRTSLayer(RTSLayer selectedLayer)
-    {
+    void addSelectedRTSLayer(RTSLayer selectedLayer) {
         this.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
         if (selectedLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
             this.deselectAll();
@@ -201,90 +222,89 @@ public class SelectedRTSLayersPlayerGameInput : PlayerGameInput
         }
         this.paintSelectedRTSLayersList = this.selectedRTSLayersList;
     }
+    
 
-    public virtual void setSelectedRTSLayer(CollidableDestroyableDamageableLayer selectedLayer)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    void setSelectedRTSLayer(CollidableDestroyableDamageableLayer selectedLayer) {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("Selected Layer: ");
         if (selectedLayer != null) {
             stringBuffer.append(selectedLayer.getName());
         }
-        this.logUtil.putF(stringBuffer.ToString(), this, "setSelectedRTSLayer");
+        this.logUtil.putF(stringBuffer.toString(), this, "setSelectedRTSLayer");
         this.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
         this.selectRTSLayerVisitorInterface.visit(selectedLayer);
         this.deselectAll();
         if (this.selectedRTSLayersList.size() > 0) {
             this.getPreSelectedRTSLayersList().clear();
-            BasicArrayList tempList = this.getPreSelectedRTSLayersList();
+            final BasicArrayList tempList = this.getPreSelectedRTSLayersList();
             this.preSelectedRTSLayersList = this.selectedRTSLayersList;
             this.selectedRTSLayersList = tempList;
-            this.logUtil.putF(new StringMaker().append("Preselected: ").append(this.preSelectedRTSLayersList.ToString()).ToString(), this, "setSelectedRTSLayer");
+            this.logUtil.putF(StringMaker().append("Preselected: ").append(this.preSelectedRTSLayersList.toString()).toString(), this, "setSelectedRTSLayer");
         }
         if (selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance()) {
             this.selectedRTSLayersList.add(selectedLayer);
         }
         this.paintSelectedRTSLayersList = this.selectedRTSLayersList;
     }
+    
 
-    public virtual CollidableDestroyableDamageableLayer getLastSelectedRtsLayer()
-    {
+    CollidableDestroyableDamageableLayer getLastSelectedRtsLayer() {
         if (this.isAnyRTSLayerSelected()) {
-            return ((CollidableDestroyableDamageableLayer) this.selectedRTSLayersList.get(this.selectedRTSLayersList.size() - 1));
+            return (this.selectedRTSLayersList.get(this.selectedRTSLayersList.size() - 1) as CollidableDestroyableDamageableLayer);
         } else {
             return CollidableDestroyableDamageableLayer.getNullInstance();
         }
     }
+    
 
-    public virtual void selectAllPreselected()
-    {
-        StringMaker stringBuffer = new StringMaker();
+    void selectAllPreselected() {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("Select all Preselected: ");
-        stringBuffer.append(this.preSelectedRTSLayersList.ToString());
-        this.logUtil.putF(stringBuffer.ToString(), this, "selectAllPreselected");
+        stringBuffer.append(this.preSelectedRTSLayersList.toString());
+        this.logUtil.putF(stringBuffer.toString(), this, "selectAllPreselected");
         for (int index = this.preSelectedRTSLayersList.size() - 1; index >= 0; index--) {
-            RTSLayer rtsLayer = ((RTSLayer) this.preSelectedRTSLayersList.get(index));
+            RTSLayer rtsLayer = (this.preSelectedRTSLayersList.get(index) as RTSLayer);
             rtsLayer.select();
         }
     }
+    
 
-    public virtual void deselectAllPreselected()
-    {
-        StringMaker stringBuffer = new StringMaker();
+    void deselectAllPreselected() {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("Deselect all Preselected: ");
-        stringBuffer.append(this.preSelectedRTSLayersList.ToString());
-        this.logUtil.putF(stringBuffer.ToString(), this, "deselectAllPreselected");
+        stringBuffer.append(this.preSelectedRTSLayersList.toString());
+        this.logUtil.putF(stringBuffer.toString(), this, "deselectAllPreselected");
         for (int index = this.preSelectedRTSLayersList.size() - 1; index >= 0; index--) {
-            RTSLayer rtsLayer = ((RTSLayer) this.preSelectedRTSLayersList.get(index));
+            RTSLayer rtsLayer = (this.preSelectedRTSLayersList.get(index) as RTSLayer);
             rtsLayer.deselect();
         }
         this.preSelectedRTSLayersList.clear();
     }
+    
 
-    public virtual void deselectAll()
-    {
+    void deselectAll() {
         for (int index = this.selectedRTSLayersList.size() - 1; index >= 0; index--) {
-            RTSLayer rtsLayer = ((RTSLayer) this.selectedRTSLayersList.get(index));
+            RTSLayer rtsLayer = (this.selectedRTSLayersList.get(index) as RTSLayer);
             rtsLayer.deselect();
         }
     }
+    
 
-    public virtual bool isAnyRTSLayerSelected()
-    {
+    bool isAnyRTSLayerSelected() {
         if (this.selectedRTSLayersList.size() == 0) {
             return false;
         }
         return true;
     }
+    
 
-    public virtual BasicArrayList getPaintSelectedRTSLayersList()
-    {
+    BasicArrayList getPaintSelectedRTSLayersList() {
         return this.paintSelectedRTSLayersList;
     }
+    
 
-    public virtual BasicArrayList getPreSelectedRTSLayersList()
-    {
+    BasicArrayList getPreSelectedRTSLayersList() {
         return this.preSelectedRTSLayersList;
     }
-
 }
 

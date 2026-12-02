@@ -13,30 +13,26 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using NullUtil = org.allbinary.logic.NullUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class CustomMapGeneratorBase {
+    
 
-public class CustomMapGeneratorBase
-{
-    // throws Exception
-    public virtual void copyMapIntoCustomMap()
-    {
+    void copyMapIntoCustomMap() {
     }
+    
 
-    public virtual int[][] getCustomMapArray()
-    {
+    List<List<int>?> getCustomMapArray() {
         return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY;
     }
+    
 
-    // throws Exception
-    public virtual int getCustomType(int column, int row, int currentType)
-    {
+    int getCustomType(int column, int row, int currentType) {
         return -1;
     }
-
 }
 

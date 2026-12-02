@@ -13,19 +13,25 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.dart';
 
-namespace org.allbinary.game.input;
+class SelectedRTSLayersPlayerGameInputProcessor extends GameInputProcessor {
+    late SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput;
 
-public class SelectedRTSLayersPlayerGameInputProcessor : GameInputProcessor
-{
-    public readonly SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput;
-    public SelectedRTSLayersPlayerGameInputProcessor(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsSelectedRTSLayersPlayerGameInputProcessor() {
+    
+    }
+    
+
+    SelectedRTSLayersPlayerGameInputProcessor(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput) {
+        this.initFieldsSelectedRTSLayersPlayerGameInputProcessor();
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput;
     }
-
 }
 

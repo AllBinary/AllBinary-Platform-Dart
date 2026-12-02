@@ -13,52 +13,64 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.form
 
-using System;
-using System.Linq;
-using AdvancedRTSGameLayer = org.allbinary.game.layer.AdvancedRTSGameLayer;
-using NullPathFindingLayer = org.allbinary.game.layer.NullPathFindingLayer;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using RTSLayerEvent = org.allbinary.game.layer.RTSLayerEvent;
-using UnitLayer = org.allbinary.game.layer.unit.UnitLayer;
-using UnitWaypointBehavior = org.allbinary.game.layer.unit.UnitWaypointBehavior;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSGameLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerEvent.dart';
+import 'package:allbinary/org/allbinary/game/layer/unit/UnitLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/unit/UnitWaypointBehavior.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/game/input/form/PrimaryWaypointHelper.dart';
 
-namespace org.allbinary.game.input.form;
+class AssignWaypointsUtil {
+    static final AssignWaypointsUtil instance = AssignWaypointsUtil();
+    late LogUtil logUtil;
+    late RTSLayerEvent WAYPOINT_EVENT;
 
-public class AssignWaypointsUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly AssignWaypointsUtil instance = new AssignWaypointsUtil();
-    public static AssignWaypointsUtil getInstance()
-    {
-        return AssignWaypointsUtil.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsAssignWaypointsUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.WAYPOINT_EVENT = RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
     }
 
-    private readonly RTSLayerEvent WAYPOINT_EVENT = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
-    public virtual void set(UnitLayer unitLayer, AdvancedRTSGameLayer ownerAdvancedRTSGameLayer)
-    {
+    AssignWaypointsUtil() {
+        this.initFieldsAssignWaypointsUtil();
+    }
+    
+
+    static AssignWaypointsUtil getInstance() {
+        return AssignWaypointsUtil.instance;
+    }
+    
+
+    void set(UnitLayer unitLayer, AdvancedRTSGameLayer ownerAdvancedRTSGameLayer) {
         try {
             BasicArrayList list = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList();
-            UnitWaypointBehavior unitWaypointBehavior = ((UnitWaypointBehavior) unitLayer.getWaypointBehavior());
+            UnitWaypointBehavior unitWaypointBehavior = (unitLayer.getWaypointBehavior() as UnitWaypointBehavior);
             for (int index = list.size() - 1; index >= 0; index--) {
-                RTSLayer waypointLayer = ((RTSLayer) list.get(index));
-                this.WAYPOINT_EVENT.setRtsLayer(waypointLayer);
+                RTSLayer ownedWaypointLayer = (list.get(index) as RTSLayer);
+                this.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer);
                 unitWaypointBehavior.onWaypointEvent(this.WAYPOINT_EVENT);
             }
-            PathFindingLayerInterface waypointLayer = PrimaryWaypointHelper.getInstance().getWaypointLayer();
+            final PathFindingLayerInterface waypointLayer = PrimaryWaypointHelper.getInstance().getWaypointLayer();
             if (waypointLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER) {
                 this.WAYPOINT_EVENT.setRtsLayer(waypointLayer);
                 unitWaypointBehavior.onWaypointEvent(this.WAYPOINT_EVENT);
             }
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, "set", e);
+            }
         }
     }
-
 }
 

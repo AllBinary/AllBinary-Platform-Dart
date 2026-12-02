@@ -13,29 +13,30 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using CollisionType = org.allbinary.game.collision.CollisionType;
-using CollisionTypeFactory = org.allbinary.game.collision.CollisionTypeFactory;
-using CollidableDestroyableDamageableBehavior = org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/collision/CollisionType.dart';
+import 'package:allbinary/org/allbinary/game/collision/CollisionTypeFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.dart';
+import 'package:allbinary/org/allbinary/game/layer/CollidableCompositeLayer.dart';
 
-namespace org.allbinary.game.layer;
+class CollidableRTSBehavior extends CollidableDestroyableDamageableBehavior {
+    
 
-public class CollidableRTSBehavior : CollidableDestroyableDamageableBehavior
-{
-    public CollidableRTSBehavior(bool collidable) : base(collidable)
-    {
-        // base(collidable) is called from the constructor declaration
+    CollidableRTSBehavior(bool collidable) : super(collidable) {
+        
     }
+    
 
-    public override bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
-    {
-        CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
-        CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
+    @override
+    bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+        final CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
+        final CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
         } else if (collisionType == collisionTypeFactory.COLLISION) {
-            return base.isCollision(ownerLayer, collidableInterfaceCompositeInterface);
+            return super.isCollision(ownerLayer, collidableInterfaceCompositeInterface);
         } else {
             if (collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP() || collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP() || collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2() || collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2()) {
                 return false;
@@ -45,24 +46,22 @@ public class CollidableRTSBehavior : CollidableDestroyableDamageableBehavior
         }
         return false;
     }
+    
 
-    // throws Exception
-    public override void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
-    {
-        CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
-        CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
+    @override
+    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+        final CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
+        final CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
         } else if (collisionType == collisionTypeFactory.COLLISION) {
-            base.collide(ownerLayer, collidableInterfaceCompositeInterface);
+            super.collide(ownerLayer, collidableInterfaceCompositeInterface);
         } else {
             this.collideNone(ownerLayer, collidableInterfaceCompositeInterface);
         }
     }
+    
 
-    // throws Exception
-    public virtual void collideNone(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterface)
-    {
+    void collideNone(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterface) {
     }
-
 }
 

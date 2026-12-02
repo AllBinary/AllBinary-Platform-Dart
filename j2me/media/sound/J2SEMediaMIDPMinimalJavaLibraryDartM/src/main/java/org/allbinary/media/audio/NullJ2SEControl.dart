@@ -13,19 +13,17 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.audio
 
-using System;
-using System.Linq;
-//using Control = javax.sound.sampled.Control;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/audio/Type.dart';
 
-namespace org.allbinary.media.audio;
+class NullJ2SEControl extends Control {
+    
 
-public class NullJ2SEControl : Control
-{
-    public NullJ2SEControl(Type type) : base(type)
-    {
-        // base(type) is called from the constructor declaration
+    NullJ2SEControl(Type type) : super(type) {
+        
     }
-
 }
 

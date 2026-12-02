@@ -13,45 +13,51 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.hud.basic
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using BasicHud = org.allbinary.game.graphics.hud.BasicHud;
-using LapInfo = org.allbinary.game.layer.hud.LapInfo;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/game/graphics/hud/BasicHud.dart';
+import 'package:allbinary/org/allbinary/game/layer/hud/LapInfo.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
 
-namespace org.allbinary.game.layer.hud.basic;
+class LapWidget extends BasicHud {
+    late String LAP_STR;
+    late String OF_STR;
+    late String string;
 
-public class LapWidget : BasicHud
-{
-    private readonly string LAP_STR = "Lap ";
-    private readonly string OF_STR = " of ";
-    private string @string = StringUtil.getInstance().EMPTY_STRING;
-    public LapWidget(int location, int direction, BasicColor basicColor) : base(location, direction, 2, basicColor)
-    {
-        // base(location, direction, 2, basicColor) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsLapWidget() {
+    this.LAP_STR = "Lap ";
+    this.OF_STR = " of ";
+    this.string = StringUtil.getInstance().EMPTY_STRING;
+    }
+    
+
+    LapWidget(int location, int direction, BasicColor basicColor) : super(location, direction, 2, basicColor) {
+        this.initFieldsLapWidget();
+        
         this.updateMaxHeight = 15;
         this.updateMaxWidth = 40;
     }
+    
 
-    public virtual void update(LapInfo lapInfo)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    void update(LapInfo lapInfo) {
+        StringMaker stringBuffer = StringMaker();
         stringBuffer.delete(0, stringBuffer.length());
         stringBuffer.append(this.LAP_STR);
-        stringBuffer.appendint(((int) lapInfo.getCurrentLap()));
+        stringBuffer.appendint(lapInfo.getCurrentLap());
         stringBuffer.append(this.OF_STR);
-        stringBuffer.appendint(((int) lapInfo.getTotalLaps()));
-        this.@string = stringBuffer.ToString();
+        stringBuffer.appendint(lapInfo.getTotalLaps());
+        this.string = stringBuffer.toString();
     }
+    
 
-    public virtual void paint(Graphics graphics)
-    {
-        base.paintString(graphics, this.@string);
+    void paint(Graphics graphics) {
+        super.paintString(graphics, this.string);
     }
-
 }
 

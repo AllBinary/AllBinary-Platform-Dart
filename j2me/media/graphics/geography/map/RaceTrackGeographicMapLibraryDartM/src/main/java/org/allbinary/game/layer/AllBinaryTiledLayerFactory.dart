@@ -13,40 +13,40 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using TiledLayer = javax.microedition.lcdui.game.TiledLayer;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
-using AllBinaryTiledLayerFactoryInterface = org.allbinary.media.graphics.geography.map.racetrack.AllBinaryTiledLayerFactoryInterface;
-using RaceTrackData = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData;
-using RaceTrackInfo = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo;
-using TiledLayerFactory = org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/game/TiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/TiledLayerFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryJ2METiledLayer.dart';
 
-namespace org.allbinary.game.layer;
+class AllBinaryTiledLayerFactory implements AllBinaryTiledLayerFactoryInterface {
+    
 
-public class AllBinaryTiledLayerFactory : AllBinaryTiledLayerFactoryInterface
-{
-    // throws Exception
-    public virtual AllBinaryTiledLayer getInstance(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData)
-    {
-        AllBinaryTiledLayer allbinaryTiledLayer = null;
-        TiledLayer tiledLayer = new TiledLayerFactory().getInstance(raceTrackData);
-        allbinaryTiledLayer = new AllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), global::java.lang.JavaNumber.intValue(BasicColorFactory.getInstance().RED));
+    @override
+    AllBinaryTiledLayer getInstance2(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData) {
+        late AllBinaryTiledLayer allbinaryTiledLayer;
+        final TiledLayer tiledLayer = TiledLayerFactory().getInstance1(raceTrackData);
+        allbinaryTiledLayer = AllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), (BasicColorFactory.getInstance().RED).toInt());
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
         return allbinaryTiledLayer;
     }
+    
 
-    // throws Exception
-    public virtual AllBinaryTiledLayer getMiniInstance(RaceTrackData raceTrackData)
-    {
-        SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
-        TiledLayer tiledLayer = new TiledLayerFactory().getMiniInstance(raceTrackData);
-        AllBinaryTiledLayer allbinaryTiledLayer = new AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt(global::java.lang.JavaNumber.intValue(raceTrackData.getId()) + 100 + 1), tiledLayer, raceTrackData.getMapArray(), global::java.lang.JavaNumber.intValue(BasicColorFactory.getInstance().RED));
+    @override
+    AllBinaryTiledLayer getMiniInstance(RaceTrackData raceTrackData) {
+        final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
+        final TiledLayer tiledLayer = TiledLayerFactory().getMiniInstance(raceTrackData);
+        final AllBinaryTiledLayer allbinaryTiledLayer = AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt((raceTrackData.getId()).toInt() + 100 + 1), tiledLayer, raceTrackData.getMapArray(), (BasicColorFactory.getInstance().RED).toInt());
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
         return allbinaryTiledLayer;
     }
-
 }
 

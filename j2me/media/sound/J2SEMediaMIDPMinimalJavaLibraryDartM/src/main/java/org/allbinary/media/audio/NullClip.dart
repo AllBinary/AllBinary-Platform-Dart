@@ -13,163 +13,193 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.audio
 
-using System;
-using System.Linq;
-//using IOException = java.io.IOException;
-//using AudioFormat = javax.sound.sampled.AudioFormat;
-//using AudioInputStream = javax.sound.sampled.AudioInputStream;
-//using BooleanControl = javax.sound.sampled.BooleanControl;
-//using Clip = javax.sound.sampled.Clip;
-//using Control = javax.sound.sampled.Control;
-//using Type = javax.sound.sampled.Control.Type;
-//using Info = javax.sound.sampled.Line.Info;
-//using LineListener = javax.sound.sampled.LineListener;
-//using LineUnavailableException = javax.sound.sampled.LineUnavailableException;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/audio/NullJ2SEControl.dart';
+import 'package:allbinary/org/allbinary/media/audio/NullAudioFormat.dart';
 
-namespace org.allbinary.media.audio;
+class NullClip implements Clip {
+    static final NullJ2SEControl NULL_CONTROL = NullJ2SEControl(BooleanControl.Type.MUTE);
+    
 
-public class NullClip : Clip
-{
-    public static readonly NullJ2SEControl NULL_CONTROL = new NullJ2SEControl(BooleanControl.Type.MUTE);
-    // throws LineUnavailableException
-    public virtual void open(AudioFormat format, sbyte[] data, int offset, int bufferSize)
-    {
+    void open([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
+        if (!identical(p3, jnone) && p0 is AudioFormat && jIsList(p1) && p2 is int && p3 is int) {
+            this.open$4(p0, p1, p2, p3);
+            return;
+        }
+        if (!identical(p0, jnone) && identical(p1, jnone) && p0 is AudioInputStream) {
+            this.open$1(p0);
+            return;
+        }
+        if (identical(p0, jnone)) {
+            this.open$0();
+            return;
+        }
+        throw JException('NoSuchMethodError', 'open');
     }
 
-    // throws LineUnavailableException, IOException
-    public virtual void open(AudioInputStream stream)
-    {
+    void open$4(AudioFormat format, List<int> data, int offset, int bufferSize) {
     }
+    
 
-    public virtual int getFrameLength()
-    {
+    void open$1(AudioInputStream stream) {
+    }
+    
+
+    @override
+    int getFrameLength() {
         return 0;
     }
+    
 
-    public virtual long getMicrosecondLength()
-    {
-        return 0L;
+    @override
+    int getMicrosecondLength() {
+        return 0;
     }
+    
 
-    public virtual void setFramePosition(int frames)
-    {
+    @override
+    void setFramePosition(int frames) {
     }
+    
 
-    public virtual void setMicrosecondPosition(long microseconds)
-    {
+    @override
+    void setMicrosecondPosition(int microseconds) {
     }
+    
 
-    public virtual void setLoopPoints(int start, int end)
-    {
+    @override
+    void setLoopPoints(int start, int end) {
     }
+    
 
-    public virtual void loop(int count)
-    {
+    @override
+    void loop(int count) {
     }
+    
 
-    public virtual void drain()
-    {
+    @override
+    void drain() {
     }
+    
 
-    public virtual void flush()
-    {
+    @override
+    void flush() {
     }
+    
 
-    public virtual void start()
-    {
+    @override
+    void start() {
     }
+    
 
-    public virtual void stop()
-    {
+    @override
+    void stop() {
     }
+    
 
-    public virtual bool isRunning()
-    {
+    @override
+    bool isRunning() {
         return false;
     }
+    
 
-    public virtual bool isActive()
-    {
+    @override
+    bool isActive() {
         return false;
     }
+    
 
-    public virtual AudioFormat getFormat()
-    {
+    @override
+    AudioFormat getFormat() {
         return NullAudioFormat.NULL_AUDIO_FORMAT;
     }
+    
 
-    public virtual int getBufferSize()
-    {
+    @override
+    int getBufferSize() {
         return 0;
     }
+    
 
-    public virtual int available()
-    {
+    @override
+    int available() {
         return 0;
     }
+    
 
-    public virtual int getFramePosition()
-    {
+    @override
+    int getFramePosition() {
         return 0;
     }
+    
 
-    public virtual long getLongFramePosition()
-    {
-        return 0L;
+    @override
+    int getLongFramePosition() {
+        return 0;
     }
+    
 
-    public virtual long getMicrosecondPosition()
-    {
-        return 0L;
+    @override
+    int getMicrosecondPosition() {
+        return 0;
     }
+    
 
-    public virtual float getLevel()
-    {
-        return 0.0f;
+    @override
+    double getLevel() {
+        return 0.0;
     }
+    
 
-    public virtual Info getLineInfo()
-    {
-        return new Info(this.GetType(), NullAudioFormat.NULL_AUDIO_FORMAT);
+    @override
+    Info getLineInfo() {
+        return Info(jClassName(this), NullAudioFormat.NULL_AUDIO_FORMAT);
     }
+    
 
-    // throws LineUnavailableException
-    public virtual void open()
-    {
+    void open$0() {
     }
+    
 
-    public virtual void close()
-    {
+    @override
+    void close() {
     }
+    
 
-    public virtual bool isOpen()
-    {
+    @override
+    bool isOpen() {
         return false;
     }
+    
 
-    public virtual Control[] getControls()
-    {
-        return new Control[0];
+    @override
+    List<Control?> getControls() {
+        return List<Control?>.filled(0, null);
     }
+    
 
-    public virtual bool isControlSupported(Type control)
-    {
+    @override
+    bool isControlSupported(Type control) {
         return false;
     }
+    
 
-    public virtual Control getControl(Type control)
-    {
+    @override
+    Control getControl(Type control) {
         return NullClip.NULL_CONTROL;
     }
+    
 
-    public virtual void addLineListener(LineListener listener)
-    {
+    @override
+    void addLineListener(LineListener listener) {
     }
+    
 
-    public virtual void removeLineListener(LineListener listener)
-    {
+    @override
+    void removeLineListener(LineListener listener) {
     }
-
 }
 

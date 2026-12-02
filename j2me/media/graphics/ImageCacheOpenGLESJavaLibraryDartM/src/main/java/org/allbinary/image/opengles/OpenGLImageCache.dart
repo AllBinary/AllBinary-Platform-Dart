@@ -13,110 +13,124 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.image.opengles
 
-using System;
-using System.Linq;
-using InputStream = java.io.InputStream;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using Image = javax.microedition.lcdui.Image;
-using NullImage = javax.microedition.lcdui.NullImage;
-using NullGL10 = org.allbinary.device.NullGL10;
-using AllBinaryRendererBase3 = org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using ImageCache = org.allbinary.image.ImageCache;
-using ImageCacheFactory = org.allbinary.image.ImageCacheFactory;
-using PreResourceImageUtil = org.allbinary.image.PreResourceImageUtil;
-using SynchObject = org.allbinary.thread.SynchObject;
-
-namespace org.allbinary.image.opengles;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/java/io/InputStream.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/javax/microedition/lcdui/NullImage.dart';
+import 'package:allbinary/org/allbinary/device/NullGL10.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/image/ImageCache.dart';
+import 'package:allbinary/org/allbinary/image/ImageCacheFactory.dart';
+import 'package:allbinary/org/allbinary/image/PreResourceImageUtil.dart';
+import 'package:allbinary/org/allbinary/thread/SynchObject.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImage.dart';
 
 //ImageCacheOpenGLESJavaLibrary
-public class OpenGLImageCache : ImageCache
-{
-    private readonly ImageCache imageCache = ImageCacheFactory.getInstance();
-    private readonly PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
-    private GL10 gl = NullGL10.NULL_GL10;
-    private readonly SynchObject @lock = new SynchObject();
-    private readonly BasicArrayList list = new BasicArrayListD();
-    private AllBinaryRendererBase3 renderer = new AllBinaryRendererBase3();
-    public OpenGLImageCache()
-    {
-    }
+class OpenGLImageCache extends ImageCache {
+    late ImageCache imageCache;
+    late PreResourceImageUtil preResourceImageUtil;
+    late GL10 gl;
+    late SynchObject lock;
+    late BasicArrayList list;
+    late AllBinaryRendererBase3 renderer;
 
-    public override void addListener(object renderer)
-    {
-        this.renderer = ((AllBinaryRendererBase3) renderer);
+    // Java field initializers run after the base constructor
+    void initFieldsOpenGLImageCache() {
+    this.imageCache = ImageCacheFactory.getInstance();
+    this.preResourceImageUtil = PreResourceImageUtil.getInstance();
+    this.gl = NullGL10.NULL_GL10;
+    this.lock = SynchObject();
+    this.list = BasicArrayListD();
+    this.renderer = AllBinaryRendererBase3();
     }
+    
 
-    // throws Exception
-    public virtual void update(GL10 gl)
-    {
+    OpenGLImageCache() {
+        this.initFieldsOpenGLImageCache();
+    }
+    
+
+    @override
+    void addListener(Object renderer) {
+        this.renderer = (renderer as AllBinaryRendererBase3);
+    }
+    
+
+    void update(GL10 gl) {
         this.gl = gl;
-        lock (this.@lock) {
+        {
             for (int index = this.list.size() - 1; index >= 0; index--) {
-                OpenGLESImage openGLESImage = (((OpenGLESImage) this.list.objectArray[index]));
+                OpenGLESImage openGLESImage = ((this.list.objectArray[index] as OpenGLESImage));
                 if (openGLESImage != OpenGLESImage.NULL_OPENGL_IMAGE) {
                     openGLESImage.set(gl);
                 }
             }
         }
     }
+    
 
-    // throws Exception
-    public override Image createImage(string caller, int width, int height)
-    {
+    @override
+    Image createImage(String caller, int width, int height) {
         int textureSize = width;
         if (height > width) {
             textureSize = height;
         }
-        while ((textureSize % 4) != 0) {
+        while (((textureSize).remainder(4)) != 0) {
             textureSize++;
         }
         width = textureSize;
         height = textureSize;
-        Image image2 = this.imageCache.get(caller, width, height);
-        Image image = this.preResourceImageUtil.encapsulate(image2);
-        lock (this.@lock) {
+        final Image image2 = this.imageCache.get(caller, width, height);
+        final Image image = this.preResourceImageUtil.encapsulate(image2);
+        {
             if (image != NullImage.NULL_IMAGE) {
                 this.list.add(image);
             }
         }
         return image;
     }
+    
 
-    // throws Exception
-    public override Image createImageFromInputStream(object key, InputStream inputStream)
-    {
-        Image cachedImage = this.imageCache.getWithKey(key);
-        Image image = this.preResourceImageUtil.encapsulate(cachedImage);
-        lock (this.@lock) {
+    @override
+    Image createImageFromInputStream(Object key, InputStream inputStream) {
+        final Image cachedImage = this.imageCache.getWithKey(key);
+        final Image image = this.preResourceImageUtil.encapsulate(cachedImage);
+        {
             if (image != NullImage.NULL_IMAGE) {
                 this.list.add(image);
             }
         }
         return image;
     }
+    
 
-    public virtual GL10 getGlP()
-    {
+    GL10 getGlP() {
         return this.gl;
     }
+    
 
-    public override void init(Image image)
-    {
+    @override
+    void init(Image image) {
         try {
-            lock (this.@lock) {
+            {
                 if (this.list.contains(image)) {
-                    throw new SystemException();
+                    throw JException('RuntimeException', '');
                 }
                 this.list.add(image);
             }
             this.renderer.add(image);
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e);
+            }
         }
     }
-
 }
 

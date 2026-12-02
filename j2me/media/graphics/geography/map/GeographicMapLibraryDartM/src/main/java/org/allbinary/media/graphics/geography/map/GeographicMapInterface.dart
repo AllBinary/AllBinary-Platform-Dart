@@ -13,49 +13,60 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using Layer = org.allbinary.layer.Layer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+abstract interface class GeographicMapInterface {
+    
 
-public interface GeographicMapInterface
-{
-    int? getId();
+    int getId();
+    
 
-    string getName();
+    String getName();
+    
 
     void reset();
+    
 
     AllBinaryTiledLayer getAllBinaryTiledLayer();
+    
 
-    // throws Exception
-    bool getCellPositionsAt(Layer layer, GeographicMapCellPosition[][] currentCellPositionArray, GeographicMapCellPosition[][] cellPositionArray);
+    bool getCellPositionsAt(Layer layer, List<List<GeographicMapCellPosition?>?> currentCellPositionArray, List<List<GeographicMapCellPosition?>?> cellPositionArray);
+    
 
-    // throws Exception
     GeographicMapCellPosition getCellPositionAtXY(int x, int y);
+    
 
-    // throws Exception
     GeographicMapCellPosition getCellPositionAtXYNoThrow(int x, int y);
+    
 
     int getCellTypeFromMapCellTypeInt(int cellTypeId);
+    
 
-    // throws Exception
     GeographicMapCellType getCellTypeAtXY(int x, int y);
+    
 
-    // throws Exception
     GeographicMapCellType getCellTypeAt(GeographicMapCellPosition geographicMapCellPosition);
+    
 
     BasicGeographicMapCellPositionFactory getGeographicMapCellPositionFactory();
+    
 
     GeographicMapCellPositionFactoryInterface getGeographicMapCellPositionFactoryInterface();
+    
 
     BasicColor getForegroundBasicColor();
+    
 
     BasicColor getBackgroundBasicColor();
-
 }
 

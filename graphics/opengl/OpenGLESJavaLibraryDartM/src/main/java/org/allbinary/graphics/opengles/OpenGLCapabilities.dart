@@ -13,122 +13,153 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles
 
-using System;
-using System.Linq;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using GL11 = javax.microedition.khronos.opengles.GL11;
-using AndroidUtil = org.allbinary.AndroidUtil;
-using OpenGLESGL10ImageFactory = org.allbinary.image.opengles.OpenGLESGL10ImageFactory;
-using OpenGLESGL11VBOImageFactory = org.allbinary.image.opengles.OpenGLESGL11VBOImageFactory;
-using OpenGLImageSpecificFactory = org.allbinary.image.opengles.OpenGLImageSpecificFactory;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using Tokenizer = org.allbinary.logic.@string.tokens.Tokenizer;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using Features = org.allbinary.game.configuration.feature.Features;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL11.dart';
+import 'package:allbinary/org/allbinary/AndroidUtil.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESGL10ImageFactory.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESGL11VBOImageFactory.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLImageSpecificFactory.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/tokens/Tokenizer.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeature.dart';
 
-namespace org.allbinary.graphics.opengles;
+class OpenGLCapabilities {
+    static final OpenGLCapabilities instance = OpenGLCapabilities();
+    late LogUtil logUtil;
+    bool CUSTOM_GL_SURFACE_VIEW = false;
+    late StringUtil stringUtil;
+    bool initialized = false;
+    dynamic glVersionString;
+    dynamic glShaderVersionString;
+    int shaderVersion = 0;
+    dynamic glRenderer;
+    dynamic glVendor;
+    dynamic glExtensions;
+    bool possiblyAccelerated = false;
+    late String acceleratedString;
+    int maxTextureSize = 0;
+    late String VERSION_1_0;
+    dynamic VERSION_1_1;
+    late String VERSION_2_0;
+    late String VERSION_3_0;
+    late String VERSION_3_1;
+    late String VERSION_3_2;
+    late String VERSION_HIGHER_THAN_EXISTS;
+    late String VERSION_UNK;
+    late String GL_EXT_GPU_SHADER_100;
+    late String GL_EXT_GPU_SHADER4;
+    late String glVersion;
+    dynamic glInstanceVersion;
+    bool glExtensionDrawTexture = false;
+    bool glThreedDrawTexture = false;
+    bool glExtensionGPUShader4 = false;
+    bool glExtensionGPUShader100 = false;
+    bool vertexBufferObjectSupport = false;
 
-public class OpenGLCapabilities
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly OpenGLCapabilities instance = new OpenGLCapabilities();
-    public static OpenGLCapabilities getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsOpenGLCapabilities() {
+    this.logUtil = LogUtil.getInstance();
+    this.CUSTOM_GL_SURFACE_VIEW = true;
+    this.stringUtil = StringUtil.getInstance();
+    this.initialized = false;
+    this.glVersionString = this.stringUtil.EMPTY_STRING;
+    this.glShaderVersionString = this.stringUtil.EMPTY_STRING;
+    this.shaderVersion = 0;
+    this.glRenderer = this.stringUtil.EMPTY_STRING;
+    this.glVendor = this.stringUtil.EMPTY_STRING;
+    this.glExtensions = this.stringUtil.EMPTY_STRING;
+    this.possiblyAccelerated = false;
+    this.acceleratedString = this.stringUtil.EMPTY_STRING;
+    this.maxTextureSize = 64;
+    this.VERSION_1_0 = "1.0";
+    this.VERSION_1_1 = "1.1";
+    this.VERSION_2_0 = "2.0";
+    this.VERSION_3_0 = "3.0";
+    this.VERSION_3_1 = "3.1";
+    this.VERSION_3_2 = "3.2";
+    this.VERSION_HIGHER_THAN_EXISTS = "999.999";
+    this.VERSION_UNK = "Unk";
+    this.GL_EXT_GPU_SHADER_100 = "GL_ARB_shading_language_100";
+    this.GL_EXT_GPU_SHADER4 = "GL_EXT_gpu_shader4";
+    this.glVersion = this.glVersionString;
+    this.glInstanceVersion = this.VERSION_UNK;
+    this.glExtensionDrawTexture = false;
+    this.glThreedDrawTexture = false;
+    this.glExtensionGPUShader4 = false;
+    this.glExtensionGPUShader100 = false;
+    this.vertexBufferObjectSupport = false;
+    }
+    
+
+    static OpenGLCapabilities getInstance() {
         return OpenGLCapabilities.instance;
     }
+    
 
-    public readonly bool CUSTOM_GL_SURFACE_VIEW = true;
-    private readonly StringUtil stringUtil = StringUtil.getInstance();
-    private bool initialized = false;
-    private string glVersionString;
-    private string glShaderVersionString;
-    public int shaderVersion = 0;
-    private string glRenderer;
-    private string glVendor;
-    private string glExtensions;
-    private bool possiblyAccelerated = false;
-    private string acceleratedString;
-    public int maxTextureSize = 64;
-    public readonly string VERSION_1_0 = "1.0";
-    public readonly string VERSION_1_1 = "1.1";
-    public readonly string VERSION_2_0 = "2.0";
-    public readonly string VERSION_3_0 = "3.0";
-    public readonly string VERSION_3_1 = "3.1";
-    public readonly string VERSION_3_2 = "3.2";
-    public readonly string VERSION_HIGHER_THAN_EXISTS = "999.999";
-    public readonly string VERSION_UNK = "Unk";
-    public readonly string GL_EXT_GPU_SHADER_100 = "GL_ARB_shading_language_100";
-    public readonly string GL_EXT_GPU_SHADER4 = "GL_EXT_gpu_shader4";
-    private string glVersion;
-    public string glInstanceVersion;
-    private bool glExtensionDrawTexture = false;
-    private bool glThreedDrawTexture = false;
-    private bool glExtensionGPUShader4 = false;
-    private bool glExtensionGPUShader100 = false;
-    private bool vertexBufferObjectSupport = false;
-    private OpenGLCapabilities()
-    {
-        this.glVersionString = this.stringUtil.EMPTY_STRING;
-        this.glShaderVersionString = this.stringUtil.EMPTY_STRING;
-        this.glRenderer = this.stringUtil.EMPTY_STRING;
-        this.glVendor = this.stringUtil.EMPTY_STRING;
-        this.glExtensions = this.stringUtil.EMPTY_STRING;
-        this.acceleratedString = this.stringUtil.EMPTY_STRING;
-        this.glVersion = this.glVersionString;
-        this.glInstanceVersion = this.VERSION_UNK;
+    OpenGLCapabilities() {
+        this.initFieldsOpenGLCapabilities();
     }
+    
 
-    public virtual bool isInitialized()
-    {
+    bool isInitialized() {
         return this.initialized;
     }
+    
 
-    private void requireInitialization()
-    {
+    void requireInitialization() {
     }
+    
 
-    public virtual void initCapabilities(GL10 gl)
-    {
-        string METHOD_NAME = "initGLCapabilities";
+    void initCapabilities(GL10 gl) {
+        final String METHOD_NAME = "initGLCapabilities";
         try {
-            Features features = Features.getInstance();
-            OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
-            OpenGLImageSpecificFactory openGLImageSpecificFactory = OpenGLImageSpecificFactory.getInstance();
-            StringMaker stringBuffer = new StringMaker();
+            final Features features = Features.getInstance();
+            final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+            final OpenGLImageSpecificFactory openGLImageSpecificFactory = OpenGLImageSpecificFactory.getInstance();
+            final StringMaker stringBuffer = StringMaker();
             this.glVersionString = gl.glGetString(GL10.GL_VERSION);
-            int GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
+            final int GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
             this.glShaderVersionString = gl.glGetString(GL_SHADING_LANGUAGE_VERSION);
             if (this.glShaderVersionString == null) {
                 this.glShaderVersionString = this.stringUtil.EMPTY_STRING;
             }
             try {
-                if (this.glShaderVersionString != null && this.glShaderVersionString.IndexOf('.') >= 0) {
-                    int startIndex = this.glShaderVersionString.LastIndexOf(' ');
+                if (this.glShaderVersionString != null && JString.indexOf(this.glShaderVersionString, 46) >= 0) {
+                    final int startIndex = JString.lastIndexOf(this.glShaderVersionString, 32);
                     if (startIndex >= 0) {
-                        this.glShaderVersionString = this.glShaderVersionString.Substring(startIndex + 1);
+                        this.glShaderVersionString = this.glShaderVersionString.substring(startIndex + 1);
                     }
-                    this.shaderVersion = int.Parse(this.glShaderVersionString.Replace(CommonSeps.getInstance().PERIOD, StringUtil.getInstance().EMPTY_STRING));
+                    this.shaderVersion = int.parse(JString.replace(this.glShaderVersionString, CommonSeps.getInstance().PERIOD, StringUtil.getInstance().EMPTY_STRING));
                 }
-            } catch (Exception e) {
-                CommonStrings commonStrings = CommonStrings.getInstance();
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
+                final CommonStrings commonStrings = CommonStrings.getInstance();
                 this.logUtil.put(commonStrings.EXCEPTION, this, METHOD_NAME, e);
+                }
             }
             this.glRenderer = gl.glGetString(GL10.GL_RENDERER);
             this.glVendor = gl.glGetString(GL10.GL_VENDOR);
             this.glExtensions = gl.glGetString(GL10.GL_EXTENSIONS);
-            if (this.glExtensions.IndexOf(this.GL_EXT_GPU_SHADER_100) >= 0) {
+            if (JString.indexOf(this.glExtensions, this.GL_EXT_GPU_SHADER_100) >= 0) {
                 this.glExtensionGPUShader100 = true;
             } else {
                 this.glExtensionGPUShader100 = false;
             }
-            if (this.glExtensions.IndexOf(this.GL_EXT_GPU_SHADER4) >= 0) {
+            if (JString.indexOf(this.glExtensions, this.GL_EXT_GPU_SHADER4) >= 0) {
                 this.glExtensionGPUShader4 = true;
             } else {
                 this.glExtensionGPUShader4 = false;
@@ -136,7 +167,7 @@ public class OpenGLCapabilities
             if (this.glRenderer == null) {
                 this.glRenderer = this.stringUtil.EMPTY_STRING;
             }
-            if (this.glRenderer.ToLower().IndexOf("pixelflinger") >= 0) {
+            if (JString.indexOf(this.glRenderer.toLowerCase(), "pixelflinger") >= 0) {
                 this.acceleratedString = "Probably Not for " + this.glRenderer;
                 this.possiblyAccelerated = false;
             } else {
@@ -147,16 +178,16 @@ public class OpenGLCapabilities
             if (this.glVersionString == null) {
                 this.glVersionString = this.stringUtil.EMPTY_STRING;
                 this.glVersion = this.VERSION_UNK;
-            } else if (this.glVersionString.IndexOf(" 1.0") >= 0) {
+            } else if (JString.indexOf(this.glVersionString, " 1.0") >= 0) {
                 this.glVersion = this.VERSION_1_0;
-            } else if (this.glVersionString.IndexOf(" 1.1") >= 0) {
+            } else if (JString.indexOf(this.glVersionString, " 1.1") >= 0) {
                 this.glVersion = this.VERSION_1_1;
             } else {
                 this.glVersion = this.VERSION_UNK;
             }
-            if (gl is GL11) {
+            if ((gl is GL11)) {
                 this.glInstanceVersion = this.VERSION_1_1;
-            } else if (gl is GL10) {
+            } else if ((gl is GL10)) {
                 this.glInstanceVersion = this.VERSION_1_0;
             }
             if (this.glVendor == null) {
@@ -166,7 +197,7 @@ public class OpenGLCapabilities
                 this.glExtensions = this.stringUtil.EMPTY_STRING;
             }
             if (this.possiblyAccelerated) {
-                PreLogUtil.put(new StringMaker().append("VBO:?").appendboolean((this.glInstanceVersion == this.VERSION_1_1)).append("||").appendboolean(this.isExtension(openGLFeatureFactory.OPENGL_VERTEX_BUFFER_OBJECT)).ToString(), this, METHOD_NAME);
+                PreLogUtil.put(StringMaker().append("VBO:?").appendboolean((this.glInstanceVersion == this.VERSION_1_1)).append("||").appendboolean(this.isExtension(openGLFeatureFactory.OPENGL_VERTEX_BUFFER_OBJECT)).toString(), this, METHOD_NAME);
                 if ((this.glInstanceVersion == this.VERSION_1_1 || this.isExtension(openGLFeatureFactory.OPENGL_VERTEX_BUFFER_OBJECT))) {
                     if (AndroidUtil.isAndroid()) {
                         PreLogUtil.put("VBO implementation was detected, but disabled by default for Android", this, METHOD_NAME);
@@ -175,109 +206,113 @@ public class OpenGLCapabilities
                     }
                 }
             }
-            StringUtil stringUtil = StringUtil.getInstance();
+            final StringUtil stringUtil = StringUtil.getInstance();
             if (features.isDefault(openGLFeatureFactory.OPENGL_AUTO_SELECT)) {
                 if (this.vertexBufferObjectSupport) {
-                    openGLImageSpecificFactory.setImageFactory(new OpenGLESGL11VBOImageFactory());
+                    openGLImageSpecificFactory.setImageFactory(OpenGLESGL11VBOImageFactory());
                 } else {
                     stringBuffer.append("OpenGL is on but ");
-                    stringBuffer.append(stringUtil.toString(openGLFeatureFactory.OPENGL_DRAW_TEXTURE));
+                    stringBuffer.append(stringUtil.toString1(openGLFeatureFactory.OPENGL_DRAW_TEXTURE));
                     stringBuffer.append(" was not available");
-                    PreLogUtil.put(stringBuffer.ToString(), this, METHOD_NAME);
-                    openGLImageSpecificFactory.setImageFactory(new OpenGLESGL10ImageFactory());
+                    PreLogUtil.put(stringBuffer.toString(), this, METHOD_NAME);
+                    openGLImageSpecificFactory.setImageFactory(OpenGLESGL10ImageFactory());
                 }
             } else {
-                stringBuffer.append(stringUtil.toString(openGLFeatureFactory.OPENGL_AUTO_SELECT));
+                stringBuffer.append(stringUtil.toString1(openGLFeatureFactory.OPENGL_AUTO_SELECT));
                 stringBuffer.append(" is not on");
-                PreLogUtil.put(stringBuffer.ToString(), this, METHOD_NAME);
-                openGLImageSpecificFactory.setImageFactory(new OpenGLESGL10ImageFactory());
+                PreLogUtil.put(stringBuffer.toString(), this, METHOD_NAME);
+                openGLImageSpecificFactory.setImageFactory(OpenGLESGL10ImageFactory());
             }
-            int[] maxTextureSizeArray = new int[1];
+            final List<int> maxTextureSizeArray = List<int>.filled(1, 0);
             gl.glGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0);
             this.maxTextureSize = maxTextureSizeArray[0];
             this.initialized = true;
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, METHOD_NAME, e);
+            }
         }
     }
+    
 
-    private bool isExtension(OpenGLFeature gameFeature)
-    {
-        int index = this.glExtensions.IndexOf(gameFeature.getName());
+    bool isExtension(OpenGLFeature gameFeature) {
+        int index = JString.indexOf(this.glExtensions, gameFeature.getName());
         if (index >= 0) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual bool isGlExtensionDrawTexture()
-    {
+    bool isGlExtensionDrawTexture() {
         this.requireInitialization();
         return this.glExtensionDrawTexture;
     }
+    
 
-    public virtual bool isGlExtensionGPUShader100()
-    {
+    bool isGlExtensionGPUShader100() {
         return this.glExtensionGPUShader100;
     }
+    
 
-    public virtual bool isGlExtensionGPUShader4()
-    {
+    bool isGlExtensionGPUShader4() {
         this.requireInitialization();
         return this.glExtensionGPUShader4;
     }
+    
 
-    public virtual string getGlVersion()
-    {
+    String getGlVersion() {
         this.requireInitialization();
         return this.glVersion;
     }
+    
 
-    public virtual string getGlVersionString()
-    {
+    String getGlVersionString() {
         this.requireInitialization();
         return this.glVersionString;
     }
+    
 
-    public virtual string getGlShaderVersion()
-    {
+    String getGlShaderVersion() {
         this.requireInitialization();
         return this.glShaderVersionString;
     }
+    
 
-    public virtual bool isGlThreedDrawTexture()
-    {
+    bool isGlThreedDrawTexture() {
         this.requireInitialization();
         return this.glThreedDrawTexture;
     }
+    
 
-    public virtual string getGlRenderer()
-    {
+    String getGlRenderer() {
         this.requireInitialization();
         return this.glRenderer;
     }
+    
 
-    public virtual bool isVertexBufferObjectSupport()
-    {
+    bool isVertexBufferObjectSupport() {
         this.requireInitialization();
         return this.vertexBufferObjectSupport;
     }
+    
 
-    public virtual bool isTextureSizeValid(int widthAndHeight)
-    {
+    bool isTextureSizeValid(int widthAndHeight) {
         this.requireInitialization();
         if (this.maxTextureSize >= widthAndHeight) {
             return true;
         }
         return false;
     }
+    
 
-    public override string ToString()
-    {
-        CommonSeps commonSeps = CommonSeps.getInstance();
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    String toString() {
+        final CommonSeps commonSeps = CommonSeps.getInstance();
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("GL_VERSION: ");
         stringBuffer.append(this.glVersionString);
         stringBuffer.append(" GL_SHADING_LANGUAGE_VERSION: ");
@@ -298,19 +333,21 @@ public class OpenGLCapabilities
         stringBuffer.append(commonSeps.NEW_LINE);
         stringBuffer.append(" GL_EXTENSIONS: ");
         try {
-            Tokenizer tokenizer = new Tokenizer(commonSeps.SPACE);
-            BasicArrayList list = tokenizer.getTokensFromString(this.glExtensions, new BasicArrayListD());
-            int size = list.size();
+            Tokenizer tokenizer = Tokenizer(commonSeps.SPACE);
+            BasicArrayList list = tokenizer.getTokensFromString(this.glExtensions, BasicArrayListD());
+            final int size = list.size();
             for (int index = 0; index < size; index++) {
                 stringBuffer.append(commonSeps.NEW_LINE);
-                stringBuffer.append(this.stringUtil.toString(list.objectArray[index]));
+                stringBuffer.append(this.stringUtil.toString1(list.objectArray[index]));
             }
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.TOSTRING, e);
+            }
         }
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
-
 }
 

@@ -13,19 +13,18 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLVUtilBase.dart';
 
-namespace org.allbinary.graphics.opengles;
+class OpenGLVUtil extends OpenGLVUtilBase {
+    static final OpenGLVUtil instance = OpenGLVUtil();
+    
 
-public class OpenGLVUtil : OpenGLVUtilBase
-{
-    private static readonly OpenGLVUtil instance = new OpenGLVUtil();
-    public static OpenGLVUtil getInstance()
-    {
+    static OpenGLVUtil getInstance() {
         return OpenGLVUtil.instance;
     }
-
 }
 

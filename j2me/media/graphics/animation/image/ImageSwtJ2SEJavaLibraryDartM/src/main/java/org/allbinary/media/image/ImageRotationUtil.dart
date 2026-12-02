@@ -13,64 +13,69 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using Features = org.allbinary.game.configuration.feature.Features;
-using OpenGLFeatureFactory = org.allbinary.graphics.opengles.OpenGLFeatureFactory;
-using OpenGLESImage = org.allbinary.image.opengles.OpenGLESImage;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using GC = org.eclipse.swt.graphics.GC;
-using SwtImmutableImage = org.microemu.device.swt.SwtImmutableImage;
-using SwtMutableImage = org.microemu.device.swt.SwtMutableImage;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImage.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/GC.dart';
+import 'package:allbinary/org/microemu/device/swt/SwtMutableImage.dart';
+import 'package:allbinary/org/allbinary/media/image/ImageSwtRotationUtil.dart';
+import 'package:allbinary/org/allbinary/media/image/SwtOpenGLESImageBridge.dart';
 
-namespace org.allbinary.media.image;
+class ImageRotationUtil {
+    static final ImageRotationUtil instance = ImageRotationUtil();
+    late ImageSwtRotationUtil imageSwtRotationUtil;
+    late Features features;
 
-public class ImageRotationUtil
-{
-    private static readonly ImageRotationUtil instance = new ImageRotationUtil();
-    public static ImageRotationUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsImageRotationUtil() {
+    this.imageSwtRotationUtil = ImageSwtRotationUtil.getInstance();
+    this.features = Features.getInstance();
+    }
+    
+
+    static ImageRotationUtil getInstance() {
         return ImageRotationUtil.instance;
     }
+    
 
-    private readonly ImageSwtRotationUtil imageSwtRotationUtil = ImageSwtRotationUtil.getInstance();
-    private ImageRotationUtil()
-    {
+    ImageRotationUtil() {
+        this.initFieldsImageRotationUtil();
     }
+    
 
-    private readonly Features features = Features.getInstance();
-    public virtual void rotateImage(Image originalImage, Image image, int totalAngle)
-    {
+    void rotateImage(Image originalImage, Image image, int totalAngle) {
         Image originalImage2 = originalImage;
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                OpenGLESImage openGLESImage = (((OpenGLESImage) image));
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image);
                 openGLESImage.openGLESImageProperties.angle = totalAngle;
                 return;
             } else {
-                PreLogUtil.put("OpenGL but image is: " + image + " type: " + image.getType(), this, "rotateImage");
+                PreLogUtil.put("OpenGL but image is: " + jstr(image) + " type: " + jstr(image.getType()), this, "rotateImage");
             }
         }
-        org.eclipse.swt.graphics.Image originalSwtImage = (((org.eclipse.swt.graphics.Image) originalImage2.getImage()));
-        GC gc = null;
-        org.eclipse.swt.graphics.Image copySwtImage = null;
+        final Image originalSwtImage = ((originalImage2.getImage() as Image));
+        late GC gc;
+        late Image copySwtImage;
         if (image.isMutable()) {
-            SwtMutableImage swtImage = ((SwtMutableImage) image);
-            copySwtImage = ((org.eclipse.swt.graphics.Image) swtImage.getImage());
+            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            copySwtImage = (swtImage.getImage() as Image);
             gc = swtImage.getGc();
             this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle);
         } else {
-            PreLogUtil.put("No rotation for: " + image.ToString(), this, "rotateImage");
+            PreLogUtil.put("No rotation for: " + image.toString(), this, "rotateImage");
         }
     }
+    
 
-    // throws Exception
-    public virtual Image createRotatedImage(Image originalImage, int rotationInDegrees)
-    {
+    Image createRotatedImage(Image originalImage, int rotationInDegrees) {
         return originalImage;
     }
-
 }
 

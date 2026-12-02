@@ -13,86 +13,104 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.rts.technology
 
-using System;
-using System.Linq;
-using RTSInterface = org.allbinary.game.layer.RTSInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSInterface.dart';
+import 'package:allbinary/org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.dart';
 
-namespace org.allbinary.game.rts.technology;
+class ReloadTechnology implements RTSInterface {
+    int level = 0;
+    int maxLevel = 0;
 
-public class ReloadTechnology : RTSInterface
-{
-    private int level = 0;
-    private int maxLevel;
-    public ReloadTechnology(int maxLevel)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsReloadTechnology() {
+    this.level = 0;
+    
+    }
+    
+
+    ReloadTechnology(int maxLevel) {
+        this.initFieldsReloadTechnology();
         this.maxLevel = maxLevel;
     }
+    
 
-    public virtual bool isCompleted()
-    {
+    @override
+    bool isCompleted() {
         return false;
     }
+    
 
-    public virtual int getPercentComplete()
-    {
+    @override
+    int getPercentComplete() {
         return 0;
     }
+    
 
-    public virtual int getLevel()
-    {
+    @override
+    int getLevel() {
         return this.level;
     }
+    
 
-    public virtual int getMaxLevel()
-    {
+    @override
+    int getMaxLevel() {
         return this.maxLevel;
     }
+    
 
-    public virtual int getCost()
-    {
+    @override
+    int getCost() {
         return 0;
     }
+    
 
-    public virtual void downgrade()
-    {
+    @override
+    void downgrade() {
     }
+    
 
-    public virtual int getDowngradeCost()
-    {
+    @override
+    int getDowngradeCost() {
         return 0;
     }
+    
 
-    public virtual bool isDowngradeable()
-    {
+    @override
+    bool isDowngradeable() {
         return false;
     }
+    
 
-    public virtual int getUpgradeCost()
-    {
+    @override
+    int getUpgradeCost() {
         return (this.getLevel() * this.getLevel()) * 1000;
     }
+    
 
-    public virtual bool isUpgradeable()
-    {
+    @override
+    bool isUpgradeable() {
         if (this.getLevel() < this.getMaxLevel()) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual void upgrade()
-    {
+    @override
+    void upgrade() {
         this.level++;
         UnitTechnologySingletonFactory unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance();
         unitTechnologySingletonFactory.setReload(unitTechnologySingletonFactory.getReload() + (this.getLevel() * 10));
     }
+    
 
-    public virtual bool isSelfUpgradeable()
-    {
+    @override
+    bool isSelfUpgradeable() {
         return false;
     }
-
 }
 

@@ -13,31 +13,38 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.platform
 
-using System;
-using System.Linq;
-using StdUtil = org.allbinary.logic.StdUtil;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
 
-namespace org.platform;
+class ThreedObjResources {
+    static final ThreedObjResources instance = ThreedObjResources();
+    late ABHashtable hashtable;
 
-public class ThreedObjResources
-{
-    private static readonly ThreedObjResources instance = new ThreedObjResources();
-    public static ThreedObjResources getInstance()
-    {
-        return ThreedObjResources.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsThreedObjResources() {
+    this.hashtable = StdUtil.getInstance().createHashtable();
     }
 
-    public readonly ABHashtable<object, object> hashtable = StdUtil.getInstance().createHashtable();
-    public virtual string get(string resourceName)
-    {
-        string resourceName2 = ((string) this.hashtable.get(resourceName));
+    ThreedObjResources() {
+        this.initFieldsThreedObjResources();
+    }
+    
+
+    static ThreedObjResources getInstance() {
+        return ThreedObjResources.instance;
+    }
+    
+
+    String get(String resourceName) {
+        final String resourceName2 = (this.hashtable.get(resourceName) as String);
         if (resourceName2 != null) {
             return resourceName2;
         }
         return resourceName;
     }
-
 }
 

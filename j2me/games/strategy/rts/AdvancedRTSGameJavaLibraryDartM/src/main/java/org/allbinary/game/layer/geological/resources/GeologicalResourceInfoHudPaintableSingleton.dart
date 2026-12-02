@@ -13,19 +13,18 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geological.resources
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.dart';
 
-namespace org.allbinary.game.layer.geological.resources;
+class GeologicalResourceInfoHudPaintableSingleton {
+    static final GeologicalResourceInfoHudPaintable instance = GeologicalResourceInfoHudPaintable();
+    
 
-public class GeologicalResourceInfoHudPaintableSingleton
-{
-    private static readonly GeologicalResourceInfoHudPaintable instance = new GeologicalResourceInfoHudPaintable();
-    public static GeologicalResourceInfoHudPaintable getInstance()
-    {
+    static GeologicalResourceInfoHudPaintable getInstance() {
         return GeologicalResourceInfoHudPaintableSingleton.instance;
     }
-
 }
 

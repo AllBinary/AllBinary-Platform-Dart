@@ -13,104 +13,116 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using CommonSeps = org.allbinary.@string.CommonSeps;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class BasicGeographicMapCellPositionFactory {
+    late LogUtil logUtil;
+    late List<List<GeographicMapCellPosition?>?> geographicMapCellPositionArray;
+    late BasicGeographicMap geographicMapInterface;
+    late GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface;
+    int columns = 0;
+    int rows = 0;
+    late AllBinaryTiledLayer tiledLayer;
 
-public class BasicGeographicMapCellPositionFactory
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public readonly GeographicMapCellPosition[][] geographicMapCellPositionArray;
-    public readonly BasicGeographicMap geographicMapInterface;
-    public readonly GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface;
-    private readonly int columns;
-    private readonly int rows;
-    private readonly AllBinaryTiledLayer tiledLayer;
-    public BasicGeographicMapCellPositionFactory(BasicGeographicMap geographicMapInterface)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsBasicGeographicMapCellPositionFactory() {
+    this.logUtil = LogUtil.getInstance();
+    
+    
+    
+    
+    
+    
+    }
+    
+
+    BasicGeographicMapCellPositionFactory(BasicGeographicMap geographicMapInterface) {
+        this.initFieldsBasicGeographicMapCellPositionFactory();
         this.geographicMapInterface = geographicMapInterface;
         this.geographicMapCellPositionFactoryInterface = this.geographicMapInterface.getGeographicMapCellPositionFactoryInterface();
         this.tiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         this.columns = this.tiledLayer.getColumns();
         this.rows = this.tiledLayer.getRows();
-        this.geographicMapCellPositionArray = System.Linq.Enumerable.Range(0, this.rows).Select(_ => new GeographicMapCellPosition[this.columns]).ToArray();
+        this.geographicMapCellPositionArray = List<List<GeographicMapCellPosition?>>.generate(this.rows, (_) => List<GeographicMapCellPosition?>.filled(this.columns, null));
         this.init();
     }
+    
 
-    // throws Exception
-    private void init()
-    {
-        AllBinaryTiledLayer tiledLayer = this.tiledLayer;
-        int columns = this.getColumns();
-        int rows = this.getRows();
-        int width = tiledLayer.getCellWidth();
-        int height = tiledLayer.getCellHeight();
+    void init() {
+        final AllBinaryTiledLayer tiledLayer = this.tiledLayer;
+        final int columns = this.getColumns();
+        final int rows = this.getRows();
+        final int width = tiledLayer.getCellWidth();
+        final int height = tiledLayer.getCellHeight();
         for (int column = 0; column < columns; column++) {
             for (int row = 0; row < rows; row++) {
                 this.createInstance(column, row, width, height);
             }
         }
     }
+    
 
-    // throws Exception
-    public virtual void visit(GeographicMapCellPositionFactoryInitVisitorInterface geographicMapCelPositionFactoryInitVisitorInterface)
-    {
-        AllBinaryTiledLayer tiledLayer = this.tiledLayer;
-        int columns = this.getColumns();
-        int rows = this.getRows();
+    void visit(GeographicMapCellPositionFactoryInitVisitorInterface geographicMapCelPositionFactoryInitVisitorInterface) {
+        final AllBinaryTiledLayer tiledLayer = this.tiledLayer;
+        final int columns = this.getColumns();
+        final int rows = this.getRows();
         try {
-            GeographicMapCellPosition cellPosition = null;
+            late GeographicMapCellPosition cellPosition;
             for (int column = 0; column < columns; column++) {
                 for (int row = 0; row < rows; row++) {
                     cellPosition = this.getAt(column, row);
                     geographicMapCelPositionFactoryInitVisitorInterface.visit(tiledLayer, cellPosition);
                 }
             }
-        } catch (Exception e) {
-            CommonSeps commonSeps = CommonSeps.getInstance();
-            this.logUtil.put(new StringMaker().append(commonSeps.BRACKET_OPEN).appendint(rows).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(columns).append(commonSeps.BRACKET_CLOSE).ToString(), this, "visit", e);
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonSeps commonSeps = CommonSeps.getInstance();
+            this.logUtil.put(StringMaker().append(commonSeps.BRACKET_OPEN).appendint(rows).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(columns).append(commonSeps.BRACKET_CLOSE).toString(), this, "visit", e);
             throw e;
+            }
         }
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getAt(int i_column, int i_row)
-    {
-        return this.geographicMapCellPositionArray[i_row][i_column];
+    GeographicMapCellPosition getAt(int i_column, int i_row) {
+        return this.geographicMapCellPositionArray[i_row]![i_column]!;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getInstance(GeographicMapCellPosition anotherMapGeographicMapCellPosition)
-    {
+    GeographicMapCellPosition getInstance1(GeographicMapCellPosition anotherMapGeographicMapCellPosition) {
         return this.getAt(anotherMapGeographicMapCellPosition.getColumn(), anotherMapGeographicMapCellPosition.getRow());
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition createInstance(int i_column, int i_row, int width, int height)
-    {
-        object cellPositionCanBeNull = this.geographicMapCellPositionArray[i_row][i_column];
+    GeographicMapCellPosition createInstance(int i_column, int i_row, int width, int height) {
+        Object cellPositionCanBeNull = this.geographicMapCellPositionArray[i_row]![i_column]!;
         if (cellPositionCanBeNull == null) {
-            cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstance(this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height);
-            this.geographicMapCellPositionArray[i_row][i_column] = ((GeographicMapCellPosition) cellPositionCanBeNull);
+            cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstance7(this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height);
+            this.geographicMapCellPositionArray[i_row]![i_column] = (cellPositionCanBeNull as GeographicMapCellPosition);
         }
-        return ((GeographicMapCellPosition) cellPositionCanBeNull);
+        return (cellPositionCanBeNull as GeographicMapCellPosition);
     }
+    
 
-    public virtual int getColumns()
-    {
+    int getColumns() {
         return this.columns;
     }
+    
 
-    public virtual int getRows()
-    {
+    int getRows() {
         return this.rows;
     }
-
 }
 

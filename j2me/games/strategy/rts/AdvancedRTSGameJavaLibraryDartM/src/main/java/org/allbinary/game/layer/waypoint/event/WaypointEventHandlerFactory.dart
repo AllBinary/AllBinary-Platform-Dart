@@ -13,28 +13,27 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint.event
 
-using System;
-using System.Linq;
-using Group = org.allbinary.game.identification.Group;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/event/WaypointEventHandler.dart';
 
-namespace org.allbinary.game.layer.waypoint.@event;
+class WaypointEventHandlerFactory {
+    static final List<WaypointEventHandler?> eventHandlerArray = <WaypointEventHandler?>[WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler()];
+    
 
-public class WaypointEventHandlerFactory
-{
-    private static readonly WaypointEventHandler[] eventHandlerArray = new WaypointEventHandler[] { new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler(), new WaypointEventHandler() };
-    public static WaypointEventHandler getInstance(Group groupInterface)
-    {
-        int groupId = ((int) groupInterface.getGroupId());
-        return WaypointEventHandlerFactory.eventHandlerArray[groupId];
+    static WaypointEventHandler getInstance1(Group groupInterface) {
+        final int groupId = groupInterface.getGroupId();
+        return WaypointEventHandlerFactory.eventHandlerArray[groupId]!;
     }
+    
 
-    public static void removeAll()
-    {
-        for (int index = WaypointEventHandlerFactory.eventHandlerArray.Length - 1; index >= 0; index--) {
-            WaypointEventHandlerFactory.eventHandlerArray[index].removeAllListeners();
+    static void removeAll() {
+        for (int index = WaypointEventHandlerFactory.eventHandlerArray.length - 1; index >= 0; index--) {
+            WaypointEventHandlerFactory.eventHandlerArray[index]!.removeAllListeners();
         }
     }
-
 }
 

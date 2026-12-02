@@ -13,37 +13,33 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-
-namespace org.allbinary.media.graphics.geography.pathfinding;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
 
 //1.4.2
-public class PathFinderGraphVisitorBase
-{
-    // throws Exception
-    public virtual void visit(object graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
-    {
-        throw new SystemException();
-    }
+class PathFinderGraphVisitorBase {
+    
 
-    // throws Exception
-    public virtual void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
-    {
-        throw new SystemException();
+    void visit(Object graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isValid(object graphPath)
-    {
-        throw new SystemException();
+    void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual string getInvalidReason(object graphPath)
-    {
-        throw new SystemException();
+    bool isValid(Object graphPath) {
+        throw JException('RuntimeException', '');
     }
+    
 
+    String getInvalidReason(Object graphPath) {
+        throw JException('RuntimeException', '');
+    }
 }
 

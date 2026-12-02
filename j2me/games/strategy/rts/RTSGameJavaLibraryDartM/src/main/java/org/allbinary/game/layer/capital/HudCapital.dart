@@ -13,37 +13,45 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.capital
 
-using System;
-using System.Linq;
-using NumberStringHud = org.allbinary.game.ag.layer.hud.basic.NumberStringHud;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/ag/layer/hud/basic/NumberStringHud.dart';
+import 'package:allbinary/org/allbinary/game/layer/capital/Capital.dart';
 
-namespace org.allbinary.game.layer.capital;
+class HudCapital extends Capital {
+    late NumberStringHud capitalGraphic;
 
-public class HudCapital : Capital
-{
-    private NumberStringHud capitalGraphic;
-    public HudCapital(NumberStringHud moneyGraphic)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsHudCapital() {
+    
+    }
+    
+
+    HudCapital(NumberStringHud moneyGraphic) {
+        this.initFieldsHudCapital();
         this.capitalGraphic = moneyGraphic;
     }
+    
 
-    public override void removeMoney(int points)
-    {
-        base.removeMoney(points);
+    @override
+    void removeMoney(int points) {
+        super.removeMoney(points);
         this.capitalGraphic.reduce(points);
     }
+    
 
-    public override int getTotalMoney()
-    {
+    @override
+    int getTotalMoney() {
         return this.capitalGraphic.get();
     }
+    
 
-    public override void addMoney(int points)
-    {
-        base.addMoney(points);
+    @override
+    void addMoney(int points) {
+        super.addMoney(points);
         this.capitalGraphic.add(points);
     }
-
 }
 

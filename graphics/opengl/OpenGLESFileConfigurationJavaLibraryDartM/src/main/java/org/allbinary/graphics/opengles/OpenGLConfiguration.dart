@@ -13,97 +13,114 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles
 
-using System;
-using System.Linq;
-using Closeable = java.io.Closeable;
-using DataInputStream = java.io.DataInputStream;
-using InputStream = java.io.InputStream;
-using OutputStream = java.io.OutputStream;
-using TsUtil = org.allbinary.TsUtil;
-using AbDataOutputStream = org.allbinary.logic.io.AbDataOutputStream;
-using FileStreamFactory = org.allbinary.logic.io.FileStreamFactory;
-using StreamUtil = org.allbinary.logic.io.StreamUtil;
-using FileFactory = org.allbinary.logic.io.file.FileFactory;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using ChangedGameFeatureListener = org.allbinary.game.configuration.@event.ChangedGameFeatureListener;
-using Feature = org.allbinary.game.configuration.feature.Feature;
-using Features = org.allbinary.game.configuration.feature.Features;
-using MainFeatureFactory = org.allbinary.game.configuration.feature.MainFeatureFactory;
-using NullUtil = org.allbinary.logic.NullUtil;
-using NullCloseable = org.allbinary.logic.io.NullCloseable;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/java/io/Closeable.dart';
+import 'package:allbinary/java/io/DataInputStream.dart';
+import 'package:allbinary/java/io/InputStream.dart';
+import 'package:allbinary/java/io/OutputStream.dart';
+import 'package:allbinary/org/allbinary/TsUtil.dart';
+import 'package:allbinary/org/allbinary/logic/io/AbDataOutputStream.dart';
+import 'package:allbinary/org/allbinary/logic/io/FileStreamFactory.dart';
+import 'package:allbinary/org/allbinary/logic/io/StreamUtil.dart';
+import 'package:allbinary/org/allbinary/logic/io/file/FileFactory.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/game/configuration/event/ChangedGameFeatureListener.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Feature.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/MainFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/logic/io/NullCloseable.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeature.dart';
 
-namespace org.allbinary.graphics.opengles;
+class OpenGLConfiguration {
+    static Object instance = NullUtil.getInstance().NULL_OBJECT;
+    late LogUtil logUtil;
+    late String FILE;
+    late CommonStrings commonStrings;
+    late TsUtil tsUtil;
+    bool opengl = false;
+    late OpenGLFeature type;
+    late OpenGLFeature imageColor;
+    late OpenGLFeature color;
+    late OpenGLFeature versionSelector;
 
-public class OpenGLConfiguration
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static object instance = NullUtil.getInstance().NULL_OBJECT;
-    public static OpenGLConfiguration getInstance()
-    {
-        if (OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT) {
-            OpenGLConfiguration.instance = new OpenGLConfiguration();
-        }
-        return ((OpenGLConfiguration) OpenGLConfiguration.instance);
+    // Java field initializers run after the base constructor
+    void initFieldsOpenGLConfiguration() {
+    this.logUtil = LogUtil.getInstance();
+    this.FILE = "OpenGLConfiguration.dat";
+    this.commonStrings = CommonStrings.getInstance();
+    this.tsUtil = TsUtil.getInstance();
+    this.opengl = false;
+    this.type = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD;
+    this.imageColor = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444;
+    this.color = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444;
+    this.versionSelector = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT;
     }
+    
 
-    private readonly string FILE = "OpenGLConfiguration.dat";
-    private readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly TsUtil tsUtil = TsUtil.getInstance();
-    private bool opengl = false;
-    private OpenGLFeature type = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD;
-    private OpenGLFeature imageColor = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444;
-    private OpenGLFeature color = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444;
-    private OpenGLFeature versionSelector = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT;
-    private OpenGLConfiguration()
-    {
+    static OpenGLConfiguration getInstance() {
+        if (OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT) {
+            OpenGLConfiguration.instance = OpenGLConfiguration();
+        }
+        return (OpenGLConfiguration.instance as OpenGLConfiguration);
+    }
+    
+
+    OpenGLConfiguration() {
+        this.initFieldsOpenGLConfiguration();
         try {
             if (FileFactory.getInstance().isFile(this.FILE)) {
                 this.read();
             } else {
                 this.write();
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
+            }
         }
     }
+    
 
-    // throws Exception
-    private void read()
-    {
-        OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
-        FileStreamFactory fileInputStreamFactory = FileStreamFactory.getInstance();
-        InputStream fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
-        DataInputStream dataInputStream = new DataInputStream(fileInputStream);
-        int openGLValue = dataInputStream.readInt();
+    void read() {
+        final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+        final FileStreamFactory fileInputStreamFactory = FileStreamFactory.getInstance();
+        final InputStream fileInputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
+        final DataInputStream dataInputStream = DataInputStream(fileInputStream);
+        final int openGLValue = dataInputStream.readInt();
         if (openGLValue == 0) {
             this.setOpenGL(false);
         } else if (openGLValue == 1) {
             this.setOpenGL(true);
         } else {
-            throw new Exception("Invalid OpenGL Setting");
+            throw JException('Exception', "Invalid OpenGL Setting");
         }
-        string version = dataInputStream.readUTF();
+        final String version = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT.getName()) == 0) {
             this.setVersionSelector(openGLFeatureFactory.OPENGL_AUTO_SELECT);
         } else if (this.tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM.getName()) == 0) {
             this.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM);
         } else {
-            throw new Exception("OpenGLConfiguration: Error reading version selector: " + version);
+            throw JException('Exception', "OpenGLConfiguration: Error reading version selector: " + version);
         }
-        string type = dataInputStream.readUTF();
+        final String type = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) == 0) {
             this.setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD);
         } else if (this.tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName()) == 0) {
             this.setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS);
         } else {
-            throw new Exception("OpenGLConfiguration: Error reading image color");
+            throw JException('Exception', "OpenGLConfiguration: Error reading image color");
         }
-        string imageColor = dataInputStream.readUTF();
+        final String imageColor = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0) {
             this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444);
         } else if (this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0) {
@@ -111,9 +128,9 @@ public class OpenGLConfiguration
         } else if (this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0) {
             this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444);
         } else {
-            throw new Exception("OpenGLConfiguration: Error reading image color: " + imageColor);
+            throw JException('Exception', "OpenGLConfiguration: Error reading image color: " + imageColor);
         }
-        string color = dataInputStream.readUTF();
+        final String color = dataInputStream.readUTF();
         if (this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) == 0) {
             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444);
         } else if (this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565.getName()) == 0) {
@@ -121,20 +138,19 @@ public class OpenGLConfiguration
         } else if (this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) == 0) {
             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888);
         } else {
-            throw new Exception("OpenGLConfiguration: Error reading color: " + color);
+            throw JException('Exception', "OpenGLConfiguration: Error reading color: " + color);
         }
-        PreLogUtil.put("Read Configuration: " + this.ToString(), this, "read");
+        PreLogUtil.put("Read Configuration: " + this.toString(), this, "read");
     }
+    
 
-    // throws Exception
-    public virtual void write()
-    {
+    void write() {
         Closeable closeable = NullCloseable.NULL_CLOSEABLE;
         try {
-            PreLogUtil.put("Write Configuration: " + this.ToString(), this, "write");
-            FileStreamFactory fileInputStreamFactory = FileStreamFactory.getInstance();
-            OutputStream fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
-            AbDataOutputStream dataOutputStream = new AbDataOutputStream(fileOutputStream);
+            PreLogUtil.put("Write Configuration: " + this.toString(), this, "write");
+            final FileStreamFactory fileInputStreamFactory = FileStreamFactory.getInstance();
+            final OutputStream fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
+            final AbDataOutputStream dataOutputStream = AbDataOutputStream(fileOutputStream);
             closeable = dataOutputStream;
             if (this.isOpenGL()) {
                 dataOutputStream.writeInt(1);
@@ -146,31 +162,33 @@ public class OpenGLConfiguration
             dataOutputStream.writeUTF(this.getImageColor().getName());
             dataOutputStream.writeUTF(this.getColor().getName());
             dataOutputStream.flush();
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             throw e;
+            }
         } finally {
             StreamUtil.getInstance().close(closeable);
         }
     }
+    
 
-    // throws Exception
-    public virtual void init()
-    {
-        Features features = Features.getInstance();
+    void init() {
+        final Features features = Features.getInstance();
         if (ChangedGameFeatureListener.getInstance().isChangedFeature(MainFeatureFactory.getInstance().STATIC)) {
-            OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+            final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
             if (this.isOpenGL()) {
                 if (features.isFeature(openGLFeatureFactory.OPENGL_2D) || features.isFeature(openGLFeatureFactory.OPENGL_3D) || features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D)) {
                     if (!features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
                         this.logUtil.putF("Turning on OpenGL as Default", this, this.commonStrings.INIT);
                         features.addDefault(OpenGLFeatureFactory.getInstance().OPENGL);
-                        this.logUtil.putF("Using OpenGL Type Feature: " + this.getType(), this, this.commonStrings.INIT);
+                        this.logUtil.putF("Using OpenGL Type Feature: " + jstr(this.getType()), this, this.commonStrings.INIT);
                         features.addDefault(this.getType());
-                        this.logUtil.putF("Using OpenGL ImageColor Feature: " + this.getImageColor(), this, this.commonStrings.INIT);
+                        this.logUtil.putF("Using OpenGL ImageColor Feature: " + jstr(this.getImageColor()), this, this.commonStrings.INIT);
                         features.addDefault(this.getImageColor());
-                        this.logUtil.putF("Using OpenGL Color Feature: " + this.getColor(), this, this.commonStrings.INIT);
+                        this.logUtil.putF("Using OpenGL Color Feature: " + jstr(this.getColor()), this, this.commonStrings.INIT);
                         features.addDefault(this.getColor());
-                        this.logUtil.putF("Using OpenGL Version Selector Feature: " + this.getVersionSelector(), this, this.commonStrings.INIT);
+                        this.logUtil.putF("Using OpenGL Version Selector Feature: " + jstr(this.getVersionSelector()), this, this.commonStrings.INIT);
                         features.addDefault(this.getVersionSelector());
                     }
                 } else {
@@ -184,14 +202,13 @@ public class OpenGLConfiguration
                 PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", this, this.commonStrings.INIT);
             }
         }
-        PreLogUtil.put(this.ToString(), this, this.commonStrings.INIT);
+        PreLogUtil.put(this.toString(), this, this.commonStrings.INIT);
     }
+    
 
-    // throws Exception
-    public virtual void update(Feature gameFeature, bool colorLocked)
-    {
-        Features features = Features.getInstance();
-        OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+    void update(Feature gameFeature, bool colorLocked) {
+        final Features features = Features.getInstance();
+        final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
         bool modified = false;
         if (gameFeature == openGLFeatureFactory.OPENGL) {
             if (features.isFeature(gameFeature)) {
@@ -208,16 +225,16 @@ public class OpenGLConfiguration
         }
         if (gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS || gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD) {
             if (features.isFeature(gameFeature)) {
-                if (gameFeature != this.getType()) {
-                    this.setType(((OpenGLFeature) gameFeature));
+                if (!identical(gameFeature, this.getType())) {
+                    this.setType((gameFeature as OpenGLFeature));
                     modified = true;
                 }
             }
         }
         if (gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888) {
             if (features.isFeature(gameFeature)) {
-                if (this.getImageColor() != gameFeature) {
-                    this.setImageColor(((OpenGLFeature) gameFeature));
+                if (!identical(this.getImageColor(), gameFeature)) {
+                    this.setImageColor((gameFeature as OpenGLFeature));
                     if (colorLocked) {
                         if (gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444) {
                             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444);
@@ -233,15 +250,15 @@ public class OpenGLConfiguration
         }
         if (gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888) {
             if (features.isFeature(gameFeature)) {
-                if (this.getColor() != gameFeature) {
-                    this.setColor(((OpenGLFeature) gameFeature));
+                if (!identical(this.getColor(), gameFeature)) {
+                    this.setColor((gameFeature as OpenGLFeature));
                     modified = true;
                 }
             }
         }
         if (gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT || gameFeature == openGLFeatureFactory.OPENGL_MINIMUM) {
             if (features.isFeature(gameFeature)) {
-                this.setVersionSelector(((OpenGLFeature) gameFeature));
+                this.setVersionSelector((gameFeature as OpenGLFeature));
             }
             modified = true;
         }
@@ -249,73 +266,73 @@ public class OpenGLConfiguration
             this.write();
         }
     }
+    
 
-    public virtual void setOpenGL(bool opengl)
-    {
+    void setOpenGL(bool opengl) {
         this.opengl = opengl;
     }
+    
 
-    public virtual bool isOpenGL()
-    {
+    bool isOpenGL() {
         return this.opengl;
     }
+    
 
-    public virtual void setImageColor(OpenGLFeature imageColor)
-    {
+    void setImageColor(OpenGLFeature imageColor) {
         this.imageColor = imageColor;
     }
+    
 
-    public virtual OpenGLFeature getImageColor()
-    {
+    OpenGLFeature getImageColor() {
         return this.imageColor;
     }
+    
 
-    public virtual void setColor(OpenGLFeature color)
-    {
+    void setColor(OpenGLFeature color) {
         this.color = color;
     }
+    
 
-    public virtual OpenGLFeature getColor()
-    {
+    OpenGLFeature getColor() {
         return this.color;
     }
+    
 
-    public virtual void setVersionSelector(OpenGLFeature versionSelector)
-    {
+    void setVersionSelector(OpenGLFeature versionSelector) {
         this.versionSelector = versionSelector;
     }
+    
 
-    public virtual OpenGLFeature getVersionSelector()
-    {
+    OpenGLFeature getVersionSelector() {
         return this.versionSelector;
     }
+    
 
-    public virtual void setType(OpenGLFeature type)
-    {
+    void setType(OpenGLFeature type) {
         this.type = type;
     }
+    
 
-    public virtual OpenGLFeature getType()
-    {
+    OpenGLFeature getType() {
         return this.type;
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
-        StringUtil stringUtil = StringUtil.getInstance();
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
+        final StringUtil stringUtil = StringUtil.getInstance();
         stringBuffer.append(" isOpenGL: ");
         stringBuffer.appendboolean(this.isOpenGL());
         stringBuffer.append(" VersionSelector: ");
-        stringBuffer.append(stringUtil.toString(this.getVersionSelector()));
+        stringBuffer.append(stringUtil.toString1(this.getVersionSelector()));
         stringBuffer.append(" Type: ");
-        stringBuffer.append(stringUtil.toString(this.getType()));
+        stringBuffer.append(stringUtil.toString1(this.getType()));
         stringBuffer.append(" Image Color: ");
-        stringBuffer.append(stringUtil.toString(this.getImageColor()));
+        stringBuffer.append(stringUtil.toString1(this.getImageColor()));
         stringBuffer.append(" Color: ");
-        stringBuffer.append(stringUtil.toString(this.getColor()));
-        return stringBuffer.ToString();
+        stringBuffer.append(stringUtil.toString1(this.getColor()));
+        return stringBuffer.toString();
     }
-
 }
 

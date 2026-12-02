@@ -13,80 +13,84 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.unit
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using ImageItem = javax.microedition.lcdui.ImageItem;
-using RTSGameStrings = org.allbinary.game.layer.RTSGameStrings;
-using LayerInterfaceFactoryImageItem = org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem;
-using RTSLayerTextAnimation = org.allbinary.game.layer.item.RTSLayerTextAnimation;
-using BasicGameResources = org.allbinary.game.layer.resources.BasicGameResources;
-using FlagGameResources = org.allbinary.game.layer.waypoint.FlagGameResources;
-using ABCustomItem = org.allbinary.graphics.form.item.ABCustomItem;
-using GameFeatureImageCacheFactory = org.allbinary.image.GameFeatureImageCacheFactory;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using Animation = org.allbinary.animation.Animation;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using CustomItemUtil = org.allbinary.graphics.form.item.CustomItemUtil;
-using ItemArraySingletonFactoryInterface = org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface;
-using ImageCache = org.allbinary.image.ImageCache;
-using LayerInterfaceFactoryInterface = org.allbinary.layer.LayerInterfaceFactoryInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/javax/microedition/lcdui/ImageItem.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSGameStrings.dart';
+import 'package:allbinary/org/allbinary/game/layer/item/LayerInterfaceFactoryImageItem.dart';
+import 'package:allbinary/org/allbinary/game/layer/item/RTSLayerTextAnimation.dart';
+import 'package:allbinary/org/allbinary/game/layer/resources/BasicGameResources.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/FlagGameResources.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItem.dart';
+import 'package:allbinary/org/allbinary/image/GameFeatureImageCacheFactory.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/animation/Animation.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/CustomItemUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/image/ImageCache.dart';
+import 'package:allbinary/org/allbinary/layer/LayerInterfaceFactoryInterface.dart';
 
-namespace org.allbinary.game.layer.unit;
+class UnitItemArrayFactory implements ItemArraySingletonFactoryInterface {
+    static final List<ABCustomItem?> ITEMS = CustomItemUtil.getInstance().CUSTOM_ITEM_ARRAY;
+    late CommonSeps commonSeps;
+    late BasicColor basicColor;
+    late List<BasicGameResources?> resources;
 
-public class UnitItemArrayFactory : ItemArraySingletonFactoryInterface
-{
-    private readonly CommonSeps commonSeps = CommonSeps.getInstance();
-    private BasicColor basicColor = BasicColorFactory.getInstance().WHITE;
-    private static readonly ABCustomItem[] ITEMS = CustomItemUtil.getInstance().CUSTOM_ITEM_ARRAY;
-    private readonly BasicGameResources[] resources;
-    public UnitItemArrayFactory(BasicGameResources[] resources)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsUnitItemArrayFactory() {
+    this.commonSeps = CommonSeps.getInstance();
+    this.basicColor = BasicColorFactory.getInstance().WHITE;
+    
+    }
+    
+
+    UnitItemArrayFactory(List<BasicGameResources?> resources) {
+        this.initFieldsUnitItemArrayFactory();
         this.resources = resources;
     }
+    
 
-    // throws Exception
-    public virtual ABCustomItem createFlagItem(FlagGameResources flagResources, LayerInterfaceFactoryInterface layerInterfaceFactoryInterface)
-    {
-        string name = flagResources.NAME;
-        int index = name.IndexOf(this.commonSeps.SPACE);
+    ABCustomItem createFlagItem(FlagGameResources flagResources, LayerInterfaceFactoryInterface layerInterfaceFactoryInterface) {
+        String name = flagResources.NAME;
+        int index = JString.indexOf(name, this.commonSeps.SPACE);
         if (index >= 0) {
-            name = name.Substring(index);
+            name = name.substring(index);
         }
         return this.createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface);
     }
+    
 
-    // throws Exception
-    public virtual ABCustomItem createNamedFlagItem(FlagGameResources flagResources, string name, LayerInterfaceFactoryInterface layerInterfaceFactoryInterface)
-    {
-        ImageCache IMAGE_CACHE = GameFeatureImageCacheFactory.getInstance();
-        Image image = IMAGE_CACHE.getWithKey(flagResources.RESOURCE_ICON);
-        ABCustomItem item = new LayerInterfaceFactoryImageItem(name, image, ImageItem.LAYOUT_DEFAULT, flagResources.NAME, this.basicColor, new Animation[] { new RTSLayerTextAnimation(RTSGameStrings.getInstance().DRAGGABLE, image) }, layerInterfaceFactoryInterface);
+    ABCustomItem createNamedFlagItem(FlagGameResources flagResources, String name, LayerInterfaceFactoryInterface layerInterfaceFactoryInterface) {
+        final ImageCache IMAGE_CACHE = GameFeatureImageCacheFactory.getInstance();
+        final Image image = IMAGE_CACHE.getWithKey(flagResources.RESOURCE_ICON);
+        final ABCustomItem item = LayerInterfaceFactoryImageItem(name, image, ImageItem.LAYOUT_DEFAULT, flagResources.NAME, this.basicColor, <Animation?>[RTSLayerTextAnimation(RTSGameStrings.getInstance().DRAGGABLE, image)], layerInterfaceFactoryInterface);
         return item;
     }
+    
 
-    // throws Exception
-    public virtual ABCustomItem[] getItems()
-    {
+    @override
+    List<ABCustomItem?> getItems() {
         return UnitItemArrayFactory.ITEMS;
     }
+    
 
-    public virtual BasicGameResources[] getResources()
-    {
+    List<BasicGameResources?> getResources() {
         return this.resources;
     }
+    
 
-    public virtual int indexOf(BasicGameResources basicGameResources)
-    {
-        for (int index = this.resources.Length - 1; index >= 0; index--) {
-            if (this.resources[index] == basicGameResources) {
+    int indexOf(BasicGameResources basicGameResources) {
+        for (int index = this.resources.length - 1; index >= 0; index--) {
+            if (identical(this.resources[index]!, basicGameResources)) {
                 return index;
             }
         }
         return -1;
     }
-
 }
 

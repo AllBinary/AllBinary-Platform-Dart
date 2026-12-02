@@ -13,43 +13,48 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using GPoint = org.allbinary.graphics.GPoint;
-using PointFactory = org.allbinary.graphics.PointFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
+import 'package:allbinary/org/allbinary/graphics/PointFactory.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellPosition extends CellPosition {
+    late GPoint point;
+    late GPoint midPoint;
 
-public class GeographicMapCellPosition : CellPosition
-{
-    private GPoint point;
-    private GPoint midPoint;
-    public GeographicMapCellPosition(int column, int row, int columns, int rows, int width, int height) : base(column, row, columns, rows)
-    {
-        // base(column, row, columns, rows) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPosition() {
+    
+    
+    }
+    
+
+    GeographicMapCellPosition(int column, int row, int columns, int rows, int width, int height) : super(column, row, columns, rows) {
+        this.initFieldsGeographicMapCellPosition();
+        
         int x = this.getColumn() * width;
         int y = this.getRow() * height;
-        PointFactory pointFactory = PointFactory.getInstance();
+        final PointFactory pointFactory = PointFactory.getInstance();
         this.point = pointFactory.createXY(x, y);
         this.midPoint = pointFactory.createXY(x + (width >> 1), y + (height >> 1));
     }
+    
 
-    public virtual GPoint getPoint()
-    {
+    GPoint getPoint() {
         return this.point;
     }
+    
 
-    public virtual GPoint getMidPoint()
-    {
+    GPoint getMidPoint() {
         return this.midPoint;
     }
+    
 
-    public virtual void setMidPoint(GPoint midPoint)
-    {
+    void setMidPoint(GPoint midPoint) {
         this.midPoint = midPoint;
     }
-
 }
 

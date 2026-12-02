@@ -13,33 +13,31 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellHistoryProgressBase {
+    static final GeographicMapCellHistoryProgressBase instance = GeographicMapCellHistoryProgressBase();
+    
 
-public class GeographicMapCellHistoryProgressBase
-{
-    private static readonly GeographicMapCellHistoryProgressBase instance = new GeographicMapCellHistoryProgressBase();
-    public static GeographicMapCellHistoryProgressBase getInstance()
-    {
+    static GeographicMapCellHistoryProgressBase getInstance() {
         return GeographicMapCellHistoryProgressBase.instance;
     }
+    
 
-    public GeographicMapCellHistoryProgressBase()
-    {
+    GeographicMapCellHistoryProgressBase() {
     }
+    
 
-    public virtual void init()
-    {
-        throw new SystemException();
+    void init() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isAnyProgress()
-    {
-        throw new SystemException();
+    bool isAnyProgress() {
+        throw JException('RuntimeException', '');
     }
-
 }
 

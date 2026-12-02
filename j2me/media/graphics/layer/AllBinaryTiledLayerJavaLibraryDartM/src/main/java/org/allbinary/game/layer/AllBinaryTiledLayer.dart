@@ -13,35 +13,44 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using PaintableInterface = org.allbinary.graphics.paint.PaintableInterface;
-using Layer = org.allbinary.layer.Layer;
-using NamedInterface = org.allbinary.layer.NamedInterface;
-using CommonStrings = org.allbinary.@string.CommonStrings;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/PaintableInterface.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
+import 'package:allbinary/org/allbinary/layer/NamedInterface.dart';
 
-namespace org.allbinary.game.layer;
+class AllBinaryTiledLayer extends Layer implements NamedInterface, PaintableInterface {
+    int cellWidth = 0;
+    int cellHeight = 0;
+    int halfWidth = 0;
+    int halfHeight = 0;
+    int halfCellWidth = 0;
+    int halfCellHeight = 0;
+    late int dataId;
 
-public class AllBinaryTiledLayer : Layer, NamedInterface, PaintableInterface
-{
-    private int cellWidth;
-    private int cellHeight;
-    private readonly int halfWidth;
-    private readonly int halfHeight;
-    private readonly int halfCellWidth;
-    private readonly int halfCellHeight;
-    private readonly int? dataId;
-    public AllBinaryTiledLayer(int? dataId, int width, int height, int cellWidth, int cellHeight) : base(0, 0)
-    {
-        // base(0, 0) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsAllBinaryTiledLayer() {
+    
+    
+    
+    
+    
+    
+    
+    }
+    
+
+    AllBinaryTiledLayer(int dataId, int width, int height, int cellWidth, int cellHeight) : super(0, 0) {
+        this.initFieldsAllBinaryTiledLayer();
+        
         this.dataId = dataId;
         this.setLayerWidth(width);
         this.setLayerHeight(height);
-        base.setPosition(0, 0, 0);
+        super.setPosition(0, 0, 0);
         this.cellWidth = cellWidth;
         this.cellHeight = cellHeight;
         this.halfWidth = (this.getWidth() >> 1);
@@ -49,137 +58,139 @@ public class AllBinaryTiledLayer : Layer, NamedInterface, PaintableInterface
         this.halfCellWidth = (cellWidth >> 1);
         this.halfCellHeight = (cellHeight >> 1);
     }
+    
 
-    public virtual void setCells(int[][] mapTwoDArray)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    void setCells(List<List<int>?> mapTwoDArray) {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("Start: r: ");
-        stringBuffer.appendint(mapTwoDArray.Length);
+        stringBuffer.appendint(mapTwoDArray.length);
         stringBuffer.append(" c: ");
-        stringBuffer.appendint(mapTwoDArray[0].Length);
+        stringBuffer.appendint(mapTwoDArray[0]!.length);
         stringBuffer.append(" rows: ");
         stringBuffer.appendint(this.getRows());
         stringBuffer.append(" columns: ");
         stringBuffer.appendint(this.getColumns());
-        this.logUtil.putF(stringBuffer.ToString(), this, "setCells");
-        int rows = this.getRows();
-        int columns = this.getColumns();
+        this.logUtil.putF(stringBuffer.toString(), this, "setCells");
+        final int rows = this.getRows();
+        final int columns = this.getColumns();
         for (int col = 0; col < columns; col++) {
             for (int row = 0; row < rows; row++) {
-                this.setCell(col, row, mapTwoDArray[row][col]);
+                this.setCell(col, row, mapTwoDArray[row]![col]);
             }
         }
     }
+    
 
-    public virtual void updateCells(int[][] mapTwoDArray, int fromTileId, int toTileId)
-    {
-        int rows = this.getRows();
-        int columns = this.getColumns();
+    void updateCells(List<List<int>?> mapTwoDArray, int fromTileId, int toTileId) {
+        final int rows = this.getRows();
+        final int columns = this.getColumns();
         for (int col = 0; col < columns; col++) {
             for (int row = 0; row < rows; row++) {
-                if (fromTileId == mapTwoDArray[row][col]) {
-                    mapTwoDArray[row][col] = toTileId;
-                    this.setCell(col, row, mapTwoDArray[row][col]);
+                if (fromTileId == mapTwoDArray[row]![col]) {
+                    mapTwoDArray[row]![col] = toTileId;
+                    this.setCell(col, row, mapTwoDArray[row]![col]);
                 }
             }
         }
     }
+    
 
-    public virtual string getName()
-    {
-        return this.GetType().FullName;
+    @override
+    String getName() {
+        return jClassName(this);
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
     }
+    
 
-    public virtual void paintThreed(Graphics graphics)
-    {
+    @override
+    void paintThreed(Graphics graphics) {
     }
+    
 
-    public virtual int getX2()
-    {
+    int getX2() {
         return this.x + this.getWidth();
     }
+    
 
-    public virtual int getY2()
-    {
+    int getY2() {
         return this.y + this.getHeight();
     }
+    
 
-    public virtual int getZ2()
-    {
-        return ((int) (this.z + this.getDepth()));
+    int getZ2() {
+        return (this.z + this.getDepth());
     }
+    
 
-    public virtual int getCellWidth()
-    {
+    int getCellWidth() {
         return this.cellWidth;
     }
+    
 
-    public virtual int getCellHeight()
-    {
+    int getCellHeight() {
         return this.cellHeight;
     }
+    
 
-    public virtual int getCell(int col, int row)
-    {
+    int getCell(int col, int row) {
         return -1;
     }
+    
 
-    public virtual int getColumns()
-    {
+    int getColumns() {
         return -1;
     }
+    
 
-    public virtual int getRows()
-    {
+    int getRows() {
         return -1;
     }
+    
 
-    public virtual void setCell(int col, int row, int tileIndex)
-    {
+    void setCell(int col, int row, int tileIndex) {
     }
+    
 
-    public virtual int getHalfWidth()
-    {
+    int getHalfWidth() {
         return this.halfWidth;
     }
+    
 
-    public virtual int getHalfHeight()
-    {
+    int getHalfHeight() {
         return this.halfHeight;
     }
+    
 
-    public virtual int? getDataId()
-    {
+    int getDataId() {
         return this.dataId;
     }
+    
 
-    public virtual int getHalfCellWidth()
-    {
+    int getHalfCellWidth() {
         return this.halfCellWidth;
     }
+    
 
-    public virtual int getHalfCellHeight()
-    {
+    int getHalfCellHeight() {
         return this.halfCellHeight;
     }
+    
 
-    public virtual bool isOnTileLayer(int column, int row)
-    {
+    bool isOnTileLayer(int column, int row) {
         if (this.getColumns() > column && this.getRows() > row && row >= 0 && column >= 0) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual int getAnimatedTile(int animationTileIndex)
-    {
+    int getAnimatedTile(int animationTileIndex) {
         return animationTileIndex;
     }
-
 }
 

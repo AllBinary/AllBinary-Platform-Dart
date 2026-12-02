@@ -13,63 +13,66 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using StdUtil = org.allbinary.logic.StdUtil;
-using org.allbinary.util;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathCacheFactory {
+    static PathCacheFactory pathFactory = PathCacheFactory();
+    late BasicArrayListUtil basicArrayListUtil;
+    late ABHashtable hashtable;
 
-public class PathCacheFactory
-{
-    private static PathCacheFactory pathFactory = new PathCacheFactory();
-    private readonly BasicArrayListUtil basicArrayListUtil = BasicArrayListUtil.getInstance();
-    private readonly ABHashtable<object, object> hashtable = StdUtil.getInstance().createHashtable();
-    private PathCacheFactory()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPathCacheFactory() {
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance();
+    this.hashtable = StdUtil.getInstance().createHashtable();
     }
+    
 
-    public static PathCacheFactory getInstance()
-    {
+    PathCacheFactory() {
+        this.initFieldsPathCacheFactory();
+    }
+    
+
+    static PathCacheFactory getInstance() {
         return PathCacheFactory.pathFactory;
     }
+    
 
-    public virtual int getSize()
-    {
+    int getSize() {
         return this.hashtable.size();
     }
+    
 
-    public virtual void add(int? pathId, BasicArrayList list)
-    {
+    void add(int pathId, BasicArrayList list) {
         this.hashtable.put(pathId, list);
     }
+    
 
-    public virtual void remove(int? pathId)
-    {
+    void remove(int pathId) {
         this.hashtable.remove(pathId);
     }
+    
 
-    // throws Exception
-    public virtual void removeAll()
-    {
+    void removeAll() {
         this.hashtable.clear();
         if (this.hashtable.size() > 0) {
-            throw new Exception("Did not clear");
+            throw JException('Exception', "Did not clear");
         }
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getOrCreate(int? pathIdInteger)
-    {
-        object listCanBeNull = this.hashtable.get(pathIdInteger);
+    BasicArrayList getOrCreate(int pathIdInteger) {
+        Object listCanBeNull = this.hashtable.get(pathIdInteger);
         if (listCanBeNull == null) {
             listCanBeNull = this.basicArrayListUtil.getImmutableInstance();
         }
-        return ((BasicArrayList) listCanBeNull);
+        return (listCanBeNull as BasicArrayList);
     }
-
 }
 

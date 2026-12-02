@@ -13,52 +13,61 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using TiledLayer = javax.microedition.lcdui.game.TiledLayer;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/game/TiledLayer.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
 
-namespace org.allbinary.game.layer;
+class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
+    late TiledLayer tiledLayerP;
+    int debugColor = 0;
+    late Font font2;
 
-public class AllBinaryJ2METiledLayer : AllBinaryTiledLayer
-{
-    public readonly TiledLayer tiledLayerP;
-    public readonly int debugColor;
-    public AllBinaryJ2METiledLayer(int? dataId, TiledLayer tiledLayer, int[][] mapTwoDArray, int debugColor) : base(dataId, tiledLayer.getWidth(), tiledLayer.getHeight(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight())
-    {
-        // base(dataId, tiledLayer.getWidth(), tiledLayer.getHeight(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsAllBinaryJ2METiledLayer() {
+    
+    
+    this.font2 = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 4);
+    }
+    
+
+    AllBinaryJ2METiledLayer(int dataId, TiledLayer tiledLayer, List<List<int>?> mapTwoDArray, int debugColor) : super(dataId, tiledLayer.getWidth(), tiledLayer.getHeight(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()) {
+        this.initFieldsAllBinaryJ2METiledLayer();
+        
         this.tiledLayerP = tiledLayer;
         this.debugColor = debugColor;
         this.setCells(mapTwoDArray);
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
         this.tiledLayerP.paint(graphics);
     }
+    
 
-    public readonly Font font2 = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 4);
-    public virtual void paintDebug(Graphics graphics)
-    {
-        Font font = graphics.getFont();
+    void paintDebug(Graphics graphics) {
+        final Font font = graphics.getFont();
         graphics.setFont(this.font2);
         graphics.setColor(this.debugColor);
         int x = this.tiledLayerP.getX();
         int y = this.tiledLayerP.getY();
         int firstColumn = 0;
         int firstRow = 0;
-        int totalColumns = this.tiledLayerP.getColumns();
-        int totalRows = this.tiledLayerP.getRows();
+        final int totalColumns = this.tiledLayerP.getColumns();
+        final int totalRows = this.tiledLayerP.getRows();
         int x0 = x;
         int tile = 0;
-        int tileHeight = this.tiledLayerP.getCellHeight();
-        int tileWidth = this.tiledLayerP.getCellWidth();
-        CommonSeps commonSeps = CommonSeps.getInstance();
-        StringMaker stringMaker = new StringMaker();
+        final int tileHeight = this.tiledLayerP.getCellHeight();
+        final int tileWidth = this.tiledLayerP.getCellWidth();
+        final CommonSeps commonSeps = CommonSeps.getInstance();
+        final StringMaker stringMaker = StringMaker();
         for (int rowIndex = firstRow; rowIndex < totalRows; rowIndex++, y += tileHeight) {
             x = x0;
             for (int columnIndex = firstColumn; columnIndex < totalColumns; columnIndex++, x += tileWidth) {
@@ -71,63 +80,71 @@ public class AllBinaryJ2METiledLayer : AllBinaryTiledLayer
                 }
                 tile--;
                 stringMaker.delete(0, stringMaker.length());
-                graphics.drawString(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile).ToString(), x + 5, y + 10, 0);
+                graphics.drawString(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile).toString(), x + 5, y + 10, 0);
             }
         }
         graphics.setFont(font);
     }
+    
 
-    public override void moveDXY(int dx, int dy)
-    {
+    @override
+    void moveDXY(int dx, int dy) {
         this.tiledLayerP.move(dx, dy);
-        base.moveDXY(-dx, -dy);
+        super.moveDXY(-dx, -dy);
     }
+    
 
-    public override void setPosition(int x, int y, int z)
-    {
+    @override
+    void setPosition(int x, int y, int z) {
         this.tiledLayerP.setPosition(x, y);
-        base.setPosition(-x, -y, z);
+        super.setPosition(-x, -y, z);
     }
+    
 
-    public virtual TiledLayer getTiledLayer()
-    {
+    TiledLayer getTiledLayer() {
         return this.tiledLayerP;
     }
+    
 
-    public override int getCellWidth()
-    {
+    @override
+    int getCellWidth() {
         return this.tiledLayerP.getCellWidth();
     }
+    
 
-    public override int getCellHeight()
-    {
+    @override
+    int getCellHeight() {
         return this.tiledLayerP.getCellHeight();
     }
+    
 
-    public override int getCell(int col, int row)
-    {
+    @override
+    int getCell(int col, int row) {
         return this.tiledLayerP.getCell(col, row);
     }
+    
 
-    public override int getColumns()
-    {
+    @override
+    int getColumns() {
         return this.tiledLayerP.getColumns();
     }
+    
 
-    public override int getRows()
-    {
+    @override
+    int getRows() {
         return this.tiledLayerP.getRows();
     }
+    
 
-    public override void setCell(int col, int row, int index)
-    {
+    @override
+    void setCell(int col, int row, int index) {
         this.tiledLayerP.setCell(col, row, index);
     }
+    
 
-    public override int getAnimatedTile(int animationTileIndex)
-    {
+    @override
+    int getAnimatedTile(int animationTileIndex) {
         return this.tiledLayerP.getAnimatedTile(animationTileIndex);
     }
-
 }
 

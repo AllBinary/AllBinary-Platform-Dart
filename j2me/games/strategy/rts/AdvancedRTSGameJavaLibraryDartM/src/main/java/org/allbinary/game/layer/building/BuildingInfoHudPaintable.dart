@@ -13,100 +13,106 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.building
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using NumberStringHud = org.allbinary.game.ag.layer.hud.basic.NumberStringHud;
-using NumberStringHudFactory = org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory;
-using SelectionHudPaintable = org.allbinary.game.layer.SelectionHudPaintable;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using BasicHudFactory = org.allbinary.game.graphics.hud.BasicHudFactory;
-using NullPathFindingLayer = org.allbinary.game.layer.NullPathFindingLayer;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using MyFontProcessor = org.allbinary.graphics.font.MyFontProcessor;
-using MathUtil = org.allbinary.logic.math.MathUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/game/ag/layer/hud/basic/NumberStringHud.dart';
+import 'package:allbinary/org/allbinary/game/ag/layer/hud/basic/NumberStringHudFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/game/graphics/hud/BasicHudFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/font/MyFontProcessor.dart';
+import 'package:allbinary/org/allbinary/logic/math/MathUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/BuildingLayer.dart';
 
-namespace org.allbinary.game.layer.building;
+class BuildingInfoHudPaintable extends SelectionHudPaintable {
+    static final BuildingInfoHudPaintable instance = BuildingInfoHudPaintable();
+    late LogUtil logUtil;
+    late String HEALTH;
+    late NumberStringHud productivityHud;
+    late NumberStringHud efficiencyHud;
+    late NumberStringHud healthHud;
+    late NumberStringHud maxHealthHud;
+    late PathFindingLayerInterface rtsLayer;
+    int currentHealth = 0;
 
-public class BuildingInfoHudPaintable : SelectionHudPaintable
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly BuildingInfoHudPaintable instance = new BuildingInfoHudPaintable();
-    public static BuildingInfoHudPaintable getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsBuildingInfoHudPaintable() {
+    this.logUtil = LogUtil.getInstance();
+    this.HEALTH = "Health:";
+    
+    
+    
+    
+    this.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    this.currentHealth = 0;
+    }
+    
+
+    static BuildingInfoHudPaintable getInstance() {
         return BuildingInfoHudPaintable.instance;
     }
+    
 
-    private readonly string HEALTH = "Health:";
-    private readonly NumberStringHud productivityHud;
-    private readonly NumberStringHud efficiencyHud;
-    private readonly NumberStringHud healthHud;
-    private readonly NumberStringHud maxHealthHud;
-    private PathFindingLayerInterface rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    private int currentHealth = 0;
-    private BuildingInfoHudPaintable()
-    {
-        NumberStringHudFactory numberStringHudFactory = NumberStringHudFactory.getInstance();
+    BuildingInfoHudPaintable() {
+        this.initFieldsBuildingInfoHudPaintable();
+        final NumberStringHudFactory numberStringHudFactory = NumberStringHudFactory.getInstance();
         NumberStringHud productivityHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;
         NumberStringHud efficiencyHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;
         NumberStringHud healthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;
         NumberStringHud maxHealthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD;
         try {
-            int index = 0;
-            BasicHudFactory basicHudFactory = BasicHudFactory.getInstance();
-            BasicColor basicColor = this.getBasicColorP();
-            int textX = this.textX;
-            int y = this.y;
-            int firstIndex = index;
-            
-            productivityHud = new ProductivityNumberStringHud();
-            index++;
-            int secondIndex = index;
-            
-            efficiencyHud = new EfficiencyNumberStringHud();
-            index++;
-            string HEALTH = this.HEALTH;
-            int thirdIndex = index;
-            
-            int totalLength = HEALTH.Length + 1;
-            healthHud = new HealthNumberStringHud();
-            int fourthIndex = index;
-            
-            maxHealthHud = new MaxHealthNumberStringHud();
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+            final BasicHudFactory basicHudFactory = BasicHudFactory.getInstance();
+            final BasicColor basicColor = this.getBasicColorP();
+            final int textX = this.textX;
+            final int y = this.y;
+            productivityHud = BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+            efficiencyHud = BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+            healthHud = BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+            maxHealthHud = BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length + 1, false);
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e);
+            }
         }
         this.productivityHud = productivityHud;
         this.efficiencyHud = efficiencyHud;
         this.healthHud = healthHud;
         this.maxHealthHud = maxHealthHud;
     }
+    
 
-    public override void updateMeasurement(Graphics graphics)
-    {
-        Font font = graphics.getFont();
-        int totalLength = this.HEALTH.Length + MathUtil.getInstance().getTotalDigits(this.currentHealth);
+    @override
+    void updateMeasurement(Graphics graphics) {
+        final Font font = graphics.getFont();
+        final int totalLength = this.HEALTH.length + MathUtil.getInstance().getTotalDigits(this.currentHealth);
         this.maxHealthHud.setX(this.textX + MyFontProcessor.defaultStringWidth(font, totalLength));
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
+    
 
-    public override void setBasicColorP(BasicColor basicColor)
-    {
-        base.setBasicColorP(basicColor);
+    @override
+    void setBasicColorP(BasicColor basicColor) {
+        super.setBasicColorP(basicColor);
         this.productivityHud.setBasicColorP(basicColor);
         this.efficiencyHud.setBasicColorP(basicColor);
         this.healthHud.setBasicColorP(basicColor);
         this.maxHealthHud.setBasicColorP(basicColor);
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
-        base.paint(graphics);
+    @override
+    void paint(Graphics graphics) {
+        super.paint(graphics);
         this.myFontProcessor.process(graphics);
         this.productivityHud.paint(graphics);
         this.efficiencyHud.paint(graphics);
@@ -114,92 +120,66 @@ public class BuildingInfoHudPaintable : SelectionHudPaintable
         this.maxHealthHud.paint(graphics);
         this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
     }
+    
 
-    public override void updateSelectionInfo()
-    {
-        BuildingLayer buildingLayer = ((BuildingLayer) this.rtsLayer);
+    @override
+    void updateSelectionInfo() {
+        final BuildingLayer buildingLayer = (this.rtsLayer as BuildingLayer);
         this.setName(buildingLayer.getName());
         this.setAnimationInterface(buildingLayer.getVerticleBuildAnimationInterface());
         this.productivityHud.set(buildingLayer.getProductivity());
-        this.efficiencyHud.set(buildingLayer.getEfficiency() / 100);
+        this.efficiencyHud.set(buildingLayer.getEfficiency() ~/ 100);
         this.currentHealth = buildingLayer.getHealthInterface().getHealth();
         this.healthHud.set(this.currentHealth);
         this.myFontProcessor = this.updateMyFontProcessor;
         this.maxHealthHud.set(buildingLayer.getHealthInterface().getMaxHealth());
     }
+    
 
-    public virtual void setRtsLayer(PathFindingLayerInterface rtsLayer)
-    {
+    void setRtsLayer(PathFindingLayerInterface rtsLayer) {
         this.rtsLayer = rtsLayer;
     }
+}
 
-            class ProductivityNumberStringHud : NumberStringHud
-            {
-                public ProductivityNumberStringHud() : base("Productivity:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
-                {
-                    // base("Productivity:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) is called from the constructor declaration
-                }
+class BuildingNumberHud extends NumberStringHud {
+    int baseTextX = 0;
+    int baseY = 0;
+    int row = 0;
+    int prefixLength = 0;
+    bool positionBeforeMeasurement = false;
 
-                public override void updateMeasurement(Graphics graphics)
-                {
-                    Font font = graphics.getFont();
-                    this.updateMaxWidth = textX;
-                    this.updateMaxHeight = y + ((firstIndex + 1) * font.getHeight());
-                    base.updateMeasurement(graphics);
-                }
+    // Java field initializers run after the base constructor
+    void initFieldsBuildingNumberHud() {
+        
+        
+        
+        
+        
+    }
+        
 
+        BuildingNumberHud(String label, int maximum, BasicHudFactory basicHudFactory, BasicColor basicColor, int baseTextX, int baseY, int row, int prefixLength, bool positionBeforeMeasurement) : super(label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) {
+            this.initFieldsBuildingNumberHud();
+            
+            this.baseTextX = baseTextX;
+            this.baseY = baseY;
+            this.row = row;
+            this.prefixLength = prefixLength;
+            this.positionBeforeMeasurement = positionBeforeMeasurement;
+        }
+        
+
+        @override
+        void updateMeasurement(Graphics graphics) {
+            if (!this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics);
             }
-
-            class EfficiencyNumberStringHud : NumberStringHud
-            {
-                public EfficiencyNumberStringHud() : base("Efficiency:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
-                {
-                    // base("Efficiency:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) is called from the constructor declaration
-                }
-
-                public override void updateMeasurement(Graphics graphics)
-                {
-                    base.updateMeasurement(graphics);
-                    Font font = graphics.getFont();
-                    this.updateMaxWidth = textX;
-                    this.updateMaxHeight = y + ((secondIndex + 1) * font.getHeight());
-                }
-
+            final Font font = graphics.getFont();
+            this.updateMaxWidth = this.baseTextX + this.prefixLength * font.getHeight();
+            this.updateMaxHeight = this.baseY + this.row * font.getHeight();
+            if (this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics);
             }
-
-            class HealthNumberStringHud : NumberStringHud
-            {
-                public HealthNumberStringHud() : base(HEALTH, 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
-                {
-                    // base(HEALTH, 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) is called from the constructor declaration
-                }
-
-                public override void updateMeasurement(Graphics graphics)
-                {
-                    Font font = graphics.getFont();
-                    this.updateMaxWidth = textX;
-                    this.updateMaxHeight = y + ((thirdIndex + 1) * font.getHeight());
-                    base.updateMeasurement(graphics);
-                }
-
-            }
-
-            class MaxHealthNumberStringHud : NumberStringHud
-            {
-                public MaxHealthNumberStringHud() : base("/ ", 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
-                {
-                    // base("/ ", 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) is called from the constructor declaration
-                }
-
-                public override void updateMeasurement(Graphics graphics)
-                {
-                    base.updateMeasurement(graphics);
-                    Font font = graphics.getFont();
-                    this.updateMaxWidth = textX + (totalLength * font.getHeight());
-                    this.updateMaxHeight = y + ((fourthIndex + 1) * font.getHeight());
-                }
-
-            }
-
+        }
 }
 

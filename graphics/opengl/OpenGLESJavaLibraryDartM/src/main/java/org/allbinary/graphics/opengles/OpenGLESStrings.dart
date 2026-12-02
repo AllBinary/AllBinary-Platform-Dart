@@ -13,73 +13,78 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles
 
-using System;
-using System.Linq;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
 
-namespace org.allbinary.graphics.opengles;
+class OpenGLESStrings {
+    
 
-public class OpenGLESStrings
-{
-    // throws Exception
-    public virtual void set(GL10 gl)
-    {
-        throw new SystemException();
+    void set(GL10 gl) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    void initFont(GL10 gl, int width, int height) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    void update(GL10 gl, int width, int height) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    void drawChar(GL10 gl, Graphics graphics, int character, int x, int y, int anchor) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    void drawChars(GL10 gl, Graphics graphics, List<int> data, int offset, int length, int x, int y, int anchor) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    void drawString(GL10 gl, Graphics graphics, String string, int x, int y, int anchor) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    void drawSubstring(GL10 gl, Graphics graphics, String string, int offset, int len, int x, int y, int anchor) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    int charWidth(int ch) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    int charsWidth(List<int> ch, int offset, int length) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    int stringWidth([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p0, jnone) && identical(p1, jnone) && p0 is String) {
+            return this.stringWidth$1(p0);
+        }
+        if (!identical(p2, jnone) && p0 is String && p1 is int && p2 is int) {
+            return this.stringWidth$3(p0, p1, p2);
+        }
+        throw JException('NoSuchMethodError', 'stringWidth');
     }
 
-    public virtual void initFont(GL10 gl, int width, int height)
-    {
-        throw new SystemException();
+    int stringWidth$1(String string) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void update(GL10 gl, int width, int height)
-    {
-        throw new SystemException();
+    int stringWidth$3(String string, int offset, int len) {
+        throw JException('RuntimeException', '');
     }
-
-    public virtual void drawChar(GL10 gl, Graphics graphics, char character, int x, int y, int anchor)
-    {
-        throw new SystemException();
-    }
-
-    public virtual void drawChars(GL10 gl, Graphics graphics, char[] data, int offset, int length, int x, int y, int anchor)
-    {
-        throw new SystemException();
-    }
-
-    public virtual void drawString(GL10 gl, Graphics graphics, string @string, int x, int y, int anchor)
-    {
-        throw new SystemException();
-    }
-
-    public virtual void drawSubstring(GL10 gl, Graphics graphics, string @string, int offset, int len, int x, int y, int anchor)
-    {
-        throw new SystemException();
-    }
-
-    public virtual int charWidth(char ch)
-    {
-        throw new SystemException();
-    }
-
-    public virtual int charsWidth(char[] ch, int offset, int length)
-    {
-        throw new SystemException();
-    }
-
-    public virtual int stringWidth(string @string)
-    {
-        throw new SystemException();
-    }
-
-    public virtual int stringWidth(string @string, int offset, int len)
-    {
-        throw new SystemException();
-    }
-
 }
 

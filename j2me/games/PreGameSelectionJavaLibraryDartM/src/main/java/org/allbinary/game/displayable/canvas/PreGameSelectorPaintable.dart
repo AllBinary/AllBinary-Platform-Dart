@@ -13,47 +13,56 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.displayable.canvas
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using CanvasDrawLineString = org.allbinary.graphics.draw.CanvasDrawLineString;
-using InitUpdatePaintable = org.allbinary.graphics.paint.InitUpdatePaintable;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/graphics/draw/CanvasDrawLineString.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/InitUpdatePaintable.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.dart';
 
-namespace org.allbinary.game.displayable.canvas;
+class PreGameSelectorPaintable extends InitUpdatePaintable {
+    late String title;
+    late CanvasDrawLineString canvasDrawLineString;
+    late PreGameScrollSelectionForm preGameScrollSelectionForm;
 
-public class PreGameSelectorPaintable : InitUpdatePaintable
-{
-    private readonly string title;
-    private CanvasDrawLineString canvasDrawLineString;
-    private readonly PreGameScrollSelectionForm preGameScrollSelectionForm;
-    public PreGameSelectorPaintable(string title, PreGameScrollSelectionForm preGameScrollSelectionForm)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPreGameSelectorPaintable() {
+    
+    
+    
+    }
+    
+
+    PreGameSelectorPaintable(String title, PreGameScrollSelectionForm preGameScrollSelectionForm) {
+        this.initFieldsPreGameSelectorPaintable();
         this.title = title;
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
-        this.canvasDrawLineString = new CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0);
+        this.canvasDrawLineString = CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0);
         this.preGameScrollSelectionForm = preGameScrollSelectionForm;
     }
+    
 
-    public override void update()
-    {
+    @override
+    void update() {
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
-        this.canvasDrawLineString = new CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0);
+        this.canvasDrawLineString = CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0);
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
-        graphics.setColor(global::java.lang.JavaNumber.intValue(BasicColorFactory.getInstance().WHITE));
-        this.canvasDrawLineString.paint(graphics, title, 0);
+    @override
+    void paint(Graphics graphics) {
+        graphics.setColor((BasicColorFactory.getInstance().WHITE).toInt());
+        this.canvasDrawLineString.paint(graphics, this.title, 0);
         this.getPreGameSelectionForm().paint(graphics);
     }
+    
 
-    public virtual PreGameScrollSelectionForm getPreGameSelectionForm()
-    {
+    PreGameScrollSelectionForm getPreGameSelectionForm() {
         return this.preGameScrollSelectionForm;
     }
-
 }
 

@@ -13,41 +13,47 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.item
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Image = javax.microedition.lcdui.Image;
-using ABCustomImageItem = org.allbinary.graphics.form.item.ABCustomImageItem;
-using Animation = org.allbinary.animation.Animation;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using LayerInterfaceFactoryInterface = org.allbinary.layer.LayerInterfaceFactoryInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomImageItem.dart';
+import 'package:allbinary/org/allbinary/animation/Animation.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/layer/LayerInterfaceFactoryInterface.dart';
 
-namespace org.allbinary.game.layer.item;
+class LayerInterfaceFactoryImageItem extends ABCustomImageItem {
+    late List<Animation?> animationArray;
+    late LayerInterfaceFactoryInterface layerInterfaceFactoryInterface;
 
-public class LayerInterfaceFactoryImageItem : ABCustomImageItem
-{
-    private readonly Animation[] animationArray;
-    private readonly LayerInterfaceFactoryInterface layerInterfaceFactoryInterface;
-    public LayerInterfaceFactoryImageItem(string label, Image img, int layout, string altText, BasicColor basicColor, Animation[] animationArray, LayerInterfaceFactoryInterface layerInterfaceFactoryInterface) : base(label, img, layout, altText, basicColor, 0)
-    {
-        // base(label, img, layout, altText, basicColor, 0) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsLayerInterfaceFactoryImageItem() {
+    
+    
+    }
+    
+
+    LayerInterfaceFactoryImageItem(String label, Image img, int layout, String altText, BasicColor basicColor, List<Animation?> animationArray, LayerInterfaceFactoryInterface layerInterfaceFactoryInterface) : super(label, img, layout, altText, basicColor, 0) {
+        this.initFieldsLayerInterfaceFactoryImageItem();
+        
         this.animationArray = animationArray;
         this.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface;
     }
+    
 
-    public virtual LayerInterfaceFactoryInterface getLayerInterfaceFactoryInterface()
-    {
+    LayerInterfaceFactoryInterface getLayerInterfaceFactoryInterface() {
         return this.layerInterfaceFactoryInterface;
     }
+    
 
-    public override void paintXY(Graphics graphics, int x, int y)
-    {
-        base.paintXY(graphics, x, y);
-        for (int index = this.animationArray.Length; --index >= 0; ) {
-            this.animationArray[index].paintXY(graphics, x, y);
+    @override
+    void paintXY(Graphics graphics, int x, int y) {
+        super.paintXY(graphics, x, y);
+        for (int index = this.animationArray.length; --index >= 0; ) {
+            this.animationArray[index]!.paintXY(graphics, x, y);
         }
     }
-
 }
 

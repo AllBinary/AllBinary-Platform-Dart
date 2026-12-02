@@ -13,36 +13,41 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.event
 
-using System;
-using System.Linq;
-using CellPositionFactory = org.allbinary.graphics.CellPositionFactory;
-using GeographicMapCellPositionTracking = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.dart';
 
-namespace org.allbinary.media.graphics.geography.map.@event;
+class GeographicMapCellPositionEventUtil {
+    late GeographicMapCellPositionEvent geographicMapCellPositionEvent;
+    late GeographicMapCellPositionEventHandler geographicMapCellPositionEventHandler;
 
-public class GeographicMapCellPositionEventUtil
-{
-    private readonly GeographicMapCellPositionEvent geographicMapCellPositionEvent;
-    private readonly GeographicMapCellPositionEventHandler geographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler.getInstance();
-    public GeographicMapCellPositionEventUtil(object anyType)
-    {
-        this.geographicMapCellPositionEvent = new GeographicMapCellPositionEvent(anyType, CellPositionFactory.getInstance().NONE);
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPositionEventUtil() {
+    
+    this.geographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler.getInstance();
     }
+    
 
-    // throws Exception
-    public virtual void update(GeographicMapCellPositionTracking geographicMapCellPositionTracking)
-    {
+    GeographicMapCellPositionEventUtil(Object anyType) {
+        this.initFieldsGeographicMapCellPositionEventUtil();
+        this.geographicMapCellPositionEvent = GeographicMapCellPositionEvent(anyType, CellPositionFactory.getInstance().NONE);
+    }
+    
+
+    void update(GeographicMapCellPositionTracking geographicMapCellPositionTracking) {
         this.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition());
         this.geographicMapCellPositionEventHandler.fireEvent(this.geographicMapCellPositionEvent);
     }
+    
 
-    // throws Exception
-    public virtual void remove(GeographicMapCellPositionTracking geographicMapCellPositionTracking)
-    {
+    void remove(GeographicMapCellPositionTracking geographicMapCellPositionTracking) {
         this.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition());
         this.geographicMapCellPositionEventHandler.fireRemoveEvent(this.geographicMapCellPositionEvent);
     }
-
 }
 

@@ -13,29 +13,28 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class CustomMapGeneratorBaseFactory {
+    static final CustomMapGeneratorBaseFactory instance = CustomMapGeneratorBaseFactory();
+    
 
-public class CustomMapGeneratorBaseFactory
-{
-    private static readonly CustomMapGeneratorBaseFactory instance = new CustomMapGeneratorBaseFactory();
-    public static CustomMapGeneratorBaseFactory getInstance()
-    {
+    static CustomMapGeneratorBaseFactory getInstance() {
         return CustomMapGeneratorBaseFactory.instance;
     }
+    
 
-    public CustomMapGeneratorBaseFactory()
-    {
+    CustomMapGeneratorBaseFactory() {
     }
+    
 
-    // throws Exception
-    public virtual CustomMapGeneratorBase create(RaceTrackGeographicMap raceTrackGeographicMap)
-    {
-        return new CustomMapGeneratorBase();
+    CustomMapGeneratorBase create(RaceTrackGeographicMap raceTrackGeographicMap) {
+        return CustomMapGeneratorBase();
     }
-
 }
 

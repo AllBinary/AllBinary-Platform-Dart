@@ -13,28 +13,27 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathFindingNodeCostInfoFactoryBase implements PathFindingNodeCostInfoFactoryBaseInterface {
+    static final PathFindingNodeCostInfoFactoryBase NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = PathFindingNodeCostInfoFactoryBase();
+    
 
-public class PathFindingNodeCostInfoFactoryBase : PathFindingNodeCostInfoFactoryBaseInterface
-{
-    public static readonly PathFindingNodeCostInfoFactoryBase NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = new PathFindingNodeCostInfoFactoryBase();
-    // throws Exception
-    public virtual void create(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, long costFromStart, long costToEnd)
-    {
-        throw new SystemException();
+    @override
+    void create(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual long getTotalCost(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    @override
+    int getTotalCost(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
-
 }
 

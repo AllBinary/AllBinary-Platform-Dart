@@ -13,30 +13,27 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.displayable.canvas
 
-using System;
-using System.Linq;
-using ABCustomItem = org.allbinary.graphics.form.item.ABCustomItem;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using FormTypeFactory = org.allbinary.graphics.form.FormTypeFactory;
-using ItemPaintableFactory = org.allbinary.graphics.form.ItemPaintableFactory;
-using ScrollCurrentSelectionForm = org.allbinary.graphics.form.ScrollCurrentSelectionForm;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItem.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/form/FormTypeFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ItemPaintableFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollCurrentSelectionForm.dart';
 
-namespace org.allbinary.game.displayable.canvas;
+class PreGameScrollSelectionForm extends ScrollCurrentSelectionForm {
+    
 
-public class PreGameScrollSelectionForm : ScrollCurrentSelectionForm
-{
-    public PreGameScrollSelectionForm(string title, ABCustomItem[] items, ItemPaintableFactory formPaintableFactory, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) : base(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor)
-    {
-        // base(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor) is called from the constructor declaration
+    PreGameScrollSelectionForm(String title, List<ABCustomItem?> items, ItemPaintableFactory formPaintableFactory, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) : super(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor) {
+        
     }
+    
 
-    // throws Exception
-    public virtual void init(Rectangle rectangle)
-    {
-        base.init(rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM);
+    void init(Rectangle rectangle) {
+        super.init(rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM);
     }
-
 }
 

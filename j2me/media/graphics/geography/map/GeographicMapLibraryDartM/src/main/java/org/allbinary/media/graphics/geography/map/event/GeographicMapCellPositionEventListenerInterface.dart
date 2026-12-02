@@ -13,20 +13,19 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.event
 
-using System;
-using System.Linq;
-using EventListenerInterface = org.allbinary.logic.util.@event.EventListenerInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.dart';
 
-namespace org.allbinary.media.graphics.geography.map.@event;
+abstract interface class GeographicMapCellPositionEventListenerInterface implements EventListenerInterface {
+    
 
-public interface GeographicMapCellPositionEventListenerInterface : EventListenerInterface
-{
-    // throws Exception
     void onGeographicMapCellPositionEvent(GeographicMapCellPositionEvent geographicMapCellPositionEvent);
+    
 
-    // throws Exception
     void onRemoveGeographicMapCellPositionEvent(GeographicMapCellPositionEvent geographicMapCellPositionEvent);
-
 }
 

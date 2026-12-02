@@ -13,104 +13,116 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using Features = org.allbinary.game.configuration.feature.Features;
-using GameFeatureFactory = org.allbinary.game.configuration.feature.GameFeatureFactory;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using SWT = org.eclipse.swt.SWT;
-using GC = org.eclipse.swt.graphics.GC;
-using ImageData = org.eclipse.swt.graphics.ImageData;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/GameFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/eclipse/swt/SWT.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/GC.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/ImageData.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/Image.dart';
+import 'package:allbinary/org/allbinary/media/image/ImageUtil.dart';
 
-namespace org.allbinary.media.image;
+class ImageSwtRotationUtil {
+    static final ImageSwtRotationUtil instance = ImageSwtRotationUtil();
+    late LogUtil logUtil;
+    late CommonStrings commonStrings;
+    late ImageUtil imageUtil;
+    late GameFeatureFactory gameFeatureFactory;
+    late Features features;
+    late String NO_COPY;
 
-public class ImageSwtRotationUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly ImageSwtRotationUtil instance = new ImageSwtRotationUtil();
-    public static ImageSwtRotationUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsImageSwtRotationUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+    this.imageUtil = ImageUtil.getInstance();
+    this.gameFeatureFactory = GameFeatureFactory.getInstance();
+    this.features = Features.getInstance();
+    this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
+    }
+    
+
+    static ImageSwtRotationUtil getInstance() {
         return ImageSwtRotationUtil.instance;
     }
+    
 
-    private readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly ImageUtil imageUtil = ImageUtil.getInstance();
-    private readonly GameFeatureFactory gameFeatureFactory = GameFeatureFactory.getInstance();
-    private readonly Features features = Features.getInstance();
-    private readonly string NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
-    private ImageSwtRotationUtil()
-    {
+    ImageSwtRotationUtil() {
+        this.initFieldsImageSwtRotationUtil();
     }
+    
 
-    public virtual org.eclipse.swt.graphics.Image getRotatedImage(org.eclipse.swt.graphics.Image bufferedImage, int totalAngle)
-    {
+    Image getRotatedImage(Image bufferedImage, int totalAngle) {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return bufferedImage;
         }
         return bufferedImage;
     }
+    
 
-    private org.eclipse.swt.graphics.Image getRotatedImage2(org.eclipse.swt.graphics.Image bufferedImage, org.eclipse.swt.graphics.Image newBufferedImage, GC gc, float angle)
-    {
+    Image getRotatedImage2(Image bufferedImage, Image newBufferedImage, GC gc, double angle) {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return bufferedImage;
         }
         return bufferedImage;
     }
+    
 
-    public virtual org.eclipse.swt.graphics.Image rotateImage(org.eclipse.swt.graphics.Image originalSwtImage, org.eclipse.swt.graphics.Image newSwtImage, GC gc, int totalAngle)
-    {
+    Image rotateImage(Image originalSwtImage, Image newSwtImage, GC gc, int totalAngle) {
         return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle);
     }
+    
 
-    public virtual org.eclipse.swt.graphics.Image getRotatedImageSWT(org.eclipse.swt.graphics.Image bufferedImage, org.eclipse.swt.graphics.Image newSwtImage, GC gc, int totalAngle)
-    {
+    Image getRotatedImageSWT(Image bufferedImage, Image newSwtImage, GC gc, int totalAngle) {
         return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle);
     }
+    
 
-    public virtual org.eclipse.swt.graphics.Image[] getRotatedImages(org.eclipse.swt.graphics.Image bufferedImage, int numberOfFrames, int totalAngle)
-    {
-        org.eclipse.swt.graphics.Image[] bufferedImageArray = new org.eclipse.swt.graphics.Image[numberOfFrames];
+    List<Image?> getRotatedImages(Image bufferedImage, int numberOfFrames, int totalAngle) {
+        final List<Image?> bufferedImageArray = List<Image?>.filled(numberOfFrames, null);
         int angle = 0;
-        int size = bufferedImageArray.Length;
+        final int size = bufferedImageArray.length;
         for (int index = 0; index < size; index++) {
-            angle = (totalAngle / size) * index;
+            angle = (totalAngle ~/ size) * index;
             bufferedImageArray[index] = this.getRotatedImage(bufferedImage, angle);
         }
         return bufferedImageArray;
     }
+    
 
-    public virtual org.eclipse.swt.graphics.Image createSpriteImage(org.eclipse.swt.graphics.Image[] bufferedImageArray)
-    {
+    Image createSpriteImage(List<Image?> bufferedImageArray) {
         int columns = 9;
         int rows = 0;
-        int size = bufferedImageArray.Length;
+        final int size = bufferedImageArray.length;
         if (size < columns) {
             columns = size;
         }
-        rows = (size / columns);
-        if (size % columns != 0) {
+        rows = (size ~/ columns);
+        if ((size).remainder(columns) != 0) {
             rows++;
         }
-        org.eclipse.swt.graphics.Image firstBufferedImage = bufferedImageArray[0];
+        final Image firstBufferedImage = bufferedImageArray[0]!;
         ImageData imageData = firstBufferedImage.getImageData();
-        org.eclipse.swt.graphics.Image bufferedImage = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
-        GC gc = new GC(bufferedImage);
+        final Image bufferedImage = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
+        final GC gc = GC(bufferedImage);
         gc.setAntialias(SWT.ON);
         gc.setInterpolation(SWT.HIGH);
         int columnIndex = 0;
         int rowIndex = 0;
-        org.eclipse.swt.graphics.Image nextBufferedImage = null;
+        late Image nextBufferedImage;
         for (int index = 0; index < size; index++) {
-            if (index / 9 != 0 && index % 9 == 0) {
+            if (index ~/ 9 != 0 && (index).remainder(9) == 0) {
                 rowIndex++;
                 columnIndex = 0;
             }
-            nextBufferedImage = bufferedImageArray[index];
+            nextBufferedImage = bufferedImageArray[index]!;
             imageData = nextBufferedImage.getImageData();
             gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height);
             columnIndex++;
@@ -118,6 +130,5 @@ public class ImageSwtRotationUtil
         gc.dispose();
         return bufferedImage;
     }
-
 }
 

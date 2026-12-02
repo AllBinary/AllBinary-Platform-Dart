@@ -13,31 +13,39 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.input.motion.button
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/BaseTouchInput.dart';
 
-namespace org.allbinary.input.motion.button;
+class TouchButtonsListBuilder extends BaseTouchInput {
+    late BasicArrayList baseTouchInputList;
 
-public class TouchButtonsListBuilder : BaseTouchInput
-{
-    private readonly BasicArrayList baseTouchInputList = new BasicArrayListD();
-    public virtual void addList(BasicArrayList list)
-    {
-        int size = this.baseTouchInputList.size();
-        BaseTouchInput baseTouchInput = null;
+    // Java field initializers run after the base constructor
+    void initFieldsTouchButtonsListBuilder() {
+    this.baseTouchInputList = BasicArrayListD();
+    }
+
+    TouchButtonsListBuilder() {
+        this.initFieldsTouchButtonsListBuilder();
+    }
+    
+
+    void addList(BasicArrayList list) {
+        final int size = this.baseTouchInputList.size();
+        late BaseTouchInput baseTouchInput;
         for (int index = 0; index < size; index++) {
-            baseTouchInput = ((BaseTouchInput) this.baseTouchInputList.get(index));
+            baseTouchInput = (this.baseTouchInputList.get(index) as BaseTouchInput);
             list.addAllList(baseTouchInput.getList());
         }
     }
+    
 
-    public virtual void add(BaseTouchInput baseTouchInput)
-    {
+    void add(BaseTouchInput baseTouchInput) {
         this.baseTouchInputList.add(baseTouchInput);
     }
-
 }
 

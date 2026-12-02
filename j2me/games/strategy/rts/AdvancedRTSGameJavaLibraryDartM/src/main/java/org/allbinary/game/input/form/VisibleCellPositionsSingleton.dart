@@ -13,103 +13,113 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.form
 
-using System;
-using System.Linq;
-using SimpleTiledLayer = javax.microedition.lcdui.game.SimpleTiledLayer;
-using Graphics = javax.microedition.lcdui.Graphics;
-using RTSLayerEvent = org.allbinary.game.layer.RTSLayerEvent;
-using BuildingEventListenerInterface = org.allbinary.game.layer.building.@event.BuildingEventListenerInterface;
-using LocalPlayerBuildingEventHandler = org.allbinary.game.layer.building.@event.LocalPlayerBuildingEventHandler;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using ForcedLogUtil = org.allbinary.logic.communication.log.ForcedLogUtil;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using ScrollMapEvent = org.allbinary.layer.@event.ScrollMapEvent;
-using ScrollMapEventHandler = org.allbinary.layer.@event.ScrollMapEventHandler;
-using ScrollMapEventListenerInterface = org.allbinary.layer.@event.ScrollMapEventListenerInterface;
-using NullUtil = org.allbinary.logic.NullUtil;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using EventStrings = org.allbinary.logic.util.@event.EventStrings;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/game/SimpleTiledLayer.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerEvent.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/event/BuildingEventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/event/LocalPlayerBuildingEventHandler.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/ForcedLogUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/layer/event/ScrollMapEvent.dart';
+import 'package:allbinary/org/allbinary/layer/event/ScrollMapEventHandler.dart';
+import 'package:allbinary/org/allbinary/layer/event/ScrollMapEventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventStrings.dart';
 
-namespace org.allbinary.game.input.form;
+class VisibleCellPositionsSingleton implements BuildingEventListenerInterface, ScrollMapEventListenerInterface {
+    static final VisibleCellPositionsSingleton instance = VisibleCellPositionsSingleton();
+    late List<List<int>?> stationaryVisibleCellPositions;
+    late List<List<int>?> visibleCellPositions;
+    late List<List<int>?> currentlyVisibleCellPositions;
+    late SimpleTiledLayer ALL_VISIBLE_TILEDLAYER;
+    late SimpleTiledLayer simpleTiledLayer;
+    late SimpleTiledLayer paintSimpleTiledLayer;
+    int currentIndex = 0;
 
-public class VisibleCellPositionsSingleton : BuildingEventListenerInterface, ScrollMapEventListenerInterface
-{
-    private static readonly VisibleCellPositionsSingleton instance = new VisibleCellPositionsSingleton();
-    public static VisibleCellPositionsSingleton getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsVisibleCellPositionsSingleton() {
+    this.stationaryVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
+    this.visibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
+    this.currentlyVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
+    this.ALL_VISIBLE_TILEDLAYER = SimpleTiledLayer(0, 0, 0, 0);
+    this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
+    this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
+    this.currentIndex = 0;
+    }
+    
+
+    static VisibleCellPositionsSingleton getInstance() {
         return VisibleCellPositionsSingleton.instance;
     }
+    
 
-    private short[][] stationaryVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
-    private short[][] visibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
-    private short[][] currentlyVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY;
-    public readonly SimpleTiledLayer ALL_VISIBLE_TILEDLAYER = new SimpleTiledLayer(0, 0, 0, 0);
-    private SimpleTiledLayer simpleTiledLayer;
-    private SimpleTiledLayer paintSimpleTiledLayer;
-    private int currentIndex = 0;
-    private VisibleCellPositionsSingleton()
-    {
-        this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
-        this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
+    VisibleCellPositionsSingleton() {
+        this.initFieldsVisibleCellPositionsSingleton();
         LocalPlayerBuildingEventHandler.getInstance().addListenerInterface(this);
         ScrollMapEventHandler.getInstance().addListenerInterface(this);
     }
+    
 
-    public virtual void init(SimpleTiledLayer simpleTiledLayer)
-    {
+    void init(SimpleTiledLayer simpleTiledLayer) {
         this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
         this.currentIndex = 0;
         int rows = simpleTiledLayer.getRows();
         int columns = simpleTiledLayer.getColumns();
-        this.stationaryVisibleCellPositions = System.Linq.Enumerable.Range(0, rows).Select(_ => new short[columns]).ToArray();
-        this.visibleCellPositions = System.Linq.Enumerable.Range(0, rows).Select(_ => new short[columns]).ToArray();
-        this.currentlyVisibleCellPositions = System.Linq.Enumerable.Range(0, rows).Select(_ => new short[columns]).ToArray();
+        this.stationaryVisibleCellPositions = List<List<int>>.generate(rows, (_) => List<int>.filled(columns, 0));
+        this.visibleCellPositions = List<List<int>>.generate(rows, (_) => List<int>.filled(columns, 0));
+        this.currentlyVisibleCellPositions = List<List<int>>.generate(rows, (_) => List<int>.filled(columns, 0));
         this.setSimpleTiledLayer(simpleTiledLayer);
     }
+    
 
-    public virtual void onEvent(AllBinaryEventObject eventObject)
-    {
+    @override
+    void onEvent(AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
+    
 
-    // throws Exception
-    public virtual void onBuildingEvent(RTSLayerEvent @event)
-    {
+    @override
+    void onBuildingEvent(RTSLayerEvent event) {
         this.paintSimpleTiledLayer = this.simpleTiledLayer;
     }
+    
 
-    // throws Exception
-    public virtual void onMoveEvent(ScrollMapEvent scrollMapEvent)
-    {
+    @override
+    void onMoveEvent(ScrollMapEvent scrollMapEvent) {
         this.move(scrollMapEvent.getDx(), scrollMapEvent.getDy());
     }
+    
 
-    public virtual void addStationaryCellPositions(BasicArrayList list)
-    {
+    void addStationaryCellPositions(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
-            CellPosition cellPosition = ((CellPosition) list.get(index));
-            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]++;
+            CellPosition cellPosition = (list.get(index) as CellPosition);
+            this.stationaryVisibleCellPositions[cellPosition.getRow()]![cellPosition.getColumn()]++;
         }
     }
+    
 
-    public virtual void removeStationaryCellPositions(BasicArrayList list)
-    {
+    void removeStationaryCellPositions(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
-            CellPosition cellPosition = ((CellPosition) list.get(index));
-            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]--;
+            CellPosition cellPosition = (list.get(index) as CellPosition);
+            this.stationaryVisibleCellPositions[cellPosition.getRow()]![cellPosition.getColumn()]--;
         }
     }
+    
 
-    public virtual void update()
-    {
+    void update() {
         if (this.currentIndex == 0) {
-            short[][] temp = this.currentlyVisibleCellPositions;
+            final List<List<int>?> temp = this.currentlyVisibleCellPositions;
             this.currentlyVisibleCellPositions = this.visibleCellPositions;
             this.visibleCellPositions = temp;
-            for (int index = this.visibleCellPositions.Length - 1; index >= 0; index--) {
-                for (int index2 = this.visibleCellPositions[0].Length - 1; index2 >= 0; index2--) {
-                    this.visibleCellPositions[index][index2] = this.stationaryVisibleCellPositions[index][index2];
+            for (int index = this.visibleCellPositions.length - 1; index >= 0; index--) {
+                for (int index2 = this.visibleCellPositions[0]!.length - 1; index2 >= 0; index2--) {
+                    this.visibleCellPositions[index]![index2] = this.stationaryVisibleCellPositions[index]![index2];
                 }
             }
         }
@@ -118,52 +128,51 @@ public class VisibleCellPositionsSingleton : BuildingEventListenerInterface, Scr
             this.currentIndex = 0;
         }
     }
+    
 
-    public virtual bool shouldProcess()
-    {
+    bool shouldProcess() {
         if (this.currentIndex == 0) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual void addCellPositions(BasicArrayList list)
-    {
+    void addCellPositions(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
-            CellPosition cellPosition = ((CellPosition) list.get(index));
-            this.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]++;
+            CellPosition cellPosition = (list.get(index) as CellPosition);
+            this.visibleCellPositions[cellPosition.getRow()]![cellPosition.getColumn()]++;
         }
     }
+    
 
-    public virtual bool isVisible(CellPosition cellPosition)
-    {
-        if (this.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] > 0) {
+    bool isVisible(CellPosition cellPosition) {
+        if (this.visibleCellPositions[cellPosition.getRow()]![cellPosition.getColumn()] > 0) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual void move(int dx, int dy)
-    {
+    void move(int dx, int dy) {
         this.getSimpleTiledLayer().moveDXY(dx, dy);
     }
+    
 
-    public virtual void paint(Graphics graphics)
-    {
+    void paint(Graphics graphics) {
         this.paintSimpleTiledLayer.paint(graphics, this.currentlyVisibleCellPositions);
     }
+    
 
-    private void setSimpleTiledLayer(SimpleTiledLayer simpleTiledLayer)
-    {
+    void setSimpleTiledLayer(SimpleTiledLayer simpleTiledLayer) {
         this.simpleTiledLayer = simpleTiledLayer;
     }
+    
 
-    public virtual SimpleTiledLayer getSimpleTiledLayer()
-    {
+    SimpleTiledLayer getSimpleTiledLayer() {
         return this.simpleTiledLayer;
     }
-
 }
 

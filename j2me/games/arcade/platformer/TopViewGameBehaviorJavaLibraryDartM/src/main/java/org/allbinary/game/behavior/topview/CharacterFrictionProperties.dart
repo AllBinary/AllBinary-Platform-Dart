@@ -13,40 +13,46 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview
 
-using System;
-using System.Linq;
-using FrictionProperties = org.allbinary.game.physics.FrictionProperties;
-using FrictionData = org.allbinary.game.physics.friction.FrictionData;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/physics/FrictionProperties.dart';
+import 'package:allbinary/org/allbinary/game/physics/friction/FrictionData.dart';
 
-namespace org.allbinary.game.behavior.topview;
+class CharacterFrictionProperties extends FrictionProperties {
+    int WATER_FRICTION_NOMINATOR = 0;
+    int AIR_FRICTION_NOMINATOR = 0;
+    int COLLISION_FRICTION_NOMINATOR = 0;
 
-public class CharacterFrictionProperties : FrictionProperties
-{
-    private readonly int WATER_FRICTION_NOMINATOR;
-    private readonly int AIR_FRICTION_NOMINATOR;
-    private readonly int COLLISION_FRICTION_NOMINATOR;
-    public CharacterFrictionProperties(int airFriction, int waterFriction, int collisionFriction)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsCharacterFrictionProperties() {
+    
+    
+    
+    }
+    
+
+    CharacterFrictionProperties(int airFriction, int waterFriction, int collisionFriction) {
+        this.initFieldsCharacterFrictionProperties();
         this.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction;
         this.COLLISION_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - collisionFriction;
         this.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - waterFriction;
     }
+    
 
-    public virtual int getWATER_FRICTION_NOMINATOR()
-    {
+    int getWATER_FRICTION_NOMINATOR() {
         return this.WATER_FRICTION_NOMINATOR;
     }
+    
 
-    public virtual int getAIR_FRICTION_NOMINATOR()
-    {
+    int getAIR_FRICTION_NOMINATOR() {
         return this.AIR_FRICTION_NOMINATOR;
     }
+    
 
-    public virtual int getCOLLISION_FRICTION_NOMINATOR()
-    {
+    int getCOLLISION_FRICTION_NOMINATOR() {
         return this.COLLISION_FRICTION_NOMINATOR;
     }
-
 }
 

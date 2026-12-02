@@ -13,21 +13,22 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package min3d.core
 
-using System;
-using System.Linq;
-using EGLConfig = javax.microedition.khronos.egl.EGLConfig;
-using GL10 = javax.microedition.khronos.opengles.GL10;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/egl/EGLConfig.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
 
-namespace min3d.core;
+abstract interface class Renderer {
+    
 
-public interface Renderer
-{
     void onSurfaceCreated(GL10 gl, EGLConfig config);
+    
 
     void onSurfaceChanged(GL10 gl, int width, int height);
+    
 
     void onDrawFrame(GL10 gl);
-
 }
 

@@ -13,85 +13,116 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.animation
 
-using System;
-using System.Linq;
-using GraphicsStrings = org.allbinary.graphics.GraphicsStrings;
-using PrimitiveIntUtil = org.allbinary.logic.math.PrimitiveIntUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using PositionStrings = org.allbinary.math.PositionStrings;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using JSONArray = org.json.me.JSONArray;
-using JSONException = org.json.me.JSONException;
-using JSONObject = org.json.me.JSONObject;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/GraphicsStrings.dart';
+import 'package:allbinary/org/allbinary/logic/math/PrimitiveIntUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/math/PositionStrings.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/json/me/JSONArray.dart';
+import 'package:allbinary/org/json/me/JSONException.dart';
+import 'package:allbinary/org/json/me/JSONObject.dart';
+import 'package:allbinary/org/allbinary/animation/ShapeTypeFactory.dart';
+import 'package:allbinary/org/allbinary/animation/ShapeType.dart';
 
-namespace org.allbinary.animation;
+class SVGAsJSONSimpleLoader {
+    static final SVGAsJSONSimpleLoader instance = SVGAsJSONSimpleLoader();
+    late GraphicsStrings graphicsStrings;
+    late ShapeTypeFactory shapeTypeFactory;
+    late String KEY_SVG;
+    late String KEY_X1;
+    late String KEY_Y1;
+    late String KEY_X2;
+    late String KEY_Y2;
+    late String KEY_CX;
+    late String KEY_CY;
+    late String KEY_R;
+    late String KEY_X;
+    late String KEY_Y;
+    late String ERROR_PARSE_SVG_JSON;
+    late String ERROR_MISSING_KEY_PREFIX;
+    late String ERROR_INVALID_NUMBER_PREFIX;
+    late String ERROR_EXPECTED_OBJECT_PREFIX;
+    late List<List<int>?> EMPTY_POINTS;
+    late List<int> SHAPE_SEPARATOR;
+    int CIRCLE_SEGMENTS = 0;
 
-public class SVGAsJSONSimpleLoader
-{
-    private static readonly SVGAsJSONSimpleLoader instance = new SVGAsJSONSimpleLoader();
-    public static SVGAsJSONSimpleLoader getInstance()
-    {
-        return SVGAsJSONSimpleLoader.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsSVGAsJSONSimpleLoader() {
+    this.graphicsStrings = GraphicsStrings.getInstance();
+    this.shapeTypeFactory = ShapeTypeFactory.getInstance();
+    this.KEY_SVG = "svg";
+    this.KEY_X1 = "x1";
+    this.KEY_Y1 = "y1";
+    this.KEY_X2 = "x2";
+    this.KEY_Y2 = "y2";
+    this.KEY_CX = "cx";
+    this.KEY_CY = "cy";
+    this.KEY_R = "r";
+    this.KEY_X = PositionStrings.getInstance().X;
+    this.KEY_Y = PositionStrings.getInstance().Y;
+    this.ERROR_PARSE_SVG_JSON = "Unable to parse SVG JSON";
+    this.ERROR_MISSING_KEY_PREFIX = "Missing key: ";
+    this.ERROR_INVALID_NUMBER_PREFIX = "Invalid number for key: ";
+    this.ERROR_EXPECTED_OBJECT_PREFIX = "Expected object for: ";
+    this.EMPTY_POINTS = PrimitiveIntUtil.getTwoDimensionalArrayInstance();
+    this.SHAPE_SEPARATOR = <int>[1000, 1000];
+    this.CIRCLE_SEGMENTS = 16;
     }
 
-    private readonly GraphicsStrings graphicsStrings = GraphicsStrings.getInstance();
-    private readonly ShapeTypeFactory shapeTypeFactory = ShapeTypeFactory.getInstance();
-    private readonly string KEY_SVG = "svg";
-    private readonly string KEY_X1 = "x1";
-    private readonly string KEY_Y1 = "y1";
-    private readonly string KEY_X2 = "x2";
-    private readonly string KEY_Y2 = "y2";
-    private readonly string KEY_CX = "cx";
-    private readonly string KEY_CY = "cy";
-    private readonly string KEY_R = "r";
-    private readonly string KEY_X = PositionStrings.getInstance().X;
-    private readonly string KEY_Y = PositionStrings.getInstance().Y;
-    private readonly string ERROR_PARSE_SVG_JSON = "Unable to parse SVG JSON";
-    private readonly string ERROR_MISSING_KEY_PREFIX = "Missing key: ";
-    private readonly string ERROR_INVALID_NUMBER_PREFIX = "Invalid number for key: ";
-    private readonly string ERROR_EXPECTED_OBJECT_PREFIX = "Expected object for: ";
-    private readonly int[][] EMPTY_POINTS = PrimitiveIntUtil.getTwoDimensionalArrayInstance();
-    private readonly int[] SHAPE_SEPARATOR = new int[] { 1000, 1000 };
-    private readonly int CIRCLE_SEGMENTS = 16;
-    // throws Exception
-    public virtual int[][] load(string svgAsJson)
-    {
+    SVGAsJSONSimpleLoader() {
+        this.initFieldsSVGAsJSONSimpleLoader();
+    }
+    
+
+    static SVGAsJSONSimpleLoader getInstance() {
+        return SVGAsJSONSimpleLoader.instance;
+    }
+    
+
+    List<List<int>?> load(String svgAsJson) {
         if (svgAsJson == null) {
-            return EMPTY_POINTS;
+            return this.EMPTY_POINTS;
         }
         try {
-            JSONObject root = new JSONObject(svgAsJson);
-            object svgValue = root.opt(KEY_SVG);
-            JSONObject svg = (svgValue == null ? root : this.asObject(svgValue, KEY_SVG));
-            BasicArrayList pointVector = new BasicArrayListD();
-            object[] objectArray = svg.keysAsArray();
-            int size = objectArray.Length;
+            final JSONObject root = JSONObject(svgAsJson);
+            final Object svgValue = root.opt(this.KEY_SVG);
+            final JSONObject svg = (svgValue == null ? root : this.asObject(svgValue, this.KEY_SVG));
+            final BasicArrayList pointVector = BasicArrayListD();
+            final List<Object?> objectArray = svg.keysAsArray();
+            final int size = objectArray.length;
             for (int index = 0; index < size; index++) {
-                string key = ((string) objectArray[index]);
-                object value = svg.opt(key);
-                if (this.shapeTypeFactory.KEY_LINE.Equals(key)) {
+                final String key = (objectArray[index]! as String);
+                final Object value = svg.opt(key);
+                if (this.shapeTypeFactory.KEY_LINE.equals(key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.LINE);
-                } else if (this.shapeTypeFactory.Equals(key)) {
+                } else if (this.shapeTypeFactory.equals(key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.CIRCLE);
-                } else if (this.shapeTypeFactory.KEY_RECT.Equals(key) || this.shapeTypeFactory.KEY_RECTANGLE.Equals(key)) {
+                } else if (this.shapeTypeFactory.KEY_RECT.equals(key) || this.shapeTypeFactory.KEY_RECTANGLE.equals(key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.RECTANGLE);
                 }
             }
             return this.toPoints(pointVector);
-        } catch (JSONException e) {
-            throw new ArgumentException(ERROR_PARSE_SVG_JSON, e);
+        } catch (jcaught) {
+            if (jcaught is JSONException) {
+                final dynamic e = jcaught;
+            throw JException('IllegalArgumentException', this.ERROR_PARSE_SVG_JSON, e);
+            } else {
+                rethrow;
+            }
         }
     }
+    
 
-    // throws Exception
-    private void addShapes(BasicArrayList pointVector, object value, ShapeType shapeType)
-    {
-        if (value is JSONArray) {
-            JSONArray array = ((JSONArray) value);
-            int size = array.length();
+    void addShapes(BasicArrayList pointVector, Object value, ShapeType shapeType) {
+        if ((value is JSONArray)) {
+            final JSONArray array = value;
+            final int size = array.length();
             for (int index = 0; index < size; index++) {
                 this.addShape(pointVector, array.opt(index), shapeType);
             }
@@ -99,11 +130,10 @@ public class SVGAsJSONSimpleLoader
             this.addShape(pointVector, value, shapeType);
         }
     }
+    
 
-    // throws Exception
-    private void addShape(BasicArrayList pointVector, object value, ShapeType shapeType)
-    {
-        JSONObject shape = this.asObject(value, shapeType.getName());
+    void addShape(BasicArrayList pointVector, Object value, ShapeType shapeType) {
+        final JSONObject shape = this.asObject(value, shapeType.getName());
         if (shapeType == this.shapeTypeFactory.LINE) {
             this.addLine(pointVector, shape);
         } else if (shapeType == this.shapeTypeFactory.CIRCLE) {
@@ -112,37 +142,34 @@ public class SVGAsJSONSimpleLoader
             this.addRectangle(pointVector, shape);
         }
     }
+    
 
-    // throws Exception
-    private void addLine(BasicArrayList pointVector, JSONObject line)
-    {
-        this.addPoint(pointVector, this.readInt(line, KEY_X1), this.readInt(line, KEY_Y1));
-        this.addPoint(pointVector, this.readInt(line, KEY_X2), this.readInt(line, KEY_Y2));
+    void addLine(BasicArrayList pointVector, JSONObject line) {
+        this.addPoint(pointVector, this.readInt(line, this.KEY_X1), this.readInt(line, this.KEY_Y1));
+        this.addPoint(pointVector, this.readInt(line, this.KEY_X2), this.readInt(line, this.KEY_Y2));
         this.addSeparator(pointVector);
     }
+    
 
-    // throws Exception
-    private void addCircle(BasicArrayList pointVector, JSONObject circle)
-    {
-        int cx = this.readInt(circle, KEY_CX);
-        int cy = this.readInt(circle, KEY_CY);
-        int radius = this.readInt(circle, KEY_R);
-        for (int index = 0; index <= CIRCLE_SEGMENTS; index++) {
-            double angle = (Math.PI * 2.0d * index) / CIRCLE_SEGMENTS;
-            int x = ((int) global::java.lang.JavaMath.round(cx + (Math.Cos(angle) * radius)));
-            int y = ((int) global::java.lang.JavaMath.round(cy + (Math.Sin(angle) * radius)));
+    void addCircle(BasicArrayList pointVector, JSONObject circle) {
+        final int cx = this.readInt(circle, this.KEY_CX);
+        final int cy = this.readInt(circle, this.KEY_CY);
+        final int radius = this.readInt(circle, this.KEY_R);
+        for (int index = 0; index <= this.CIRCLE_SEGMENTS; index++) {
+            final double angle = (Math.PI * 2.0 * index) / this.CIRCLE_SEGMENTS;
+            final int x = JMath.round((cx).toDouble() + (JMath.cos(angle) * (radius).toDouble()));
+            final int y = JMath.round((cy).toDouble() + (JMath.sin(angle) * (radius).toDouble()));
             this.addPoint(pointVector, x, y);
         }
         this.addSeparator(pointVector);
     }
+    
 
-    // throws Exception
-    private void addRectangle(BasicArrayList pointVector, JSONObject rectangle)
-    {
-        int x = this.readInt(rectangle, KEY_X, 0);
-        int y = this.readInt(rectangle, KEY_Y, 0);
-        int width = this.readInt(rectangle, graphicsStrings.WIDTH);
-        int height = this.readInt(rectangle, graphicsStrings.HEIGHT);
+    void addRectangle(BasicArrayList pointVector, JSONObject rectangle) {
+        final int x = this.readInt(rectangle, this.KEY_X, 0);
+        final int y = this.readInt(rectangle, this.KEY_Y, 0);
+        final int width = this.readInt(rectangle, this.graphicsStrings.WIDTH);
+        final int height = this.readInt(rectangle, this.graphicsStrings.HEIGHT);
         this.addPoint(pointVector, x, y);
         this.addPoint(pointVector, x + width, y);
         this.addPoint(pointVector, x + width, y + height);
@@ -150,88 +177,98 @@ public class SVGAsJSONSimpleLoader
         this.addPoint(pointVector, x, y);
         this.addSeparator(pointVector);
     }
+    
 
-    private void addPoint(BasicArrayList pointVector, int x, int y)
-    {
-        pointVector.add(new int[] { x, y });
+    void addPoint(BasicArrayList pointVector, int x, int y) {
+        pointVector.add(<int>[x, y]);
+    }
+    
+
+    void addSeparator(BasicArrayList pointVector) {
+        pointVector.add(<int>[this.SHAPE_SEPARATOR[0], this.SHAPE_SEPARATOR[1]]);
+    }
+    
+
+    int readInt([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p1, jnone) && identical(p2, jnone) && p0 is JSONObject && p1 is String) {
+            return this.readInt$2(p0, p1);
+        }
+        if (!identical(p2, jnone) && p0 is JSONObject && p1 is String && p2 is int) {
+            return this.readInt$3(p0, p1, p2);
+        }
+        throw JException('NoSuchMethodError', 'readInt');
     }
 
-    private void addSeparator(BasicArrayList pointVector)
-    {
-        pointVector.add(new int[] { SHAPE_SEPARATOR[0], SHAPE_SEPARATOR[1] });
-    }
-
-    // throws Exception
-    private int readInt(JSONObject anyType, string key)
-    {
-        object value = anyType.get(key);
+    int readInt$2(JSONObject anyType, String key) {
+        final Object value = anyType.get(key);
         if (value == null) {
-            throw new ArgumentException(ERROR_MISSING_KEY_PREFIX + key);
+            throw JException('IllegalArgumentException', this.ERROR_MISSING_KEY_PREFIX + key);
         }
         return this.toInt(value, key);
     }
+    
 
-    private int readInt(JSONObject anyType, string key, int defaultValue)
-    {
+    int readInt$3(JSONObject anyType, String key, int defaultValue) {
         try {
             if (anyType.has(key)) {
-                object value = anyType.get(key);
+                final Object value = anyType.get(key);
                 return this.toInt(value, key);
             }
-        } catch (Exception e) {
-            Console.WriteLine(e);
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            e.printStackTrace();
+            }
         }
         return defaultValue;
     }
+    
 
-    private int toInt(object value, string key)
-    {
-        if (value is Number) {
-            return ((int) global::java.lang.JavaMath.round(global::java.lang.JavaNumber.doubleValue((((Number) value)))));
+    int toInt(Object value, String key) {
+        if ((value is num)) {
+            return JMath.round(((value)).toDouble());
         }
-        if (value is string) {
-            return ((int) global::java.lang.JavaMath.round(double.Parse(((string) value))));
+        if ((value is String)) {
+            return JMath.round(double.parse(value));
         }
-        throw new ArgumentException(ERROR_INVALID_NUMBER_PREFIX + key);
+        throw JException('IllegalArgumentException', this.ERROR_INVALID_NUMBER_PREFIX + key);
     }
+    
 
-    private JSONObject asObject(object value, string name)
-    {
-        if (value is JSONObject) {
-            return ((JSONObject) value);
+    JSONObject asObject(Object value, String name) {
+        if ((value is JSONObject)) {
+            return value;
         }
-        throw new ArgumentException(ERROR_EXPECTED_OBJECT_PREFIX + name);
+        throw JException('IllegalArgumentException', this.ERROR_EXPECTED_OBJECT_PREFIX + name);
     }
+    
 
-    private int[][] toPoints(BasicArrayList pointVector)
-    {
+    List<List<int>?> toPoints(BasicArrayList pointVector) {
         if (pointVector.size() == 0) {
-            return EMPTY_POINTS;
+            return this.EMPTY_POINTS;
         }
-        int[][] points = System.Linq.Enumerable.Range(0, pointVector.size()).Select(_ => new int[2]).ToArray();
+        final List<List<int>?> points = List<List<int>>.generate(pointVector.size(), (_) => List<int>.filled(2, 0));
         for (int index = 0; index < pointVector.size(); index++) {
-            int[] point = ((int[]) pointVector.get(index));
+            final List<int> point = (pointVector.get(index) as List<int>);
             points[index] = point;
         }
         return points;
     }
+    
 
-    // throws Exception
-    public static void main(string[] args)
-    {
-        string svgAsJson = "{\"svg\": {\n" + "    \"rect\": {\n" + "        \"width\": 20,\n" + "        \"fill\": \"#008c00\",\n" + "        \"height\": 20\n" + "    },\n" + "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" + "    \"width\": 20,\n" + "    \"height\": 20\n" + "}}\n";
-        int[][] points = SVGAsJSONSimpleLoader.getInstance().load(svgAsJson);
-        StringMaker stringBuilder = new StringMaker();
-        int size = points.Length;
+    static void main(List<String?> args) {
+        final String svgAsJson = "{\"svg\": {\n" + "    \"rect\": {\n" + "        \"width\": 20,\n" + "        \"fill\": \"#008c00\",\n" + "        \"height\": 20\n" + "    },\n" + "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" + "    \"width\": 20,\n" + "    \"height\": 20\n" + "}}\n";
+        final List<List<int>?> points = SVGAsJSONSimpleLoader.getInstance().load(svgAsJson);
+        final StringMaker stringBuilder = StringMaker();
+        final int size = points.length;
         for (int index = 0; index < size; index++) {
-            int size2 = points[index].Length;
+            final int size2 = points[index]!.length;
             for (int index2 = 0; index2 < size2; index2++) {
-                stringBuilder.appendint(((int) points[index][index2]));
+                stringBuilder.appendint(points[index]![index2]);
                 stringBuilder.append(CommonSeps.getInstance().COMMA);
             }
         }
-        Console.WriteLine(stringBuilder.ToString());
+        JSystem.println(jstr(stringBuilder.toString()));
     }
-
 }
 

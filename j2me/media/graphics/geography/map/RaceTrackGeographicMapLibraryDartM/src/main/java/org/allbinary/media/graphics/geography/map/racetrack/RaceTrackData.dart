@@ -13,32 +13,46 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using NullImage = javax.microedition.lcdui.NullImage;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using NullUtil = org.allbinary.logic.NullUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/javax/microedition/lcdui/NullImage.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackData {
+    late Image tileSetImage;
+    late Image miniTileSetImage;
+    int cellWidth = 0;
+    int cellHeight = 0;
+    int miniCellWidth = 0;
+    int miniCellHeight = 0;
+    late List<List<int>?> mapArray;
+    late List<int> cellTypeIdToGeographicMapCellTypeArray;
+    late List<CellPosition?> NO_OVER_PASSES_ARRAY;
+    late List<CellPosition?> overPassGeographicMapCellPositionArray;
+    late int id;
 
-public class RaceTrackData
-{
-    private Image tileSetImage = NullImage.NULL_IMAGE;
-    private Image miniTileSetImage = NullImage.NULL_IMAGE;
-    private int cellWidth = 0;
-    private int cellHeight = 0;
-    private int miniCellWidth = 0;
-    private int miniCellHeight = 0;
-    private int[][] mapArray = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY;
-    private int[] cellTypeIdToGeographicMapCellTypeArray = NullUtil.getInstance().NULL_INT_ARRAY;
-    private CellPosition[] NO_OVER_PASSES_ARRAY = new CellPosition[0];
-    private CellPosition[] overPassGeographicMapCellPositionArray;
-    private int? id;
-    public RaceTrackData(int? id, int cellWidth, int cellHeight, int miniCellWidth, int miniCellHeight, int[] cellTypeIdToGeographicMapCellTypeArray, int[][] mapArray)
-    {
-        this.overPassGeographicMapCellPositionArray = this.NO_OVER_PASSES_ARRAY;
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackData() {
+    this.tileSetImage = NullImage.NULL_IMAGE;
+    this.miniTileSetImage = NullImage.NULL_IMAGE;
+    this.cellWidth = 0;
+    this.cellHeight = 0;
+    this.miniCellWidth = 0;
+    this.miniCellHeight = 0;
+    this.mapArray = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY;
+    this.cellTypeIdToGeographicMapCellTypeArray = NullUtil.getInstance().NULL_INT_ARRAY;
+    this.NO_OVER_PASSES_ARRAY = List<CellPosition?>.filled(0, null);
+    this.overPassGeographicMapCellPositionArray = this.NO_OVER_PASSES_ARRAY;
+    
+    }
+    
+
+    RaceTrackData(int id, int cellWidth, int cellHeight, int miniCellWidth, int miniCellHeight, List<int> cellTypeIdToGeographicMapCellTypeArray, List<List<int>?> mapArray) {
+        this.initFieldsRaceTrackData();
         this.id = id;
         this.cellWidth = cellWidth;
         this.cellHeight = cellHeight;
@@ -47,106 +61,105 @@ public class RaceTrackData
         this.mapArray = mapArray;
         this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray;
     }
+    
 
-    public virtual void setMapArray(int[][] mapArray)
-    {
+    void setMapArray(List<List<int>?> mapArray) {
         this.mapArray = mapArray;
     }
+    
 
-    public virtual int[][] getMapArray()
-    {
+    List<List<int>?> getMapArray() {
         return this.mapArray;
     }
+    
 
-    public virtual void setCellTypeIdToGeographicMapCellTypeArray(int[] cellTypeIdToGeographicMapCellTypeArray)
-    {
+    void setCellTypeIdToGeographicMapCellTypeArray(List<int> cellTypeIdToGeographicMapCellTypeArray) {
         this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray;
     }
+    
 
-    public virtual int[] getCellTypeIdToGeographicMapCellTypeArray()
-    {
+    List<int> getCellTypeIdToGeographicMapCellTypeArray() {
         return this.cellTypeIdToGeographicMapCellTypeArray;
     }
+    
 
-    private void setCellWidth(int cellWidth)
-    {
+    void setCellWidth(int cellWidth) {
         this.cellWidth = cellWidth;
     }
+    
 
-    public virtual int getCellWidth()
-    {
+    int getCellWidth() {
         return this.cellWidth;
     }
+    
 
-    private void setCellHeight(int cellHeight)
-    {
+    void setCellHeight(int cellHeight) {
         this.cellHeight = cellHeight;
     }
+    
 
-    public virtual int getCellHeight()
-    {
+    int getCellHeight() {
         return this.cellHeight;
     }
+    
 
-    public virtual CellPosition[] getOverPassGeographicMapCellPositionArray()
-    {
+    List<CellPosition?> getOverPassGeographicMapCellPositionArray() {
         return this.overPassGeographicMapCellPositionArray;
     }
+    
 
-    public virtual void setOverPassGeographicMapCellPositionArray(CellPosition[] overPassGeographicMapCellPositionArray)
-    {
+    void setOverPassGeographicMapCellPositionArray(List<CellPosition?> overPassGeographicMapCellPositionArray) {
         this.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray;
     }
+    
 
-    public virtual Image getTileSetImage()
-    {
+    Image getTileSetImage() {
         return this.tileSetImage;
     }
+    
 
-    public virtual void setTileSetImage(Image tileSetImage)
-    {
+    void setTileSetImage(Image tileSetImage) {
         this.tileSetImage = tileSetImage;
     }
+    
 
-    public virtual Image getMiniTileSetImage()
-    {
+    Image getMiniTileSetImage() {
         return this.miniTileSetImage;
     }
+    
 
-    public virtual void setMiniTileSetImage(Image miniTileSetImage)
-    {
+    void setMiniTileSetImage(Image miniTileSetImage) {
         this.miniTileSetImage = miniTileSetImage;
     }
+    
 
-    public virtual int getMiniCellWidth()
-    {
+    int getMiniCellWidth() {
         return this.miniCellWidth;
     }
+    
 
-    public virtual void setMiniCellWidth(int miniCellWidth)
-    {
+    void setMiniCellWidth(int miniCellWidth) {
         this.miniCellWidth = miniCellWidth;
     }
+    
 
-    public virtual int getMiniCellHeight()
-    {
+    int getMiniCellHeight() {
         return this.miniCellHeight;
     }
+    
 
-    public virtual void setMiniCellHeight(int miniCellHeight)
-    {
+    void setMiniCellHeight(int miniCellHeight) {
         this.miniCellHeight = miniCellHeight;
     }
+    
 
-    public virtual void setId(int? id)
-    {
+    void setId(int id) {
         this.id = id;
     }
+    
 
-    public virtual int? getId()
-    {
+    int getId() {
         return this.id;
     }
-
 }
 

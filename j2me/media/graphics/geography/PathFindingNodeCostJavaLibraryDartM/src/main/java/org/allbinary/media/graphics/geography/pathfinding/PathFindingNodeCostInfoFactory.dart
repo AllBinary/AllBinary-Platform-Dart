@@ -13,36 +13,42 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase {
+    late List<List<PathFindingNodeCostInfo?>?> pathFindingNodeCostInfoAdjacencyList;
 
-public class PathFindingNodeCostInfoFactory : PathFindingNodeCostInfoFactoryBase
-{
-    private readonly PathFindingNodeCostInfo[][] pathFindingNodeCostInfoAdjacencyList;
-    public PathFindingNodeCostInfoFactory(int max)
-    {
-        this.pathFindingNodeCostInfoAdjacencyList = System.Linq.Enumerable.Range(0, max).Select(_ => new PathFindingNodeCostInfo[max]).ToArray();
+    // Java field initializers run after the base constructor
+    void initFieldsPathFindingNodeCostInfoFactory() {
+    
     }
+    
 
-    // throws Exception
-    public override void create(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition goingToGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, long costFromStart, long costToEnd)
-    {
-        this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd);
+    PathFindingNodeCostInfoFactory(int max) {
+        this.initFieldsPathFindingNodeCostInfoFactory();
+        this.pathFindingNodeCostInfoAdjacencyList = List<List<PathFindingNodeCostInfo?>>.generate(max, (_) => List<PathFindingNodeCostInfo?>.filled(max, null));
     }
+    
 
-    // throws Exception
-    public virtual PathFindingNodeCostInfo getInstance(GeographicMapCellPosition goingToGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, long costFromStart, long costToEnd)
-    {
-        PathFindingNodeCostInfo pathFindingNodeCostInfo = this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition);
+    @override
+    void create(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition goingToGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd) {
+        this.getInstance4(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd);
+    }
+    
+
+    PathFindingNodeCostInfo getInstance4(GeographicMapCellPosition goingToGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd) {
+        PathFindingNodeCostInfo pathFindingNodeCostInfo = this.getInstance2(goingToGeographicMapCellPosition, geographicMapCellPosition);
         if (pathFindingNodeCostInfo == null) {
-            pathFindingNodeCostInfo = new PathFindingNodeCostInfo(costFromStart, costToEnd);
+            pathFindingNodeCostInfo = PathFindingNodeCostInfo(costFromStart, costToEnd);
             pathFindingNodeCostInfo.setCalculatedTotalCost();
-            this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo;
+            this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()]![goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo;
         } else {
             pathFindingNodeCostInfo.setCostFromStart(costFromStart);
             pathFindingNodeCostInfo.setCostToEnd(costToEnd);
@@ -50,16 +56,16 @@ public class PathFindingNodeCostInfoFactory : PathFindingNodeCostInfoFactoryBase
         }
         return pathFindingNodeCostInfo;
     }
+    
 
-    public virtual PathFindingNodeCostInfo getInstance(GeographicMapCellPosition goingToFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition)
-    {
-        return this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToFromGeographicMapCellPosition.getId()];
+    PathFindingNodeCostInfo getInstance2(GeographicMapCellPosition goingToFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition) {
+        return this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()]![goingToFromGeographicMapCellPosition.getId()]!;
     }
+    
 
-    public override long getTotalCost(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition)
-    {
-        return this.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP;
+    @override
+    int getTotalCost(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition) {
+        return this.getInstance2(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP;
     }
-
 }
 

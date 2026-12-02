@@ -13,41 +13,38 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/media/image/ImageCopyUtil.dart';
 
-namespace org.allbinary.media.image;
+class ImageJ2MEScaleUtil {
+    static final ImageJ2MEScaleUtil instance = ImageJ2MEScaleUtil();
+    
 
-public class ImageJ2MEScaleUtil
-{
-    private static readonly ImageJ2MEScaleUtil instance = new ImageJ2MEScaleUtil();
-    public static ImageJ2MEScaleUtil getInstance()
-    {
+    static ImageJ2MEScaleUtil getInstance() {
         return ImageJ2MEScaleUtil.instance;
     }
+    
 
-    private ImageJ2MEScaleUtil()
-    {
+    ImageJ2MEScaleUtil() {
     }
+    
 
-    // throws Exception
-    public virtual Image[] scaleArray(Image[] images, int width, int height)
-    {
-        Image[] scaledImages = new Image[images.Length];
-        for (int index = images.Length; --index >= 0; ) {
-            scaledImages[index] = this.scale(images[index], width, height);
+    List<Image?> scaleArray(List<Image?> images, int width, int height) {
+        final List<Image?> scaledImages = List<Image?>.filled(images.length, null);
+        for (int index = images.length; --index >= 0; ) {
+            scaledImages[index] = this.scale(images[index]!, width, height);
         }
         return scaledImages;
     }
+    
 
-    // throws Exception
-    public virtual Image scale(Image image, int width, int height)
-    {
-        Image scaledImage = ImageCopyUtil.getInstance().createImageWH(image, width, height, true);
+    Image scale(Image image, int width, int height) {
+        final Image scaledImage = ImageCopyUtil.getInstance().createImageWH(image, width, height, true);
         return scaledImage;
     }
-
 }
 

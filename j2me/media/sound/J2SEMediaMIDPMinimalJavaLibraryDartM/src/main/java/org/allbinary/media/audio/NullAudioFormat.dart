@@ -13,15 +13,12 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.audio
 
-using System;
-using System.Linq;
-//using AudioFormat = javax.sound.sampled.AudioFormat;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.media.audio;
-
-public class NullAudioFormat
-{
-    public static readonly AudioFormat NULL_AUDIO_FORMAT = new AudioFormat(AudioFormat.Encoding.PCM_UNSIGNED, 0.0f, 0, 0, 0, 0.0f, false);
+class NullAudioFormat {
+    static final AudioFormat NULL_AUDIO_FORMAT = AudioFormat(AudioFormat.Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, false);
 }
 

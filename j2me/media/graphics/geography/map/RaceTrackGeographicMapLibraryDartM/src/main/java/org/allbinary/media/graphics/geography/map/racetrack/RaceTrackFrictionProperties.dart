@@ -13,32 +13,37 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using FrictionData = org.allbinary.game.physics.friction.FrictionData;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/physics/friction/FrictionData.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackFrictionProperties {
+    int ROAD_FRICTION_NOMINATOR = 0;
+    int GROUND_FRICTION_NOMINATOR = 0;
 
-public class RaceTrackFrictionProperties
-{
-    private readonly int ROAD_FRICTION_NOMINATOR;
-    private readonly int GROUND_FRICTION_NOMINATOR;
-    public RaceTrackFrictionProperties(int roadFriction, int groundFriction)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackFrictionProperties() {
+    
+    
+    }
+    
+
+    RaceTrackFrictionProperties(int roadFriction, int groundFriction) {
+        this.initFieldsRaceTrackFrictionProperties();
         this.ROAD_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - roadFriction;
         this.GROUND_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - groundFriction;
     }
+    
 
-    public virtual int getRoadFrictionNominator()
-    {
+    int getRoadFrictionNominator() {
         return this.ROAD_FRICTION_NOMINATOR;
     }
+    
 
-    public virtual int getGroundFrictionNominator()
-    {
+    int getGroundFrictionNominator() {
         return this.GROUND_FRICTION_NOMINATOR;
     }
-
 }
 

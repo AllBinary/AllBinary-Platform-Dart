@@ -13,28 +13,27 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.drop
 
-using System;
-using System.Linq;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
 
-namespace org.allbinary.media.graphics.geography.map.drop;
+abstract interface class DropCellPositionGeneratorInterface {
+    
 
-public interface DropCellPositionGeneratorInterface
-{
-    string getName();
+    String getName();
+    
 
-    // throws Exception
     void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface);
+    
 
-    // throws Exception
     void processTick(AllBinaryLayerManager allBinaryLayerManager);
+    
 
-    // throws Exception
     bool isDropAllowedAt(GeographicMapCellPosition geographicMapCellPosition);
-
 }
 

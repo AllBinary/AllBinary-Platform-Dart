@@ -13,21 +13,19 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using GameFeature = org.allbinary.game.configuration.feature.GameFeature;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/GameFeature.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackGameFeature extends GameFeature {
+    static final GameFeature MINI_MAP = RaceTrackGameFeature("Mini Map");
+    static final GameFeature AUTO_FINISH_AI = RaceTrackGameFeature("Auto Finish AI");
+    
 
-public class RaceTrackGameFeature : GameFeature
-{
-    public static readonly GameFeature MINI_MAP = new RaceTrackGameFeature("Mini Map");
-    public static readonly GameFeature AUTO_FINISH_AI = new RaceTrackGameFeature("Auto Finish AI");
-    public RaceTrackGameFeature(string name) : base(name)
-    {
-        // base(name) is called from the constructor declaration
+    RaceTrackGameFeature(String name) : super(name) {
+        
     }
-
 }
 

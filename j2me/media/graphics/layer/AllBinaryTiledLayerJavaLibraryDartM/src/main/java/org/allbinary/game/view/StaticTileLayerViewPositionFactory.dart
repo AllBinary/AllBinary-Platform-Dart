@@ -13,21 +13,20 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.view
 
-using System;
-using System.Linq;
-using ViewPositionBase = org.allbinary.view.ViewPositionBase;
-using ViewPositionFactoryInterface = org.allbinary.view.ViewPositionFactoryInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/view/ViewPositionBase.dart';
+import 'package:allbinary/org/allbinary/view/ViewPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.dart';
 
-namespace org.allbinary.game.view;
+class StaticTileLayerViewPositionFactory implements ViewPositionFactoryInterface {
+    
 
-public class StaticTileLayerViewPositionFactory : ViewPositionFactoryInterface
-{
-    // throws Exception
-    public virtual ViewPositionBase getInstance()
-    {
-        return new StaticTileLayerIntoPositionViewPosition();
+    @override
+    ViewPositionBase getInstance() {
+        return StaticTileLayerIntoPositionViewPosition();
     }
-
 }
 

@@ -13,31 +13,31 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using DropCellPositionHistory = org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.dart';
+import 'package:allbinary/org/allbinary/game/input/LayerPositionFinderInterface.dart';
 
-namespace org.allbinary.game.input;
+class RTSGameLayerPositionFinder implements LayerPositionFinderInterface {
+    static final RTSGameLayerPositionFinder instance = RTSGameLayerPositionFinder();
+    
 
-public class RTSGameLayerPositionFinder : LayerPositionFinderInterface
-{
-    private static readonly RTSGameLayerPositionFinder instance = new RTSGameLayerPositionFinder();
-    public static RTSGameLayerPositionFinder getInstance()
-    {
+    static RTSGameLayerPositionFinder getInstance() {
         return RTSGameLayerPositionFinder.instance;
     }
+    
 
-    private RTSGameLayerPositionFinder()
-    {
+    RTSGameLayerPositionFinder() {
     }
+    
 
-    public virtual AllBinaryLayer getLayerInterface(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    AllBinaryLayer getLayerInterface(GeographicMapCellPosition geographicMapCellPosition) {
         return DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition);
     }
-
 }
 

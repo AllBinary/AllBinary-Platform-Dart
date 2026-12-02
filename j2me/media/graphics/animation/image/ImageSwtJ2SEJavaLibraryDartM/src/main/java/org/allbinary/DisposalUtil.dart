@@ -13,44 +13,51 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using Resource = org.eclipse.swt.graphics.Resource;
-using SwtMutableImage = org.microemu.device.swt.SwtMutableImage;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/Resource.dart';
+import 'package:allbinary/org/microemu/device/swt/SwtMutableImage.dart';
 
-namespace org.allbinary;
+class DisposalUtil {
+    static final DisposalUtil instance = DisposalUtil();
+    late CommonStrings commonStrings;
 
-public class DisposalUtil
-{
-    private static readonly DisposalUtil instance = new DisposalUtil();
-    public static DisposalUtil getInstance()
-    {
-        return DisposalUtil.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsDisposalUtil() {
+    this.commonStrings = CommonStrings.getInstance();
     }
 
-    private readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    public virtual void disposeImage(Image image)
-    {
+    DisposalUtil() {
+        this.initFieldsDisposalUtil();
+    }
+    
+
+    static DisposalUtil getInstance() {
+        return DisposalUtil.instance;
+    }
+    
+
+    void disposeImage(Image image) {
         if (image == null) {
             return;
         }
         if (image.isMutable()) {
-            SwtMutableImage mutableImage = ((SwtMutableImage) image);
-            this.disposeResource(((Resource) mutableImage.getImage()));
+            final SwtMutableImage mutableImage = (image as SwtMutableImage);
+            this.disposeResource((mutableImage.getImage() as Resource));
         } else {
         }
     }
+    
 
-    public virtual void disposeResource(Resource resource)
-    {
+    void disposeResource(Resource resource) {
         if (!resource.isDisposed()) {
-            Console.WriteLine(this.commonStrings.CLOSE);
+            JSystem.println(jstr(this.commonStrings.CLOSE));
             resource.dispose();
         }
     }
-
 }
 

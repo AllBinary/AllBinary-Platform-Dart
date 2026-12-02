@@ -13,39 +13,52 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles.renderer
 
-using System;
-using System.Linq;
-using EGLConfig = javax.microedition.khronos.egl.EGLConfig;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using InitEmulatorFactory = org.allbinary.emulator.InitEmulatorFactory;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/egl/EGLConfig.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/org/allbinary/emulator/InitEmulatorFactory.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/renderer/RendererStrings.dart';
 
-namespace org.allbinary.graphics.opengles.renderer;
+class EmulatorCustomRenderer {
+    late LogUtil logUtil;
+    late CommonStrings commonStrings;
+    late RendererStrings renderStrings;
 
-public class EmulatorCustomRenderer
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    public readonly RendererStrings renderStrings = RendererStrings.getInstance();
-    public virtual void onSurfaceCreated(GL10 gl, EGLConfig eglConfig)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsEmulatorCustomRenderer() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+    this.renderStrings = RendererStrings.getInstance();
+    }
+
+    EmulatorCustomRenderer() {
+        this.initFieldsEmulatorCustomRenderer();
+    }
+    
+
+    void onSurfaceCreated(GL10 gl, EGLConfig eglConfig) {
         this.logUtil.putF(this.commonStrings.START, this, this.renderStrings.ON_SURFACE_CREATED);
-        InitEmulatorFactory initEmulatorFactory = InitEmulatorFactory.getInstance();
+        final InitEmulatorFactory initEmulatorFactory = InitEmulatorFactory.getInstance();
         if (!initEmulatorFactory.isInitEmulator()) {
             try {
-                string WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization";
+                final String WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization";
                 while (!initEmulatorFactory.isInitEmulator()) {
                     PreLogUtil.put(WAIT_FOR_EMULATOR, this, this.renderStrings.ON_SURFACE_CREATED);
-                    System.Threading.Thread.Sleep((int) (180));
+                    Thread.sleep(180);
                 }
-            } catch (Exception e) {
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e);
+                }
             }
         }
     }
-
 }
 

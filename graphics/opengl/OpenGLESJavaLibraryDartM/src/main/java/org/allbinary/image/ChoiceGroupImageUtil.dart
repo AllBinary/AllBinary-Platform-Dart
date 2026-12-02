@@ -13,70 +13,81 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.image
 
-using System;
-using System.Linq;
-using GL = javax.microedition.khronos.opengles.GL;
-using ChoiceGroupImageFactory = javax.microedition.lcdui.ChoiceGroupImageFactory;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Image = javax.microedition.lcdui.Image;
-using OpenGLFeatureFactory = org.allbinary.graphics.opengles.OpenGLFeatureFactory;
-using Features = org.allbinary.game.configuration.feature.Features;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL.dart';
+import 'package:allbinary/javax/microedition/lcdui/ChoiceGroupImageFactory.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/image/PreResourceImageUtil.dart';
 
-namespace org.allbinary.image;
+class ChoiceGroupImageUtil {
+    static final ChoiceGroupImageUtil instance = ChoiceGroupImageUtil();
+    
 
-public class ChoiceGroupImageUtil
-{
-    private static readonly ChoiceGroupImageUtil instance = new ChoiceGroupImageUtil();
-    public static ChoiceGroupImageUtil getInstance()
-    {
+    static ChoiceGroupImageUtil getInstance() {
         return ChoiceGroupImageUtil.instance;
     }
+    
 
-    public virtual void init()
-    {
-        Features features = Features.getInstance();
-        ChoiceGroupImageFactory choiceGroupFactory = ChoiceGroupImageFactory.getInstance();
-        Image[] imageArray = choiceGroupFactory.getImageArray();
+    void init() {
+        final Features features = Features.getInstance();
+        final ChoiceGroupImageFactory choiceGroupFactory = ChoiceGroupImageFactory.getInstance();
+        final List<Image?> imageArray = choiceGroupFactory.getImageArray();
         if (features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
-            PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
-            int size = imageArray.Length;
+            final PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
+            final int size = imageArray.length;
             for (int index = 0; index < size; index++) {
-                imageArray[index] = preResourceImageUtil.encapsulate(imageArray[index]);
+                imageArray[index] = preResourceImageUtil.encapsulate(imageArray[index]!);
             }
             choiceGroupFactory.init(imageArray);
         }
     }
+    
 
-    public virtual void update(GL gl)
-    {
-        Features features = Features.getInstance();
-        ChoiceGroupImageFactory choiceGroupFactory = ChoiceGroupImageFactory.getInstance();
-        Image[] imageArray = choiceGroupFactory.getImageArray();
+    void update([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is GL) {
+            this.update$1$GL(p0);
+            return;
+        }
+        if (!identical(p0, jnone) && p0 is Graphics) {
+            this.update$1$Graphics(p0);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'update');
+    }
+
+    void update$1$GL(GL gl) {
+        final Features features = Features.getInstance();
+        final ChoiceGroupImageFactory choiceGroupFactory = ChoiceGroupImageFactory.getInstance();
+        final List<Image?> imageArray = choiceGroupFactory.getImageArray();
         if (features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
-            PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
-            int size = imageArray.Length;
+            final PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
+            final int size = imageArray.length;
             for (int index = 0; index < size; index++) {
-                preResourceImageUtil.updateGL(gl, imageArray[index]);
+                preResourceImageUtil.updateGL(gl, imageArray[index]!);
             }
         }
         choiceGroupFactory.init(imageArray);
     }
+    
 
-    public virtual void update(Graphics graphics)
-    {
-        Features features = Features.getInstance();
-        ChoiceGroupImageFactory choiceGroupFactory = ChoiceGroupImageFactory.getInstance();
-        Image[] imageArray = choiceGroupFactory.getImageArray();
+    void update$1$Graphics(Graphics graphics) {
+        final Features features = Features.getInstance();
+        final ChoiceGroupImageFactory choiceGroupFactory = ChoiceGroupImageFactory.getInstance();
+        final List<Image?> imageArray = choiceGroupFactory.getImageArray();
         if (features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
-            PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
-            int size = imageArray.Length;
+            final PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
+            final int size = imageArray.length;
             for (int index = 0; index < size; index++) {
-                preResourceImageUtil.update(graphics, imageArray[index]);
+                preResourceImageUtil.update(graphics, imageArray[index]!);
             }
         }
         choiceGroupFactory.init(imageArray);
     }
-
 }
 

@@ -13,22 +13,29 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using Visitor = org.allbinary.logic.util.visitor.Visitor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/logic/util/visitor/Visitor.dart';
 
-namespace org.allbinary.game.layer;
+class SteeringVisitor extends Visitor {
+    late BasicArrayList list;
 
-public class SteeringVisitor : Visitor
-{
-    private readonly BasicArrayList list = new BasicArrayListD();
-    public virtual BasicArrayList getList()
-    {
-        return this.list;
+    // Java field initializers run after the base constructor
+    void initFieldsSteeringVisitor() {
+    this.list = BasicArrayListD();
     }
 
+    SteeringVisitor() {
+        this.initFieldsSteeringVisitor();
+    }
+    
+
+    BasicArrayList getList() {
+        return this.list;
+    }
 }
 

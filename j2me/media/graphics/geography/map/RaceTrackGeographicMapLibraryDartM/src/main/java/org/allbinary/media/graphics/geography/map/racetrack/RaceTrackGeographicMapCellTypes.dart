@@ -13,39 +13,51 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackGeographicMapCellTypes {
+    static final RaceTrackGeographicMapCellTypes instance = RaceTrackGeographicMapCellTypes();
+    late RaceTrackGeographicMapCellType BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType TOP_LEFT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType TOP_RIGHT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType VERTICAL_STRAIGHT_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType START_LINE_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
 
-public class RaceTrackGeographicMapCellTypes
-{
-    private static readonly RaceTrackGeographicMapCellTypes instance = new RaceTrackGeographicMapCellTypes();
-    public static RaceTrackGeographicMapCellTypes getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackGeographicMapCellTypes() {
+    
+    
+    
+    
+    
+    
+    
+    
+    }
+    
+
+    static RaceTrackGeographicMapCellTypes getInstance() {
         return RaceTrackGeographicMapCellTypes.instance;
     }
+    
 
-    public readonly RaceTrackGeographicMapCellType BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType TOP_LEFT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType TOP_RIGHT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType VERTICAL_STRAIGHT_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType START_LINE_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
-    public RaceTrackGeographicMapCellTypes()
-    {
-        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Bottom Left Turn", 1, 1, 0);
-        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Bottom Right Turn", 2, 1, 0);
-        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Top Left Turn", 3, 1, 0);
-        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Top Right Turne", 4, 1, 0);
-        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Horizontal Straight", 5, 1, 0);
-        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Vertical Straight", 6, 1, 0);
-        this.START_LINE_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Start Line", 7, 1, 0);
-        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType("Finish Line", 8, 1, 0);
+    RaceTrackGeographicMapCellTypes() {
+        this.initFieldsRaceTrackGeographicMapCellTypes();
+        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Bottom Left Turn", 1, 1, 0);
+        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Bottom Right Turn", 2, 1, 0);
+        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Top Left Turn", 3, 1, 0);
+        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Top Right Turne", 4, 1, 0);
+        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Horizontal Straight", 5, 1, 0);
+        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Vertical Straight", 6, 1, 0);
+        this.START_LINE_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Start Line", 7, 1, 0);
+        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType("Finish Line", 8, 1, 0);
     }
-
 }
 

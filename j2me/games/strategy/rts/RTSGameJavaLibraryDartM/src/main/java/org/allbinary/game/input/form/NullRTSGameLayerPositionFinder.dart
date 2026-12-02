@@ -13,33 +13,32 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.form
 
-using System;
-using System.Linq;
-using LayerPositionFinderInterface = org.allbinary.game.input.LayerPositionFinderInterface;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using DropCellPositionHistory = org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/input/LayerPositionFinderInterface.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.dart';
 
-namespace org.allbinary.game.input.form;
+class NullRTSGameLayerPositionFinder implements LayerPositionFinderInterface {
+    static final NullRTSGameLayerPositionFinder instance = NullRTSGameLayerPositionFinder();
+    
 
-public class NullRTSGameLayerPositionFinder : LayerPositionFinderInterface
-{
-    private static readonly NullRTSGameLayerPositionFinder instance = new NullRTSGameLayerPositionFinder();
-    public static NullRTSGameLayerPositionFinder getInstance()
-    {
+    static NullRTSGameLayerPositionFinder getInstance() {
         return NullRTSGameLayerPositionFinder.instance;
     }
+    
 
-    public NullRTSGameLayerPositionFinder()
-    {
+    NullRTSGameLayerPositionFinder() {
     }
+    
 
-    public virtual AllBinaryLayer getLayerInterface(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    AllBinaryLayer getLayerInterface(GeographicMapCellPosition geographicMapCellPosition) {
         AllBinaryLayer layerInterface = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition);
         return layerInterface;
     }
-
 }
 

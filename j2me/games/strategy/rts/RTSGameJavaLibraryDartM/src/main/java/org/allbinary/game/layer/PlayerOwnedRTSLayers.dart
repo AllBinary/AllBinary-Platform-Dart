@@ -13,25 +13,33 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
 
-namespace org.allbinary.game.layer;
+class PlayerOwnedRTSLayers {
+    late BasicArrayList rtsLayerList;
 
-public class PlayerOwnedRTSLayers
-{
-    public readonly BasicArrayList rtsLayerList = new BasicArrayListD();
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append("All: ");
-        stringBuffer.appendint(this.rtsLayerList.size());
-        return stringBuffer.ToString();
+    // Java field initializers run after the base constructor
+    void initFieldsPlayerOwnedRTSLayers() {
+    this.rtsLayerList = BasicArrayListD();
     }
 
+    PlayerOwnedRTSLayers() {
+        this.initFieldsPlayerOwnedRTSLayers();
+    }
+    
+
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
+        stringBuffer.append("All: ");
+        stringBuffer.appendint(this.rtsLayerList.size());
+        return stringBuffer.toString();
+    }
 }
 

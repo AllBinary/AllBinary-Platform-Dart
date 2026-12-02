@@ -13,37 +13,43 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using DestroyableInterface = org.allbinary.game.combat.destroy.DestroyableInterface;
-using GroupInterfaceCompositeInterface = org.allbinary.game.identification.GroupInterfaceCompositeInterface;
-using GameKeyEventSourceInterface = org.allbinary.game.input.GameKeyEventSourceInterface;
-using WaypointLayerInterface = org.allbinary.game.layer.waypoint.WaypointLayerInterface;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/combat/destroy/DestroyableInterface.dart';
+import 'package:allbinary/org/allbinary/game/identification/GroupInterfaceCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/GameKeyEventSourceInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLayerInterface.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/GeographicMapCellPositionAreaBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer2LogHelper.dart';
 
-namespace org.allbinary.game.layer;
+abstract interface class PathFindingLayerInterface implements WaypointLayerInterface, GameKeyEventSourceInterface, GroupInterfaceCompositeInterface, DestroyableInterface {
+    
 
-public interface PathFindingLayerInterface : WaypointLayerInterface, GameKeyEventSourceInterface, GroupInterfaceCompositeInterface, DestroyableInterface
-{
-    // throws Exception
     BasicArrayList getEndGeographicMapCellPositionList();
+    
 
     bool shouldHandleStartSameAsEnd();
+    
 
     GeographicMapCellPositionAreaBase getGeographicMapCellPositionArea();
+    
 
     SelectionHudPaintable getHudPaintable();
+    
 
-    // throws Exception
     void handleCost(PathFindingLayerInterface ownerLayer);
+    
 
     PathFindingLayerInterface getParentLayer();
+    
 
     RTSLayer2LogHelper getRTSLayer2LogHelper();
+    
 
-    // throws Exception
     void setTarget(PathFindingLayerInterface targetGameLayer);
-
 }
 

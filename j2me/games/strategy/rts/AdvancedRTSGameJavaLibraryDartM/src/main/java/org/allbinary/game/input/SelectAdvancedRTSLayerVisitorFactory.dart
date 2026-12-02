@@ -13,29 +13,31 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using Visitor = org.allbinary.logic.util.visitor.Visitor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/util/visitor/Visitor.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectAdvancedRTSLayerVisitor.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.dart';
 
-namespace org.allbinary.game.input;
+class SelectAdvancedRTSLayerVisitorFactory implements SelectRTSLayerVisitorFactoryInterface {
+    static final SelectAdvancedRTSLayerVisitorFactory instance = SelectAdvancedRTSLayerVisitorFactory();
+    
 
-public class SelectAdvancedRTSLayerVisitorFactory : SelectRTSLayerVisitorFactoryInterface
-{
-    private static readonly SelectAdvancedRTSLayerVisitorFactory instance = new SelectAdvancedRTSLayerVisitorFactory();
-    public static SelectAdvancedRTSLayerVisitorFactory getInstance()
-    {
+    static SelectAdvancedRTSLayerVisitorFactory getInstance() {
         return SelectAdvancedRTSLayerVisitorFactory.instance;
     }
+    
 
-    private SelectAdvancedRTSLayerVisitorFactory()
-    {
+    SelectAdvancedRTSLayerVisitorFactory() {
     }
+    
 
-    public virtual Visitor create(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput)
-    {
-        return new SelectAdvancedRTSLayerVisitor(selectedRTSLayersPlayerGameInput);
+    @override
+    Visitor create(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput) {
+        return SelectAdvancedRTSLayerVisitor(selectedRTSLayersPlayerGameInput);
     }
-
 }
 

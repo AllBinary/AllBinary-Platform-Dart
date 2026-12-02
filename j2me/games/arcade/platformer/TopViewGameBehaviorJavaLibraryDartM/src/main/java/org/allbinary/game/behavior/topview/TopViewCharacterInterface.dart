@@ -13,32 +13,35 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview
 
-using System;
-using System.Linq;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
 
-namespace org.allbinary.game.behavior.topview;
+abstract interface class TopViewCharacterInterface {
+    
 
-public interface TopViewCharacterInterface
-{
-    void terrainMove(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, int x, int y);
+    void terrainMove(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, int x, int y);
+    
 
-    // throws Exception
-    void terrainEvent(int x, int y, BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition);
+    void terrainEvent(int x, int y, List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition);
+    
 
     void move();
+    
 
     void upp();
+    
 
     void leftp();
+    
 
     void rightp();
+    
 
-    // throws Exception
     void reset();
-
 }
 

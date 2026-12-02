@@ -13,37 +13,41 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.form
 
-using System;
-using System.Linq;
-using NullPathFindingLayer = org.allbinary.game.layer.NullPathFindingLayer;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using WaypointLayer = org.allbinary.game.layer.waypoint.WaypointLayer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLayer.dart';
 
-namespace org.allbinary.game.input.form;
+class PrimaryWaypointHelper {
+    static final PrimaryWaypointHelper instance = PrimaryWaypointHelper();
+    late PathFindingLayerInterface waypointLayer;
 
-public class PrimaryWaypointHelper
-{
-    private static readonly PrimaryWaypointHelper instance = new PrimaryWaypointHelper();
-    public static PrimaryWaypointHelper getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPrimaryWaypointHelper() {
+    this.waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    }
+    
+
+    static PrimaryWaypointHelper getInstance() {
         return PrimaryWaypointHelper.instance;
     }
+    
 
-    private PathFindingLayerInterface waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    private PrimaryWaypointHelper()
-    {
+    PrimaryWaypointHelper() {
+        this.initFieldsPrimaryWaypointHelper();
     }
+    
 
-    public virtual PathFindingLayerInterface getWaypointLayer()
-    {
+    PathFindingLayerInterface getWaypointLayer() {
         return this.waypointLayer;
     }
+    
 
-    public virtual void setWaypointLayer(WaypointLayer waypointLayer)
-    {
+    void setWaypointLayer(WaypointLayer waypointLayer) {
         this.waypointLayer = waypointLayer;
     }
-
 }
 

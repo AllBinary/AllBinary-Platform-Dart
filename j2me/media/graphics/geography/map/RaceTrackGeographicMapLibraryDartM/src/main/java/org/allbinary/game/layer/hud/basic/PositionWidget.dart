@@ -13,49 +13,55 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.hud.basic
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using BasicHud = org.allbinary.game.graphics.hud.BasicHud;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-
-namespace org.allbinary.game.layer.hud.basic;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/game/graphics/hud/BasicHud.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
 
 //super.paint(graphics, positionString, currentPostString, offset2, offset);
-public class PositionWidget : BasicHud
-{
-    private int position = 0;
-    private string positionString = StringUtil.getInstance().EMPTY_STRING;
-    public PositionWidget(int position, int location, int direction, BasicColor basicColor) : base(location, direction, 2, basicColor)
-    {
-        // base(location, direction, 2, basicColor) is called from the constructor declaration
+class PositionWidget extends BasicHud {
+    int position = 0;
+    late String positionString;
+
+    // Java field initializers run after the base constructor
+    void initFieldsPositionWidget() {
+    this.position = 0;
+    this.positionString = StringUtil.getInstance().EMPTY_STRING;
+    }
+    
+
+    PositionWidget(int position, int location, int direction, BasicColor basicColor) : super(location, direction, 2, basicColor) {
+        this.initFieldsPositionWidget();
+        
         this.updateMaxHeight = 10;
         this.updateMaxWidth = 40;
     }
+    
 
-    public virtual int get()
-    {
+    int get() {
         return this.position;
     }
+    
 
-    public virtual void set(int position)
-    {
+    void set(int position) {
         this.position = position;
-        this.positionString = PositionWidget.toString(this.get());
+        this.positionString = PositionWidget.toString1(this.get());
     }
+    
 
-    public virtual void paint(Graphics graphics)
-    {
-        base.paintString(graphics, this.positionString);
+    void paint(Graphics graphics) {
+        super.paintString(graphics, this.positionString);
     }
+    
 
-    public static string toString(int position)
-    {
-        StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append((position).ToString());
+    static String toString1(int position) {
+        StringMaker stringBuffer = StringMaker();
+        stringBuffer.append(jstr(position));
         if (position == 1) {
             stringBuffer.append("st");
         } else if (position == 2) {
@@ -65,8 +71,7 @@ public class PositionWidget : BasicHud
         } else {
             stringBuffer.append("th");
         }
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
-
 }
 

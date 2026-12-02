@@ -12,39 +12,42 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using SelectionHudPaintable = org.allbinary.game.layer.SelectionHudPaintable;
-using AnimationInterfaceFactoryInterface = org.allbinary.animation.AnimationInterfaceFactoryInterface;
-using ProceduralAnimationInterfaceFactoryInterface = org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface;
-using Group = org.allbinary.game.identification.Group;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using RemoteInfo = org.allbinary.game.multiplayer.layer.RemoteInfo;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
+import 'package:allbinary/org/allbinary/animation/AnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/game/multiplayer/layer/RemoteInfo.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class VisualWaypointLayer extends WaypointLayer {
+    
 
-public class VisualWaypointLayer : WaypointLayer
-{
-    public VisualWaypointLayer(RemoteInfo remoteInfo, PathFindingLayerInterface parentLayer, Group[] groupInterface, string rootName, string name, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y) : base(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
-    {
-        // base(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y) is called from the constructor declaration
+    VisualWaypointLayer(RemoteInfo remoteInfo, PathFindingLayerInterface parentLayer, List<Group?> groupInterface, String rootName, String name, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y) : super(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y) {
+        
     }
+    
 
-    public override SelectionHudPaintable createHudPaintable()
-    {
+    @override
+    SelectionHudPaintable createHudPaintable() {
         WaypointInfoHudPaintable rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance();
         rtsLayerHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor());
         rtsLayerHudPaintable.setRtsLayer(this);
         return rtsLayerHudPaintable;
     }
+    
 
-    public override SelectionHudPaintable getHudPaintable()
-    {
+    @override
+    SelectionHudPaintable getHudPaintable() {
         WaypointInfoHudPaintable rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance();
         return rtsLayerHudPaintable;
     }
-
 }
 

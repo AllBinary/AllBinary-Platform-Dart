@@ -12,24 +12,24 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.audio
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/audio/CompositeSound.dart';
+import 'package:allbinary/org/allbinary/media/audio/Sound.dart';
 
-namespace org.allbinary.media.audio;
+class AttackSound extends CompositeSound {
+    static Sound soundInterface = AttackSound();
+    
 
-public class AttackSound : CompositeSound
-{
-    private static Sound soundInterface = new AttackSound();
-    private AttackSound() : base("resource:/wav/attack.wav")
-    {
-        // base("resource:/wav/attack.wav") is called from the constructor declaration
+    AttackSound() : super("resource:/wav/attack.wav") {
+        
     }
+    
 
-    public static Sound getInstance()
-    {
+    static Sound getInstance() {
         return AttackSound.soundInterface;
     }
-
 }
 

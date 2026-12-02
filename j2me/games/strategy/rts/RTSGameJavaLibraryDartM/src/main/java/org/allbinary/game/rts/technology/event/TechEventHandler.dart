@@ -12,33 +12,32 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.rts.technology.event
 
-using System;
-using System.Linq;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using EventListenerInterface = org.allbinary.logic.util.@event.EventListenerInterface;
-using BasicEventHandler = org.allbinary.logic.util.@event.handler.BasicEventHandler;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/handler/BasicEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/rts/technology/event/TechEventListenerInterface.dart';
 
-namespace org.allbinary.game.rts.technology.@event;
+class TechEventHandler extends BasicEventHandler {
+    static final TechEventHandler eventHandler = TechEventHandler();
+    
 
-public class TechEventHandler : BasicEventHandler
-{
-    private static readonly TechEventHandler eventHandler = new TechEventHandler();
-    private TechEventHandler()
-    {
+    TechEventHandler() {
     }
+    
 
-    public static TechEventHandler getInstance()
-    {
+    static TechEventHandler getInstance() {
         return TechEventHandler.eventHandler;
     }
+    
 
-    // throws Exception
-    public override void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface)
-    {
-        TechEventListenerInterface techEventListenerInterface = (((TechEventListenerInterface) eventListenerInterface));
+    @override
+    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
+        final TechEventListenerInterface techEventListenerInterface = ((eventListenerInterface as TechEventListenerInterface));
         techEventListenerInterface.onTechEvent(eventObject);
     }
-
 }
 

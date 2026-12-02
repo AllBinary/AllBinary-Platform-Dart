@@ -13,36 +13,46 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using NullUtil = org.allbinary.logic.NullUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellHistoryProgress extends GeographicMapCellHistoryProgressBase {
+    late List<int> totalVisitedArray;
+    late List<GeographicMapCellHistory?> geographicMapCellHistoryArray;
 
-public class GeographicMapCellHistoryProgress : GeographicMapCellHistoryProgressBase
-{
-    private int[] totalVisitedArray = NullUtil.getInstance().NULL_INT_ARRAY;
-    private GeographicMapCellHistory[] geographicMapCellHistoryArray = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
-    public GeographicMapCellHistoryProgress(GeographicMapCellHistory[] geographicMapCellHistoryArray)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellHistoryProgress() {
+    this.totalVisitedArray = NullUtil.getInstance().NULL_INT_ARRAY;
+    this.geographicMapCellHistoryArray = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
+    }
+    
+
+    GeographicMapCellHistoryProgress(List<GeographicMapCellHistory?> geographicMapCellHistoryArray) {
+        this.initFieldsGeographicMapCellHistoryProgress();
         this.geographicMapCellHistoryArray = geographicMapCellHistoryArray;
         this.init();
     }
+    
 
-    public override void init()
-    {
-        this.totalVisitedArray = new int[this.geographicMapCellHistoryArray.Length];
+    @override
+    void init() {
+        this.totalVisitedArray = List<int>.filled(this.geographicMapCellHistoryArray.length, 0);
     }
+    
 
-    public override bool isAnyProgress()
-    {
+    @override
+    bool isAnyProgress() {
         bool isProgressing = false;
-        int size = this.geographicMapCellHistoryArray.Length;
+        int size = this.geographicMapCellHistoryArray.length;
         int currentTotalVisited = 0;
         int totalVisited = 0;
         for (int index = 0; index < size; index++) {
-            totalVisited = this.geographicMapCellHistoryArray[index].getTotalVisited();
+            totalVisited = this.geographicMapCellHistoryArray[index]!.getTotalVisited();
             currentTotalVisited = this.totalVisitedArray[index];
             if (currentTotalVisited < totalVisited) {
                 isProgressing = true;
@@ -51,6 +61,5 @@ public class GeographicMapCellHistoryProgress : GeographicMapCellHistoryProgress
         }
         return isProgressing;
     }
-
 }
 

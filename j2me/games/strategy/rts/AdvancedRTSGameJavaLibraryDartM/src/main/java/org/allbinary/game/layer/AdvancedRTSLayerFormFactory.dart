@@ -13,39 +13,50 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using RTSLayerFormFactory = org.allbinary.game.input.RTSLayerFormFactory;
-using ABCustomItem = org.allbinary.graphics.form.item.ABCustomItem;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using ScrollSelectionForm = org.allbinary.graphics.form.ScrollSelectionForm;
-using ItemArraySingletonFactoryInterface = org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/input/RTSLayerFormFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItem.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollSelectionForm.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSScrollSelectionFormFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
 
-namespace org.allbinary.game.layer;
+class AdvancedRTSLayerFormFactory extends RTSLayerFormFactory {
+    late LogUtil logUtil;
+    late ScrollSelectionForm scrollSelectionForm;
 
-public class AdvancedRTSLayerFormFactory : RTSLayerFormFactory
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly ScrollSelectionForm scrollSelectionForm;
-    public AdvancedRTSLayerFormFactory(string label, ItemArraySingletonFactoryInterface itemArrayFactoryInterface)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsAdvancedRTSLayerFormFactory() {
+    this.logUtil = LogUtil.getInstance();
+    
+    }
+    
+
+    AdvancedRTSLayerFormFactory(String label, ItemArraySingletonFactoryInterface itemArrayFactoryInterface) {
+        this.initFieldsAdvancedRTSLayerFormFactory();
         ScrollSelectionForm scrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm();
         try {
-            ABCustomItem[] items = itemArrayFactoryInterface.getItems();
-            scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance(label, items);
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+            final List<ABCustomItem?> items = itemArrayFactoryInterface.getItems();
+            scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance2(label, items);
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e);
+            }
         }
         this.scrollSelectionForm = scrollSelectionForm;
     }
+    
 
-    public override ScrollSelectionForm getInstance(RTSLayer rtsLayer)
-    {
+    @override
+    ScrollSelectionForm getInstance1(RTSLayer rtsLayer) {
         return this.scrollSelectionForm;
     }
-
 }
 

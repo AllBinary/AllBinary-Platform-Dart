@@ -13,45 +13,50 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.pickup
 
-using System;
-using System.Linq;
-using NullAnimationFactory = org.allbinary.animation.NullAnimationFactory;
-using BasicGroupFactory = org.allbinary.game.identification.BasicGroupFactory;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using RemoteInfo = org.allbinary.game.multiplayer.layer.RemoteInfo;
-using TileLayerPositionIntoViewPosition = org.allbinary.game.view.TileLayerPositionIntoViewPosition;
-using PointFactory = org.allbinary.graphics.PointFactory;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using ViewPosition = org.allbinary.view.ViewPosition;
-using ViewPositionEventHandler = org.allbinary.view.@event.ViewPositionEventHandler;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/animation/NullAnimationFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/game/multiplayer/layer/RemoteInfo.dart';
+import 'package:allbinary/org/allbinary/game/view/TileLayerPositionIntoViewPosition.dart';
+import 'package:allbinary/org/allbinary/graphics/PointFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/view/event/ViewPositionEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/layer/pickup/PickupLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.dart';
 
-namespace org.allbinary.game.layer.pickup;
+class RaceTrackPickupLayer extends PickupLayer {
+    static const String NAME = "RaceTrackPickupLayer";
+    late ViewPositionEventHandler viewPositionEventHandler;
 
-public class RaceTrackPickupLayer : PickupLayer
-{
-    private const string NAME = "RaceTrackPickupLayer";
-    public RaceTrackPickupLayer() : base(NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition())
-    {
-        // base(NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition()) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackPickupLayer() {
+    this.viewPositionEventHandler = ViewPositionEventHandler.getInstance();
     }
+    
 
-    private readonly ViewPositionEventHandler viewPositionEventHandler = ViewPositionEventHandler.getInstance();
-    public virtual void setTiledLayer(AllBinaryTiledLayer tiledLayer)
-    {
-        TileLayerPositionIntoViewPosition viewPosition = ((TileLayerPositionIntoViewPosition) this.getViewPosition());
+    RaceTrackPickupLayer() : super(RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance1(0), Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), TileLayerPositionIntoViewPosition()) {
+        this.initFieldsRaceTrackPickupLayer();
+        
+    }
+    
+
+    void setTiledLayer(AllBinaryTiledLayer tiledLayer) {
+        final TileLayerPositionIntoViewPosition viewPosition = (this.getViewPosition() as TileLayerPositionIntoViewPosition);
         viewPosition.setTiledLayer(tiledLayer);
-        this.viewPositionEventHandler.addListener(((AllBinaryLayer) this));
+        this.viewPositionEventHandler.addListener((this as AllBinaryLayer));
     }
+    
 
-    public override void setDestroyed(bool destroyed)
-    {
-        base.setDestroyed(destroyed);
+    @override
+    void setDestroyed(bool destroyed) {
+        super.setDestroyed(destroyed);
         if (this.isDestroyed()) {
             this.viewPositionEventHandler.removeListener(this);
         }
     }
-
 }
 

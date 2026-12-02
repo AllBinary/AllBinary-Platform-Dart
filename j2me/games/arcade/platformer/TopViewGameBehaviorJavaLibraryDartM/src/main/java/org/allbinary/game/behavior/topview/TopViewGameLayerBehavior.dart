@@ -13,54 +13,64 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview
 
-using System;
-using System.Linq;
-using GameLayerBehavior = org.allbinary.game.layer.behavior.GameLayerBehavior;
-using BasicAccelerationProperties = org.allbinary.game.physics.acceleration.BasicAccelerationProperties;
-using VelocityProperties = org.allbinary.game.physics.velocity.VelocityProperties;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/behavior/GameLayerBehavior.dart';
+import 'package:allbinary/org/allbinary/game/physics/acceleration/BasicAccelerationProperties.dart';
+import 'package:allbinary/org/allbinary/game/physics/velocity/VelocityProperties.dart';
+import 'package:allbinary/org/allbinary/game/behavior/topview/InitialJumpBehavior.dart';
 
-namespace org.allbinary.game.behavior.topview;
+class TopViewGameLayerBehavior extends GameLayerBehavior {
+    int maxGravityActionIndex = 0;
+    bool isJumpAction = false;
+    bool isJumpOver = false;
+    bool isFallingWithoutJumpAttempt = false;
+    int gravityActionIndex = 0;
 
-public class TopViewGameLayerBehavior : GameLayerBehavior
-{
-    public readonly int maxGravityActionIndex;
-    public bool isJumpAction = true;
-    public bool isJumpOver = false;
-    public bool isFallingWithoutJumpAttempt = false;
-    public int gravityActionIndex = 0;
-    public TopViewGameLayerBehavior(int maxGravityActionIndex)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsTopViewGameLayerBehavior() {
+    
+    this.isJumpAction = true;
+    this.isJumpOver = false;
+    this.isFallingWithoutJumpAttempt = false;
+    this.gravityActionIndex = 0;
+    }
+    
+
+    TopViewGameLayerBehavior(int maxGravityActionIndex) {
+        this.initFieldsTopViewGameLayerBehavior();
         this.maxGravityActionIndex = maxGravityActionIndex;
     }
+    
 
-    public virtual void gravity()
-    {
+    void gravity() {
         if (this.gravityActionIndex == 0) {
             this.gravityActionIndex++;
             this.isFallingWithoutJumpAttempt = true;
         }
     }
+    
 
-    public virtual void land(VelocityProperties velocityProperties)
-    {
+    void land(VelocityProperties velocityProperties) {
         velocityProperties.getVelocityYBasicDecimalP().setint(0);
         this.landReset();
     }
+    
 
-    public virtual void landReset()
-    {
+    void landReset() {
         this.gravityActionIndex = 0;
         this.isFallingWithoutJumpAttempt = false;
         this.isJumpAction = true;
         this.isJumpOver = false;
     }
+    
 
-    public virtual void up(VelocityProperties velocityProperties, BasicAccelerationProperties acceleration, InitialJumpBehavior jumpBehavior, int accelerationMultiplier)
-    {
+    void up(VelocityProperties velocityProperties, BasicAccelerationProperties acceleration, InitialJumpBehavior jumpBehavior, int accelerationMultiplier) {
         if (!this.isJumpOver) {
             if (this.gravityActionIndex < this.maxGravityActionIndex) {
-                int acceleration2 = -acceleration.getForward() * accelerationMultiplier;
+                final int acceleration2 = -acceleration.getForward() * accelerationMultiplier;
                 velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2);
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity();
                 this.gravityActionIndex++;
@@ -73,13 +83,12 @@ public class TopViewGameLayerBehavior : GameLayerBehavior
             this.isJumpAction = false;
         }
     }
+    
 
-    public virtual void inputFrames(VelocityProperties velocityProperties)
-    {
+    void inputFrames(VelocityProperties velocityProperties) {
         if (this.gravityActionIndex > 0 && velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0) {
             this.isJumpOver = true;
         }
     }
-
 }
 

@@ -13,87 +13,95 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.rts.technology
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.game.rts.technology;
+class UnitTechnologySingletonFactory {
+    static final UnitTechnologySingletonFactory instance = UnitTechnologySingletonFactory();
+    int damage = 0;
+    int health = 0;
+    int reload = 0;
+    int repair = 0;
+    int speed = 0;
 
-public class UnitTechnologySingletonFactory
-{
-    private static readonly UnitTechnologySingletonFactory instance = new UnitTechnologySingletonFactory();
-    public static UnitTechnologySingletonFactory getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsUnitTechnologySingletonFactory() {
+    this.damage = 0;
+    this.health = 0;
+    this.reload = 0;
+    this.repair = 0;
+    this.speed = 0;
+    }
+    
+
+    static UnitTechnologySingletonFactory getInstance() {
         return UnitTechnologySingletonFactory.instance;
     }
+    
 
-    private int damage = 0;
-    private int health = 0;
-    private int reload = 0;
-    private int repair = 0;
-    private int speed = 0;
-    private UnitTechnologySingletonFactory()
-    {
+    UnitTechnologySingletonFactory() {
+        this.initFieldsUnitTechnologySingletonFactory();
     }
+    
 
-    public virtual void init()
-    {
+    void init() {
         this.setDamage(0);
         this.setHealth(0);
         this.setReload(0);
         this.setRepair(0);
         this.setSpeed(0);
     }
+    
 
-    public virtual int getDamage()
-    {
+    int getDamage() {
         return this.damage;
     }
+    
 
-    public virtual void setDamage(int damage)
-    {
+    void setDamage(int damage) {
         this.damage = damage;
     }
+    
 
-    public virtual int getHealth()
-    {
+    int getHealth() {
         return this.health;
     }
+    
 
-    public virtual void setHealth(int health)
-    {
+    void setHealth(int health) {
         this.health = health;
     }
+    
 
-    public virtual int getReload()
-    {
+    int getReload() {
         return this.reload;
     }
+    
 
-    public virtual void setReload(int reload)
-    {
+    void setReload(int reload) {
         this.reload = reload;
     }
+    
 
-    public virtual int getRepair()
-    {
+    int getRepair() {
         return this.repair;
     }
+    
 
-    public virtual void setRepair(int repair)
-    {
+    void setRepair(int repair) {
         this.repair = repair;
     }
+    
 
-    public virtual int getSpeed()
-    {
+    int getSpeed() {
         return this.speed;
     }
+    
 
-    public virtual void setSpeed(int speed)
-    {
+    void setSpeed(int speed) {
         this.speed = speed;
     }
-
 }
 

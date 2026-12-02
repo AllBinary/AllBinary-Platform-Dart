@@ -13,74 +13,127 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer2LogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
+    static final RTSLayer2SelectedLogHelper instanceC = RTSLayer2SelectedLogHelper();
+    late LogUtil logUtil;
+    late String TRACK_TO_FIRE_OR_MOVE;
+    late String BUILDING_CHASE;
 
-public class RTSLayer2SelectedLogHelper : RTSLayer2LogHelper
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly RTSLayer2SelectedLogHelper instanceC = new RTSLayer2SelectedLogHelper();
-    public static RTSLayer2SelectedLogHelper getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRTSLayer2SelectedLogHelper() {
+    this.logUtil = LogUtil.getInstance();
+    this.TRACK_TO_FIRE_OR_MOVE = "trackTo:fireOrMove";
+    this.BUILDING_CHASE = "buildingChase";
+    }
+
+    RTSLayer2SelectedLogHelper() {
+        this.initFieldsRTSLayer2SelectedLogHelper();
+    }
+    
+
+    static RTSLayer2SelectedLogHelper getInstance() {
         return RTSLayer2SelectedLogHelper.instanceC;
     }
+    
 
-    private readonly string TRACK_TO_FIRE_OR_MOVE = "trackTo:fireOrMove";
-    private readonly string BUILDING_CHASE = "buildingChase";
-    public override void steeringUp(PathFindingLayerInterface pathFindingLayerInterface)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Up").ToString(), this, this.TRACK_TO_FIRE_OR_MOVE);
+    @override
+    void steeringUp(PathFindingLayerInterface pathFindingLayerInterface) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Up").toString(), this, this.TRACK_TO_FIRE_OR_MOVE);
+    }
+    
+
+    @override
+    void steeringFireOrStop(PathFindingLayerInterface pathFindingLayerInterface) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Fire/All Stop").toString(), this, this.TRACK_TO_FIRE_OR_MOVE);
+    }
+    
+
+    @override
+    void buildingAbove(PathFindingLayerInterface pathFindingLayerInterface) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Above").toString(), this, this.BUILDING_CHASE);
+    }
+    
+
+    @override
+    void buildingChaseLeft(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Left: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
+    }
+    
+
+    @override
+    void buildingChaseRight(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Right: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
+    }
+    
+
+    @override
+    void buildingDown(PathFindingLayerInterface pathFindingLayerInterface) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Below").toString(), this, this.BUILDING_CHASE);
+    }
+    
+
+    @override
+    void buildingChaseDown(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Down: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
+    }
+    
+
+    @override
+    void buildingChaseUp(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Up: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
+    }
+    
+
+    @override
+    void buildingLeft([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is PathFindingLayerInterface) {
+            this.buildingLeft$1(p0);
+            return;
+        }
+        if (identical(p0, jnone)) {
+            this.buildingLeft$0();
+            return;
+        }
+        throw JException('NoSuchMethodError', 'buildingLeft');
     }
 
-    public override void steeringFireOrStop(PathFindingLayerInterface pathFindingLayerInterface)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Fire/All Stop").ToString(), this, this.TRACK_TO_FIRE_OR_MOVE);
+    dynamic buildingLeft$0() {
+        return super.buildingLeft();
     }
 
-    public override void buildingAbove(PathFindingLayerInterface pathFindingLayerInterface)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Above").ToString(), this, this.BUILDING_CHASE);
+    void buildingLeft$1(PathFindingLayerInterface pathFindingLayerInterface) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Left").toString(), this, this.BUILDING_CHASE);
+    }
+    
+
+    @override
+    void buildingRight([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is PathFindingLayerInterface) {
+            this.buildingRight$1(p0);
+            return;
+        }
+        if (identical(p0, jnone)) {
+            this.buildingRight$0();
+            return;
+        }
+        throw JException('NoSuchMethodError', 'buildingRight');
     }
 
-    public override void buildingChaseLeft(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Left: ").appendint(angle).ToString(), this, this.BUILDING_CHASE);
+    dynamic buildingRight$0() {
+        return super.buildingRight();
     }
 
-    public override void buildingChaseRight(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Right: ").appendint(angle).ToString(), this, this.BUILDING_CHASE);
+    void buildingRight$1(PathFindingLayerInterface pathFindingLayerInterface) {
+        this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Right").toString(), this, this.BUILDING_CHASE);
     }
-
-    public override void buildingDown(PathFindingLayerInterface pathFindingLayerInterface)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Below").ToString(), this, this.BUILDING_CHASE);
-    }
-
-    public override void buildingChaseDown(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Down: ").appendint(angle).ToString(), this, this.BUILDING_CHASE);
-    }
-
-    public override void buildingChaseUp(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Up: ").appendint(angle).ToString(), this, this.BUILDING_CHASE);
-    }
-
-    public virtual void buildingLeft(PathFindingLayerInterface pathFindingLayerInterface)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Left").ToString(), this, this.BUILDING_CHASE);
-    }
-
-    public virtual void buildingRight(PathFindingLayerInterface pathFindingLayerInterface)
-    {
-        this.logUtil.putF(new StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Right").ToString(), this, this.BUILDING_CHASE);
-    }
-
 }
 

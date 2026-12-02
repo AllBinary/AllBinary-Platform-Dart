@@ -13,37 +13,56 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.input.motion.button
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/BaseTouchInput.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/TouchButtonLocationHelper.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/CommonButtons.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/TouchButton.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/BasicTouchInputFactory.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/TouchButtonStrafeRightResource.dart';
 
-namespace org.allbinary.input.motion.button;
+class BuildingScrollTouchButtonsBuilder extends BaseTouchInput {
+    late LogUtil logUtil;
 
-public class BuildingScrollTouchButtonsBuilder : BaseTouchInput
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public override BasicArrayList getList()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsBuildingScrollTouchButtonsBuilder() {
+    this.logUtil = LogUtil.getInstance();
+    }
+
+    BuildingScrollTouchButtonsBuilder() {
+        this.initFieldsBuildingScrollTouchButtonsBuilder();
+    }
+    
+
+    @override
+    BasicArrayList getList() {
         try {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
-            BasicArrayList list = new BasicArrayListD();
-            TouchButtonLocationHelper touchButtonLocationHelper = new TouchButtonLocationHelper();
-            CommonButtons commonButtons = CommonButtons.getInstance();
-            BasicTouchButtonCellPositionFactory basicTouchButtonCellPositionFactory = new BasicTouchButtonCellPositionFactory();
+            final BasicArrayList list = BasicArrayListD();
+            final TouchButtonLocationHelper touchButtonLocationHelper = TouchButtonLocationHelper();
+            final CommonButtons commonButtons = CommonButtons.getInstance();
+            final BasicTouchButtonCellPositionFactory basicTouchButtonCellPositionFactory = BasicTouchButtonCellPositionFactory();
             TouchButton LEFT = TouchButton.createButton(BasicTouchInputFactory.getInstance().LEFT, TouchButtonStrafeLeftResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_LEFT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf());
             TouchButton RIGHT = TouchButton.createButton(BasicTouchInputFactory.getInstance().RIGHT, TouchButtonStrafeRightResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_RIGHT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf());
             list.add(LEFT);
             list.add(RIGHT);
             return list;
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
             return BasicArrayListUtil.getInstance().getImmutableInstance();
+            }
         }
     }
-
 }
 

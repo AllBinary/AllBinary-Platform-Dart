@@ -12,30 +12,29 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using WorkWaypoint = org.allbinary.game.layer.waypoint.WorkWaypoint;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
-using BaseRaceTrackGeographicMap = org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WorkWaypoint.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerUtil.dart';
 
-namespace org.allbinary.game.layer;
+class AdvancedRTSLayerUtil {
+    static final AdvancedRTSLayerUtil instance = AdvancedRTSLayerUtil();
+    
 
-public class AdvancedRTSLayerUtil
-{
-    private static readonly AdvancedRTSLayerUtil instance = new AdvancedRTSLayerUtil();
-    public static AdvancedRTSLayerUtil getInstance()
-    {
+    static AdvancedRTSLayerUtil getInstance() {
         return AdvancedRTSLayerUtil.instance;
     }
+    
 
-    public ABHashtable<object, object> createFakeRTSLayerHashtable(BaseRaceTrackGeographicMap baseRaceTrackGeographicMap)
-    {
-        ABHashtable<object, object> hashtable = RTSLayerUtil.getInstance().createFakeRTSLayerHashtable(baseRaceTrackGeographicMap);
+    ABHashtable createFakeRTSLayerHashtable(BaseRaceTrackGeographicMap baseRaceTrackGeographicMap) {
+        final ABHashtable hashtable = RTSLayerUtil.getInstance().createFakeRTSLayerHashtable(baseRaceTrackGeographicMap);
         hashtable.put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance().getAt(50));
         return hashtable;
     }
-
 }
 

@@ -13,41 +13,48 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geographic.map
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Image = javax.microedition.lcdui.Image;
-using NullImage = javax.microedition.lcdui.NullImage;
-using Anchor = org.allbinary.graphics.Anchor;
-using PaintableToImageUtil = org.allbinary.image.PaintableToImageUtil;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using ViewPositionBase = org.allbinary.view.ViewPositionBase;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/javax/microedition/lcdui/NullImage.dart';
+import 'package:allbinary/org/allbinary/graphics/Anchor.dart';
+import 'package:allbinary/org/allbinary/image/PaintableToImageUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/view/ViewPositionBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/geographic/map/MiniMapLayer.dart';
 
-namespace org.allbinary.game.layer.geographic.map;
+class ImageMiniMapLayer extends MiniMapLayer {
+    late Image image;
+    int anchor = 0;
 
-public class ImageMiniMapLayer : MiniMapLayer
-{
-    private Image image = NullImage.NULL_IMAGE;
-    public ImageMiniMapLayer(BasicGeographicMap geographicMapInterface, ViewPositionBase viewPosition) : base(geographicMapInterface, viewPosition)
-    {
-        // base(geographicMapInterface, viewPosition) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsImageMiniMapLayer() {
+    this.image = NullImage.NULL_IMAGE;
+    this.anchor = Anchor.TOP_LEFT;
     }
+    
 
-    // throws Exception
-    public override void init()
-    {
+    ImageMiniMapLayer(BasicGeographicMap geographicMapInterface, ViewPositionBase viewPosition) : super(geographicMapInterface, viewPosition) {
+        this.initFieldsImageMiniMapLayer();
+        
+    }
+    
+
+    @override
+    void init() {
         int aWidth = this.allBinaryTiledLayer.getWidth();
         int aHeight = this.allBinaryTiledLayer.getHeight();
         this.image = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight);
     }
+    
 
-    private int anchor = Anchor.TOP_LEFT;
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
         graphics.drawImage(this.image, this.x, this.y, this.anchor);
         this.paintDots(graphics);
     }
-
 }
 

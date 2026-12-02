@@ -13,30 +13,43 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using BasicArrayListS = org.allbinary.util.BasicArrayListS;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class CellPositionsUtil {
+    static final CellPositionsUtil instance = CellPositionsUtil();
+    late BasicArrayList reusableSingleThreadedSurroundingList;
+    late List<List<int>?> surroundArray;
 
-public class CellPositionsUtil
-{
-    private static readonly CellPositionsUtil instance = new CellPositionsUtil();
-    public static CellPositionsUtil getInstance()
-    {
-        return CellPositionsUtil.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsCellPositionsUtil() {
+    this.reusableSingleThreadedSurroundingList = BasicArrayListS(8);
+    this.surroundArray = <List<int>>[<int>[-1, -1], <int>[0, -1], <int>[1, -1], <int>[-1, 1], <int>[0, 1], <int>[1, 1], <int>[1, 0], <int>[-1, 0]];
     }
 
-    // throws Exception
-    public BasicArrayList getAll(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition topRightGeographicMapCellPosition, int columns, int rows, BasicArrayList reusableList)
-    {
+    CellPositionsUtil() {
+        this.initFieldsCellPositionsUtil();
+    }
+    
+
+    static CellPositionsUtil getInstance() {
+        return CellPositionsUtil.instance;
+    }
+    
+
+    BasicArrayList getAll(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition topRightGeographicMapCellPosition, int columns, int rows, BasicArrayList reusableList) {
         reusableList.clear();
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
-        int lastColumn = topRightGeographicMapCellPosition.getColumn() + columns;
-        int lastRow = topRightGeographicMapCellPosition.getRow() + rows;
+        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
+        final int lastColumn = topRightGeographicMapCellPosition.getColumn() + columns;
+        final int lastRow = topRightGeographicMapCellPosition.getRow() + rows;
         if ((columns > 1 && lastColumn > geographicMapInterface.getAllBinaryTiledLayer().getColumns()) || (rows > 1 && lastRow > geographicMapInterface.getAllBinaryTiledLayer().getRows())) {
             return reusableList;
         }
@@ -48,17 +61,15 @@ public class CellPositionsUtil
         }
         return reusableList;
     }
+    
 
-    private readonly BasicArrayList reusableSingleThreadedSurroundingList = new BasicArrayListS(8);
-    // throws Exception
-    public BasicArrayList getAllSurrounding(BasicGeographicMap geographicMapInterface, BasicArrayList occupyList, BasicArrayList reusableList)
-    {
+    BasicArrayList getAllSurrounding(BasicGeographicMap geographicMapInterface, BasicArrayList occupyList, BasicArrayList reusableList) {
         reusableList.clear();
         for (int index = occupyList.size() - 1; index >= 0; index--) {
-            GeographicMapCellPosition layerGeographicMapCellPosition = ((GeographicMapCellPosition) occupyList.get(index));
-            BasicArrayList surroundingGeographicMapCellPositionList = this.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList);
+            final GeographicMapCellPosition layerGeographicMapCellPosition = (occupyList.get(index) as GeographicMapCellPosition);
+            final BasicArrayList surroundingGeographicMapCellPositionList = this.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList);
             for (int index2 = surroundingGeographicMapCellPositionList.size() - 1; index2 >= 0; index2--) {
-                GeographicMapCellPosition geographicMapCellPosition = ((GeographicMapCellPosition) surroundingGeographicMapCellPositionList.get(index2));
+                final GeographicMapCellPosition geographicMapCellPosition = (surroundingGeographicMapCellPositionList.get(index2) as GeographicMapCellPosition);
                 if (!reusableList.contains(geographicMapCellPosition) && !occupyList.contains(geographicMapCellPosition)) {
                     reusableList.add(geographicMapCellPosition);
                 }
@@ -66,26 +77,23 @@ public class CellPositionsUtil
         }
         return reusableList;
     }
+    
 
-    private readonly int[][] surroundArray = new int[][] { new int[] { -1, -1 }, new int[] { 0, -1 }, new int[] { 1, -1 }, new int[] { -1, 1 }, new int[] { 0, 1 }, new int[] { 1, 1 }, new int[] { 1, 0 }, new int[] { -1, 0 } };
-    // throws Exception
-    public BasicArrayList getAllSurroundingAt(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition layerGeographicMapCellPosition, BasicArrayList reusableSurroundingList)
-    {
+    BasicArrayList getAllSurroundingAt(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition layerGeographicMapCellPosition, BasicArrayList reusableSurroundingList) {
         reusableSurroundingList.clear();
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
+        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         int row = 0;
         int column = 0;
         for (int index = 0; index < 8; index++) {
-            column = layerGeographicMapCellPosition.getColumn() + this.surroundArray[index][0];
-            row = layerGeographicMapCellPosition.getRow() + this.surroundArray[index][1];
+            column = layerGeographicMapCellPosition.getColumn() + this.surroundArray[index]![0];
+            row = layerGeographicMapCellPosition.getRow() + this.surroundArray[index]![1];
             if (tiledLayer.isOnTileLayer(column, row)) {
-                GeographicMapCellPosition geographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row);
+                final GeographicMapCellPosition geographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row);
                 reusableSurroundingList.add(geographicMapCellPosition);
             }
         }
         return reusableSurroundingList;
     }
-
 }
 

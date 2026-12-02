@@ -13,92 +13,102 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using AnimationInterfaceFactoryInterface = org.allbinary.animation.AnimationInterfaceFactoryInterface;
-using ProceduralAnimationInterfaceFactoryInterface = org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface;
-using Health = org.allbinary.game.health.Health;
-using Group = org.allbinary.game.identification.Group;
-using NullRTSFormInputFactory = org.allbinary.game.input.form.NullRTSFormInputFactory;
-using AdvancedRTSGameLayer = org.allbinary.game.layer.AdvancedRTSGameLayer;
-using AdvancedRTSProperties = org.allbinary.game.layer.AdvancedRTSProperties;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using TileLayerPositionIntoViewPosition = org.allbinary.game.view.TileLayerPositionIntoViewPosition;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using RTSPlayerLayerInterface = org.allbinary.game.layer.RTSPlayerLayerInterface;
-using RemoteInfo = org.allbinary.game.multiplayer.layer.RemoteInfo;
-using AttackSound = org.allbinary.media.audio.AttackSound;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/animation/AnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/game/health/Health.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/input/form/NullRTSFormInputFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSGameLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSProperties.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/view/TileLayerPositionIntoViewPosition.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/multiplayer/layer/RemoteInfo.dart';
+import 'package:allbinary/org/allbinary/media/audio/AttackSound.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/Waypoint.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class WaypointLayer extends AdvancedRTSGameLayer {
+    
 
-public class WaypointLayer : AdvancedRTSGameLayer
-{
-    public WaypointLayer(RemoteInfo remoteInfo, PathFindingLayerInterface parentLayer, Group[] groupInterface, string rootName, string name, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y) : base(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, new Health(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, new TileLayerPositionIntoViewPosition())
-    {
-        // base(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, new Health(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, new TileLayerPositionIntoViewPosition()) is called from the constructor declaration
-        this.setCollidableInferface(new CollidableWaypointBehavior(true));
-        this.getWaypointBehavior().setWaypoint(new Waypoint(this, AttackSound.getInstance()));
+    WaypointLayer(RemoteInfo remoteInfo, PathFindingLayerInterface parentLayer, List<Group?> groupInterface, String rootName, String name, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y) : super(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, Health(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition()) {
+        
+        this.setCollidableInferface(CollidableWaypointBehavior(true));
+        this.getWaypointBehavior().setWaypoint(Waypoint(this, AttackSound.getInstance()));
         this.setAnimationInterface(this.indexedButShouldBeRotationAnimationInterface);
     }
+    
 
-    public override void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface)
-    {
+    @override
+    void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
         this.percentCompleteP = 100;
         this.initVisibility(rtsPlayerLayerInterface);
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
         if (this.isVisible()) {
-            base.paint(graphics);
+            super.paint(graphics);
         }
     }
+    
 
-    public override void processTick(AllBinaryLayerManager allBinaryLayerManager)
-    {
+    @override
+    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
         try {
             this.indexedButShouldBeRotationAnimationInterface.nextFrame();
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "processTick", e);
+            }
         }
     }
+    
 
-    public override void damage(int damage, int damageType)
-    {
+    @override
+    void damage(int damage, int damageType) {
     }
+    
 
-    // throws Exception
-    public override int getDamage(int damageType)
-    {
+    @override
+    int getDamage(int damageType) {
         return 0;
     }
+    
 
-    // throws Exception
-    public override void setDestroyed(bool destroyed)
-    {
-        base.setDestroyed(destroyed);
+    @override
+    void setDestroyed(bool destroyed) {
+        super.setDestroyed(destroyed);
         if (this.isDestroyed()) {
             WaypointCellPositionHistory.getInstance().removeLayer(this);
         }
     }
+    
 
-    public override int getType()
-    {
+    @override
+    int getType() {
         return WaypointLayer.getStaticType();
     }
+    
 
-    public static int getStaticType()
-    {
+    static int getStaticType() {
         return 4;
     }
+    
 
-    public override bool isSelfUpgradeable()
-    {
+    @override
+    bool isSelfUpgradeable() {
         return false;
     }
-
 }
 

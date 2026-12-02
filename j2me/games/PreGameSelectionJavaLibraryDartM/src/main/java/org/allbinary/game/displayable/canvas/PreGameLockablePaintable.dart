@@ -13,40 +13,46 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.displayable.canvas
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using GameFeatureImageCacheFactory = org.allbinary.image.GameFeatureImageCacheFactory;
-using LockedResources = org.allbinary.logic.system.security.licensing.LockedResources;
-using LockedUtil = org.allbinary.logic.system.security.licensing.LockedUtil;
-using LockablePaintable = org.allbinary.graphics.form.LockablePaintable;
-using ScrollCurrentSelectionForm = org.allbinary.graphics.form.ScrollCurrentSelectionForm;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/image/GameFeatureImageCacheFactory.dart';
+import 'package:allbinary/org/allbinary/logic/system/security/licensing/LockedResources.dart';
+import 'package:allbinary/org/allbinary/logic/system/security/licensing/LockedUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/form/LockablePaintable.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollCurrentSelectionForm.dart';
 
-namespace org.allbinary.game.displayable.canvas;
+class PreGameLockablePaintable extends LockablePaintable {
+    int halfWidth = 0;
+    late ScrollCurrentSelectionForm paintableForm;
 
-public class PreGameLockablePaintable : LockablePaintable
-{
-    private readonly int halfWidth;
-    private readonly ScrollCurrentSelectionForm paintableForm;
-    public PreGameLockablePaintable(ScrollCurrentSelectionForm paintableForm, int lockedIndex) : base(lockedIndex)
-    {
-        // base(lockedIndex) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsPreGameLockablePaintable() {
+    
+    
+    }
+    
+
+    PreGameLockablePaintable(ScrollCurrentSelectionForm paintableForm, int lockedIndex) : super(lockedIndex) {
+        this.initFieldsPreGameLockablePaintable();
+        
         this.paintableForm = paintableForm;
         this.halfWidth = GameFeatureImageCacheFactory.getInstance().getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth() / 2;
     }
+    
 
-    public override void paint(Graphics graphics, int currentIndex, int x, int y)
-    {
+    @override
+    void paint(Graphics graphics, int currentIndex, int x, int y) {
         if (LockedUtil.getInstance().isLocked() && this.getPaintableForm().getSelectedIndex() >= this.getLockedIndex()) {
             this.getAnimation().paintXY(graphics, this.getPaintableForm().getDx() - this.halfWidth, this.getPaintableForm().getDy() + 34);
         }
     }
+    
 
-    public virtual ScrollCurrentSelectionForm getPaintableForm()
-    {
+    ScrollCurrentSelectionForm getPaintableForm() {
         return this.paintableForm;
     }
-
 }
 

@@ -1,18 +1,16 @@
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.platform.graphics
 
-using System;
-using System.Linq;
-using OpenGLImageUtilBase = org.allbinary.image.opengles.OpenGLImageUtilBase;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLImageUtilBase.dart';
 
-namespace org.platform.graphics;
+class OpenGLImageUtil extends OpenGLImageUtilBase {
+    static final OpenGLImageUtil instance = OpenGLImageUtil();
+    
 
-public class OpenGLImageUtil : OpenGLImageUtilBase
-{
-    private static readonly OpenGLImageUtil instance = new OpenGLImageUtil();
-    public static OpenGLImageUtil getInstance()
-    {
+    static OpenGLImageUtil getInstance() {
         return OpenGLImageUtil.instance;
     }
-
 }
 

@@ -13,38 +13,62 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.unit
 
-using System;
-using System.Linq;
-using CommonLabels = org.allbinary.@string.CommonLabels;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
 
-namespace org.allbinary.game.layer.unit;
+class UnitWaypointStrings {
+    static final UnitWaypointStrings instance = UnitWaypointStrings();
+    late String PATHING;
+    late String WANDERING;
+    late String THINKING;
+    late String THINKING_ABOUT_TARGET;
+    late String TARGET;
+    late String KILL;
+    late String STOP;
+    late String WAYPOINT_DESTROYED_SHORT;
+    late String WAYPOINT_DESTROYED;
+    late String ALL_VISITED_SHORT;
+    late String ALL_VISITED;
+    late String ALREADY_THERE_SHORT;
+    late String ALREADY_THERE;
+    late String NEXT_PATH_NODE;
+    late String u_ALL_VISITED_SHORT;
+    late String u_ALREADY_THERE_SHORT;
+    late String VISITED_MOST_OF_THE_PATH;
+    late String RETURNING_AS_WAYPOINT_PATH_LIST;
 
-public class UnitWaypointStrings
-{
-    private static readonly UnitWaypointStrings instance = new UnitWaypointStrings();
-    public static UnitWaypointStrings getInstance()
-    {
-        return UnitWaypointStrings.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsUnitWaypointStrings() {
+    this.PATHING = "Pathing";
+    this.WANDERING = "Order?";
+    this.THINKING = "Thinking";
+    this.THINKING_ABOUT_TARGET = "Hmmm";
+    this.TARGET = "Target";
+    this.KILL = "Kill!";
+    this.STOP = "Stop";
+    this.WAYPOINT_DESTROYED_SHORT = "Uh Oh";
+    this.WAYPOINT_DESTROYED = "Waypoint Destroyed";
+    this.ALL_VISITED_SHORT = "Arrived";
+    this.ALL_VISITED = "All Visited";
+    this.ALREADY_THERE_SHORT = "Again?";
+    this.ALREADY_THERE = "Already There";
+    this.NEXT_PATH_NODE = jstr(CommonLabels.getInstance().NEXT) + " Path Node";
+    this.u_ALL_VISITED_SHORT = " Arrived";
+    this.u_ALREADY_THERE_SHORT = " Again?";
+    this.VISITED_MOST_OF_THE_PATH = " visited most of the path";
+    this.RETURNING_AS_WAYPOINT_PATH_LIST = " returning as waypointPathsList was runningWaypointPathList";
     }
 
-    public readonly string PATHING = "Pathing";
-    public readonly string WANDERING = "Order?";
-    public readonly string THINKING = "Thinking";
-    public readonly string THINKING_ABOUT_TARGET = "Hmmm";
-    public readonly string TARGET = "Target";
-    public readonly string KILL = "Kill!";
-    public readonly string STOP = "Stop";
-    public readonly string WAYPOINT_DESTROYED_SHORT = "Uh Oh";
-    public readonly string WAYPOINT_DESTROYED = "Waypoint Destroyed";
-    public readonly string ALL_VISITED_SHORT = "Arrived";
-    public readonly string ALL_VISITED = "All Visited";
-    public readonly string ALREADY_THERE_SHORT = "Again?";
-    public readonly string ALREADY_THERE = "Already There";
-    public readonly string NEXT_PATH_NODE = CommonLabels.getInstance().NEXT + " Path Node";
-    public readonly string _ALL_VISITED_SHORT = " Arrived";
-    public readonly string _ALREADY_THERE_SHORT = " Again?";
-    public readonly string VISITED_MOST_OF_THE_PATH = " visited most of the path";
-    public readonly string RETURNING_AS_WAYPOINT_PATH_LIST = " returning as waypointPathsList was runningWaypointPathList";
+    UnitWaypointStrings() {
+        this.initFieldsUnitWaypointStrings();
+    }
+    
+
+    static UnitWaypointStrings getInstance() {
+        return UnitWaypointStrings.instance;
+    }
 }
 

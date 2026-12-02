@@ -13,27 +13,36 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using Layer = org.allbinary.layer.Layer;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class BasicGeographicMapUtil {
+    static final BasicGeographicMapUtil instance = BasicGeographicMapUtil();
+    late LogUtil logUtil;
 
-public class BasicGeographicMapUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly BasicGeographicMapUtil instance = new BasicGeographicMapUtil();
-    public static BasicGeographicMapUtil getInstance()
-    {
-        return BasicGeographicMapUtil.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsBasicGeographicMapUtil() {
+    this.logUtil = LogUtil.getInstance();
     }
 
-    // throws Exception
-    public virtual int getBorderingRow(int direction, GeographicMapCellPosition oldGeographicMapCellPosition)
-    {
-        int LOCATION_CHANGE = 1;
+    BasicGeographicMapUtil() {
+        this.initFieldsBasicGeographicMapUtil();
+    }
+    
+
+    static BasicGeographicMapUtil getInstance() {
+        return BasicGeographicMapUtil.instance;
+    }
+    
+
+    int getBorderingRow(int direction, GeographicMapCellPosition oldGeographicMapCellPosition) {
+        final int LOCATION_CHANGE = 1;
         switch (direction) {
             case 0:
                 return oldGeographicMapCellPosition.getRow();
@@ -44,14 +53,13 @@ public class BasicGeographicMapUtil
             case 3:
                 return oldGeographicMapCellPosition.getRow() - LOCATION_CHANGE;
             default:
-                throw new Exception("Only Four Directions");
+                throw JException('Exception', "Only Four Directions");
         }
     }
+    
 
-    // throws Exception
-    public virtual int getBorderingColumn(int direction, GeographicMapCellPosition oldGeographicMapCellPosition)
-    {
-        int LOCATION_CHANGE = 1;
+    int getBorderingColumn(int direction, GeographicMapCellPosition oldGeographicMapCellPosition) {
+        final int LOCATION_CHANGE = 1;
         switch (direction) {
             case 0:
                 return oldGeographicMapCellPosition.getColumn() - LOCATION_CHANGE;
@@ -62,61 +70,59 @@ public class BasicGeographicMapUtil
             case 3:
                 return oldGeographicMapCellPosition.getColumn();
             default:
-                throw new Exception("Only Four Directions");
+                throw JException('Exception', "Only Four Directions");
         }
     }
+    
 
-    // throws Exception
-    public virtual bool isSameCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition)
-    {
-        int fromColumn = fromGeographicMapCellPosition.getColumn();
-        int fromRow = fromGeographicMapCellPosition.getRow();
-        int goColumn = toGeographicMapCellPosition.getColumn();
-        int goRow = toGeographicMapCellPosition.getRow();
+    bool isSameCellPosition(GeographicMapCellPosition fromGeographicMapCellPosition, GeographicMapCellPosition toGeographicMapCellPosition) {
+        final int fromColumn = fromGeographicMapCellPosition.getColumn();
+        final int fromRow = fromGeographicMapCellPosition.getRow();
+        final int goColumn = toGeographicMapCellPosition.getColumn();
+        final int goRow = toGeographicMapCellPosition.getRow();
         if (fromColumn == goColumn && fromRow == goRow) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual Layer[] createAllBinaryTiledLayerArray(BasicGeographicMap[] geographicMapInterfaceArray)
-    {
-        Layer[] tiledLayerArray = new Layer[geographicMapInterfaceArray.Length];
+    List<Layer?> createAllBinaryTiledLayerArray(List<BasicGeographicMap?> geographicMapInterfaceArray) {
+        final List<Layer?> tiledLayerArray = List<Layer?>.filled(geographicMapInterfaceArray.length, null);
         return this.getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0);
     }
+    
 
-    public virtual Layer[] getAllBinaryTiledLayerArray(BasicGeographicMap[] geographicMapInterfaceArray, Layer[] tiledLayerArray, int startIndex)
-    {
-        BasicGeographicMap geographicMapInterface = null;
-        int size = geographicMapInterfaceArray.Length;
+    List<Layer?> getAllBinaryTiledLayerArray(List<BasicGeographicMap?> geographicMapInterfaceArray, List<Layer?> tiledLayerArray, int startIndex) {
+        late BasicGeographicMap geographicMapInterface;
+        final int size = geographicMapInterfaceArray.length;
         int count = 0;
         for (int index = size + startIndex; --index >= startIndex; ) {
-            geographicMapInterface = geographicMapInterfaceArray[index];
+            geographicMapInterface = geographicMapInterfaceArray[index]!;
             tiledLayerArray[count++] = geographicMapInterface.getAllBinaryTiledLayer();
         }
         return tiledLayerArray;
     }
+    
 
-    public virtual void move(BasicGeographicMap[] geographicMapInterfaceArray, int dx, int dy)
-    {
-        BasicGeographicMap geographicMapInterface = null;
-        int size = geographicMapInterfaceArray.Length;
+    void move(List<BasicGeographicMap?> geographicMapInterfaceArray, int dx, int dy) {
+        late BasicGeographicMap geographicMapInterface;
+        final int size = geographicMapInterfaceArray.length;
         for (int index = size; --index >= 0; ) {
-            geographicMapInterface = geographicMapInterfaceArray[index];
+            geographicMapInterface = geographicMapInterfaceArray[index]!;
             geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy);
         }
     }
+    
 
-    public virtual void setPosition(BasicGeographicMap[] geographicMapInterfaceArray, int x, int y)
-    {
-        BasicGeographicMap geographicMapInterface = null;
-        int size = geographicMapInterfaceArray.Length;
+    void setPosition(List<BasicGeographicMap?> geographicMapInterfaceArray, int x, int y) {
+        late BasicGeographicMap geographicMapInterface;
+        final int size = geographicMapInterfaceArray.length;
         for (int index = size; --index >= 0; ) {
-            geographicMapInterface = geographicMapInterfaceArray[index];
+            geographicMapInterface = geographicMapInterfaceArray[index]!;
             geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP());
         }
     }
-
 }
 

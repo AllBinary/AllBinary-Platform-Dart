@@ -13,123 +13,145 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.emulator.device
 
-using System;
-using System.Linq;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Image = javax.microedition.lcdui.Image;
-using SWT = org.eclipse.swt.SWT;
-using ImageData = org.eclipse.swt.graphics.ImageData;
-using ImageLoader = org.eclipse.swt.graphics.ImageLoader;
-using SwtMutableImage = org.microemu.device.swt.SwtMutableImage;
-using AvianUtil = org.allbinary.AvianUtil;
-using ResourceUtil = org.allbinary.data.resource.ResourceUtil;
-using PointFactory = org.allbinary.graphics.PointFactory;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using CanvasStrings = org.allbinary.graphics.displayable.CanvasStrings;
-using OpenGLCapabilities = org.allbinary.graphics.opengles.OpenGLCapabilities;
-using PreResourceImageUtil = org.allbinary.image.PreResourceImageUtil;
-using OpenGLESImage = org.allbinary.image.opengles.OpenGLESImage;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-
-namespace org.allbinary.emulator.device;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/eclipse/swt/SWT.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/ImageData.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/ImageLoader.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/PaletteData.dart';
+import 'package:allbinary/org/allbinary/AvianUtil.dart';
+import 'package:allbinary/org/allbinary/data/resource/ResourceUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/PointFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/CanvasStrings.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLCapabilities.dart';
+import 'package:allbinary/org/allbinary/image/PreResourceImageUtil.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImage.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/emulator/device/TrueTypeFontUtilBase.dart';
 
 //TTF
-public class TrueTypeFontUtil : TrueTypeFontUtilBase
-{
-    private static readonly TrueTypeFontUtil instance = new TrueTypeFontUtil();
-    public static TrueTypeFontUtil getInstance()
-    {
+class TrueTypeFontUtil extends TrueTypeFontUtilBase {
+    static final TrueTypeFontUtil instance = TrueTypeFontUtil();
+    late PreResourceImageUtil preResourceImageUtil;
+    late List<double> widthFloatArray;
+    dynamic fontImage;
+    double widthScale = 0.0;
+
+    // Java field initializers run after the base constructor
+    void initFieldsTrueTypeFontUtil() {
+    this.preResourceImageUtil = PreResourceImageUtil.getInstance();
+    
+    this.fontImage = OpenGLESImage.NULL_OPENGL_IMAGE;
+    
+    }
+    
+
+    static TrueTypeFontUtil getInstance() {
         return TrueTypeFontUtil.instance;
     }
+    
 
-    private readonly PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
-    private readonly float[] widthFloatArray = null;
-    public OpenGLESImage fontImage = OpenGLESImage.NULL_OPENGL_IMAGE;
-    private readonly float widthScale;
-    private TrueTypeFontUtil() : base(2)
-    {
-        // base(2) is called from the constructor declaration
+    TrueTypeFontUtil() : super(2) {
+        this.initFieldsTrueTypeFontUtil();
+        
         if (AvianUtil.isAvian()) {
-            this.widthFloatArray = new float[] { 1504.0f, 967.0f, 527.0f, 961.0f, 957.0f, 1087.0f, 920.0f, 954.0f, 973.0f, 961.0f, 955.0f, 1296.0f, 1013.0f, 1106.0f, 1167.0f, 815.0f, 815.0f, 1216.0f, 1110.0f, 170.0f, 520.0f, 1056.0f, 815.0f, 1448.0f, 1142.0f, 1345.0f, 927.0f, 1345.0f, 1030.0f, 920.0f, 1096.0f, 1119.0f, 1219.0f, 1841.0f, 1166.0f, 1147.0f, 1005.0f, 879.0f, 965.0f, 792.0f, 964.0f, 927.0f, 753.0f, 1034.0f, 916.0f, 196.0f, 469.0f, 877.0f, 166.0f, 1563.0f, 916.0f, 1007.0f, 965.0f, 964.0f, 631.0f, 777.0f, 649.0f, 917.0f, 1026.0f, 1548.0f, 993.0f, 1028.0f, 795.0f, 241.0f, 798.0f, 241.0f, 905.0f, 1477.0f, 393.0f, 961.0f, 961.0f, 961.0f, 961.0f, 555.0f, 1029.0f, 1010.0f, 1378.0f, 952.0f, 952.0f, 952.0f, 952.0f, 463.0f, 463.0f, 926.0f, 961.0f, 491.0f, 930.0f, 457.0f, 457.0f, 644.0f, 643.0f, 326.0f, 186.0f, 1219.0f, 241.0f, 1599.0f, 961.0f, 302.0f, 711.0f, 961.0f, 961.0f, 710.0f, 141.0f, 1504.0f, 1504.0f, 1504.0f, 1504.0f, 1504.0f, 1504.0f, 1504.0f, 1504.0f };
+            this.widthFloatArray = <double>[1504.0, 967.0, 527.0, 961.0, 957.0, 1087.0, 920.0, 954.0, 973.0, 961.0, 955.0, 1296.0, 1013.0, 1106.0, 1167.0, 815.0, 815.0, 1216.0, 1110.0, 170.0, 520.0, 1056.0, 815.0, 1448.0, 1142.0, 1345.0, 927.0, 1345.0, 1030.0, 920.0, 1096.0, 1119.0, 1219.0, 1841.0, 1166.0, 1147.0, 1005.0, 879.0, 965.0, 792.0, 964.0, 927.0, 753.0, 1034.0, 916.0, 196.0, 469.0, 877.0, 166.0, 1563.0, 916.0, 1007.0, 965.0, 964.0, 631.0, 777.0, 649.0, 917.0, 1026.0, 1548.0, 993.0, 1028.0, 795.0, 241.0, 798.0, 241.0, 905.0, 1477.0, 393.0, 961.0, 961.0, 961.0, 961.0, 555.0, 1029.0, 1010.0, 1378.0, 952.0, 952.0, 952.0, 952.0, 463.0, 463.0, 926.0, 961.0, 491.0, 930.0, 457.0, 457.0, 644.0, 643.0, 326.0, 186.0, 1219.0, 241.0, 1599.0, 961.0, 302.0, 711.0, 961.0, 961.0, 710.0, 141.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0];
         } else {
-            this.widthFloatArray = new float[] { 1504.0f, 967.0f, 527.0f, 961.0f, 957.0f, 1087.0f, 920.0f, 954.0f, 973.0f, 961.0f, 955.0f, 1296.0f, 1013.0f, 1106.0f, 1167.0f, 815.0f, 815.0f, 1216.0f, 1110.0f, 170.0f, 520.0f, 1056.0f, 815.0f, 1448.0f, 1142.0f, 1345.0f, 927.0f, 1345.0f, 1030.0f, 920.0f, 1096.0f, 1119.0f, 1219.0f, 1841.0f, 1166.0f, 1147.0f, 1005.0f, 879.0f, 965.0f, 792.0f, 964.0f, 927.0f, 753.0f, 1034.0f, 916.0f, 196.0f, 469.0f, 877.0f, 166.0f, 1563.0f, 916.0f, 1007.0f, 965.0f, 964.0f, 631.0f, 777.0f, 649.0f, 917.0f, 1026.0f, 1548.0f, 993.0f, 1028.0f, 795.0f, 241.0f, 798.0f, 241.0f, 905.0f, 1477.0f, 393.0f, 961.0f, 555.0f, 1029.0f, 1010.0f, 1378.0f, 952.0f, 463.0f, 463.0f, 926.0f, 961.0f, 491.0f, 930.0f, 457.0f, 457.0f, 644.0f, 643.0f, 326.0f, 186.0f, 1219.0f, 241.0f, 1599.0f, 961.0f, 302.0f, 711.0f, 961.0f, 961.0f, 710.0f, 141.0f, 1504.0f, 1504.0f };
+            this.widthFloatArray = <double>[1504.0, 967.0, 527.0, 961.0, 957.0, 1087.0, 920.0, 954.0, 973.0, 961.0, 955.0, 1296.0, 1013.0, 1106.0, 1167.0, 815.0, 815.0, 1216.0, 1110.0, 170.0, 520.0, 1056.0, 815.0, 1448.0, 1142.0, 1345.0, 927.0, 1345.0, 1030.0, 920.0, 1096.0, 1119.0, 1219.0, 1841.0, 1166.0, 1147.0, 1005.0, 879.0, 965.0, 792.0, 964.0, 927.0, 753.0, 1034.0, 916.0, 196.0, 469.0, 877.0, 166.0, 1563.0, 916.0, 1007.0, 965.0, 964.0, 631.0, 777.0, 649.0, 917.0, 1026.0, 1548.0, 993.0, 1028.0, 795.0, 241.0, 798.0, 241.0, 905.0, 1477.0, 393.0, 961.0, 555.0, 1029.0, 1010.0, 1378.0, 952.0, 463.0, 463.0, 926.0, 961.0, 491.0, 930.0, 457.0, 457.0, 644.0, 643.0, 326.0, 186.0, 1219.0, 241.0, 1599.0, 961.0, 302.0, 711.0, 961.0, 961.0, 710.0, 141.0, 1504.0, 1504.0];
         }
-        this.widthScale = ((this.scale == 2) ? 1.2f : 1f);
+        this.widthScale = ((this.scale == 2) ? 1.2 : 1.0);
     }
+    
 
-    public virtual Image getFontBitmapGL(GL10 gl, string filename, int cellSize, BasicColor basicColor)
-    {
+    Image getFontBitmapGL(GL10 gl, String filename, int cellSize, BasicColor basicColor) {
         try {
             if (this.fontImage == OpenGLESImage.NULL_OPENGL_IMAGE) {
-                CanvasStrings canvasStrings = CanvasStrings.getInstance();
-                OpenGLCapabilities openGLCapabilities = OpenGLCapabilities.getInstance();
+                final CanvasStrings canvasStrings = CanvasStrings.getInstance();
+                final OpenGLCapabilities openGLCapabilities = OpenGLCapabilities.getInstance();
                 if (openGLCapabilities.isTextureSizeValid(1024) && this.scale == 2) {
-                    string FONT_ATLAS_1024 = "/font_1024.png";
-                    Image image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024));
+                    final String FONT_ATLAS_1024 = "/font_1024.png";
+                    final Image image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024));
                     image.setName(canvasStrings.FONT_ATLAS);
-                    this.fontImage = ((OpenGLESImage) this.preResourceImageUtil.encapsulate(image));
+                    this.fontImage = (this.preResourceImageUtil.encapsulate(image) as OpenGLESImage);
                 } else if (openGLCapabilities.isTextureSizeValid(512)) {
-                    string FONT_ATLAS_512 = "/font_512.png";
-                    Image image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512));
+                    final String FONT_ATLAS_512 = "/font_512.png";
+                    final Image image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512));
                     image.setName(canvasStrings.FONT_ATLAS);
-                    this.fontImage = ((OpenGLESImage) this.preResourceImageUtil.encapsulate(image));
+                    this.fontImage = (this.preResourceImageUtil.encapsulate(image) as OpenGLESImage);
                 } else {
-                    string FONT_ATLAS_512 = "/font_512.png";
-                    Image image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512));
+                    final String FONT_ATLAS_512 = "/font_512.png";
+                    final Image image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512));
                     image.setName(canvasStrings.FONT_ATLAS);
-                    this.fontImage = ((OpenGLESImage) this.preResourceImageUtil.encapsulate(image));
+                    this.fontImage = (this.preResourceImageUtil.encapsulate(image) as OpenGLESImage);
                 }
                 return this.fontImage;
             } else {
                 return this.fontImage;
             }
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.EXCEPTION, e);
-            throw new SystemException();
+            throw JException('RuntimeException', '');
+            }
         }
     }
+    
 
-    public virtual void saveFontAtlasAsFile()
-    {
-        Image image = this.getFontBitmap(null, cellSize, BasicColorFactory.getInstance().WHITE);
-        ImageLoader imageLoader = new ImageLoader();
-        ImageData imageData = (((SwtMutableImage) image)).image.getImageData();
+    void saveFontAtlasAsFile() {
+        final Image image = this.getFontBitmap(null, this.cellSize, BasicColorFactory.getInstance().WHITE);
+        final ImageLoader imageLoader = ImageLoader();
+        final int width = image.getWidth();
+        final int height = image.getHeight();
+        final List<int> pixels = List<int>.filled(width * height, 0);
+        image.getRGB(pixels, 0, width, 0, 0, width, height);
+        final ImageData imageData = ImageData(width, height, 32, PaletteData(0xFF0000, 0xFF00, 0xFF));
+        for (int index = 0; index < pixels.length; index++) {
+            pixels[index] &= 0xFFFFFF;
+        }
+        for (int row = 0; row < height; row++) {
+            imageData.setPixels(0, row, width, pixels, row * width);
+        }
         imageData.transparentPixel = imageData.getPixel(0, 0);
-        imageLoader.data = new ImageData[] { imageData };
+        imageLoader.data = <ImageData?>[imageData];
         imageLoader.save(CommonSeps.getInstance().PERIOD + CanvasStrings.getInstance().FONT_ATLAS, SWT.IMAGE_PNG);
     }
+    
 
-    public virtual Image getFontBitmap(string filename, int cellSize, BasicColor basicColor)
-    {
-        int cellsPerRow2 = this.CELLS_PER_ROW * 2;
-        int cellsPerRow3 = this.CELLS_PER_ROW * 3;
-        int cellsPerRow4 = this.CELLS_PER_ROW * 4;
-        int cellsPerRow5 = this.CELLS_PER_ROW * 5;
-        int cellsPerRow6 = this.CELLS_PER_ROW * 6;
-        int cellsPerRow7 = this.CELLS_PER_ROW * 7;
-        Image image = Image.createImage(textureSize, textureSize);
-        Graphics graphics = image.getGraphics();
-        graphics.setColor(basicColor.intValue());
+    Image getFontBitmap(String filename, int cellSize, BasicColor basicColor) {
+        final int cellsPerRow2 = this.CELLS_PER_ROW * 2;
+        final int cellsPerRow3 = this.CELLS_PER_ROW * 3;
+        final int cellsPerRow4 = this.CELLS_PER_ROW * 4;
+        final int cellsPerRow5 = this.CELLS_PER_ROW * 5;
+        final int cellsPerRow6 = this.CELLS_PER_ROW * 6;
+        final int cellsPerRow7 = this.CELLS_PER_ROW * 7;
+        final Image image = Image.createImageWH(this.textureSize, this.textureSize);
+        final Graphics graphics = image.getGraphics();
+        graphics.setColor((basicColor).toInt());
         int biggestHeight = 0;
-        Rectangle bounds = new Rectangle(PointFactory.getInstance().createXY(0, 0), cellSize, cellSize);
+        final Rectangle bounds = Rectangle(PointFactory.getInstance().createXY(0, 0), cellSize, cellSize);
         int x = 0;
         int y = 0;
-        for (int index = 0; index < size; index++) {
-            this.characterArray[0] = pattern.charAt(index);
-            _characterWidth[index] = bounds.getMaxX();
+        for (int index = 0; index < this.size; index++) {
+            this.characterArray[0] = this.pattern.charAt(index);
+            this.u_characterWidth[index] = bounds.getMaxX();
             if (bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight) {
                 biggestHeight = bounds.getMaxY() - bounds.getPoint().getX();
             }
             x = (index % this.CELLS_PER_ROW) * cellSize;
             x += (cellSize >> 1);
-            x -= (_characterWidth[index] >> 1);
+            x -= (this.u_characterWidth[index] >> 1);
             y = -(cellSize >> 1);
             if (index >= this.CELLS_PER_ROW) {
                 y += cellSize;
@@ -158,41 +180,40 @@ public class TrueTypeFontUtil : TrueTypeFontUtilBase
         }
         return image;
     }
+    
 
-    public virtual int[] getFontWidths(string filename, int fontSize)
-    {
-        CommonStrings commonStrings = CommonStrings.getInstance();
-        for (int index = 0; index < size; index++) {
-            this.characterArray[0] = pattern.charAt(index);
-            if (this.characterArray[0] == ' ') {
-                _characterWidth[index] = (fontSize / 4);
+    List<int> getFontWidths(String filename, int fontSize) {
+        final CommonStrings commonStrings = CommonStrings.getInstance();
+        for (int index = 0; index < this.size; index++) {
+            this.characterArray[0] = this.pattern.charAt(index);
+            if (this.characterArray[0] == 32) {
+                this.u_characterWidth[index] = (fontSize ~/ 4);
             } else {
-                int shortPatternIndex = this.shortPattern.indexOf(this.characterArray[0]);
-                int w = ((int) (this.widthFloatArray[shortPatternIndex] / 75f)) + 19;
-                _characterWidth[index] = w;
-                if (this.characterArray[0] == '.' || this.characterArray[0] == '1') {
-                    _characterWidth[index] += 4;
+                final int shortPatternIndex = this.shortPattern.indexOf(this.characterArray[0]);
+                final int w = JMath.toInt32((this.widthFloatArray[shortPatternIndex] / 75.0)) + 19;
+                this.u_characterWidth[index] = w;
+                if (this.characterArray[0] == 46 || this.characterArray[0] == 49) {
+                    this.u_characterWidth[index] += 4;
                 }
-                if (this.characterArray[0] >= 'a' && this.characterArray[0] < 'k') {
-                    _characterWidth[index] -= 2;
+                if (this.characterArray[0] >= 97 && this.characterArray[0] < 107) {
+                    this.u_characterWidth[index] -= 2;
                 }
-                if (this.characterArray[0] >= 'k' && this.characterArray[0] < 'v') {
-                    _characterWidth[index] -= 4;
+                if (this.characterArray[0] >= 107 && this.characterArray[0] < 118) {
+                    this.u_characterWidth[index] -= 4;
                 }
-                if (this.characterArray[0] >= 'v' && this.characterArray[0] < 'z') {
-                    _characterWidth[index] -= 8;
+                if (this.characterArray[0] >= 118 && this.characterArray[0] < 122) {
+                    this.u_characterWidth[index] -= 8;
                 }
-                if (this.characterArray[0] == 'D') {
-                    _characterWidth[index] -= 4;
+                if (this.characterArray[0] == 68) {
+                    this.u_characterWidth[index] -= 4;
                 }
-                if (this.characterArray[0] >= 'A' && this.characterArray[0] <= 'Z') {
-                    _characterWidth[index] -= 2;
+                if (this.characterArray[0] >= 65 && this.characterArray[0] <= 90) {
+                    this.u_characterWidth[index] -= 2;
                 }
             }
-            _characterWidth[index] *= this.widthScale;
+            this.u_characterWidth[index] = (this.u_characterWidth[index] * this.widthScale);
         }
-        return _characterWidth;
+        return this.u_characterWidth;
     }
-
 }
 

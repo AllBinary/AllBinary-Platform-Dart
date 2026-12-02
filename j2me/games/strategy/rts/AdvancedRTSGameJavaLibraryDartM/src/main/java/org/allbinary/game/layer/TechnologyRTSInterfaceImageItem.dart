@@ -13,80 +13,101 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Image = javax.microedition.lcdui.Image;
-using NullImage = javax.microedition.lcdui.NullImage;
-using ABCustomImageItem = org.allbinary.graphics.form.item.ABCustomImageItem;
-using CharArrayFactory = org.allbinary.logic.java.character.CharArrayFactory;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using MyFontProcessor = org.allbinary.graphics.font.MyFontProcessor;
-using UpdateMyFontInterface = org.allbinary.graphics.font.UpdateMyFontInterface;
-using UpdateMyFontProcessor = org.allbinary.graphics.font.UpdateMyFontProcessor;
-using PrimitiveLongUtil = org.allbinary.logic.math.PrimitiveLongUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/javax/microedition/lcdui/NullImage.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomImageItem.dart';
+import 'package:allbinary/org/allbinary/logic/java/character/CharArrayFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/font/MyFontProcessor.dart';
+import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontInterface.dart';
+import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontProcessor.dart';
+import 'package:allbinary/org/allbinary/logic/math/PrimitiveLongUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSInterface.dart';
 
-namespace org.allbinary.game.layer;
+class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements UpdateMyFontInterface {
+    late RTSInterface rtsInterface;
+    late PrimitiveLongUtil primitiveLongUtil;
+    late String LEVEL;
+    late String COST;
+    late String DOLLAR;
+    late MyFontProcessor myFontProcessor;
+    late List<int> costString;
+    int costLength = 0;
+    late List<int> levelString;
+    int levelLength = 0;
+    int adjustedCostLabelY = 0;
+    int adjustedCostX = 0;
+    int adjustedCostY = 0;
+    int adjustedLevelX = 0;
+    int adjustedLevelY = 0;
 
-public class TechnologyRTSInterfaceImageItem : ABCustomImageItem, UpdateMyFontInterface
-{
-    private readonly RTSInterface rtsInterface;
-    private readonly PrimitiveLongUtil primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
-    private readonly string LEVEL = "Level";
-    private readonly string COST = "Cost";
-    private readonly string DOLLAR = "$";
-    private MyFontProcessor myFontProcessor;
-    private char[] costString = CharArrayFactory.getInstance().getZeroCharArray();
-    private int costLength = 0;
-    private char[] levelString = CharArrayFactory.getInstance().getZeroCharArray();
-    private int levelLength = 0;
-    private int adjustedCostLabelY = 0;
-    private int adjustedCostX = 0;
-    private int adjustedCostY = 0;
-    private int adjustedLevelX = 0;
-    private int adjustedLevelY = 0;
-    public TechnologyRTSInterfaceImageItem(string label, Image img, int layout, string altText, BasicColor basicColor, RTSInterface rtsInterface) : base(label, img, layout, altText, basicColor, 0)
-    {
-        this.myFontProcessor = new UpdateMyFontProcessor(this);
-        // base(label, img, layout, altText, basicColor, 0) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsTechnologyRTSInterfaceImageItem() {
+    
+    this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000);
+    this.LEVEL = "Level";
+    this.COST = "Cost";
+    this.DOLLAR = "\$";
+    this.myFontProcessor = UpdateMyFontProcessor(this);
+    this.costString = CharArrayFactory.getInstance().getZeroCharArray();
+    this.costLength = 0;
+    this.levelString = CharArrayFactory.getInstance().getZeroCharArray();
+    this.levelLength = 0;
+    this.adjustedCostLabelY = 0;
+    this.adjustedCostX = 0;
+    this.adjustedCostY = 0;
+    this.adjustedLevelX = 0;
+    this.adjustedLevelY = 0;
+    }
+    
+
+    TechnologyRTSInterfaceImageItem(String label, Image img, int layout, String altText, BasicColor basicColor, RTSInterface rtsInterface) : super(label, img, layout, altText, basicColor, 0) {
+        this.initFieldsTechnologyRTSInterfaceImageItem();
+        
         this.rtsInterface = rtsInterface;
         this.update();
     }
+    
 
-    public virtual void updateMeasurement(Graphics graphics)
-    {
-        Font font = graphics.getFont();
-        int fontHeight = font.getHeight();
+    @override
+    void updateMeasurement(Graphics graphics) {
+        final Font font = graphics.getFont();
+        final int fontHeight = font.getHeight();
         int imageHeight = 0;
-        Image image = this.getImage();
+        final Image image = this.getImage();
         if (image != NullImage.NULL_IMAGE) {
             imageHeight = image.getHeight();
         }
         this.adjustedCostLabelY = -this.yOffset + imageHeight - (3 * fontHeight);
         this.adjustedCostY = -this.yOffset + imageHeight - (2 * fontHeight);
-        this.adjustedCostX = 2 + (this.DOLLAR.Length * (fontHeight - 1));
+        this.adjustedCostX = 2 + (this.DOLLAR.length * (fontHeight - 1));
         this.adjustedLevelY = -this.yOffset + imageHeight - fontHeight;
-        this.adjustedLevelX = 2 + (this.LEVEL.Length * (fontHeight - 1));
+        this.adjustedLevelX = 2 + (this.LEVEL.length * (fontHeight - 1));
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
+    
 
-    public virtual RTSInterface getRtsInterface()
-    {
+    RTSInterface getRtsInterface() {
         return this.rtsInterface;
     }
+    
 
-    public virtual void update()
-    {
+    void update() {
         this.costString = this.primitiveLongUtil.getCharArray(this.getRtsInterface().getUpgradeCost());
         this.levelString = this.primitiveLongUtil.getCharArray(this.getRtsInterface().getLevel());
     }
+    
 
-    public override void paintXY(Graphics graphics, int x, int y)
-    {
+    @override
+    void paintXY(Graphics graphics, int x, int y) {
         this.myFontProcessor.process(graphics);
-        base.paintXY(graphics, x, y);
+        super.paintXY(graphics, x, y);
         int xa = x + 2;
         graphics.drawString(this.COST, xa, y + this.adjustedCostLabelY, 0);
         graphics.drawString(this.DOLLAR, xa, y + this.adjustedCostY, 0);
@@ -94,6 +115,5 @@ public class TechnologyRTSInterfaceImageItem : ABCustomImageItem, UpdateMyFontIn
         graphics.drawString(this.LEVEL, xa, y + this.adjustedLevelY, 0);
         graphics.drawChars(this.levelString, 0, this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, 0);
     }
-
 }
 

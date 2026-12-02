@@ -13,59 +13,58 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayer2LogHelper {
+    static final RTSLayer2LogHelper instance = RTSLayer2LogHelper();
+    
 
-public class RTSLayer2LogHelper
-{
-    private static readonly RTSLayer2LogHelper instance = new RTSLayer2LogHelper();
-    public static RTSLayer2LogHelper getInstance()
-    {
+    static RTSLayer2LogHelper getInstance() {
         return RTSLayer2LogHelper.instance;
     }
+    
 
-    public virtual void steeringUp(PathFindingLayerInterface pathFindingLayerInterface)
-    {
+    void steeringUp(PathFindingLayerInterface pathFindingLayerInterface) {
     }
+    
 
-    public virtual void steeringFireOrStop(PathFindingLayerInterface pathFindingLayerInterface)
-    {
+    void steeringFireOrStop(PathFindingLayerInterface pathFindingLayerInterface) {
     }
+    
 
-    public virtual void buildingAbove(PathFindingLayerInterface pathFindingLayerInterface)
-    {
+    void buildingAbove(PathFindingLayerInterface pathFindingLayerInterface) {
     }
+    
 
-    public virtual void buildingChaseLeft(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
+    void buildingChaseLeft(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
     }
+    
 
-    public virtual void buildingChaseRight(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
+    void buildingChaseRight(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
     }
+    
 
-    public virtual void buildingDown(PathFindingLayerInterface pathFindingLayerInterface)
-    {
+    void buildingDown(PathFindingLayerInterface pathFindingLayerInterface) {
     }
+    
 
-    public virtual void buildingChaseDown(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
+    void buildingChaseDown(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
     }
+    
 
-    public virtual void buildingChaseUp(PathFindingLayerInterface pathFindingLayerInterface, int angle)
-    {
+    void buildingChaseUp(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
     }
+    
 
-    public virtual void buildingLeft()
-    {
+    void buildingLeft() {
     }
+    
 
-    public virtual void buildingRight()
-    {
+    void buildingRight() {
     }
-
 }
 

@@ -13,120 +13,141 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPositionBaseFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory;
-using GeographicMapCellPositionFactoryInterface = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class BaseRaceTrackGeographicMap extends BasicGeographicMap implements RaceTrackGeographicMapInterface {
+    late LogUtil logUtil;
+    late RaceTrackInfo raceTrackInfo;
+    late RaceTrackData raceTrackData;
+    late BasicGeographicMap miniGeographicMap;
 
-public class BaseRaceTrackGeographicMap : BasicGeographicMap, RaceTrackGeographicMapInterface
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private RaceTrackInfo raceTrackInfo;
-    private RaceTrackData raceTrackData;
-    private BasicGeographicMap miniGeographicMap;
-    public BaseRaceTrackGeographicMap(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData, AllBinaryTiledLayer tiledLayer, BasicGeographicMap miniGeographicMap, GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory) : base(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
-    {
-        // base(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsBaseRaceTrackGeographicMap() {
+    this.logUtil = LogUtil.getInstance();
+    
+    
+    
+    }
+    
+
+    BaseRaceTrackGeographicMap(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData, AllBinaryTiledLayer tiledLayer, BasicGeographicMap miniGeographicMap, GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory) : super(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) {
+        this.initFieldsBaseRaceTrackGeographicMap();
+        
         this.raceTrackInfo = raceTrackInfo;
         this.raceTrackData = raceTrackData;
         this.miniGeographicMap = miniGeographicMap;
         AllBinaryTiledLayer miniTiledLayer = this.miniGeographicMap.getAllBinaryTiledLayer();
         if (miniTiledLayer.getColumns() != this.getGeographicMapCellPositionFactory().getColumns()) {
-            string error = new StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(((int) miniTiledLayer.getColumns())).append(" != ").appendint(((int) this.getGeographicMapCellPositionFactory().getColumns())).ToString();
-            CommonStrings commonStrings = CommonStrings.getInstance();
+            final String error = StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(miniTiledLayer.getColumns()).append(" != ").appendint(this.getGeographicMapCellPositionFactory().getColumns()).toString();
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR);
-            throw new Exception(error);
+            throw JException('Exception', error);
         }
         if (miniTiledLayer.getRows() != this.getGeographicMapCellPositionFactory().getRows()) {
-            string error = "RaceTrackMap has incorrect Mini Map rows";
-            CommonStrings commonStrings = CommonStrings.getInstance();
+            String error = "RaceTrackMap has incorrect Mini Map rows";
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR);
-            throw new Exception(error);
+            throw JException('Exception', error);
         }
     }
+    
 
-    public virtual RaceTrackInfo getRaceTrackInfo()
-    {
+    @override
+    RaceTrackInfo getRaceTrackInfo() {
         return this.raceTrackInfo;
     }
+    
 
-    public virtual void setRaceTrackInfo(RaceTrackInfo aRaceTrackInfo)
-    {
+    @override
+    void setRaceTrackInfo(RaceTrackInfo aRaceTrackInfo) {
         this.raceTrackInfo = aRaceTrackInfo;
     }
+    
 
-    public virtual void setMiniBasicGeographicMap(BasicGeographicMap miniBasicGeographicMap)
-    {
+    void setMiniBasicGeographicMap(BasicGeographicMap miniBasicGeographicMap) {
         this.miniGeographicMap = miniBasicGeographicMap;
     }
+    
 
-    public virtual BasicGeographicMap getMiniBasicGeographicMap()
-    {
+    BasicGeographicMap getMiniBasicGeographicMap() {
         return this.miniGeographicMap;
     }
+    
 
-    public virtual RaceTrackData getRaceTrackData()
-    {
+    @override
+    RaceTrackData getRaceTrackData() {
         return this.raceTrackData;
     }
+    
 
-    public virtual void setRaceTrackData(RaceTrackData raceTrackData)
-    {
+    @override
+    void setRaceTrackData(RaceTrackData raceTrackData) {
         this.raceTrackData = raceTrackData;
     }
+    
 
-    public override int? getId()
-    {
-        return base.getId();
+    @override
+    int getId() {
+        return super.getId();
     }
+    
 
-    public override string getName()
-    {
-        return base.getName();
+    @override
+    String getName() {
+        return super.getName();
     }
+    
 
-    public override void reset()
-    {
-        base.reset();
+    @override
+    void reset() {
+        super.reset();
     }
+    
 
-    public override AllBinaryTiledLayer getAllBinaryTiledLayer()
-    {
-        return base.getAllBinaryTiledLayer();
+    @override
+    AllBinaryTiledLayer getAllBinaryTiledLayer() {
+        return super.getAllBinaryTiledLayer();
     }
+    
 
-    public override int getCellTypeFromMapCellTypeInt(int cellTypeId)
-    {
-        return base.getCellTypeFromMapCellTypeInt(cellTypeId);
+    @override
+    int getCellTypeFromMapCellTypeInt(int cellTypeId) {
+        return super.getCellTypeFromMapCellTypeInt(cellTypeId);
     }
+    
 
-    // throws Exception
-    public override GeographicMapCellType getCellTypeAt(GeographicMapCellPosition cellPosition)
-    {
-        return base.getCellTypeAt(cellPosition);
+    @override
+    GeographicMapCellType getCellTypeAt(GeographicMapCellPosition cellPosition) {
+        return super.getCellTypeAt(cellPosition);
     }
+    
 
-    public override BasicColor getForegroundBasicColor()
-    {
-        return base.getForegroundBasicColor();
+    @override
+    BasicColor getForegroundBasicColor() {
+        return super.getForegroundBasicColor();
     }
+    
 
-    public override BasicColor getBackgroundBasicColor()
-    {
-        return base.getBackgroundBasicColor();
+    @override
+    BasicColor getBackgroundBasicColor() {
+        return super.getBackgroundBasicColor();
     }
-
 }
 

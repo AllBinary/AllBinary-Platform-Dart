@@ -13,29 +13,35 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/MultipassState.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class GeographicPathFinderBase {
+    static final GeographicPathFinderBase NULL_GEOGRAPHIC_PATH_FINDER_BASE = GeographicPathFinderBase();
+    late CommonStrings commonStrings;
 
-public class GeographicPathFinderBase
-{
-    public static readonly GeographicPathFinderBase NULL_GEOGRAPHIC_PATH_FINDER_BASE = new GeographicPathFinderBase();
-    public readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    // throws Exception
-    public virtual BasicArrayList searchTotalPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, int totalPaths)
-    {
-        throw new SystemException();
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicPathFinderBase() {
+    this.commonStrings = CommonStrings.getInstance();
     }
 
-    // throws Exception
-    public virtual BasicArrayList searchTotalPathN(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, int totalPaths, MultipassState multipassState)
-    {
-        throw new SystemException();
+    GeographicPathFinderBase() {
+        this.initFieldsGeographicPathFinderBase();
     }
+    
 
+    BasicArrayList searchTotalPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, int totalPaths) {
+        throw JException('RuntimeException', '');
+    }
+    
+
+    BasicArrayList searchTotalPathN(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, int totalPaths, MultipassState multipassState) {
+        throw JException('RuntimeException', '');
+    }
 }
 

@@ -13,34 +13,35 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.capital.event
 
-using System;
-using System.Linq;
-using Group = org.allbinary.game.identification.Group;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/layer/capital/event/CapitalEventHandler.dart';
 
-namespace org.allbinary.game.layer.capital.@event;
+class CapitalEventHandlerFactory {
+    static final List<CapitalEventHandler?> capitalEventHandlerArray = List<CapitalEventHandler?>.filled(10, null);
+    
 
-public class CapitalEventHandlerFactory
-{
-    private static readonly CapitalEventHandler[] capitalEventHandlerArray = new CapitalEventHandler[10];
-    static CapitalEventHandlerFactory()
-    {
-        for (int index = CapitalEventHandlerFactory.capitalEventHandlerArray.Length - 1; index >= 0; index--) {
-            CapitalEventHandlerFactory.capitalEventHandlerArray[index] = new CapitalEventHandler();
+    static final bool staticInitializer = () {
+        for (int index = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1; index >= 0; index--) {
+            CapitalEventHandlerFactory.capitalEventHandlerArray[index] = CapitalEventHandler();
+        }
+        return true;
+    }();
+    
+
+    static CapitalEventHandler getInstance1(Group groupInterface) {
+        final int groupId = groupInterface.getGroupId();
+        return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId]!;
+    }
+    
+
+    static void removeAll() {
+        for (int index = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1; index >= 0; index--) {
+            CapitalEventHandlerFactory.capitalEventHandlerArray[index]!.removeAllListeners();
         }
     }
-    public static CapitalEventHandler getInstance(Group groupInterface)
-    {
-        int groupId = ((int) groupInterface.getGroupId());
-        return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId];
-    }
-
-    public static void removeAll()
-    {
-        for (int index = CapitalEventHandlerFactory.capitalEventHandlerArray.Length - 1; index >= 0; index--) {
-            CapitalEventHandlerFactory.capitalEventHandlerArray[index].removeAllListeners();
-        }
-    }
-
 }
 

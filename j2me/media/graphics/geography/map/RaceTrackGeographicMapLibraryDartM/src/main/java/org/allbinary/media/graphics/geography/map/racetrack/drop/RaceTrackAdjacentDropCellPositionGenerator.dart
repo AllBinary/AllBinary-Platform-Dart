@@ -13,67 +13,79 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-using System;
-using System.Linq;
-using GroupCommonFactory = org.allbinary.game.identification.GroupCommonFactory;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using Direction = org.allbinary.direction.Direction;
-using DirectionFactory = org.allbinary.direction.DirectionFactory;
-using BasicGroupFactory = org.allbinary.game.identification.BasicGroupFactory;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using LayerCoveringCellPositionsUtil = org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil;
-using GPoint = org.allbinary.graphics.GPoint;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using StdUtil = org.allbinary.logic.StdUtil;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BasicGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using GeographicMapDirectionUtil = org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil;
-using SimpleGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
-using DropCellPositionGeneratorInterface = org.allbinary.media.graphics.geography.map.drop.DropCellPositionGeneratorInterface;
-using DropCellPositionHistory = org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
-using BaseRaceTrackGeographicMap = org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap;
-using RaceTrackGeographicMapCellType = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType;
-using RaceTrackGeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/identification/GroupCommonFactory.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/direction/Direction.dart';
+import 'package:allbinary/org/allbinary/direction/DirectionFactory.dart';
+import 'package:allbinary/org/allbinary/game/identification/BasicGroupFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack.drop;
+class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator {
+    static RaceTrackAdjacentDropCellPositionGenerator SINGLETON = RaceTrackAdjacentDropCellPositionGenerator();
+    late LayerCoveringCellPositionsUtil layerCoveringCellPositionsUtil;
+    late GroupCommonFactory groupCommonFactory;
+    late List<GeographicMapCellPosition?> surroundingCellPositions;
+    late ABHashtable hashtable;
+    late GeographicMapDirectionUtil geographicMapDirectionUtil;
 
-public class RaceTrackAdjacentDropCellPositionGenerator : RaceTrackDropCellPositionGenerator
-{
-    private static RaceTrackAdjacentDropCellPositionGenerator SINGLETON = new RaceTrackAdjacentDropCellPositionGenerator();
-    public static DropCellPositionGeneratorInterface getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackAdjacentDropCellPositionGenerator() {
+    this.layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance();
+    this.groupCommonFactory = GroupCommonFactory.getInstance();
+    this.surroundingCellPositions = List<GeographicMapCellPosition?>.filled(4, null);
+    this.hashtable = StdUtil.getInstance().createHashtable();
+    this.geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance();
+    }
+    
+
+    static DropCellPositionGeneratorInterface getInstance() {
         return RaceTrackAdjacentDropCellPositionGenerator.SINGLETON;
     }
+    
 
-    private readonly LayerCoveringCellPositionsUtil layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance();
-    private readonly GroupCommonFactory groupCommonFactory = GroupCommonFactory.getInstance();
-    private GeographicMapCellPosition[] surroundingCellPositions = new GeographicMapCellPosition[4];
-    private RaceTrackAdjacentDropCellPositionGenerator()
-    {
+    RaceTrackAdjacentDropCellPositionGenerator() {
+        this.initFieldsRaceTrackAdjacentDropCellPositionGenerator();
     }
+    
 
-    // throws Exception
-    private GeographicMapCellPosition getFirstNonRoadAdjacentCellPosition(int column, int row)
-    {
+    GeographicMapCellPosition getFirstNonRoadAdjacentCellPosition(int column, int row) {
         GeographicMapCellPosition nonRoadGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.raceTrackGeographicMap.getGeographicMapCellPositionFactory();
+        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.raceTrackGeographicMap.getGeographicMapCellPositionFactory();
         this.surroundingCellPositions[0] = geographicMapCellPositionFactory.getAt(column, row - 1);
         this.surroundingCellPositions[1] = geographicMapCellPositionFactory.getAt(column, row + 1);
         this.surroundingCellPositions[2] = geographicMapCellPositionFactory.getAt(column - 1, row);
         this.surroundingCellPositions[3] = geographicMapCellPositionFactory.getAt(column + 1, row);
-        BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap) this.raceTrackGeographicMap);
-        RaceTrackGeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory) baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory());
-        GeographicMapCellPosition geographicMapCellPosition = null;
-        RaceTrackGeographicMapCellType raceTrackGeographicMapCellType = null;
-        for (int index = this.surroundingCellPositions.Length; --index >= 0; ) {
-            geographicMapCellPosition = this.surroundingCellPositions[index];
-            raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType) this.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition));
+        final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = (this.raceTrackGeographicMap as BaseRaceTrackGeographicMap);
+        final RaceTrackGeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = (baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory);
+        late GeographicMapCellPosition geographicMapCellPosition;
+        late RaceTrackGeographicMapCellType raceTrackGeographicMapCellType;
+        for (int index = this.surroundingCellPositions.length; --index >= 0; ) {
+            geographicMapCellPosition = this.surroundingCellPositions[index]!;
+            raceTrackGeographicMapCellType = (this.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition) as RaceTrackGeographicMapCellType);
             if (!raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)) {
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition;
                 break;
@@ -81,46 +93,44 @@ public class RaceTrackAdjacentDropCellPositionGenerator : RaceTrackDropCellPosit
         }
         return nonRoadGeographicMapCellPosition;
     }
+    
 
-    private readonly ABHashtable<object, object> hashtable = StdUtil.getInstance().createHashtable();
-    // throws Exception
-    public override void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface)
-    {
+    @override
+    void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface) {
         this.hashtable.put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManager);
-        base.update(allBinaryGameLayerManager, geographicMapInterface);
+        super.update(allBinaryGameLayerManager, geographicMapInterface);
     }
+    
 
-    private readonly GeographicMapDirectionUtil geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance();
-    // throws Exception
-    public override void drop(AllBinaryLayerManager allBinaryLayerManager, int index)
-    {
-        GeographicMapCellPosition geographicMapCellPosition = ((GeographicMapCellPosition) this.list.get(index));
-        GeographicMapCellPosition randomGeographicMapCellPosition = this.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow());
+    @override
+    void drop(AllBinaryLayerManager allBinaryLayerManager, int index) {
+        final GeographicMapCellPosition geographicMapCellPosition = (this.list.get(index) as GeographicMapCellPosition);
+        final GeographicMapCellPosition randomGeographicMapCellPosition = this.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow());
         if (randomGeographicMapCellPosition == null) {
             return;
         }
-        DropCellPositionHistory dropCellPositionHistory = DropCellPositionHistory.getInstance();
+        final DropCellPositionHistory dropCellPositionHistory = DropCellPositionHistory.getInstance();
         if (!dropCellPositionHistory.isCellPositionWithDrop(geographicMapCellPosition)) {
-            Direction direction = this.geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition);
-            object objectCanBeNull = this.hashtable.get(this.groupCommonFactory.ID);
+            final Direction direction = this.geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition);
+            final Object objectCanBeNull = this.hashtable.get(this.groupCommonFactory.ID);
             if (objectCanBeNull != null) {
             } else {
                 this.hashtable.put(this.groupCommonFactory.ID, BasicGroupFactory.getInstance().NONE_ARRAY);
             }
             this.hashtable.put(DirectionFactory.getInstance().NAME, direction);
-            GPoint point = randomGeographicMapCellPosition.getPoint();
-            int x = point.getX();
-            int y = point.getY();
-            int z = point.getZ();
-            AllBinaryLayer layerInterface = RaceTrackAdjacentDropLayerFactory.getInstance().getRandomInstance().getNextInstance(hashtable, x, y, z);
-            BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap) this.raceTrackGeographicMap);
-            BasicArrayList list = this.layerCoveringCellPositionsUtil.getAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, new BasicArrayListD());
+            final GPoint point = randomGeographicMapCellPosition.getPoint();
+            final int x = point.getX();
+            final int y = point.getY();
+            final int z = point.getZ();
+            final AllBinaryLayer layerInterface = RaceTrackAdjacentDropLayerFactory.getInstance().getRandomInstance().getNextInstance(this.hashtable, x, y, z);
+            final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = (this.raceTrackGeographicMap as BaseRaceTrackGeographicMap);
+            final BasicArrayList list = this.layerCoveringCellPositionsUtil.getAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, BasicArrayListD());
             if (dropCellPositionHistory.anyCellPositionWithDrop(list)) {
                 return;
             }
-            GeographicMapCellType geographicMapCellType = null;
+            late GeographicMapCellType geographicMapCellType;
             for (int index2 = list.size(); --index2 >= 0; ) {
-                geographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt(((GeographicMapCellPosition) list.get(index2)));
+                geographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt((list.get(index2) as GeographicMapCellPosition));
                 if (this.raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) {
                     return;
                 }
@@ -129,6 +139,5 @@ public class RaceTrackAdjacentDropCellPositionGenerator : RaceTrackDropCellPosit
             allBinaryLayerManager.append(layerInterface);
         }
     }
-
 }
 

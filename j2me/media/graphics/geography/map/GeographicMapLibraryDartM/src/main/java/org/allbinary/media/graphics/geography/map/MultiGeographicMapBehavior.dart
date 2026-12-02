@@ -13,25 +13,25 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class MultiGeographicMapBehavior {
+    
 
-public class MultiGeographicMapBehavior
-{
-    // throws Exception
-    public virtual GeographicMapCellType[] getCellTypeAt(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
-    {
-        int size = geographicMapInterfaceArray.Length;
+    List<GeographicMapCellType?> getCellTypeAt(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition) {
+        final int size = geographicMapInterfaceArray.length;
         GeographicMapCellType cellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
         for (int index = size; --index >= 0; ) {
-            cellType = geographicMapInterfaceArray[index].getCellTypeAt(geographicMapCellPosition);
+            cellType = geographicMapInterfaceArray[index]!.getCellTypeAt(geographicMapCellPosition);
             geographicMapCellTypeArray[index] = cellType;
         }
         return geographicMapCellTypeArray;
     }
-
 }
 

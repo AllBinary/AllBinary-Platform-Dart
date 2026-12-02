@@ -13,96 +13,104 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview
 
-using System;
-using System.Linq;
-using VelocityProperties = org.allbinary.game.physics.velocity.VelocityProperties;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using SimpleGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
-using BasicTopViewGeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/physics/velocity/VelocityProperties.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/behavior/topview/TopViewGameLayerBehavior.dart';
 
-namespace org.allbinary.game.behavior.topview;
+class GeographicMapTopViewLayerBehavior extends TopViewGameLayerBehavior {
+    
 
-public class GeographicMapTopViewLayerBehavior : TopViewGameLayerBehavior
-{
-    public GeographicMapTopViewLayerBehavior(int maxGravityActionIndex) : base(maxGravityActionIndex)
-    {
-        // base(maxGravityActionIndex) is called from the constructor declaration
+    GeographicMapTopViewLayerBehavior(int maxGravityActionIndex) : super(maxGravityActionIndex) {
+        
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y)
-    {
+    GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y) {
         return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMap(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer)
-    {
+    GeographicMapCellPosition getGeographicMapCellPositionIfNotSolidBlockOrOffMap(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer) {
         return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, BasicArrayList geographicMapCellPositionList, VelocityProperties velocityProperties, AllBinaryLayer layer)
-    {
+    GeographicMapCellPosition getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, BasicArrayList geographicMapCellPositionList, VelocityProperties velocityProperties, AllBinaryLayer layer) {
         return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     }
+    
 
-    // throws Exception
-    public virtual void gravity(VelocityProperties velocityProperties, BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    void gravity([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
+        if (!identical(p3, jnone) && p0 is VelocityProperties && jIsList(p1) && jIsList(p2) && p3 is GeographicMapCellPosition) {
+            this.gravity$4(p0, p1, p2, p3);
+            return;
+        }
+        if (identical(p0, jnone)) {
+            this.gravity$0();
+            return;
+        }
+        throw JException('NoSuchMethodError', 'gravity');
     }
 
-    // throws Exception
-    public virtual void left(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer)
-    {
+    dynamic gravity$0() {
+        return super.gravity();
     }
 
-    // throws Exception
-    public virtual bool move(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y)
-    {
+    void gravity$4(VelocityProperties velocityProperties, List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition) {
+    }
+    
+
+    void left(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer) {
+    }
+    
+
+    bool move(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y) {
         return false;
     }
+    
 
-    // throws Exception
-    public virtual void moveAndLand(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y)
-    {
+    void moveAndLand(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, GeographicMapCellPosition geographicMapCellPosition, VelocityProperties velocityProperties, AllBinaryLayer layer, int x, int y) {
     }
+    
 
-    // throws Exception
-    public virtual void right(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer)
-    {
+    void right(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray, VelocityProperties velocityProperties, AllBinaryLayer layer) {
     }
+    
 
-    public virtual bool hasSolidBlock(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray)
-    {
-        int size = geographicMapInterfaceArray.Length;
-        BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory = null;
+    bool hasSolidBlock(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray) {
+        final int size = geographicMapInterfaceArray.length;
+        late BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory;
         for (int index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory) geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory());
-            if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
+            basicTopViewGeographicMapCellTypeFactory = (geographicMapInterfaceArray[index]!.getGeographicMapCellTypeFactory() as BasicTopViewGeographicMapCellTypeFactory);
+            if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index]!)) {
                 return true;
             }
         }
         return false;
     }
+    
 
-    public virtual bool isOffMap(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray)
-    {
-        int size = geographicMapInterfaceArray.Length;
-        BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory = null;
+    bool isOffMap(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray) {
+        final int size = geographicMapInterfaceArray.length;
+        late BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory;
         for (int index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory) geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory());
-            if (basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
+            basicTopViewGeographicMapCellTypeFactory = (geographicMapInterfaceArray[index]!.getGeographicMapCellTypeFactory() as BasicTopViewGeographicMapCellTypeFactory);
+            if (basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray[index]!)) {
                 return true;
             }
         }
         return false;
     }
-
 }
 

@@ -13,32 +13,46 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.input.motion.button
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/BaseTouchInput.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/BasicTouchButtonsBuilder.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder.dart';
 
-namespace org.allbinary.input.motion.button;
+class NoBuildingSelectedTouchButtonsBuilder extends BaseTouchInput {
+    late LogUtil logUtil;
 
-public class NoBuildingSelectedTouchButtonsBuilder : BaseTouchInput
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public override BasicArrayList getList()
-    {
-        try {
-            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
-            BasicArrayList list = new BasicArrayListD();
-            list.addAllList(new BasicTouchButtonsBuilder().getList());
-            list.addAllList(new BuildingScrollTouchButtonsBuilder().getList());
-            return list;
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
-            return BasicArrayListUtil.getInstance().getImmutableInstance();
-        }
+    // Java field initializers run after the base constructor
+    void initFieldsNoBuildingSelectedTouchButtonsBuilder() {
+    this.logUtil = LogUtil.getInstance();
     }
 
+    NoBuildingSelectedTouchButtonsBuilder() {
+        this.initFieldsNoBuildingSelectedTouchButtonsBuilder();
+    }
+    
+
+    @override
+    BasicArrayList getList() {
+        try {
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
+            final BasicArrayList list = BasicArrayListD();
+            list.addAllList(BasicTouchButtonsBuilder().getList());
+            list.addAllList(BuildingScrollTouchButtonsBuilder().getList());
+            return list;
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
+            return BasicArrayListUtil.getInstance().getImmutableInstance();
+            }
+        }
+    }
 }
 

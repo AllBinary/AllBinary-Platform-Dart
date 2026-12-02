@@ -13,51 +13,77 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.logic.communication.xmlrpc
 
-using System;
-using System.Linq;
-using MyRandomFactory = org.allbinary.game.rand.MyRandomFactory;
-using NullUtil = org.allbinary.logic.NullUtil;
-using ForcedLogUtil = org.allbinary.logic.communication.log.ForcedLogUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using AbeClientInformationInterface = org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
-using CommonLabels = org.allbinary.@string.CommonLabels;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using NullXmlRpcHandler = org.apache.xmlrpc.NullXmlRpcHandler;
-using XmlRpcClient = org.apache.xmlrpc.XmlRpcClient;
-using XmlRpcHandler = org.apache.xmlrpc.XmlRpcHandler;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/rand/MyRandomFactory.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/ForcedLogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/apache/xmlrpc/NullXmlRpcHandler.dart';
+import 'package:allbinary/org/apache/xmlrpc/XmlRpcClient.dart';
+import 'package:allbinary/org/apache/xmlrpc/XmlRpcHandler.dart';
 
-namespace org.allbinary.logic.communication.xmlrpc;
+class XmlRpcAbeClient {
+    static bool isOnline = true;
+    late LogUtil logUtil;
+    late CommonStrings commonStrings;
+    late String remoteMethod;
+    late AbeClientInformationInterface clientInfo;
+    late XmlRpcHandler client;
+    int server = 0;
+    int start = 0;
+    int maxServers = 0;
+    bool isDone = false;
+    late String START_SERVER;
+    late String TRYING;
+    late String SEP;
+    late String CLIENT_INFO;
+    late String RESULT;
+    late String INVALID;
+    late String EXCEPTION_IN_CLIENT;
+    late String SERVER_REPORTED_ERROR;
+    late String UNKNOWN_ERROR;
+    late String TRYING_OTHER_SERVERS;
+    late String HOST_NOT_RESOLVED_MSG;
+    late String HOST_NOT_RESOLVED;
+    late MyRandomFactory myRandomFactory;
 
-public class XmlRpcAbeClient
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly string remoteMethod;
-    private readonly AbeClientInformationInterface clientInfo;
-    private XmlRpcHandler client = NullXmlRpcHandler.NULL_XML_RPC_HANDLER;
-    private int server;
-    private int start = 0;
-    private int maxServers = 0;
-    private bool isDone;
-    private readonly string START_SERVER = "Start With Server #";
-    public readonly string TRYING = "Trying Server #";
-    public readonly string SEP = CommonLabels.getInstance().COLON_SEP;
-    public readonly string CLIENT_INFO = "Client Info: \n";
-    public readonly string RESULT = CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE;
-    public readonly string INVALID = "License data is Invalid Trying Other Servers";
-    public readonly string EXCEPTION_IN_CLIENT = "Exception in client";
-    public readonly string SERVER_REPORTED_ERROR = "Server reported error";
-    public readonly string UNKNOWN_ERROR = "Unknown License Retrieval Failure";
-    public readonly string TRYING_OTHER_SERVERS = "IOException Trying Other Servers";
-    public readonly string HOST_NOT_RESOLVED_MSG = "Not Trying Again Since Host Unresolved";
-    public readonly string HOST_NOT_RESOLVED = "Host is unresolved";
-    public static bool isOnline = true;
-    private readonly MyRandomFactory myRandomFactory = MyRandomFactory.getInstance();
-    public XmlRpcAbeClient(AbeClientInformationInterface clientInfo, string remoteMethod)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsXmlRpcAbeClient() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+    
+    
+    this.client = NullXmlRpcHandler.NULL_XML_RPC_HANDLER;
+    
+    this.start = 0;
+    this.maxServers = 0;
+    
+    this.START_SERVER = "Start With Server #";
+    this.TRYING = "Trying Server #";
+    this.SEP = CommonLabels.getInstance().COLON_SEP;
+    this.CLIENT_INFO = "Client Info: \n";
+    this.RESULT = CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE;
+    this.INVALID = "License data is Invalid Trying Other Servers";
+    this.EXCEPTION_IN_CLIENT = "Exception in client";
+    this.SERVER_REPORTED_ERROR = "Server reported error";
+    this.UNKNOWN_ERROR = "Unknown License Retrieval Failure";
+    this.TRYING_OTHER_SERVERS = "IOException Trying Other Servers";
+    this.HOST_NOT_RESOLVED_MSG = "Not Trying Again Since Host Unresolved";
+    this.HOST_NOT_RESOLVED = "Host is unresolved";
+    this.myRandomFactory = MyRandomFactory.getInstance();
+    }
+    
+
+    XmlRpcAbeClient(AbeClientInformationInterface clientInfo, String remoteMethod) {
+        this.initFieldsXmlRpcAbeClient();
         this.remoteMethod = remoteMethod;
         this.clientInfo = clientInfo;
         if (clientInfo.getNumberOfLicenseServers() > 1) {
@@ -69,96 +95,93 @@ public class XmlRpcAbeClient
         }
         this.isDone = false;
         this.server = this.start;
-        StringMaker stringBuffer = new StringMaker();
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(this.START_SERVER);
         stringBuffer.appendint(this.getServer());
         stringBuffer.append(this.SEP);
         stringBuffer.append(clientInfo.getLicenseServer(this.getServer()));
-        this.logUtil.putF(stringBuffer.ToString(), this, this.commonStrings.CONSTRUCTOR);
+        this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.CONSTRUCTOR);
     }
+    
 
-    // throws Exception
-    public virtual object get(object anyType)
-    {
+    Object get(Object anyType) {
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this);
         return NullUtil.getInstance().NULL_OBJECT;
     }
+    
 
-    // throws Exception
-    public virtual object tryAnother(object anyType)
-    {
-        if (getServer() < getMaxServers()) {
-            this.setServer(getServer() + 1);
+    Object tryAnother(Object anyType) {
+        if (this.getServer() < this.getMaxServers()) {
+            this.setServer(this.getServer() + 1);
         } else {
             this.setServer(0);
         }
-        if (getServer() != getStart() && !isIsDone()) {
+        if (this.getServer() != this.getStart() && !this.isIsDone()) {
             return this.get(anyType);
         } else {
             this.setIsDone(true);
         }
-        throw new Exception("Tried All Servers But Still Failed");
+        throw JException('Exception', "Tried All Servers But Still Failed");
     }
+    
 
-    public virtual AbeClientInformationInterface getClientInfo()
-    {
+    AbeClientInformationInterface getClientInfo() {
         return this.clientInfo;
     }
+    
 
-    public virtual XmlRpcHandler getClient()
-    {
+    XmlRpcHandler getClient() {
         return this.client;
     }
+    
 
-    public virtual void setClient(XmlRpcClient client)
-    {
+    void setClient(XmlRpcClient client) {
         this.client = client;
     }
+    
 
-    public virtual int getServer()
-    {
+    int getServer() {
         return this.server;
     }
+    
 
-    public virtual void setServer(int server)
-    {
+    void setServer(int server) {
         this.server = server;
     }
+    
 
-    public virtual int getStart()
-    {
+    int getStart() {
         return this.start;
     }
+    
 
-    public virtual void setStart(int start)
-    {
+    void setStart(int start) {
         this.start = start;
     }
+    
 
-    public virtual int getMaxServers()
-    {
+    int getMaxServers() {
         return this.maxServers;
     }
+    
 
-    public virtual void setMaxServers(int maxServers)
-    {
+    void setMaxServers(int maxServers) {
         this.maxServers = maxServers;
     }
+    
 
-    public virtual bool isIsDone()
-    {
+    bool isIsDone() {
         return this.isDone;
     }
+    
 
-    public virtual void setIsDone(bool isDone)
-    {
+    void setIsDone(bool isDone) {
         this.isDone = isDone;
     }
+    
 
-    public virtual string getRemoteMethod()
-    {
+    String getRemoteMethod() {
         return this.remoteMethod;
     }
-
 }
 

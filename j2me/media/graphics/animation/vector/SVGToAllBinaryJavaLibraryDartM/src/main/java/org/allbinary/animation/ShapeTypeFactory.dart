@@ -13,26 +13,44 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.animation
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/animation/ShapeType.dart';
 
-namespace org.allbinary.animation;
+class ShapeTypeFactory {
+    static final ShapeTypeFactory instance = ShapeTypeFactory();
+    late String KEY_LINE;
+    late String KEY_CIRCLE;
+    late String KEY_RECTANGLE;
+    late String KEY_RECT;
+    late ShapeType LINE;
+    late ShapeType CIRCLE;
+    late ShapeType RECTANGLE;
 
-public class ShapeTypeFactory
-{
-    private static readonly ShapeTypeFactory instance = new ShapeTypeFactory();
-    public static ShapeTypeFactory getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsShapeTypeFactory() {
+    this.KEY_LINE = "line";
+    this.KEY_CIRCLE = "circle";
+    this.KEY_RECTANGLE = "rectangle";
+    this.KEY_RECT = "rect";
+    
+    
+    
+    }
+    
+
+    static ShapeTypeFactory getInstance() {
         return ShapeTypeFactory.instance;
     }
+    
 
-    public readonly string KEY_LINE = "line";
-    public readonly string KEY_CIRCLE = "circle";
-    public readonly string KEY_RECTANGLE = "rectangle";
-    public readonly string KEY_RECT = "rect";
-    public readonly ShapeType LINE = new ShapeType(KEY_LINE);
-    public readonly ShapeType CIRCLE = new ShapeType(KEY_CIRCLE);
-    public readonly ShapeType RECTANGLE = new ShapeType(KEY_RECTANGLE);
+    ShapeTypeFactory() {
+        this.initFieldsShapeTypeFactory();
+        this.LINE = ShapeType(this.KEY_LINE);
+        this.CIRCLE = ShapeType(this.KEY_CIRCLE);
+        this.RECTANGLE = ShapeType(this.KEY_RECTANGLE);
+    }
 }
 

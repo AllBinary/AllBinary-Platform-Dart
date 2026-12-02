@@ -13,44 +13,54 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using RotationAnimation = org.allbinary.animation.RotationAnimation;
-using LayerInterface = org.allbinary.layer.LayerInterface;
-using BasicDecimal = org.allbinary.logic.math.BasicDecimal;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPositionTracking = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/animation/RotationAnimation.dart';
+import 'package:allbinary/org/allbinary/layer/LayerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/math/BasicDecimal.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.dart';
+import 'package:allbinary/org/allbinary/game/layer/VehiclePropertiesCompositeInterface.dart';
 
-namespace org.allbinary.game.layer;
+abstract interface class VehicleLayerInterface implements LayerInterface, VehiclePropertiesCompositeInterface {
+    
 
-public interface VehicleLayerInterface : LayerInterface, VehiclePropertiesCompositeInterface
-{
     BasicArrayList getGameKeyEventList();
+    
 
     BasicDecimal getSpeedBasicDecimal();
+    
 
     bool isReadyForExplosion();
+    
 
     RotationAnimation getRotationAnimationInterface();
+    
 
     void setRotationAnimationInterface(RotationAnimation animationInterface);
+    
 
     bool isDestroyed();
+    
 
     bool isFinish();
+    
 
     int getFinalPosition();
+    
 
-    // throws Exception
     void handleFinish();
+    
 
     GeographicMapCellPositionTracking getGeographicMapCellPositionTracking();
+    
 
-    GeographicMapCellHistory[] getGeographicMapCellHistoryArray();
+    List<GeographicMapCellHistory?> getGeographicMapCellHistoryArray();
+    
 
-    void setGeographicMapCellHistoryArray(GeographicMapCellHistory[] geographicMapCellHistory);
-
+    void setGeographicMapCellHistoryArray(List<GeographicMapCellHistory?> geographicMapCellHistory);
 }
 

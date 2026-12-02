@@ -13,45 +13,54 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview
 
-using System;
-using System.Linq;
-using Direction = org.allbinary.direction.Direction;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using TrackingEventCircularStaticPool = org.allbinary.game.tracking.TrackingEventCircularStaticPool;
-using TrackingEventHandler = org.allbinary.game.tracking.TrackingEventHandler;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BasicGeographicMapUtil = org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/direction/Direction.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/game/tracking/TrackingEventCircularStaticPool.dart';
+import 'package:allbinary/org/allbinary/game/tracking/TrackingEventHandler.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/game/behavior/topview/TopViewCharacterBehavior.dart';
 
-namespace org.allbinary.game.behavior.topview;
+class PlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
+    late LogUtil logUtil;
 
-public class PlayerTopViewCharacterBehavior : TopViewCharacterBehavior
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    // throws Exception
-    public override void terrainEvent(AllBinaryLayer layer, Direction direction, int x, int y, BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellPosition geographicMapCellPosition)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPlayerTopViewCharacterBehavior() {
+    this.logUtil = LogUtil.getInstance();
+    }
+
+    PlayerTopViewCharacterBehavior() {
+        this.initFieldsPlayerTopViewCharacterBehavior();
+    }
+    
+
+    @override
+    void terrainEvent(AllBinaryLayer layer, Direction direction, int x, int y, List<BasicGeographicMap?> geographicMapInterfaceArray, GeographicMapCellPosition geographicMapCellPosition) {
         TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer));
     }
+    
 
-    public override void terrainMove(AllBinaryLayer layer, BasicGeographicMap[] geographicMapInterfaceArray, int x, int y)
-    {
-        BasicGeographicMapUtil basicGeographicMapUtil = BasicGeographicMapUtil.getInstance();
+    @override
+    void terrainMove(AllBinaryLayer layer, List<BasicGeographicMap?> geographicMapInterfaceArray, int x, int y) {
+        final BasicGeographicMapUtil basicGeographicMapUtil = BasicGeographicMapUtil.getInstance();
         basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y);
     }
+    
 
-    private void moveIfOnScreen(AllBinaryLayer layer, int ax, int ay)
-    {
+    void moveIfOnScreen(AllBinaryLayer layer, int ax, int ay) {
     }
+    
 
-    private bool isTiledLayerMoveable(AllBinaryTiledLayer terrainTiledLayer, int x, int y)
-    {
+    bool isTiledLayerMoveable(AllBinaryTiledLayer terrainTiledLayer, int x, int y) {
         return (terrainTiledLayer.getXP() + DisplayInfoSingleton.getInstance().getLastWidth() < terrainTiledLayer.getWidth() || x < 0) && (terrainTiledLayer.getXP() > 0 || x > 0);
     }
-
 }
 

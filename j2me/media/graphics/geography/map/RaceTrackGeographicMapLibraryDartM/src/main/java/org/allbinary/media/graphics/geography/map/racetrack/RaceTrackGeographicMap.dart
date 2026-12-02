@@ -13,55 +13,66 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellPositionBaseFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory;
-using GeographicMapCellPositionFactoryInterface = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackGeographicMap extends BaseRaceTrackGeographicMap {
+    late CustomMapGeneratorBase customMapGenerator;
 
-public class RaceTrackGeographicMap : BaseRaceTrackGeographicMap
-{
-    private readonly CustomMapGeneratorBase customMapGenerator;
-    public RaceTrackGeographicMap(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData, AllBinaryTiledLayerFactoryInterface tiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory, CustomMapGeneratorBaseFactory customMapGeneratorBaseFactory) : base(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance(raceTrackInfo, raceTrackData), new BasicGeographicMapFactory().getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
-    {
-        // base(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance(raceTrackInfo, raceTrackData), new BasicGeographicMapFactory().getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackGeographicMap() {
+    
+    }
+    
+
+    RaceTrackGeographicMap(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData, AllBinaryTiledLayerFactoryInterface tiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory geographicMapCellTypeFactory, CustomMapGeneratorBaseFactory customMapGeneratorBaseFactory) : super(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance2(raceTrackInfo, raceTrackData), BasicGeographicMapFactory().getInstance5(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory) {
+        this.initFieldsRaceTrackGeographicMap();
+        
         this.customMapGenerator = customMapGeneratorBaseFactory.create(this);
     }
+    
 
-    public virtual CustomMapGeneratorBase getCustomMapGenerator()
-    {
+    CustomMapGeneratorBase getCustomMapGenerator() {
         return this.customMapGenerator;
     }
+    
 
-    // throws Exception
-    public virtual bool isValid(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        int[][] customMapArray = this.customMapGenerator.getCustomMapArray();
-        if (geographicMapCellPosition.getColumn() >= customMapArray[0].Length) {
-            StringMaker stringBuffer = new StringMaker();
+    bool isValid(GeographicMapCellPosition geographicMapCellPosition) {
+        final List<List<int>?> customMapArray = this.customMapGenerator.getCustomMapArray();
+        if (geographicMapCellPosition.getColumn() >= customMapArray[0]!.length) {
+            final StringMaker stringBuffer = StringMaker();
             stringBuffer.append("Column: ");
-            stringBuffer.appendint(((int) geographicMapCellPosition.getColumn()));
+            stringBuffer.appendint(geographicMapCellPosition.getColumn());
             stringBuffer.append(" not in: ");
-            stringBuffer.appendint(customMapArray[0].Length);
-            this.logUtil.putF(stringBuffer.ToString(), this, this.commonStrings.IS_VALID);
-            if (geographicMapCellPosition.getColumn() == customMapArray[0].Length) {
+            stringBuffer.appendint(customMapArray[0]!.length);
+            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID);
+            if (geographicMapCellPosition.getColumn() == customMapArray[0]!.length) {
                 return true;
             } else {
                 return false;
             }
-        } else if (geographicMapCellPosition.getRow() > customMapArray.Length) {
-            StringMaker stringBuffer = new StringMaker();
+        } else if (geographicMapCellPosition.getRow() > customMapArray.length) {
+            final StringMaker stringBuffer = StringMaker();
             stringBuffer.append("Row: ");
-            stringBuffer.appendint(((int) geographicMapCellPosition.getRow()));
+            stringBuffer.appendint(geographicMapCellPosition.getRow());
             stringBuffer.append(" not in: ");
-            stringBuffer.appendint(customMapArray.Length);
-            this.logUtil.putF(stringBuffer.ToString(), this, this.commonStrings.IS_VALID);
-            if (geographicMapCellPosition.getRow() == customMapArray.Length) {
+            stringBuffer.appendint(customMapArray.length);
+            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID);
+            if (geographicMapCellPosition.getRow() == customMapArray.length) {
                 return true;
             } else {
                 return false;
@@ -69,6 +80,5 @@ public class RaceTrackGeographicMap : BaseRaceTrackGeographicMap
         }
         return true;
     }
-
 }
 

@@ -13,25 +13,38 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackInfo {
+    late int id;
+    late String name;
+    late RaceTrackFrictionProperties raceTrackFrictionProperties;
+    late BasicColor foregroundBasicColor;
+    late BasicColor backgroundBasicColor;
+    int qualifyTime = 0;
+    int worstContinuePosition = 0;
+    int totalLaps = 0;
 
-public class RaceTrackInfo
-{
-    private int? id;
-    private string name;
-    private RaceTrackFrictionProperties raceTrackFrictionProperties;
-    private BasicColor foregroundBasicColor;
-    private BasicColor backgroundBasicColor;
-    private int qualifyTime;
-    private int worstContinuePosition;
-    private int totalLaps;
-    public RaceTrackInfo(int? id, string name, RaceTrackFrictionProperties raceTrackFrictionProperties, BasicColor foregroundBasicColor, BasicColor backgroundBasicColor, int qualifyTime, int worstContinuePosition, int totalLaps)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackInfo() {
+    
+    
+    
+    
+    
+    
+    
+    
+    }
+    
+
+    RaceTrackInfo(int id, String name, RaceTrackFrictionProperties raceTrackFrictionProperties, BasicColor foregroundBasicColor, BasicColor backgroundBasicColor, int qualifyTime, int worstContinuePosition, int totalLaps) {
+        this.initFieldsRaceTrackInfo();
         this.id = id;
         this.name = name;
         this.raceTrackFrictionProperties = raceTrackFrictionProperties;
@@ -41,86 +54,85 @@ public class RaceTrackInfo
         this.worstContinuePosition = worstContinuePosition;
         this.totalLaps = totalLaps;
     }
+    
 
-    public virtual int? getId()
-    {
+    int getId() {
         return this.id;
     }
+    
 
-    private void setId(int? id)
-    {
+    void setId(int id) {
         this.id = id;
     }
+    
 
-    public virtual string getName()
-    {
+    String getName() {
         return this.name;
     }
+    
 
-    public virtual void setName(string name)
-    {
+    void setName(String name) {
         this.name = name;
     }
+    
 
-    public virtual int getQualifyTime()
-    {
+    int getQualifyTime() {
         return this.qualifyTime;
     }
+    
 
-    public virtual void setQualifyTime(int qualifyTime)
-    {
+    void setQualifyTime(int qualifyTime) {
         this.qualifyTime = qualifyTime;
     }
+    
 
-    public virtual int getWorstContinuePosition()
-    {
+    int getWorstContinuePosition() {
         return this.worstContinuePosition;
     }
+    
 
-    public virtual void setWorstContinuePosition(int worstContinuePosition)
-    {
+    void setWorstContinuePosition(int worstContinuePosition) {
         this.worstContinuePosition = worstContinuePosition;
     }
+    
 
-    public virtual int getTotalLaps()
-    {
+    int getTotalLaps() {
         return this.totalLaps;
     }
+    
 
-    public virtual void setTotalLaps(int totalLaps)
-    {
+    void setTotalLaps(int totalLaps) {
         this.totalLaps = totalLaps;
     }
+    
 
-    public virtual BasicColor getForegroundBasicColor()
-    {
+    BasicColor getForegroundBasicColor() {
         return this.foregroundBasicColor;
     }
+    
 
-    public virtual void setForegroundBasicColor(BasicColor foregroundBasicColor)
-    {
+    void setForegroundBasicColor(BasicColor foregroundBasicColor) {
         this.foregroundBasicColor = foregroundBasicColor;
     }
+    
 
-    public virtual BasicColor getBackgroundBasicColor()
-    {
+    BasicColor getBackgroundBasicColor() {
         return this.backgroundBasicColor;
     }
+    
 
-    public virtual void setBackgroundBasicColor(BasicColor backgroundBasicColor)
-    {
+    void setBackgroundBasicColor(BasicColor backgroundBasicColor) {
         this.backgroundBasicColor = backgroundBasicColor;
     }
+    
 
-    public virtual RaceTrackFrictionProperties getRaceTrackFrictionProperties()
-    {
+    RaceTrackFrictionProperties getRaceTrackFrictionProperties() {
         return this.raceTrackFrictionProperties;
     }
+    
 
-    public virtual void setRaceTrackFrictionProperties(RaceTrackFrictionProperties raceTrackFrictionProperties)
-    {
+    void setRaceTrackFrictionProperties(RaceTrackFrictionProperties raceTrackFrictionProperties) {
         this.raceTrackFrictionProperties = raceTrackFrictionProperties;
     }
-
 }
 

@@ -13,55 +13,67 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using Features = org.allbinary.game.configuration.feature.Features;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using OpenGLFeatureFactory = org.allbinary.graphics.opengles.OpenGLFeatureFactory;
-using ModifierOpenGLESImageProcessor = org.allbinary.image.opengles.ModifierOpenGLESImageProcessor;
-using OpenGLESImage = org.allbinary.image.opengles.OpenGLESImage;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using ImageData = org.eclipse.swt.graphics.ImageData;
-using SwtImmutableImage = org.microemu.device.swt.SwtImmutableImage;
-using SwtMutableImage = org.microemu.device.swt.SwtMutableImage;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/image/opengles/ModifierOpenGLESImageProcessor.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImage.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/ImageData.dart';
+import 'package:allbinary/org/microemu/device/swt/SwtImmutableImage.dart';
+import 'package:allbinary/org/microemu/device/swt/SwtMutableImage.dart';
+import 'package:allbinary/org/allbinary/media/image/ImageCopyUtil.dart';
+import 'package:allbinary/org/allbinary/media/image/SwtOpenGLESImageBridge.dart';
 
-namespace org.allbinary.media.image;
+class ImageModifierUtil {
+    static final ImageModifierUtil instance = ImageModifierUtil();
+    late LogUtil logUtil;
+    late ImageCopyUtil imageCopyUtil;
+    late Features features;
 
-public class ImageModifierUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly ImageModifierUtil instance = new ImageModifierUtil();
-    public static ImageModifierUtil getInstanceOrCreate()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsImageModifierUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.imageCopyUtil = ImageCopyUtil.getInstance();
+    this.features = Features.getInstance();
+    }
+
+    ImageModifierUtil() {
+        this.initFieldsImageModifierUtil();
+    }
+    
+
+    static ImageModifierUtil getInstanceOrCreate() {
         return ImageModifierUtil.instance;
     }
+    
 
-    private readonly ImageCopyUtil imageCopyUtil = ImageCopyUtil.getInstance();
-    private readonly Features features = Features.getInstance();
-    public virtual void setBasicColorP(BasicColor basicColor)
-    {
+    void setBasicColorP(BasicColor basicColor) {
     }
+    
 
-    public virtual void setColor(Image unusedOriginalImage, Image image, int imageIndex, BasicColor basicColor)
-    {
-        org.eclipse.swt.graphics.Image newBufferedImage = null;
+    void setColor(Image unusedOriginalImage, Image image, int imageIndex, BasicColor basicColor) {
+        late Image newBufferedImage;
         if (image.isMutable()) {
-            SwtMutableImage swtImage = ((SwtMutableImage) image);
-            newBufferedImage = ((org.eclipse.swt.graphics.Image) swtImage.getImage());
+            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            newBufferedImage = (swtImage.getImage() as Image);
         } else {
-            SwtImmutableImage swtImage = ((SwtImmutableImage) image);
-            newBufferedImage = ((org.eclipse.swt.graphics.Image) swtImage.getImage());
+            final SwtImmutableImage swtImage = (image as SwtImmutableImage);
+            newBufferedImage = (swtImage.getImage() as Image);
         }
-        short r = basicColor.red;
-        short g = basicColor.green;
-        short b = basicColor.blue;
-        int width = image.getWidth();
-        int height = image.getHeight();
-        ImageData imageData = newBufferedImage.getImageData();
+        final int r = basicColor.red;
+        final int g = basicColor.green;
+        final int b = basicColor.blue;
+        final int width = image.getWidth();
+        final int height = image.getHeight();
+        final ImageData imageData = newBufferedImage.getImageData();
         if (imageData.depth == 24) {
             int rx = 0;
             int gx = 0;
@@ -74,20 +86,20 @@ public class ImageModifierUtil
                     gx = (imageData.data[index3 + 1] & 0xFF) << 8;
                     bx = (imageData.data[index3 + 2] & 0xFF);
                     if (rx != 0 || gx != 0 || bx != 0) {
-                        imageData.data[index3] = ((sbyte) r);
-                        imageData.data[index3 + 1] = ((sbyte) g);
-                        imageData.data[index3 + 2] = ((sbyte) b);
+                        imageData.data[index3] = (r).toSigned(8);
+                        imageData.data[index3 + 1] = (g).toSigned(8);
+                        imageData.data[index3 + 2] = (b).toSigned(8);
                     }
                 }
             }
         }
     }
+    
 
-    public virtual void changeColor(Image unusedOriginalImage, Image image, int imageIndex, BasicColor basicColor)
-    {
+    void changeColor(Image unusedOriginalImage, Image image, int imageIndex, BasicColor basicColor) {
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                OpenGLESImage openGLESImage = (((OpenGLESImage) image));
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image);
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance();
                 openGLESImage.openGLESImageProperties.redf = basicColor.getRedComponent();
                 openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent();
@@ -95,91 +107,93 @@ public class ImageModifierUtil
                 return;
             }
         }
-        org.eclipse.swt.graphics.Image newBufferedImage = null;
+        late Image newBufferedImage;
         if (image.isMutable()) {
-            SwtMutableImage swtImage = ((SwtMutableImage) image);
-            newBufferedImage = ((org.eclipse.swt.graphics.Image) swtImage.getImage());
+            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            newBufferedImage = (swtImage.getImage() as Image);
         } else {
-            SwtImmutableImage swtImage = ((SwtImmutableImage) image);
-            newBufferedImage = ((org.eclipse.swt.graphics.Image) swtImage.getImage());
+            final SwtImmutableImage swtImage = (image as SwtImmutableImage);
+            newBufferedImage = (swtImage.getImage() as Image);
         }
-        float MAX = 255f;
-        float r = (((float) basicColor.red)) / MAX;
-        float g = (((float) basicColor.green)) / MAX;
-        float b = (((float) basicColor.blue)) / MAX;
+        final double MAX = 255.0;
+        final double r = ((basicColor.red).toDouble()) / MAX;
+        final double g = ((basicColor.green).toDouble()) / MAX;
+        final double b = ((basicColor.blue).toDouble()) / MAX;
         int rx = 0;
         int gx = 0;
         int bx = 0;
-        ImageData imageData = newBufferedImage.getImageData();
+        final ImageData imageData = newBufferedImage.getImageData();
         if (imageData.depth == 24) {
-            int size = imageData.data.Length;
+            final int size = imageData.data.length;
             for (int index = 0; index < size; index += 4) {
                 rx = (imageData.data[index] & 0xFF) << 16;
                 gx = (imageData.data[index + 1] & 0xFF) << 8;
                 bx = (imageData.data[index + 2] & 0xFF);
-                rx = ((int) (rx * r));
-                gx = ((int) (gx * g));
-                bx = ((int) (bx * b));
-                imageData.data[index] = ((sbyte) rx);
-                imageData.data[index + 1] = ((sbyte) gx);
-                imageData.data[index + 2] = ((sbyte) bx);
+                rx = JMath.toInt32(rx * r);
+                gx = JMath.toInt32(gx * g);
+                bx = JMath.toInt32(bx * b);
+                imageData.data[index] = (rx).toSigned(8);
+                imageData.data[index + 1] = (gx).toSigned(8);
+                imageData.data[index + 2] = (bx).toSigned(8);
             }
         }
     }
+    
 
-    public virtual void setAlpha(Image unusedOriginalImage, Image image, int imageIndex, int alphaInt)
-    {
+    void setAlpha(Image unusedOriginalImage, Image image, int imageIndex, int alphaInt) {
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                OpenGLESImage openGLESImage = (((OpenGLESImage) image));
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image);
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance();
-                openGLESImage.openGLESImageProperties.alphaf = (((float) alphaInt)) / 255f;
+                openGLESImage.openGLESImageProperties.alphaf = ((alphaInt).toDouble()) / 255.0;
                 return;
             }
         }
         this.setAlphaSWT(image, alphaInt);
     }
+    
 
-    public virtual void setAlphaSWT(Image image, int alphaInt)
-    {
-        sbyte alpha = ((sbyte) alphaInt);
-        org.eclipse.swt.graphics.Image newBufferedImage = null;
+    void setAlphaSWT(Image image, int alphaInt) {
+        int alpha = (alphaInt).toSigned(8);
+        late Image newBufferedImage;
         if (image.isMutable()) {
-            SwtMutableImage swtImage = ((SwtMutableImage) image);
-            newBufferedImage = ((org.eclipse.swt.graphics.Image) swtImage.getImage());
+            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            newBufferedImage = (swtImage.getImage() as Image);
         } else {
-            SwtImmutableImage swtImage = ((SwtImmutableImage) image);
-            newBufferedImage = ((org.eclipse.swt.graphics.Image) swtImage.getImage());
+            final SwtImmutableImage swtImage = (image as SwtImmutableImage);
+            newBufferedImage = (swtImage.getImage() as Image);
         }
         newBufferedImage.getImageData().alpha = alpha;
     }
+    
 
-    public virtual Image[] getImageArray(Image[] originalImageArray)
-    {
+    List<Image?> getImageArray(List<Image?> originalImageArray) {
         try {
-            Image[] newImageArray = new Image[originalImageArray.Length];
-            int size = newImageArray.Length;
-            Image originalImage = null;
+            final List<Image?> newImageArray = List<Image?>.filled(originalImageArray.length, null);
+            final int size = newImageArray.length;
+            late Image originalImage;
             for (int index = 0; index < size; index++) {
-                originalImage = originalImageArray[index];
-                Image image = this.imageCopyUtil.createImage(originalImage);
+                originalImage = originalImageArray[index]!;
+                final Image image = this.imageCopyUtil.createImage(originalImage);
                 newImageArray[index] = image;
             }
             return newImageArray;
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "getImageArray", e);
             return originalImageArray;
+            }
         }
     }
+    
 
-    public virtual void handleImage(Image[] imageArray, int index, Image image)
-    {
+    void handleImage(List<Image?> imageArray, int index, Image image) {
     }
+    
 
-    public virtual void reset()
-    {
+    void reset() {
     }
-
 }
 

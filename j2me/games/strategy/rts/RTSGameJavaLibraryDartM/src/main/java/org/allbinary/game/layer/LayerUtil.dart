@@ -13,27 +13,26 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using PositionStrings = org.allbinary.math.PositionStrings;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/math/PositionStrings.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
 
-namespace org.allbinary.game.layer;
+class LayerUtil {
+    static const String HASHTABLE = "Hashtable: ";
+    
 
-public class LayerUtil
-{
-    private const string HASHTABLE = "Hashtable: ";
-    public static string toString(ABHashtable<object, object> hashtable, int x, int y, int z)
-    {
-        CommonSeps commonSeps = CommonSeps.getInstance();
-        PositionStrings positionStrings = PositionStrings.getInstance();
-        StringMaker stringBuffer = new StringMaker();
+    static String toString4(ABHashtable hashtable, int x, int y, int z) {
+        final CommonSeps commonSeps = CommonSeps.getInstance();
+        final PositionStrings positionStrings = PositionStrings.getInstance();
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(LayerUtil.HASHTABLE);
-        stringBuffer.append(StringUtil.getInstance().toString(hashtable));
+        stringBuffer.append(StringUtil.getInstance().toString1(hashtable));
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(positionStrings.X_LABEL);
         stringBuffer.appendint(x);
@@ -43,8 +42,7 @@ public class LayerUtil
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(positionStrings.Z_LABEL);
         stringBuffer.appendint(z);
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
-
 }
 

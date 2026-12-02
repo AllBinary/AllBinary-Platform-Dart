@@ -13,191 +13,201 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.audio
 
-using System;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using ARunnable = org.allbinary.thread.ARunnable;
-using ByteArrayInputStream = java.io.ByteArrayInputStream;
-using InputStream = java.io.InputStream;
-using Control = javax.microedition.media.Control;
-using MediaException = javax.microedition.media.MediaException;
-using PlayerListener = javax.microedition.media.PlayerListener;
-//using AudioInputStream = javax.sound.sampled.AudioInputStream;
-//using AudioSystem = javax.sound.sampled.AudioSystem;
-//using Clip = javax.sound.sampled.Clip;
-//using FloatControl = javax.sound.sampled.FloatControl;
-//using LineEvent = javax.sound.sampled.LineEvent;
-//using LineListener = javax.sound.sampled.LineListener;
-using NullUtil = org.allbinary.logic.NullUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using MusicThreadPool = org.allbinary.thread.MusicThreadPool;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/thread/ARunnable.dart';
+import 'package:allbinary/java/io/ByteArrayInputStream.dart';
+import 'package:allbinary/java/io/InputStream.dart';
+import 'package:allbinary/javax/microedition/media/Control.dart';
+import 'package:allbinary/javax/microedition/media/MediaException.dart';
+import 'package:allbinary/javax/microedition/media/PlayerListener.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/thread/MusicThreadPool.dart';
+import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
+import 'package:allbinary/org/allbinary/media/audio/NullAudioFormat.dart';
+import 'package:allbinary/org/allbinary/media/audio/NullClip.dart';
+import 'package:allbinary/org/allbinary/media/audio/NullControl.dart';
 
-namespace org.allbinary.media.audio;
+class PCClipWavPlayer extends BasicPlayer implements LineListener {
+    late LogUtil logUtil;
+    late AudioInputStream audioInputStream;
+    dynamic clip;
 
-public class PCClipWavPlayer : BasicPlayer, LineListener
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly AudioInputStream audioInputStream;
-    private readonly Clip clip;
-    public PCClipWavPlayer(InputStream inputStream)
-    {
-        AudioInputStream audioInputStream = new AudioInputStream(new ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0);
-        Clip clip = new NullClip();
+    // Java field initializers run after the base constructor
+    void initFieldsPCClipWavPlayer() {
+    this.logUtil = LogUtil.getInstance();
+    
+    
+    }
+    
+
+    PCClipWavPlayer(InputStream inputStream) {
+        this.initFieldsPCClipWavPlayer();
+        AudioInputStream audioInputStream = AudioInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0);
+        Clip clip = NullClip();
         try {
             audioInputStream = AudioSystem.getAudioInputStream(inputStream);
             clip = this.create(audioInputStream);
             if (clip == null) {
-                this.logUtil.put("Clip was null", this, this.commonStrings.CONSTRUCTOR, new Exception());
-                throw new SystemException();
+                this.logUtil.put("Clip was null", this, this.commonStrings.CONSTRUCTOR, JException('Exception', ''));
+                throw JException('RuntimeException', '');
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
+            }
         }
         this.audioInputStream = audioInputStream;
         this.clip = clip;
     }
+    
 
-    public override void close()
-    {
-        MusicThreadPool.getInstance().runTask(new ARunnable()
-#if JAVA_ANONYMOUS_CLASS_BODY
-            public virtual void run()
-            {
+    @override
+    void close() {
+        MusicThreadPool.getInstance().runTask(ARunnable() /* Java anonymous class body: implement it as a named subclass
+            
+
+            @override
+            void run() {
                 try {
-                    close2();
-                } catch (Exception e) {
-                    PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
+                    this.close2();
+                } catch (jcaught) {
+                    {
+                        final dynamic e = jcaught;
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                    }
                 }
-            }
-
-#endif
-);
+            } */);
     }
+    
 
-    // throws Exception
-    private void close2()
-    {
+    void close2() {
         this.clip.drain();
         this.clip.flush();
         this.clip.close();
     }
+    
 
-    public override string getContentType()
-    {
+    @override
+    String getContentType() {
         return StringUtil.getInstance().EMPTY_STRING;
     }
+    
 
-    // throws MediaException
-    [MethodImpl(MethodImplOptions.Synchronized)]
-    public override void start()
-    {
-        MusicThreadPool.getInstance().runTask(new ARunnable()
-#if JAVA_ANONYMOUS_CLASS_BODY
-            public virtual void run()
-            {
+    @override
+    void start() {
+        MusicThreadPool.getInstance().runTask(ARunnable() /* Java anonymous class body: implement it as a named subclass
+            
+
+            @override
+            void run() {
                 try {
-                    start2();
-                } catch (Exception e) {
-                    PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
+                    this.start2();
+                } catch (jcaught) {
+                    {
+                        final dynamic e = jcaught;
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                    }
                 }
-            }
-
-#endif
-);
+            } */);
     }
+    
 
-    // throws Exception
-    private void start2()
-    {
+    void start2() {
         this.clip.setFramePosition(0);
         this.clip.loop(this.getLoopCount());
         this.clip.start();
-        base.start();
+        super.start();
     }
+    
 
-    // throws Exception
-    private Clip create(AudioInputStream audioInputStream)
-    {
-        Clip clip = AudioSystem.getClip();
+    Clip create(AudioInputStream audioInputStream) {
+        final Clip clip = AudioSystem.getClip();
         clip.addLineListener(this);
         clip.open(audioInputStream);
         return clip;
     }
+    
 
-    // throws MediaException
-    [MethodImpl(MethodImplOptions.Synchronized)]
-    public override void stop()
-    {
-        MusicThreadPool.getInstance().runTask(new ARunnable()
-#if JAVA_ANONYMOUS_CLASS_BODY
-            public virtual void run()
-            {
+    @override
+    void stop() {
+        MusicThreadPool.getInstance().runTask(ARunnable() /* Java anonymous class body: implement it as a named subclass
+            
+
+            @override
+            void run() {
                 try {
-                    stop2();
-                } catch (Exception e) {
-                    PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
+                    this.stop2();
+                } catch (jcaught) {
+                    {
+                        final dynamic e = jcaught;
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                    }
                 }
-            }
-
-#endif
-);
+            } */);
     }
+    
 
-    // throws Exception
-    private void stop2()
-    {
+    void stop2() {
         this.clip.stop();
-        base.stop();
+        super.stop();
     }
+    
 
-    public override Control getControl(string controlType)
-    {
-        return new NullControl();
+    @override
+    Control getControl(String controlType) {
+        return NullControl();
     }
+    
 
-    public override Control[] getControls()
-    {
-        return new Control[0];
+    @override
+    List<Control?> getControls() {
+        return List<Control?>.filled(0, null);
     }
+    
 
-    public override void setVolume(int leftVolume, int rightVolume)
-    {
-        this.setVolumeF((((float) leftVolume)) / 100.0f);
+    @override
+    void setVolume(int leftVolume, int rightVolume) {
+        this.setVolumeF(((leftVolume).toDouble()) / 100.0);
     }
+    
 
-    private float getVolume()
-    {
-        FloatControl masterGainFloatControl = ((FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN));
-        return ((float) Math.Pow(10f, masterGainFloatControl.getValue() / 20f));
+    double getVolume() {
+        final FloatControl masterGainFloatControl = (this.clip.getControl(FloatControl.Type.MASTER_GAIN) as FloatControl);
+        return JMath.pow(10.0, masterGainFloatControl.getValue() / 20.0);
     }
+    
 
-    private void setVolumeF(float volume)
-    {
-        if (volume < 0f || volume > 1f) {
-            throw new ArgumentException("Volume: " + volume);
+    void setVolumeF(double volume) {
+        if (volume < 0.0 || volume > 1.0) {
+            throw JException('IllegalArgumentException', "Volume: " + jstr(volume));
         }
-        FloatControl masterGainFloatControl = ((FloatControl) this.clip.getControl(FloatControl.Type.MASTER_GAIN));
-        masterGainFloatControl.setValue(20f * ((float) Math.Log10(volume)));
+        final FloatControl masterGainFloatControl = (this.clip.getControl(FloatControl.Type.MASTER_GAIN) as FloatControl);
+        masterGainFloatControl.setValue(20.0 * JMath.log10(volume));
     }
+    
 
-    public override long getDuration()
-    {
-        return this.clip.getMicrosecondLength() / 1000;
+    @override
+    int getDuration() {
+        return this.clip.getMicrosecondLength() ~/ 1000;
     }
+    
 
-    public virtual void update(LineEvent @event)
-    {
-        if (@event.getType().Equals(LineEvent.Type.STOP)) {
-            int size = this.listenersList.size();
+    @override
+    void update(LineEvent event) {
+        if (event.getType().equals(LineEvent.Type.STOP)) {
+            final int size = this.listenersList.size();
             for (int index = 0; index < size; index++) {
-                PlayerListener listener = ((PlayerListener) this.listenersList.get(size));
+                PlayerListener listener = (this.listenersList.get(size) as PlayerListener);
                 listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, null);
             }
         }
     }
-
 }
 

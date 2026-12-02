@@ -13,46 +13,59 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.form
 
-using System;
-using System.Linq;
-using GroupCommonFactory = org.allbinary.game.identification.GroupCommonFactory;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using RTSPlayerLayerInterface = org.allbinary.game.layer.RTSPlayerLayerInterface;
-using LayerInterfaceFactoryImageItem = org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem;
-using ABCustomItem = org.allbinary.graphics.form.item.ABCustomItem;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using DirectionFactory = org.allbinary.direction.DirectionFactory;
-using Group = org.allbinary.game.identification.Group;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using GPoint = org.allbinary.graphics.GPoint;
-using ScrollSelectionForm = org.allbinary.graphics.form.ScrollSelectionForm;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using LayerInterfaceFactoryInterface = org.allbinary.layer.LayerInterfaceFactoryInterface;
-using StdUtil = org.allbinary.logic.StdUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using SimpleGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/identification/GroupCommonFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/item/LayerInterfaceFactoryImageItem.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItem.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/direction/DirectionFactory.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollSelectionForm.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/layer/LayerInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
 
-namespace org.allbinary.game.input.form;
+class RTSFormInput {
+    late LogUtil logUtil;
+    late GroupCommonFactory groupCommonFactory;
+    late ABHashtable hashtable;
+    late List<CollidableDestroyableDamageableLayer?> newUnconstructedRTSLayerInterfaceArray;
+    dynamic groupInterfaceArray;
+    late GeographicMapCellPosition selectedGeographicCellPosition;
+    bool stickyItemSelected = false;
+    int selectedStickyItemIndex = 0;
+    late ABCustomItem selectedStickyItem;
 
-public class RTSFormInput
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly GroupCommonFactory groupCommonFactory = GroupCommonFactory.getInstance();
-    private readonly ABHashtable<object, object> hashtable = StdUtil.getInstance().createHashtable();
-    public readonly CollidableDestroyableDamageableLayer[] newUnconstructedRTSLayerInterfaceArray = new CollidableDestroyableDamageableLayer[7];
-    public readonly Group[] groupInterfaceArray;
-    private GeographicMapCellPosition selectedGeographicCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private bool stickyItemSelected = false;
-    private int selectedStickyItemIndex = 0;
-    private ABCustomItem selectedStickyItem = ABCustomItem.getNullInstance();
-    public RTSFormInput(Group[] groupInterfaceArray)
-    {
-        int size = this.newUnconstructedRTSLayerInterfaceArray.Length;
+    // Java field initializers run after the base constructor
+    void initFieldsRTSFormInput() {
+    this.logUtil = LogUtil.getInstance();
+    this.groupCommonFactory = GroupCommonFactory.getInstance();
+    this.hashtable = StdUtil.getInstance().createHashtable();
+    this.newUnconstructedRTSLayerInterfaceArray = List<CollidableDestroyableDamageableLayer?>.filled(7, null);
+    
+    this.selectedGeographicCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.stickyItemSelected = false;
+    this.selectedStickyItemIndex = 0;
+    this.selectedStickyItem = ABCustomItem.getNullInstance();
+    }
+    
+
+    RTSFormInput(List<Group?> groupInterfaceArray) {
+        this.initFieldsRTSFormInput();
+        final int size = this.newUnconstructedRTSLayerInterfaceArray.length;
         for (int index = 0; index < size; index++) {
             this.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer.getNullInstance();
         }
@@ -62,133 +75,123 @@ public class RTSFormInput
             this.hashtable.put(this.groupCommonFactory.ID, groupInterfaceArray);
         }
     }
+    
 
-    // throws Exception
-    public virtual void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
-    {
+    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
     }
+    
 
-    // throws Exception
-    public virtual void processAtPoint(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point)
-    {
-        int index = this.getIndexAt(rtsPlayerLayerInterface, point);
+    void processAtPoint(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point) {
+        final int index = this.getIndexAt(rtsPlayerLayerInterface, point);
         if (index < 0) {
             return;
         }
-        ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
-        ABCustomItem item = scrollSelectionForm.get(index);
+        final ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
+        final ABCustomItem item = scrollSelectionForm.get(index);
         if (item == null) {
             return;
         }
         this.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
     }
+    
 
-    // throws Exception
-    public virtual void process(AllBinaryLayerManager layerManager)
-    {
-        this.setAllBinaryGameLayerManager(((AllBinaryGameLayerManager) layerManager));
+    void process(AllBinaryLayerManager layerManager) {
+        this.setAllBinaryGameLayerManager((layerManager as AllBinaryGameLayerManager));
     }
+    
 
-    // throws Exception
-    public virtual void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index)
-    {
+    void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index) {
     }
+    
 
-    // throws Exception
-    public virtual bool processSticky(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point)
-    {
+    bool processSticky(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point) {
         int index = this.getIndexAt(rtsPlayerLayerInterface, point);
         if (index < 0) {
             return false;
         }
-        ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
-        ABCustomItem item = scrollSelectionForm.get(index);
+        final ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
+        final ABCustomItem item = scrollSelectionForm.get(index);
         if (item == null) {
             return false;
         }
         this.processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
         return true;
     }
+    
 
-    // throws Exception
-    public virtual void processStickyGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index)
-    {
+    void processStickyGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index) {
     }
+    
 
-    // throws Exception
-    public virtual ABCustomItem getItemAt(RTSPlayerLayerInterface rtsPlayerLayerInterface, GPoint point)
-    {
-        this.logUtil.putF(new StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point)).ToString(), this, "getItemAt");
-        ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
+    ABCustomItem getItemAt(RTSPlayerLayerInterface rtsPlayerLayerInterface, GPoint point) {
+        this.logUtil.putF(StringMaker().append("Point: ").append(StringUtil.getInstance().toString1(point)).toString(), this, "getItemAt");
+        final ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
         return scrollSelectionForm.getSelectedItem(point);
     }
+    
 
-    // throws Exception
-    public virtual int getIndexAt(RTSPlayerLayerInterface rtsPlayerLayerInterface, GPoint point)
-    {
-        this.logUtil.putF(new StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point)).ToString(), this, "getItemAt");
-        ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
+    int getIndexAt(RTSPlayerLayerInterface rtsPlayerLayerInterface, GPoint point) {
+        this.logUtil.putF(StringMaker().append("Point: ").append(StringUtil.getInstance().toString1(point)).toString(), this, "getItemAt");
+        final ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
         return scrollSelectionForm.getSelectedIndexForPoint(point);
     }
+    
 
-    // throws Exception
-    public virtual CollidableDestroyableDamageableLayer getInstance(AllBinaryLayerManager layerManager, ABCustomItem aItem, GeographicMapCellPosition geographicMapCellPosition)
-    {
-        LayerInterfaceFactoryImageItem item = ((LayerInterfaceFactoryImageItem) aItem);
-        LayerInterfaceFactoryInterface layerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface();
-        GPoint cellPoint = geographicMapCellPosition.getPoint();
+    CollidableDestroyableDamageableLayer getInstance3(AllBinaryLayerManager layerManager, ABCustomItem aItem, GeographicMapCellPosition geographicMapCellPosition) {
+        final LayerInterfaceFactoryImageItem item = (aItem as LayerInterfaceFactoryImageItem);
+        final LayerInterfaceFactoryInterface layerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface();
+        final GPoint cellPoint = geographicMapCellPosition.getPoint();
         if (layerInterfaceFactoryInterface != null) {
             this.hashtable.put(AllBinaryGameLayerManager.ID, layerManager);
-            return ((RTSLayer) layerInterfaceFactoryInterface.getNextInstance(this.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ()));
+            return (layerInterfaceFactoryInterface.getNextInstance(this.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ()) as RTSLayer);
         }
         return CollidableDestroyableDamageableLayer.getNullInstance();
     }
+    
 
-    public virtual GeographicMapCellPosition getSelectedGeographicCellPosition()
-    {
+    GeographicMapCellPosition getSelectedGeographicCellPosition() {
         return this.selectedGeographicCellPosition;
     }
+    
 
-    public virtual void setSelectedGeographicCellPosition(GeographicMapCellPosition selectedGeographicCellPosition)
-    {
-        this.logUtil.putF(new StringMaker().append("Selected GeographicMapCellPosition: ").append(selectedGeographicCellPosition.ToString()).ToString(), this, "setSelectedGeographicCellPosition");
+    void setSelectedGeographicCellPosition(GeographicMapCellPosition selectedGeographicCellPosition) {
+        this.logUtil.putF(StringMaker().append("Selected GeographicMapCellPosition: ").append(selectedGeographicCellPosition.toString()).toString(), this, "setSelectedGeographicCellPosition");
         this.selectedGeographicCellPosition = selectedGeographicCellPosition;
     }
+    
 
-    public virtual bool isStickyItemSelected()
-    {
+    bool isStickyItemSelected() {
         return this.stickyItemSelected;
     }
+    
 
-    public virtual void setStickyItemSelected(bool stickyItemSelected)
-    {
+    void setStickyItemSelected(bool stickyItemSelected) {
         this.stickyItemSelected = stickyItemSelected;
     }
+    
 
-    public virtual ABCustomItem getSelectedStickyItem()
-    {
+    ABCustomItem getSelectedStickyItem() {
         return this.selectedStickyItem;
     }
+    
 
-    public virtual void setSelectedStickyItem(ABCustomItem selectedStickyItem)
-    {
+    void setSelectedStickyItem(ABCustomItem selectedStickyItem) {
         this.selectedStickyItem = selectedStickyItem;
     }
+    
 
-    public virtual int getSelectedStickyItemIndex()
-    {
+    int getSelectedStickyItemIndex() {
         return this.selectedStickyItemIndex;
     }
+    
 
-    public virtual void setSelectedStickyItemIndex(int selectedStickyItemIndex)
-    {
+    void setSelectedStickyItemIndex(int selectedStickyItemIndex) {
         this.selectedStickyItemIndex = selectedStickyItemIndex;
     }
+    
 
-    public virtual ABHashtable<object, object> getHashtable()
-    {
+    ABHashtable getHashtable() {
         return this.hashtable;
     }
-
 }
 

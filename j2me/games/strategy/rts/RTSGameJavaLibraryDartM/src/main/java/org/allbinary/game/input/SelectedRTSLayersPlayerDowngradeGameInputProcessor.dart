@@ -13,26 +13,26 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using GameKeyEvent = org.allbinary.game.input.@event.GameKeyEvent;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEvent.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.dart';
 
-namespace org.allbinary.game.input;
+class SelectedRTSLayersPlayerDowngradeGameInputProcessor extends SelectedRTSLayersPlayerGameInputProcessor {
+    
 
-public class SelectedRTSLayersPlayerDowngradeGameInputProcessor : SelectedRTSLayersPlayerGameInputProcessor
-{
-    public SelectedRTSLayersPlayerDowngradeGameInputProcessor(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput) : base(selectedRTSLayersPlayerGameInput)
-    {
-        // base(selectedRTSLayersPlayerGameInput) is called from the constructor declaration
+    SelectedRTSLayersPlayerDowngradeGameInputProcessor(SelectedRTSLayersPlayerGameInput selectedRTSLayersPlayerGameInput) : super(selectedRTSLayersPlayerGameInput) {
+        
     }
+    
 
-    // throws Exception
-    public override void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent)
-    {
+    @override
+    void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
         this.selectedRTSLayersPlayerGameInput.downgrade();
     }
-
 }
 

@@ -13,26 +13,25 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using TiledLayer = javax.microedition.lcdui.game.TiledLayer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/game/TiledLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class TiledLayerFactory {
+    
 
-public class TiledLayerFactory
-{
-    public virtual TiledLayer getInstance(RaceTrackData raceTrackData)
-    {
-        int[][] mapArray = raceTrackData.getMapArray();
-        return new TiledLayer(mapArray[0].Length, mapArray.Length, raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight());
+    TiledLayer getInstance1(RaceTrackData raceTrackData) {
+        final List<List<int>?> mapArray = raceTrackData.getMapArray();
+        return TiledLayer(mapArray[0]!.length, mapArray.length, raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight());
     }
+    
 
-    public virtual TiledLayer getMiniInstance(RaceTrackData raceTrackData)
-    {
-        int[][] mapArray = raceTrackData.getMapArray();
-        return new TiledLayer(mapArray[0].Length, mapArray.Length, raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight());
+    TiledLayer getMiniInstance(RaceTrackData raceTrackData) {
+        final List<List<int>?> mapArray = raceTrackData.getMapArray();
+        return TiledLayer(mapArray[0]!.length, mapArray.length, raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight());
     }
-
 }
 

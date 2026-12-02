@@ -13,20 +13,19 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.form
 
-using System;
-using System.Linq;
-using BasicGroupFactory = org.allbinary.game.identification.BasicGroupFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/identification/BasicGroupFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/form/RTSFormInput.dart';
 
-namespace org.allbinary.game.input.form;
+class NullRTSFormInputFactory {
+    static final RTSFormInput SINGLETON = RTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY);
+    
 
-public class NullRTSFormInputFactory
-{
-    private static readonly RTSFormInput SINGLETON = new RTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY);
-    public static RTSFormInput getInstance()
-    {
+    static RTSFormInput getInstance() {
         return NullRTSFormInputFactory.SINGLETON;
     }
-
 }
 

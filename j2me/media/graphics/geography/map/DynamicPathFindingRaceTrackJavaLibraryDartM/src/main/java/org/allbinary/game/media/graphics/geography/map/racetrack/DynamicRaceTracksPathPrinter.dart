@@ -13,39 +13,49 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using RaceTrackGeographicMapInterfaceFactoryInterface = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterfaceFactoryInterface;
-using RaceTrackRoadsGeographicMapCellHistoryFactory = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory;
-using RaceTracksPathPrinter = org.allbinary.media.graphics.geography.map.racetrack.RaceTracksPathPrinter;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using PathGenerator = org.allbinary.media.graphics.geography.pathfinding.PathGenerator;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTracksPathPrinter.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathGenerator.dart';
 
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+class DynamicRaceTracksPathPrinter extends RaceTracksPathPrinter {
+    late LogUtil logUtil;
 
-public class DynamicRaceTracksPathPrinter : RaceTracksPathPrinter
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public virtual void printAllPaths(RaceTrackGeographicMapInterfaceFactoryInterface raceTrackGeographicMapInterfaceFactoryInterface, PathFindingInfo pathFindingInfo, int size)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsDynamicRaceTracksPathPrinter() {
+    this.logUtil = LogUtil.getInstance();
+    }
+
+    DynamicRaceTracksPathPrinter() {
+        this.initFieldsDynamicRaceTracksPathPrinter();
+    }
+    
+
+    void printAllPaths(RaceTrackGeographicMapInterfaceFactoryInterface raceTrackGeographicMapInterfaceFactoryInterface, PathFindingInfo pathFindingInfo, int size) {
         try {
             for (int index = 0; index < size; index++) {
                 BasicGeographicMap geographicMapInterface = raceTrackGeographicMapInterfaceFactoryInterface.getTrackInstance(SmallIntegerSingletonFactory.getInstance().getAt(index));
                 BasicArrayList list = PathGenerator.getInstance().createList(geographicMapInterface, RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance(), pathFindingInfo, 10);
-                Console.WriteLine("Track " + index);
+                JSystem.println(jstr("Track " + jstr(index)));
                 this.printPaths(list);
             }
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
+            }
         }
     }
-
 }
 

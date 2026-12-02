@@ -13,38 +13,38 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.drop
 
-using System;
-using System.Linq;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.map.drop;
+class BaseDropCellPositionGenerator implements DropCellPositionGeneratorInterface {
+    
 
-public class BaseDropCellPositionGenerator : DropCellPositionGeneratorInterface
-{
-    public virtual string getName()
-    {
-        return this.GetType().FullName;
+    @override
+    String getName() {
+        return jClassName(this);
     }
+    
 
-    // throws Exception
-    public virtual void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface)
-    {
+    @override
+    void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface) {
     }
+    
 
-    // throws Exception
-    public virtual bool isDropAllowedAt(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    bool isDropAllowedAt(GeographicMapCellPosition geographicMapCellPosition) {
         return true;
     }
+    
 
-    // throws Exception
-    public virtual void processTick(AllBinaryLayerManager allBinaryLayerManager)
-    {
+    @override
+    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
     }
-
 }
 

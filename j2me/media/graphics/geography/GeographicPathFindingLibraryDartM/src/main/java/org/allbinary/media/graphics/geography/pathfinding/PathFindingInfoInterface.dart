@@ -13,20 +13,22 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+abstract interface class PathFindingInfoInterface {
+    
 
-public interface PathFindingInfoInterface
-{
     BasicArrayList getStartPathFindingNodeList();
+    
 
     BasicArrayList getEndPathFindingNodeList();
+    
 
     GeographicPathFinderBase getPathFinder();
-
 }
 

@@ -13,41 +13,50 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.image.opengles
 
-using System;
-using System.Linq;
-using ByteBuffer = java.nio.ByteBuffer;
-using ByteOrder = java.nio.ByteOrder;
-using FloatBuffer = java.nio.FloatBuffer;
-using GL = javax.microedition.khronos.opengles.GL;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using Image = javax.microedition.lcdui.Image;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using OpenGLLogUtil = org.allbinary.graphics.opengles.OpenGLLogUtil;
-using GLUtil = org.allbinary.opengles.GLUtil;
-using PlatformBitmapBaseFactory = org.allbinary.platform.graphics.PlatformBitmapBaseFactory;
-using PlatformTextureBaseFactory = org.allbinary.platform.opengles.PlatformTextureBaseFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/java/nio/ByteBuffer.dart';
+import 'package:allbinary/java/nio/ByteOrder.dart';
+import 'package:allbinary/java/nio/FloatBuffer.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLLogUtil.dart';
+import 'package:allbinary/org/allbinary/opengles/GLUtil.dart';
+import 'package:allbinary/org/allbinary/platform/graphics/PlatformBitmapBaseFactory.dart';
+import 'package:allbinary/org/allbinary/platform/opengles/PlatformTextureBaseFactory.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImage.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImageDraw.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImageProperties.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImageProcessor.dart';
 
-namespace org.allbinary.image.opengles;
+class OpenGLESGL10Image extends OpenGLESImage {
+    late FloatBuffer textureVertexFloatBuffer;
+    late OpenGLESImageDraw realOpenGLESImageDraw;
+    late OpenGLESImageDraw openGLESImageDraw;
 
-public class OpenGLESGL10Image : OpenGLESImage
-{
-    private readonly FloatBuffer textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
-    private readonly OpenGLESImageDraw realOpenGLESImageDraw = new OpenGLESImageDraw()
-#if JAVA_ANONYMOUS_CLASS_BODY
-        private readonly GLUtil glUtil = GLUtil.getInstance();
-        private readonly DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
-        private readonly FloatBuffer textureVertexFloatBuffer = this.textureVertexFloatBuffer;
-        private readonly float[] regionTextureRectangleFloatArray = new float[8];
-        private readonly FloatBuffer regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
-        private readonly float[] regionRectangleFloatArray = new float[] { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f };
-        public readonly FloatBuffer regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer();
-        public readonly OpenGLESImageProperties openGLESImageProperties = this.openGLESImageProperties;
-        public virtual void drawRegion(GL10 gl, int viewHeight, float x_src, float y_src, float width, float height, int x, int y, int z)
-        {
-            int imageWidth = this.getWidth();
-            int imageHeight = this.getHeight();
-            this.regionRectangleFloatArray[7] = ((float) viewHeight);
+    // Java field initializers run after the base constructor
+    void initFieldsOpenGLESGL10Image() {
+    this.textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
+    this.realOpenGLESImageDraw = OpenGLESImageDraw() /* Java anonymous class body: implement it as a named subclass
+        this.glUtil = GLUtil.getInstance();
+        this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
+        this.textureVertexFloatBuffer = this.textureVertexFloatBuffer;
+        this.regionTextureRectangleFloatArray = List<double>.filled(8, 0.0);
+        this.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.regionRectangleFloatArray = <double>[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        this.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.openGLESImageProperties = this.openGLESImageProperties;
+        
+
+        @override
+        void drawRegion(GL10 gl, int viewHeight, double x_src, double y_src, double width, double height, int x, int y, int z) {
+            final int imageWidth = this.getWidth();
+            final int imageHeight = this.getHeight();
+            this.regionRectangleFloatArray[7] = (viewHeight).toDouble();
             this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - height;
             this.regionRectangleFloatArray[3] = width;
             this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1];
@@ -61,12 +70,12 @@ public class OpenGLESGL10Image : OpenGLESImage
             this.regionTextureRectangleFloatArray[5] = y_src / imageHeight;
             this.regionTextureRectangleFloatArray[6] = this.regionTextureRectangleFloatArray[2];
             this.regionTextureRectangleFloatArray[7] = this.regionTextureRectangleFloatArray[5];
-            float u_center = (this.regionTextureRectangleFloatArray[0] + this.regionTextureRectangleFloatArray[2]) / 2.0f;
-            float v_center = (this.regionTextureRectangleFloatArray[5] + this.regionTextureRectangleFloatArray[1]) / 2.0f;
-            this.glUtil.rotateUVs(this.regionTextureRectangleFloatArray, ((float) (-this.openGLESImageProperties.angle)), u_center, v_center);
+            final double u_center = (this.regionTextureRectangleFloatArray[0] + this.regionTextureRectangleFloatArray[2]) / 2.0;
+            final double v_center = (this.regionTextureRectangleFloatArray[5] + this.regionTextureRectangleFloatArray[1]) / 2.0;
+            this.glUtil.rotateUVs(this.regionTextureRectangleFloatArray, (-this.openGLESImageProperties.angle).toDouble(), u_center, v_center);
             gl.glPushMatrix();
-            OpenGLESImageProcessor imageProcessor = this.imageProcessor;
-            this.openGLESImageTranslate.translate(gl, this, ((float) x), ((float) (-y)));
+            final OpenGLESImageProcessor imageProcessor = this.imageProcessor;
+            this.openGLESImageTranslate.translate(gl, this, (x).toDouble(), (-y).toDouble());
             imageProcessor.scale(gl, this.openGLESImageProperties.scaleX, this.openGLESImageProperties.scaleY);
             imageProcessor.colorMask(gl, this.openGLESImageProperties.redf, this.openGLESImageProperties.greenf, this.openGLESImageProperties.bluef, this.openGLESImageProperties.alphaf);
             this.openGLESImageTranslate.translate2(gl, this);
@@ -86,28 +95,29 @@ public class OpenGLESGL10Image : OpenGLESImage
             gl.glDisable(GL10.GL_TEXTURE_2D);
             gl.glPopMatrix();
         }
+        
 
-        public virtual void draw(GL10 gl, int x, int y, int z)
-        {
-            int width = this.getWidth();
-            int height = this.getHeight();
-            this.regionRectangleFloatArray[7] = ((float) this.displayInfoSingleton.getLastHeight());
+        @override
+        void draw(GL10 gl, int x, int y, int z) {
+            final int width = this.getWidth();
+            final int height = this.getHeight();
+            this.regionRectangleFloatArray[7] = (this.displayInfoSingleton.getLastHeight()).toDouble();
             this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - height;
-            this.regionRectangleFloatArray[3] = ((float) width);
+            this.regionRectangleFloatArray[3] = (width).toDouble();
             this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1];
             this.regionRectangleFloatArray[9] = this.regionRectangleFloatArray[3];
             this.regionRectangleFloatArray[10] = this.regionRectangleFloatArray[7];
-            this.regionTextureRectangleFloatArray[0] = 0f;
-            this.regionTextureRectangleFloatArray[1] = 1f;
-            this.regionTextureRectangleFloatArray[2] = 1f;
-            this.regionTextureRectangleFloatArray[3] = 1f;
-            this.regionTextureRectangleFloatArray[4] = 0f;
-            this.regionTextureRectangleFloatArray[5] = 0f;
-            this.regionTextureRectangleFloatArray[6] = 1f;
-            this.regionTextureRectangleFloatArray[7] = 0f;
+            this.regionTextureRectangleFloatArray[0] = 0.0;
+            this.regionTextureRectangleFloatArray[1] = 1.0;
+            this.regionTextureRectangleFloatArray[2] = 1.0;
+            this.regionTextureRectangleFloatArray[3] = 1.0;
+            this.regionTextureRectangleFloatArray[4] = 0.0;
+            this.regionTextureRectangleFloatArray[5] = 0.0;
+            this.regionTextureRectangleFloatArray[6] = 1.0;
+            this.regionTextureRectangleFloatArray[7] = 0.0;
             gl.glPushMatrix();
-            this.openGLESImageTranslate.translate(gl, this, ((float) x), ((float) (-y)));
-            OpenGLESImageProcessor imageProcessor = this.imageProcessor;
+            this.openGLESImageTranslate.translate(gl, this, (x).toDouble(), (-y).toDouble());
+            final OpenGLESImageProcessor imageProcessor = this.imageProcessor;
             imageProcessor.scale(gl, this.openGLESImageProperties.scaleX, this.openGLESImageProperties.scaleY);
             imageProcessor.colorMask(gl, this.openGLESImageProperties.redf, this.openGLESImageProperties.greenf, this.openGLESImageProperties.bluef, this.openGLESImageProperties.alphaf);
             this.openGLESImageTranslate.translate2(gl, this);
@@ -118,7 +128,7 @@ public class OpenGLESGL10Image : OpenGLESImage
             gl.glEnable(GL10.GL_TEXTURE_2D);
             gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.textureID);
             gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
-            this.glUtil.rotateUVs(this.regionTextureRectangleFloatArray, ((float) (-this.openGLESImageProperties.angle)), 0.5f, 0.5f);
+            this.glUtil.rotateUVs(this.regionTextureRectangleFloatArray, (-this.openGLESImageProperties.angle).toDouble(), 0.5, 0.5);
             this.glUtil.position(this.textureVertexFloatBuffer, 0);
             this.textureVertexFloatBuffer.put(this.regionTextureRectangleFloatArray);
             this.glUtil.position(this.textureVertexFloatBuffer, 0);
@@ -128,50 +138,52 @@ public class OpenGLESGL10Image : OpenGLESImage
             gl.glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
             gl.glDisable(GL10.GL_TEXTURE_2D);
             gl.glPopMatrix();
-        }
+        } */;
+    this.openGLESImageDraw = OpenGLESImageDraw.getInstance();
+    }
+    
 
-#endif
-;
-    private OpenGLESImageDraw openGLESImageDraw = OpenGLESImageDraw.getInstance();
-    public OpenGLESGL10Image(Image image, PlatformBitmapBaseFactory bitmapFactory, PlatformTextureBaseFactory textureFactory) : base(image, bitmapFactory, textureFactory)
-    {
-        // base(image, bitmapFactory, textureFactory) is called from the constructor declaration
+    OpenGLESGL10Image(Image image, PlatformBitmapBaseFactory bitmapFactory, PlatformTextureBaseFactory textureFactory) : super(image, bitmapFactory, textureFactory) {
+        this.initFieldsOpenGLESGL10Image();
+        
         this.initVertices();
     }
+    
 
-    public virtual void initVertices()
-    {
-        this.textureVertexFloatBuffer.put(0f);
-        this.textureVertexFloatBuffer.put(1f);
-        this.textureVertexFloatBuffer.put(1f);
-        this.textureVertexFloatBuffer.put(1f);
-        this.textureVertexFloatBuffer.put(0f);
-        this.textureVertexFloatBuffer.put(0f);
-        this.textureVertexFloatBuffer.put(1f);
-        this.textureVertexFloatBuffer.put(0f);
+    void initVertices() {
+        this.textureVertexFloatBuffer.put(0.0);
+        this.textureVertexFloatBuffer.put(1.0);
+        this.textureVertexFloatBuffer.put(1.0);
+        this.textureVertexFloatBuffer.put(1.0);
+        this.textureVertexFloatBuffer.put(0.0);
+        this.textureVertexFloatBuffer.put(0.0);
+        this.textureVertexFloatBuffer.put(1.0);
+        this.textureVertexFloatBuffer.put(0.0);
         this.textureVertexFloatBuffer.rewind();
     }
+    
 
-    public override void set(GL gl)
-    {
-        GL10 gl10 = ((GL10) gl);
-        if (base.initTexture(gl10)) {
+    @override
+    void set(GL gl) {
+        final GL10 gl10 = (gl as GL10);
+        if (super.initTexture(gl10)) {
             this.textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true);
             gl10.glDisable(GL10.GL_TEXTURE_2D);
             this.openGLESImageDraw = this.realOpenGLESImageDraw;
             OpenGLLogUtil.getInstance().logError(gl10, this);
         }
     }
+    
 
-    public override void drawRegion(GL10 gl, int viewHeight, float x_src, float y_src, float width, float height, int x, int y, int z)
-    {
+    @override
+    void drawRegion(GL10 gl, int viewHeight, double x_src, double y_src, double width, double height, int x, int y, int z) {
         this.openGLESImageDraw.drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z);
     }
+    
 
-    public override void draw(GL10 gl, int x, int y, int z)
-    {
+    @override
+    void draw(GL10 gl, int x, int y, int z) {
         this.openGLESImageDraw.draw(gl, x, y, z);
     }
-
 }
 

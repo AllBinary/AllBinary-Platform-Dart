@@ -12,28 +12,27 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint.event
 
-using System;
-using System.Linq;
-using RTSLayerEvent = org.allbinary.game.layer.RTSLayerEvent;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using EventListenerInterface = org.allbinary.logic.util.@event.EventListenerInterface;
-using BasicEventHandler = org.allbinary.logic.util.@event.handler.BasicEventHandler;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerEvent.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/handler/BasicEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface.dart';
 
-namespace org.allbinary.game.layer.waypoint.@event;
+class WaypointEventHandler extends BasicEventHandler {
+    
 
-public class WaypointEventHandler : BasicEventHandler
-{
-    public WaypointEventHandler()
-    {
+    WaypointEventHandler() {
     }
+    
 
-    // throws Exception
-    public override void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface)
-    {
-        WaypointEventListenerInterface waypointEventListenerInterface = (((WaypointEventListenerInterface) eventListenerInterface));
-        waypointEventListenerInterface.onWaypointEvent(((RTSLayerEvent) eventObject));
+    @override
+    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
+        final WaypointEventListenerInterface waypointEventListenerInterface = ((eventListenerInterface as WaypointEventListenerInterface));
+        waypointEventListenerInterface.onWaypointEvent((eventObject as RTSLayerEvent));
     }
-
 }
 

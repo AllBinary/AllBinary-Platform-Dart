@@ -13,36 +13,42 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geographic.map
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using CellPositionsUtil = org.allbinary.media.graphics.geography.map.CellPositionsUtil;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/CellPositionsUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
 
-namespace org.allbinary.game.layer.geographic.map;
+class LayerCoveringCellPositionsUtil {
+    static final LayerCoveringCellPositionsUtil instance = LayerCoveringCellPositionsUtil();
+    late CellPositionsUtil cellPositionsUtil;
 
-public class LayerCoveringCellPositionsUtil
-{
-    private static readonly LayerCoveringCellPositionsUtil instance = new LayerCoveringCellPositionsUtil();
-    public static LayerCoveringCellPositionsUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsLayerCoveringCellPositionsUtil() {
+    this.cellPositionsUtil = CellPositionsUtil.getInstance();
+    }
+
+    LayerCoveringCellPositionsUtil() {
+        this.initFieldsLayerCoveringCellPositionsUtil();
+    }
+    
+
+    static LayerCoveringCellPositionsUtil getInstance() {
         return LayerCoveringCellPositionsUtil.instance;
     }
+    
 
-    private readonly CellPositionsUtil cellPositionsUtil = CellPositionsUtil.getInstance();
-    // throws Exception
-    public BasicArrayList getAllXY(BasicGeographicMap geographicMapInterface, AllBinaryLayer layerInterface, int x, int y, BasicArrayList reusableList)
-    {
-        GeographicMapCellPosition topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y);
+    BasicArrayList getAllXY(BasicGeographicMap geographicMapInterface, AllBinaryLayer layerInterface, int x, int y, BasicArrayList reusableList) {
+        final GeographicMapCellPosition topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y);
         return this.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList);
     }
+    
 
-    // throws Exception
-    public BasicArrayList getAll(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition topLeftGeographicMapCellPosition, AllBinaryLayer layerInterface, BasicArrayList reusableList)
-    {
+    BasicArrayList getAll(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition topLeftGeographicMapCellPosition, AllBinaryLayer layerInterface, BasicArrayList reusableList) {
         reusableList.clear();
         int columns = layerInterface.getWidth() / geographicMapInterface.getAllBinaryTiledLayer().getCellWidth();
         int rows = layerInterface.getHeight() / geographicMapInterface.getAllBinaryTiledLayer().getCellHeight();
@@ -54,6 +60,5 @@ public class LayerCoveringCellPositionsUtil
         }
         return this.cellPositionsUtil.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList);
     }
-
 }
 

@@ -13,72 +13,104 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using NullUtil = org.allbinary.logic.NullUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
 
-namespace org.allbinary.game.layer;
+class MultiSelectPaintable extends SelectionHudPaintable {
+    late BasicArrayList rootNameList;
+    late List<int> totalCharArray;
+    late String rootNamesString;
+    late String TOTAL;
+    int backgroundColor = 0;
+    int totalWidth = 0;
+    int textLine2Y = 0;
 
-public class MultiSelectPaintable : SelectionHudPaintable
-{
-    private readonly BasicArrayList rootNameList = new BasicArrayListD();
-    private char[] totalCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY;
-    private string rootNamesString = StringUtil.getInstance().EMPTY_STRING;
-    private readonly string TOTAL = "Total Selected: ";
-    private readonly int backgroundColor = global::java.lang.JavaNumber.intValue(BasicColorFactory.getInstance().GREY);
-    private int totalWidth = 0;
-    private int textLine2Y = 0;
-    public MultiSelectPaintable()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsMultiSelectPaintable() {
+    this.rootNameList = BasicArrayListD();
+    this.totalCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY;
+    this.rootNamesString = StringUtil.getInstance().EMPTY_STRING;
+    this.TOTAL = "Total Selected: ";
+    this.backgroundColor = (BasicColorFactory.getInstance().GREY).toInt();
+    this.totalWidth = 0;
+    this.textLine2Y = 0;
     }
+    
 
-    public override void updateMeasurement(Graphics graphics)
-    {
-        base.updateMeasurement(graphics);
-        Font font = graphics.getFont();
+    MultiSelectPaintable() {
+        this.initFieldsMultiSelectPaintable();
+    }
+    
+
+    @override
+    void updateMeasurement(Graphics graphics) {
+        super.updateMeasurement(graphics);
+        final Font font = graphics.getFont();
         this.totalWidth = font.stringWidth(this.TOTAL);
         this.textLine2Y = (this.y + font.getHeight());
     }
+    
 
-    public virtual void update(BasicArrayList list)
-    {
+    @override
+    void update([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is BasicArrayList) {
+            this.update$1(p0);
+            return;
+        }
+        if (identical(p0, jnone)) {
+            this.update$0();
+            return;
+        }
+        throw JException('NoSuchMethodError', 'update');
+    }
+
+    dynamic update$0() {
+        return super.update();
+    }
+
+    void update$1(BasicArrayList list) {
         this.clear();
         int size = list.size();
         this.totalCharArray = this.getPrimitiveLongUtil().getCharArray(size);
-        for (int index_0 = list.size() - 1; index_0 >= 0; index_0--) {
-            RTSLayer rtsLayer = ((RTSLayer) list.get(index_0));
+        for (int index = list.size() - 1; index >= 0; index--) {
+            RTSLayer rtsLayer = (list.get(index) as RTSLayer);
             if (!this.rootNameList.contains(rtsLayer.getRootName())) {
                 this.rootNameList.add(rtsLayer.getRootName());
             }
         }
-        string COMMA_SEP = CommonSeps.getInstance().COMMA_SEP;
-        StringMaker stringBuffer = new StringMaker();
-        for (int index_1 = this.rootNameList.size() - 1; index_1 >= 0; index_1--) {
-            string rootName = ((string) this.rootNameList.get(index_1));
+        final String COMMA_SEP = CommonSeps.getInstance().COMMA_SEP;
+        final StringMaker stringBuffer = StringMaker();
+        for (int index = this.rootNameList.size() - 1; index >= 0; index--) {
+            String rootName = (this.rootNameList.get(index) as String);
             stringBuffer.append(rootName);
-            if (index_1 != 0) {
+            if (index != 0) {
                 stringBuffer.append(COMMA_SEP);
             }
         }
-        this.rootNamesString = stringBuffer.ToString();
+        this.rootNamesString = stringBuffer.toString();
     }
+    
 
-    private void clear()
-    {
+    void clear() {
         this.rootNameList.clear();
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
         graphics.setColor(this.backgroundColor);
         graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
         graphics.setColor(this.getColor());
@@ -86,6 +118,5 @@ public class MultiSelectPaintable : SelectionHudPaintable
         graphics.drawChars(this.totalCharArray, 0, this.getPrimitiveLongUtil().getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
         graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0);
     }
-
 }
 

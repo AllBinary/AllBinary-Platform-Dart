@@ -13,41 +13,38 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview
 
-using System;
-using System.Linq;
-using Direction = org.allbinary.direction.Direction;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using BasicTopViewGeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/direction/Direction.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellTypeFactory.dart';
 
-namespace org.allbinary.game.behavior.topview;
+class TopViewCharacterBehavior {
+    
 
-public class TopViewCharacterBehavior
-{
-    // throws Exception
-    public virtual void terrainEvent(AllBinaryLayer layer, Direction direction, int x, int y, BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellPosition geographicMapCellPosition)
-    {
+    void terrainEvent(AllBinaryLayer layer, Direction direction, int x, int y, List<BasicGeographicMap?> geographicMapInterfaceArray, GeographicMapCellPosition geographicMapCellPosition) {
     }
+    
 
-    public virtual void terrainMove(AllBinaryLayer layer, BasicGeographicMap[] geographicMapInterfaceArray, int x, int y)
-    {
+    void terrainMove(AllBinaryLayer layer, List<BasicGeographicMap?> geographicMapInterfaceArray, int x, int y) {
     }
+    
 
-    public virtual bool hasSolidBlock(BasicGeographicMap[] geographicMapInterfaceArray, GeographicMapCellType[] geographicMapCellTypeArray)
-    {
-        int size = geographicMapInterfaceArray.Length;
-        BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory = null;
+    bool hasSolidBlock(List<BasicGeographicMap?> geographicMapInterfaceArray, List<GeographicMapCellType?> geographicMapCellTypeArray) {
+        final int size = geographicMapInterfaceArray.length;
+        late BasicTopViewGeographicMapCellTypeFactory basicTopViewGeographicMapCellTypeFactory;
         for (int index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory) geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory());
-            if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index])) {
+            basicTopViewGeographicMapCellTypeFactory = (geographicMapInterfaceArray[index]!.getGeographicMapCellTypeFactory() as BasicTopViewGeographicMapCellTypeFactory);
+            if (basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index]!)) {
                 return true;
             }
         }
         return false;
     }
-
 }
 

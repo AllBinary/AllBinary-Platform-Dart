@@ -13,126 +13,144 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/game/layer/PlayerOwnedRTSLayers.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayer.dart';
 
-namespace org.allbinary.game.layer;
+class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
+    late BasicArrayList unitsList;
+    late BasicArrayList waypointsList;
+    late BasicArrayList buildingList;
+    late BasicArrayList baseList;
+    late BasicArrayList garrisonList;
+    late BasicArrayList houseList;
+    late BasicArrayList labList;
+    late BasicArrayList factoryList;
 
-public class AdvancedPlayerOwnedRTSLayers : PlayerOwnedRTSLayers
-{
-    private readonly BasicArrayList unitsList = new BasicArrayListD();
-    private readonly BasicArrayList waypointsList = new BasicArrayListD();
-    private readonly BasicArrayList buildingList = new BasicArrayListD();
-    private readonly BasicArrayList baseList = new BasicArrayListD();
-    private readonly BasicArrayList garrisonList = new BasicArrayListD();
-    private readonly BasicArrayList houseList = new BasicArrayListD();
-    private readonly BasicArrayList labList = new BasicArrayListD();
-    private readonly BasicArrayList factoryList = new BasicArrayListD();
-    public virtual void addUnit(RTSLayer rtsLayer)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsAdvancedPlayerOwnedRTSLayers() {
+    this.unitsList = BasicArrayListD();
+    this.waypointsList = BasicArrayListD();
+    this.buildingList = BasicArrayListD();
+    this.baseList = BasicArrayListD();
+    this.garrisonList = BasicArrayListD();
+    this.houseList = BasicArrayListD();
+    this.labList = BasicArrayListD();
+    this.factoryList = BasicArrayListD();
+    }
+
+    AdvancedPlayerOwnedRTSLayers() {
+        this.initFieldsAdvancedPlayerOwnedRTSLayers();
+    }
+    
+
+    void addUnit(RTSLayer rtsLayer) {
         this.unitsList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
     }
+    
 
-    public virtual void addWaypoint(RTSLayer rtsLayer)
-    {
+    void addWaypoint(RTSLayer rtsLayer) {
         this.waypointsList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
     }
+    
 
-    public virtual void addBase(RTSLayer rtsLayer)
-    {
+    void addBase(RTSLayer rtsLayer) {
         this.baseList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
     }
+    
 
-    public virtual void addGarrison(RTSLayer rtsLayer)
-    {
+    void addGarrison(RTSLayer rtsLayer) {
         this.garrisonList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
     }
+    
 
-    public virtual void addHouse(RTSLayer rtsLayer)
-    {
+    void addHouse(RTSLayer rtsLayer) {
         this.houseList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
     }
+    
 
-    public virtual void addLab(RTSLayer rtsLayer)
-    {
+    void addLab(RTSLayer rtsLayer) {
         this.labList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
     }
+    
 
-    public virtual void addFactory(RTSLayer rtsLayer)
-    {
+    void addFactory(RTSLayer rtsLayer) {
         this.factoryList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
         this.rtsLayerList.add(rtsLayer);
     }
+    
 
-    public virtual void removeUnit(AllBinaryGameLayer gameLayer)
-    {
+    void removeUnit(AllBinaryGameLayer gameLayer) {
         this.unitsList.remove(gameLayer);
         this.rtsLayerList.remove(gameLayer);
     }
+    
 
-    public virtual void removeWaypoint(AllBinaryGameLayer gameLayer)
-    {
+    void removeWaypoint(AllBinaryGameLayer gameLayer) {
         this.waypointsList.remove(gameLayer);
         this.rtsLayerList.remove(gameLayer);
     }
+    
 
-    public virtual BasicArrayList getUnitsList()
-    {
+    BasicArrayList getUnitsList() {
         return this.unitsList;
     }
+    
 
-    public virtual BasicArrayList getWaypointsList()
-    {
+    BasicArrayList getWaypointsList() {
         return this.waypointsList;
     }
+    
 
-    public virtual BasicArrayList getBaseList()
-    {
+    BasicArrayList getBaseList() {
         return this.baseList;
     }
+    
 
-    public virtual BasicArrayList getGarrisonList()
-    {
+    BasicArrayList getGarrisonList() {
         return this.garrisonList;
     }
+    
 
-    public virtual BasicArrayList getHouseList()
-    {
+    BasicArrayList getHouseList() {
         return this.houseList;
     }
+    
 
-    public virtual BasicArrayList getLabList()
-    {
+    BasicArrayList getLabList() {
         return this.labList;
     }
+    
 
-    public virtual BasicArrayList getFactoryList()
-    {
+    BasicArrayList getFactoryList() {
         return this.factoryList;
     }
+    
 
-    public virtual int getTotalBuildings()
-    {
+    int getTotalBuildings() {
         return this.baseList.size() + this.garrisonList.size() + this.houseList.size() + this.labList.size() + this.factoryList.size();
     }
+    
 
-    public virtual void removeBuilding(AllBinaryGameLayer layerInterface)
-    {
+    void removeBuilding(AllBinaryGameLayer layerInterface) {
         this.buildingList.add(layerInterface);
         if (this.getBaseList().remove(layerInterface)) {
             this.rtsLayerList.remove(layerInterface);
@@ -146,11 +164,12 @@ public class AdvancedPlayerOwnedRTSLayers : PlayerOwnedRTSLayers
             this.rtsLayerList.remove(layerInterface);
         }
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append(base.ToString());
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
+        stringBuffer.append(super.toString());
         stringBuffer.append(" Bases: ");
         stringBuffer.appendint(this.getBaseList().size());
         stringBuffer.append(" Factory: ");
@@ -165,13 +184,12 @@ public class AdvancedPlayerOwnedRTSLayers : PlayerOwnedRTSLayers
         stringBuffer.appendint(this.getWaypointsList().size());
         stringBuffer.append(" Units: ");
         stringBuffer.appendint(this.getUnitsList().size());
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
+    
 
-    public virtual BasicArrayList getBuildingList()
-    {
+    BasicArrayList getBuildingList() {
         return this.buildingList;
     }
-
 }
 

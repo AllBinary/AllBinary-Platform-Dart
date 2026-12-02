@@ -13,49 +13,54 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
-using LayerInterfaceFactoryInterface = org.allbinary.layer.LayerInterfaceFactoryInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/layer/LayerInterfaceFactoryInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack.drop;
+class RaceTrackAdjacentDropLayerFactory {
+    static RaceTrackAdjacentDropLayerFactory DROP_LAYER_FACTORY = RaceTrackAdjacentDropLayerFactory();
+    late BasicArrayList list;
+    late BasicArrayListUtil basicArrayListUtil;
 
-public class RaceTrackAdjacentDropLayerFactory
-{
-    private static RaceTrackAdjacentDropLayerFactory DROP_LAYER_FACTORY = new RaceTrackAdjacentDropLayerFactory();
-    private BasicArrayList list = new BasicArrayListD();
-    private RaceTrackAdjacentDropLayerFactory()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackAdjacentDropLayerFactory() {
+    this.list = BasicArrayListD();
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance();
     }
+    
 
-    public virtual void clear()
-    {
+    RaceTrackAdjacentDropLayerFactory() {
+        this.initFieldsRaceTrackAdjacentDropLayerFactory();
+    }
+    
+
+    void clear() {
         this.list.clear();
     }
+    
 
-    public static RaceTrackAdjacentDropLayerFactory getInstance()
-    {
+    static RaceTrackAdjacentDropLayerFactory getInstance() {
         return RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY;
     }
+    
 
-    public virtual int getSize()
-    {
+    int getSize() {
         return this.list.size();
     }
+    
 
-    private readonly BasicArrayListUtil basicArrayListUtil = BasicArrayListUtil.getInstance();
-    public virtual LayerInterfaceFactoryInterface getRandomInstance()
-    {
-        return ((LayerInterfaceFactoryInterface) this.basicArrayListUtil.getRandom(this.list));
+    LayerInterfaceFactoryInterface getRandomInstance() {
+        return (this.basicArrayListUtil.getRandom(this.list) as LayerInterfaceFactoryInterface);
     }
+    
 
-    public virtual void add(LayerInterfaceFactoryInterface layerInterfaceFactoryInterface)
-    {
+    void add(LayerInterfaceFactoryInterface layerInterfaceFactoryInterface) {
         this.list.add(layerInterfaceFactoryInterface);
     }
-
 }
 

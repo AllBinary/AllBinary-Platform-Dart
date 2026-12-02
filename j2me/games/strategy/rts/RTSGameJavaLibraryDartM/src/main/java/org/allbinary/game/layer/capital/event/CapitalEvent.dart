@@ -12,39 +12,44 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.capital.event
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
 
-namespace org.allbinary.game.layer.capital.@event;
+class CapitalEvent extends AllBinaryEventObject {
+    int value = 0;
 
-public class CapitalEvent : AllBinaryEventObject
-{
-    private int value = 0;
-    public CapitalEvent(object anyType) : base(anyType)
-    {
-        // base(anyType) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsCapitalEvent() {
+    this.value = 0;
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
+    CapitalEvent(Object anyType) : super(anyType) {
+        this.initFieldsCapitalEvent();
+        
+    }
+    
+
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("CapitalEvent: Value: \n");
         stringBuffer.appendint(this.getValue());
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
+    
 
-    public virtual int getValue()
-    {
+    int getValue() {
         return this.value;
     }
+    
 
-    public virtual void setValue(int value)
-    {
+    void setValue(int value) {
         this.value = value;
     }
-
 }
 

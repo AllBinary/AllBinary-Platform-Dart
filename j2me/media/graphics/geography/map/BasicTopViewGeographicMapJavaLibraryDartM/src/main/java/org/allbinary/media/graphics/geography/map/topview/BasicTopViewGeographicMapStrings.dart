@@ -13,27 +13,41 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.topview
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.media.graphics.geography.map.topview;
+class BasicTopViewGeographicMapStrings {
+    static final BasicTopViewGeographicMapStrings instance = BasicTopViewGeographicMapStrings();
+    late String DEFAULT;
+    late String OTHER;
+    late String WALL;
+    late String OFF_MAP;
+    late String FLOOR;
+    late String DOOR;
+    late String STAIRS_UP;
+    late String STAIRS_DOWN;
 
-public class BasicTopViewGeographicMapStrings
-{
-    private static readonly BasicTopViewGeographicMapStrings instance = new BasicTopViewGeographicMapStrings();
-    public static BasicTopViewGeographicMapStrings getInstance()
-    {
-        return BasicTopViewGeographicMapStrings.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsBasicTopViewGeographicMapStrings() {
+    this.DEFAULT = "Default";
+    this.OTHER = "Other";
+    this.WALL = "Wall";
+    this.OFF_MAP = "OffMap";
+    this.FLOOR = "Floor";
+    this.DOOR = "Door";
+    this.STAIRS_UP = "StairsUp";
+    this.STAIRS_DOWN = "StairsDown";
     }
 
-    public readonly string DEFAULT = "Default";
-    public readonly string OTHER = "Other";
-    public readonly string WALL = "Wall";
-    public readonly string OFF_MAP = "OffMap";
-    public readonly string FLOOR = "Floor";
-    public readonly string DOOR = "Door";
-    public readonly string STAIRS_UP = "StairsUp";
-    public readonly string STAIRS_DOWN = "StairsDown";
+    BasicTopViewGeographicMapStrings() {
+        this.initFieldsBasicTopViewGeographicMapStrings();
+    }
+    
+
+    static BasicTopViewGeographicMapStrings getInstance() {
+        return BasicTopViewGeographicMapStrings.instance;
+    }
 }
 

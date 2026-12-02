@@ -13,30 +13,27 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using GPoint = org.allbinary.graphics.GPoint;
-using PointFactory = org.allbinary.graphics.PointFactory;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using PathFindingNode = org.allbinary.media.graphics.geography.pathfinding.PathFindingNode;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
+import 'package:allbinary/org/allbinary/graphics/PointFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackStartPointUtil {
+    
 
-public class RaceTrackStartPointUtil
-{
-    // throws Exception
-    public static GPoint get(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int index)
-    {
-        BasicArrayList list = pathFindingInfo.getStartPathFindingNodeList();
-        PathFindingNode startPathFindingNode = ((PathFindingNode) list.get(index));
-        GeographicMapCellPosition geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition;
-        GPoint point = geographicMapCellPosition.getPoint();
+    static GPoint get(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int index) {
+        final BasicArrayList list = pathFindingInfo.getStartPathFindingNodeList();
+        final PathFindingNode startPathFindingNode = (list.get(index) as PathFindingNode);
+        final GeographicMapCellPosition geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition;
+        final GPoint point = geographicMapCellPosition.getPoint();
         return PointFactory.getInstance().createXY(point.getX(), point.getY() + geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight());
     }
-
 }
 

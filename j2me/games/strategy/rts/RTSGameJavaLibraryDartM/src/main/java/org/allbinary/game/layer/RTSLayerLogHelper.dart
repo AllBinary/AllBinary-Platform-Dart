@@ -13,88 +13,87 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using AngleInfo = org.allbinary.math.AngleInfo;
-using NamedAngle = org.allbinary.math.NamedAngle;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/math/AngleInfo.dart';
+import 'package:allbinary/org/allbinary/math/NamedAngle.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayerLogHelper {
+    static final RTSLayerLogHelper instance = RTSLayerLogHelper();
+    
 
-public class RTSLayerLogHelper
-{
-    private static readonly RTSLayerLogHelper instance = new RTSLayerLogHelper();
-    public static RTSLayerLogHelper getInstance()
-    {
+    static RTSLayerLogHelper getInstance() {
         return RTSLayerLogHelper.instance;
     }
+    
 
-    public virtual void setClosestGeographicMapCellHistory(PathFindingLayerInterface associatedAdvancedRTSGameLayer, BasicArrayList pathsList)
-    {
+    void setClosestGeographicMapCellHistory(PathFindingLayerInterface associatedAdvancedRTSGameLayer, BasicArrayList pathsList) {
     }
+    
 
-    public virtual void trackTo(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition, int dx, int dy, string reason)
-    {
+    void trackTo(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition, int dx, int dy, String reason) {
     }
+    
 
-    public virtual void turnTo(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy, AngleInfo angleInfo, int angle, NamedAngle movementAngle, bool evading, int targetAngle)
-    {
+    void turnTo(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy, AngleInfo angleInfo, int angle, NamedAngle movementAngle, bool evading, int targetAngle) {
     }
+    
 
-    public virtual void doneMoving(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void doneMoving(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void closeEnough(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void closeEnough(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void movingLeft(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void movingLeft(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void movingRight(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void movingRight(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void movingUp(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void movingUp(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void movingDown(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void movingDown(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void currentMoveEnded(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void currentMoveEnded(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void evade(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void evade(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void rotateLeft(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void rotateLeft(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void rotateRight(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void rotateRight(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void handle(PathFindingLayerInterface associatedAdvancedRTSGameLayer, NamedAngle movementAngle)
-    {
+    void handle(PathFindingLayerInterface associatedAdvancedRTSGameLayer, NamedAngle movementAngle) {
     }
+    
 
-    public virtual void noRotation(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void noRotation(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void notOnPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellHistory geographicMapCellHistory, GeographicMapCellPosition currentGeographicMapCellPosition, BasicArrayList pathList)
-    {
+    void notOnPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellHistory geographicMapCellHistory, GeographicMapCellPosition currentGeographicMapCellPosition, BasicArrayList pathList) {
     }
-
 }
 

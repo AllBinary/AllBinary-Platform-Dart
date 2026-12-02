@@ -13,67 +13,78 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using Paintable = org.allbinary.graphics.paint.Paintable;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/Paintable.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayerCompositePaintable extends Paintable {
+    late String upgradeCost;
+    late String downGradeCost;
+    late String UPGRADE;
+    late String DOWNGRADE;
+    late UpgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable;
 
-public class RTSLayerCompositePaintable : Paintable
-{
-    private string upgradeCost = StringUtil.getInstance().EMPTY_STRING;
-    private string downGradeCost = StringUtil.getInstance().EMPTY_STRING;
-    private readonly string UPGRADE = "Up: $";
-    private readonly string DOWNGRADE = "Down: $-";
-    public readonly UpgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable;
-    public RTSLayerCompositePaintable(UpgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRTSLayerCompositePaintable() {
+    this.upgradeCost = StringUtil.getInstance().EMPTY_STRING;
+    this.downGradeCost = StringUtil.getInstance().EMPTY_STRING;
+    this.UPGRADE = "Up: \$";
+    this.DOWNGRADE = "Down: \$-";
+    
+    }
+    
+
+    RTSLayerCompositePaintable(UpgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable) {
+        this.initFieldsRTSLayerCompositePaintable();
         this.upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable;
     }
+    
 
-    public virtual void update(RTSLayer rtsLayer)
-    {
+    void update(RTSLayer rtsLayer) {
         if (rtsLayer.isUpgradeable()) {
-            this.setUpgradeCost(new StringMaker().append(this.UPGRADE).appendint(((int) rtsLayer.getUpgradeCost())).ToString());
+            this.setUpgradeCost(StringMaker().append(this.UPGRADE).appendint(rtsLayer.getUpgradeCost()).toString());
         } else {
             this.setUpgradeCost(StringUtil.getInstance().EMPTY_STRING);
         }
         if (rtsLayer.isDowngradeable()) {
-            this.setDownGradeCost(new StringMaker().append(this.DOWNGRADE).appendint(((int) rtsLayer.getDowngradeCost())).ToString());
+            this.setDownGradeCost(StringMaker().append(this.DOWNGRADE).appendint(rtsLayer.getDowngradeCost()).toString());
         } else {
             this.setDownGradeCost(StringUtil.getInstance().EMPTY_STRING);
         }
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
         graphics.drawString(this.getDownGradeCost(), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY1, 0);
         graphics.drawString(this.getUpgradeCost(), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY, 0);
     }
+    
 
-    public virtual void setUpgradeCost(string upgradeCost)
-    {
+    void setUpgradeCost(String upgradeCost) {
         this.upgradeCost = upgradeCost;
     }
+    
 
-    public virtual string getUpgradeCost()
-    {
+    String getUpgradeCost() {
         return this.upgradeCost;
     }
+    
 
-    public virtual void setDownGradeCost(string downGradeCost)
-    {
+    void setDownGradeCost(String downGradeCost) {
         this.downGradeCost = downGradeCost;
     }
+    
 
-    public virtual string getDownGradeCost()
-    {
+    String getDownGradeCost() {
         return this.downGradeCost;
     }
-
 }
 

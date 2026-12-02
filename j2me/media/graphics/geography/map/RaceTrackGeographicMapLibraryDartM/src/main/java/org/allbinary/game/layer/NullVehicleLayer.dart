@@ -13,200 +13,235 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using RotationAnimation = org.allbinary.animation.RotationAnimation;
-using Group = org.allbinary.game.identification.Group;
-using BasicDecimal = org.allbinary.logic.math.BasicDecimal;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPositionTracking = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/animation/RotationAnimation.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/logic/math/BasicDecimal.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/VehicleLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/VehicleProperties.dart';
 
-namespace org.allbinary.game.layer;
+class NullVehicleLayer implements VehicleLayerInterface {
+    static final NullVehicleLayer NULL_VEHICLE_LAYER = NullVehicleLayer();
+    
 
-public class NullVehicleLayer : VehicleLayerInterface
-{
-    public static readonly NullVehicleLayer NULL_VEHICLE_LAYER = new NullVehicleLayer();
-    public virtual string getName()
-    {
-        throw new SystemException();
+    @override
+    String getName() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual Group[] getGroupInterface()
-    {
-        throw new SystemException();
+    @override
+    List<Group?> getGroupInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setPosition(int x, int y, int z)
-    {
-        throw new SystemException();
+    @override
+    void setPosition(int x, int y, int z) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getHeight()
-    {
-        throw new SystemException();
+    @override
+    int getHeight() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getWidth()
-    {
-        throw new SystemException();
+    @override
+    int getWidth() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getHalfHeight()
-    {
-        throw new SystemException();
+    @override
+    int getHalfHeight() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getHalfWidth()
-    {
-        throw new SystemException();
+    @override
+    int getHalfWidth() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getXP()
-    {
-        throw new SystemException();
+    @override
+    int getXP() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getYP()
-    {
-        throw new SystemException();
+    @override
+    int getYP() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getZP()
-    {
-        throw new SystemException();
+    @override
+    int getZP() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getX2()
-    {
-        throw new SystemException();
+    @override
+    int getX2() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getY2()
-    {
-        throw new SystemException();
+    @override
+    int getY2() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getZ2()
-    {
-        throw new SystemException();
+    @override
+    int getZ2() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isVisible()
-    {
-        throw new SystemException();
+    @override
+    bool isVisible() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void moveDXYZ(int dx, int dy, int dz)
-    {
-        throw new SystemException();
+    @override
+    void moveDXYZ(int dx, int dy, int dz) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setVisible(bool visible)
-    {
-        throw new SystemException();
+    @override
+    void setVisible(bool visible) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool implmentsTickableInterface()
-    {
-        throw new SystemException();
+    @override
+    bool implmentsTickableInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool implmentsCollidableInterface()
-    {
-        throw new SystemException();
+    @override
+    bool implmentsCollidableInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool implmentsGameInputInterface()
-    {
-        throw new SystemException();
+    @override
+    bool implmentsGameInputInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool implmentsArtificialIntelligenceCompositeInterface()
-    {
-        throw new SystemException();
+    @override
+    bool implmentsArtificialIntelligenceCompositeInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getType()
-    {
-        throw new SystemException();
+    @override
+    int getType() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual VehicleProperties getVehicleProperties()
-    {
-        throw new SystemException();
+    @override
+    VehicleProperties getVehicleProperties() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicArrayList getGameKeyEventList()
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getGameKeyEventList() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicDecimal getSpeedBasicDecimal()
-    {
-        throw new SystemException();
+    @override
+    BasicDecimal getSpeedBasicDecimal() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isReadyForExplosion()
-    {
-        throw new SystemException();
+    @override
+    bool isReadyForExplosion() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual RotationAnimation getRotationAnimationInterface()
-    {
-        throw new SystemException();
+    @override
+    RotationAnimation getRotationAnimationInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setRotationAnimationInterface(RotationAnimation animationInterface)
-    {
-        throw new SystemException();
+    @override
+    void setRotationAnimationInterface(RotationAnimation animationInterface) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isDestroyed()
-    {
-        throw new SystemException();
+    @override
+    bool isDestroyed() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isFinish()
-    {
-        throw new SystemException();
+    @override
+    bool isFinish() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getFinalPosition()
-    {
-        throw new SystemException();
+    @override
+    int getFinalPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void handleFinish()
-    {
-        throw new SystemException();
+    @override
+    void handleFinish() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual GeographicMapCellPositionTracking getGeographicMapCellPositionTracking()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPositionTracking getGeographicMapCellPositionTracking() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual GeographicMapCellHistory[] getGeographicMapCellHistoryArray()
-    {
-        throw new SystemException();
+    @override
+    List<GeographicMapCellHistory?> getGeographicMapCellHistoryArray() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setGeographicMapCellHistoryArray(GeographicMapCellHistory[] geographicMapCellHistory)
-    {
-        throw new SystemException();
+    @override
+    void setGeographicMapCellHistoryArray(List<GeographicMapCellHistory?> geographicMapCellHistory) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
     }
+    
 
-    public virtual void paintThreed(Graphics graphics)
-    {
+    @override
+    void paintThreed(Graphics graphics) {
     }
-
 }
 

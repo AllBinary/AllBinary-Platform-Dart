@@ -13,67 +13,77 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using AllBinaryGameCanvasInterface = org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellPositionTracking {
+    late GeographicMapCellPosition currentGeographicMapCellPosition;
+    late GeographicMapCellPosition previousGeographicMapCellPosition;
+    late GeographicMapCellPosition newGeographicMapCellPosition;
+    late GeographicMapCellType currentCellType;
 
-public class GeographicMapCellPositionTracking
-{
-    private GeographicMapCellPosition currentGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition newGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellType currentCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
-    public GeographicMapCellPositionTracking()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPositionTracking() {
+    this.currentGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.newGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.currentCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellType getCurrentOverCellType(BasicGeographicMap geographicMap)
-    {
-        GeographicMapCellPosition geographicMapCellPosition = this.currentGeographicMapCellPosition;
-        if (geographicMapCellPosition != this.previousGeographicMapCellPosition) {
+    GeographicMapCellPositionTracking() {
+        this.initFieldsGeographicMapCellPositionTracking();
+    }
+    
+
+    GeographicMapCellType getCurrentOverCellType(BasicGeographicMap geographicMap) {
+        final GeographicMapCellPosition geographicMapCellPosition = this.currentGeographicMapCellPosition;
+        if (!identical(geographicMapCellPosition, this.previousGeographicMapCellPosition)) {
             this.currentCellType = geographicMap.getCellTypeAt(geographicMapCellPosition);
         }
         return this.currentCellType;
     }
+    
 
-    // throws Exception
-    public virtual bool updateStart(AllBinaryGameCanvasInterface gameCanvasInterface, AllBinaryLayer layer)
-    {
+    bool updateStart(AllBinaryGameCanvasInterface gameCanvasInterface, AllBinaryLayer layer) {
         if (gameCanvasInterface != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) gameCanvasInterface.getLayerManager());
-            BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
+            final GeographicMapCompositeInterface geographicMapCompositeInterface = (gameCanvasInterface.getLayerManager() as GeographicMapCompositeInterface);
+            final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
             this.newGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layer.getXP() + layer.getHalfWidth(), layer.getYP() + layer.getHalfHeight());
-            if (this.newGeographicMapCellPosition != this.currentGeographicMapCellPosition) {
+            if (!identical(this.newGeographicMapCellPosition, this.currentGeographicMapCellPosition)) {
                 this.currentGeographicMapCellPosition = this.newGeographicMapCellPosition;
                 return true;
             }
         }
         return false;
     }
+    
 
-    public virtual bool updateEnd()
-    {
-        if (this.currentGeographicMapCellPosition != this.previousGeographicMapCellPosition) {
+    bool updateEnd() {
+        if (!identical(this.currentGeographicMapCellPosition, this.previousGeographicMapCellPosition)) {
             this.previousGeographicMapCellPosition = this.currentGeographicMapCellPosition;
             return true;
         }
         return false;
     }
+    
 
-    public virtual GeographicMapCellPosition getPreviousGeographicMapCellPosition()
-    {
+    GeographicMapCellPosition getPreviousGeographicMapCellPosition() {
         return this.previousGeographicMapCellPosition;
     }
+    
 
-    public virtual GeographicMapCellPosition getCurrentGeographicMapCellPosition()
-    {
+    GeographicMapCellPosition getCurrentGeographicMapCellPosition() {
         return this.currentGeographicMapCellPosition;
     }
-
 }
 

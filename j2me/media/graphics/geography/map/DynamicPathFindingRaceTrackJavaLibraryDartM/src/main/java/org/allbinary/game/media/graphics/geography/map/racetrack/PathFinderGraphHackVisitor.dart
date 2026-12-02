@@ -13,48 +13,52 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using GraphPath = org.jgrapht.GraphPath;
-using DefaultWeightedEdge = org.jgrapht.graph.DefaultWeightedEdge;
-using org.jgrapht.graph;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BasicGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory;
-using BasicGeographicMapUtil = org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using RaceTrackGeographicMap = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap;
-using PathFindingNode = org.allbinary.media.graphics.geography.pathfinding.PathFindingNode;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/jgrapht/GraphPath.dart';
+import 'package:allbinary/org/jgrapht/graph/DefaultWeightedEdge.dart';
+import 'package:allbinary/org/jgrapht/graph/SimpleWeightedGraph.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.dart';
+import 'package:allbinary/org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.dart';
 
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
+    late LogUtil logUtil;
 
-public class PathFinderGraphHackVisitor<V, E> : BasePathFinderGraphVisitor<V, E>
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public PathFinderGraphHackVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight) : base(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-    {
-        // base(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsPathFinderGraphHackVisitor() {
+    this.logUtil = LogUtil.getInstance();
     }
+    
 
-    // throws Exception
-    public override void visit(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
-    {
+    PathFinderGraphHackVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight) : super(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight) {
+        this.initFieldsPathFinderGraphHackVisitor();
+        
+    }
+    
+
+    void visit(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
         this.fixOverPassEdges(graph);
     }
+    
 
-    // throws Exception
-    private void fixStart(SimpleWeightedGraph<CellPosition, DefaultWeightedEdge> graph, BasicArrayList startPathFindingNodeList)
-    {
+    void fixStart(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList) {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         AllBinaryTiledLayer tiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
-            PathFindingNode startPathFindingNode = ((PathFindingNode) startPathFindingNodeList.get(index));
+            PathFindingNode startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             GeographicMapCellPosition geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition;
             int column = geographicMapCellPosition.getColumn();
             int row = geographicMapCellPosition.getRow();
@@ -65,14 +69,13 @@ public class PathFinderGraphHackVisitor<V, E> : BasePathFinderGraphVisitor<V, E>
             }
         }
     }
+    
 
-    // throws Exception
-    private void fixEnd(SimpleWeightedGraph<CellPosition, DefaultWeightedEdge> graph, BasicArrayList endPathFindingNodeList)
-    {
+    void fixEnd(SimpleWeightedGraph graph, BasicArrayList endPathFindingNodeList) {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         AllBinaryTiledLayer tiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         for (int index = endPathFindingNodeList.size() - 1; index >= 0; index--) {
-            PathFindingNode endPathFindingNode = ((PathFindingNode) endPathFindingNodeList.get(index));
+            PathFindingNode endPathFindingNode = (endPathFindingNodeList.get(index) as PathFindingNode);
             GeographicMapCellPosition geographicMapCellPosition = endPathFindingNode.geographicMapCellPosition;
             graph.addVertex(geographicMapCellPosition);
             int column = geographicMapCellPosition.getColumn();
@@ -84,16 +87,15 @@ public class PathFinderGraphHackVisitor<V, E> : BasePathFinderGraphVisitor<V, E>
             }
         }
     }
+    
 
-    // throws Exception
-    private void fixOverPassEdges(SimpleWeightedGraph<CellPosition, DefaultWeightedEdge> graph)
-    {
+    void fixOverPassEdges(SimpleWeightedGraph graph) {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
-        RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) this.geographicMapInterface);
-        CellPosition[] CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
-        for (int index = CellPositionArray.Length - 1; index >= 0; index--) {
-            CellPosition overPassGeographicMapCellPosition = CellPositionArray[index];
-            this.logUtil.putF("Fixing Over Pass: " + overPassGeographicMapCellPosition.getColumn() + ", " + overPassGeographicMapCellPosition.getRow(), this, "fixOverPassEdges");
+        RaceTrackGeographicMap raceTrackGeographicMap = (this.geographicMapInterface as RaceTrackGeographicMap);
+        List<CellPosition?> CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
+        for (int index = CellPositionArray.length - 1; index >= 0; index--) {
+            CellPosition overPassGeographicMapCellPosition = CellPositionArray[index]!;
+            this.logUtil.putF("Fixing Over Pass: " + jstr(overPassGeographicMapCellPosition.getColumn()) + ", " + jstr(overPassGeographicMapCellPosition.getRow()), this, "fixOverPassEdges");
             GeographicMapCellPosition underPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow());
             GeographicMapCellPosition rightUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() + 1, overPassGeographicMapCellPosition.getRow());
             GeographicMapCellPosition leftUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() - 1, overPassGeographicMapCellPosition.getRow());
@@ -104,13 +106,12 @@ public class PathFinderGraphHackVisitor<V, E> : BasePathFinderGraphVisitor<V, E>
             graph.addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition);
         }
     }
+    
 
-    // throws Exception
-    public override void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
-    {
+    void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
         for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
-            PathFindingNode endPathFindingNode = ((PathFindingNode) endPathFindingNodeList.get(index));
-            PathFindingNode startPathFindingNode = ((PathFindingNode) startPathFindingNodeList.get(index));
+            PathFindingNode endPathFindingNode = (endPathFindingNodeList.get(index) as PathFindingNode);
+            PathFindingNode startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             if (BasicGeographicMapUtil.getInstance().isSameCellPosition(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)) {
                 if (pathList.remove(endPathFindingNode.geographicMapCellPosition)) {
                     pathList.remove(startPathFindingNode.geographicMapCellPosition);
@@ -120,15 +121,14 @@ public class PathFinderGraphHackVisitor<V, E> : BasePathFinderGraphVisitor<V, E>
         }
         this.removeOverPassEdges(pathList);
     }
+    
 
-    // throws Exception
-    private void removeOverPassEdges(BasicArrayList pathList)
-    {
+    void removeOverPassEdges(BasicArrayList pathList) {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
-        RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) this.geographicMapInterface);
-        CellPosition[] CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
-        for (int index = CellPositionArray.Length - 1; index >= 0; index--) {
-            CellPosition overPassGeographicMapCellPosition = CellPositionArray[index];
+        RaceTrackGeographicMap raceTrackGeographicMap = (this.geographicMapInterface as RaceTrackGeographicMap);
+        List<CellPosition?> CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
+        for (int index = CellPositionArray.length - 1; index >= 0; index--) {
+            CellPosition overPassGeographicMapCellPosition = CellPositionArray[index]!;
             GeographicMapCellPosition underPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow());
             int indexOf = pathList.indexOf(overPassGeographicMapCellPosition);
             if (indexOf != -1) {
@@ -136,15 +136,14 @@ public class PathFinderGraphHackVisitor<V, E> : BasePathFinderGraphVisitor<V, E>
             }
         }
     }
+    
 
-    public override bool isValid(GraphPath graphPath)
-    {
-        if (graphPath.getEdgeList().size() > edgeMinimum && graphPath.getWeight() < maxPathWeight && graphPath.getWeight() > minPathWeight) {
+    bool isValid(GraphPath graphPath) {
+        if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
             return true;
         } else {
             return false;
         }
     }
-
 }
 

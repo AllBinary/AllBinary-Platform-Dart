@@ -13,77 +13,101 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using CharArrayFactory = org.allbinary.logic.java.character.CharArrayFactory;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using MyFontProcessor = org.allbinary.graphics.font.MyFontProcessor;
-using CommonButtons = org.allbinary.input.motion.button.CommonButtons;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/logic/java/character/CharArrayFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/graphics/font/MyFontProcessor.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/CommonButtons.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerCompositePaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/UpgradableWideRTSLayerPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
 
-namespace org.allbinary.game.layer;
+class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
+    static final UpgradableRTSLayerHudPaintable instance = UpgradableRTSLayerHudPaintable();
+    late String PERCENT;
+    late CollidableDestroyableDamageableLayer rtsLayer;
+    int costY = 0;
+    int costY1 = 0;
+    int percentCompleteX2 = 0;
+    late RTSLayerCompositePaintable rtsLayerCompositePaintableLateInit;
+    int charHeight = 0;
+    int charWidth = 0;
+    int percentComplete = 0;
+    int percentCompleteX = 0;
+    late List<int> percentCompleteArray;
+    int currentTotalDigits = 0;
 
-public class UpgradableRTSLayerHudPaintable : SelectionHudPaintable
-{
-    private static readonly UpgradableRTSLayerHudPaintable instance = new UpgradableRTSLayerHudPaintable();
-    public static UpgradableRTSLayerHudPaintable getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsUpgradableRTSLayerHudPaintable() {
+    this.PERCENT = "%";
+    this.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance();
+    this.costY = 0;
+    this.costY1 = 0;
+    this.percentCompleteX2 = 0;
+    
+    this.charHeight = 0;
+    this.charWidth = 0;
+    this.percentComplete = 0;
+    this.percentCompleteX = 0;
+    this.percentCompleteArray = CharArrayFactory.getInstance().getZeroCharArray();
+    this.currentTotalDigits = 0;
+    }
+    
+
+    static UpgradableRTSLayerHudPaintable getInstance() {
         return UpgradableRTSLayerHudPaintable.instance;
     }
+    
 
-    private readonly string PERCENT = "%";
-    private CollidableDestroyableDamageableLayer rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance();
-    public int costY = 0;
-    public int costY1 = 0;
-    private int percentCompleteX2 = 0;
-    private RTSLayerCompositePaintable rtsLayerCompositePaintableLateInit = null;
-    private int charHeight = 0;
-    private int charWidth = 0;
-    private UpgradableRTSLayerHudPaintable()
-    {
+    UpgradableRTSLayerHudPaintable() {
+        this.initFieldsUpgradableRTSLayerHudPaintable();
     }
+    
 
-    public override void updateMeasurement(Graphics graphics)
-    {
-        base.updateMeasurement(graphics);
-        Font font = graphics.getFont();
+    @override
+    void updateMeasurement(Graphics graphics) {
+        super.updateMeasurement(graphics);
+        final Font font = graphics.getFont();
         this.charHeight = font.getHeight();
         this.charWidth = MyFontProcessor.defaultCharWidth(font);
     }
+    
 
-    public override void update()
-    {
-        base.update();
-        CommonButtons commonButtons = CommonButtons.getInstance();
+    @override
+    void update() {
+        super.update();
+        final CommonButtons commonButtons = CommonButtons.getInstance();
         this.costY = (this.y + commonButtons.STANDARD_BUTTON_SIZE);
         this.costY1 = (this.y + commonButtons.STANDARD_BUTTON_SIZE - this.charHeight);
         this.percentCompleteX2 = this.imageX + commonButtons.STANDARD_BUTTON_SIZE - this.charWidth;
-        DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
+        final DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
         if (displayInfoSingleton.getLastWidth() > 320) {
-            this.rtsLayerCompositePaintableLateInit = new UpgradableWideRTSLayerPaintable(this);
+            this.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable(this);
         } else {
-            this.rtsLayerCompositePaintableLateInit = new RTSLayerCompositePaintable(this);
+            this.rtsLayerCompositePaintableLateInit = RTSLayerCompositePaintable(this);
         }
     }
+    
 
-    public override void updateSelectionInfo()
-    {
-        RTSLayer rtsLayer = ((RTSLayer) this.getRtsLayer());
+    @override
+    void updateSelectionInfo() {
+        final RTSLayer rtsLayer = (this.getRtsLayer() as RTSLayer);
         this.rtsLayerCompositePaintableLateInit.update(rtsLayer);
         this.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface());
         this.setName(rtsLayer.getName());
     }
+    
 
-    private int percentComplete = 0;
-    private int percentCompleteX = 0;
-    private char[] percentCompleteArray = CharArrayFactory.getInstance().getZeroCharArray();
-    private int currentTotalDigits = 0;
-    public override void updateInfo()
-    {
-        RTSLayer rtsLayer = ((RTSLayer) this.getRtsLayer());
+    @override
+    void updateInfo() {
+        final RTSLayer rtsLayer = (this.getRtsLayer() as RTSLayer);
         this.percentComplete = rtsLayer.getPercentComplete();
         if (this.percentComplete < 10) {
             this.percentCompleteX = 32;
@@ -95,25 +119,25 @@ public class UpgradableRTSLayerHudPaintable : SelectionHudPaintable
         this.percentCompleteArray = this.getPrimitiveLongUtil().getCharArray(this.percentComplete);
         this.currentTotalDigits = this.getPrimitiveLongUtil().getCurrentTotalDigits();
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
-        base.paint(graphics);
+    @override
+    void paint(Graphics graphics) {
+        super.paint(graphics);
         this.rtsLayerCompositePaintableLateInit.paint(graphics);
         graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);
         graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0);
         this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
     }
+    
 
-    public virtual void setRtsLayer(RTSLayer rtsLayer)
-    {
+    void setRtsLayer(RTSLayer rtsLayer) {
         this.rtsLayer = rtsLayer;
     }
+    
 
-    public virtual CollidableDestroyableDamageableLayer getRtsLayer()
-    {
+    CollidableDestroyableDamageableLayer getRtsLayer() {
         return this.rtsLayer;
     }
-
 }
 

@@ -13,45 +13,46 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.view
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using Layer = org.allbinary.layer.Layer;
-using NullLayer = org.allbinary.layer.NullLayer;
-using ViewPosition = org.allbinary.view.ViewPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
+import 'package:allbinary/org/allbinary/layer/NullLayer.dart';
+import 'package:allbinary/org/allbinary/view/ViewPosition.dart';
 
-namespace org.allbinary.game.view;
+class StaticTileLayerIntoPositionViewPosition extends ViewPosition {
+    static Layer tiledLayer = NullLayer.getInstance();
+    static AllBinaryLayer layer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
+    
 
-public class StaticTileLayerIntoPositionViewPosition : ViewPosition
-{
-    private static Layer tiledLayer = NullLayer.getInstance();
-    public static AllBinaryLayer layer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
-    public StaticTileLayerIntoPositionViewPosition() : base(0, 0, 0)
-    {
-        // base(0, 0, 0) is called from the constructor declaration
+    StaticTileLayerIntoPositionViewPosition() : super(0, 0, 0) {
+        
     }
+    
 
-    public override int getX()
-    {
-        return base.getX() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP();
+    @override
+    int getX() {
+        return super.getX() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP();
     }
+    
 
-    public override int getY()
-    {
-        return base.getY() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP();
+    @override
+    int getY() {
+        return super.getY() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP();
     }
+    
 
-    public override int getZ()
-    {
-        return base.getZ() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP();
+    @override
+    int getZ() {
+        return super.getZ() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP();
     }
+    
 
-    public static void setTiledLayer(AllBinaryTiledLayer tiledLayer)
-    {
+    static void setTiledLayer(AllBinaryTiledLayer tiledLayer) {
         StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer;
     }
-
 }
 

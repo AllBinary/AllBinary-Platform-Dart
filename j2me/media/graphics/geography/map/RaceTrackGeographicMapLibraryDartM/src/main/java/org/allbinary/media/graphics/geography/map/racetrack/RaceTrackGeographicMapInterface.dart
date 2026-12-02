@@ -13,22 +13,26 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using GeographicMapInterface = org.allbinary.media.graphics.geography.map.GeographicMapInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+abstract interface class RaceTrackGeographicMapInterface implements GeographicMapInterface {
+    
 
-public interface RaceTrackGeographicMapInterface : GeographicMapInterface
-{
     RaceTrackInfo getRaceTrackInfo();
+    
 
     void setRaceTrackInfo(RaceTrackInfo aRaceTrackInfo);
+    
 
     RaceTrackData getRaceTrackData();
+    
 
     void setRaceTrackData(RaceTrackData raceTrackData);
-
 }
 

@@ -13,27 +13,43 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using CommonStrings = org.allbinary.@string.CommonStrings;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class SimpleGeographicMap {
+    late CommonStrings commonStrings;
+    late int id;
+    late String name;
+    late List<int> cellTypeIdToGeographicMapCellType;
+    late AllBinaryTiledLayer tiledLayer;
+    late BasicColor foregroundBasicColor;
+    late BasicColor backgroundBasicColor;
+    late GeographicMapCellTypeFactory geographicMapCellTypeFactory;
 
-public class SimpleGeographicMap
-{
-    public readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly int? id;
-    private readonly string name;
-    public readonly int[] cellTypeIdToGeographicMapCellType;
-    private readonly AllBinaryTiledLayer tiledLayer;
-    private BasicColor foregroundBasicColor = BasicColorFactory.getInstance().NULL_COLOR;
-    private BasicColor backgroundBasicColor = BasicColorFactory.getInstance().NULL_COLOR;
-    public SimpleGeographicMap(int? id, string name, int[] cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer tiledLayer, BasicColor foregroundBasicColor, BasicColor backgroundBasicColor)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsSimpleGeographicMap() {
+    this.commonStrings = CommonStrings.getInstance();
+    
+    
+    
+    
+    this.foregroundBasicColor = BasicColorFactory.getInstance().NULL_COLOR;
+    this.backgroundBasicColor = BasicColorFactory.getInstance().NULL_COLOR;
+    this.geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
+    }
+    
+
+    SimpleGeographicMap(int id, String name, List<int> cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer tiledLayer, BasicColor foregroundBasicColor, BasicColor backgroundBasicColor) {
+        this.initFieldsSimpleGeographicMap();
         this.id = id;
         this.name = name;
         this.cellTypeIdToGeographicMapCellType = cellTypeIdToGeographicMapCellType;
@@ -41,63 +57,60 @@ public class SimpleGeographicMap
         this.setBackgroundBasicColor(backgroundBasicColor);
         this.setForegroundBasicColor(foregroundBasicColor);
     }
+    
 
-    public virtual int? getId()
-    {
+    int getId() {
         return this.id;
     }
+    
 
-    public virtual string getName()
-    {
+    String getName() {
         return this.name;
     }
+    
 
-    public virtual void reset()
-    {
+    void reset() {
     }
+    
 
-    public virtual AllBinaryTiledLayer getAllBinaryTiledLayer()
-    {
+    AllBinaryTiledLayer getAllBinaryTiledLayer() {
         return this.tiledLayer;
     }
+    
 
-    private readonly GeographicMapCellTypeFactory geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
-    // throws Exception
-    public virtual GeographicMapCellType getCellTypeAt(GeographicMapCellPosition cellPosition)
-    {
-        int i_column = cellPosition.getColumn();
-        int i_row = cellPosition.getRow();
+    GeographicMapCellType getCellTypeAt(GeographicMapCellPosition cellPosition) {
+        final int i_column = cellPosition.getColumn();
+        final int i_row = cellPosition.getRow();
         int cellTypeId = this.tiledLayer.getCell(i_column, i_row);
         if (cellTypeId < 0) {
             cellTypeId = this.tiledLayer.getAnimatedTile(cellTypeId);
         }
         return this.geographicMapCellTypeFactory.get(this.cellTypeIdToGeographicMapCellType[cellTypeId]);
     }
+    
 
-    public virtual int getCellTypeFromMapCellTypeInt(int cellTypeId)
-    {
+    int getCellTypeFromMapCellTypeInt(int cellTypeId) {
         return this.cellTypeIdToGeographicMapCellType[cellTypeId];
     }
+    
 
-    public virtual BasicColor getForegroundBasicColor()
-    {
+    BasicColor getForegroundBasicColor() {
         return this.foregroundBasicColor;
     }
+    
 
-    private void setForegroundBasicColor(BasicColor foregroundBasicColor)
-    {
+    void setForegroundBasicColor(BasicColor foregroundBasicColor) {
         this.foregroundBasicColor = foregroundBasicColor;
     }
+    
 
-    public virtual BasicColor getBackgroundBasicColor()
-    {
+    BasicColor getBackgroundBasicColor() {
         return this.backgroundBasicColor;
     }
+    
 
-    private void setBackgroundBasicColor(BasicColor backgroundBasicColor)
-    {
+    void setBackgroundBasicColor(BasicColor backgroundBasicColor) {
         this.backgroundBasicColor = backgroundBasicColor;
     }
-
 }
 

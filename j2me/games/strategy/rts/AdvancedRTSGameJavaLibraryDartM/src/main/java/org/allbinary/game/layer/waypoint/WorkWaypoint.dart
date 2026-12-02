@@ -13,60 +13,77 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using GeologicalGeographicMapCellPosition = org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition;
-using GeologicalResource = org.allbinary.game.layer.geological.resources.GeologicalResource;
-using UnitLayer = org.allbinary.game.layer.unit.UnitLayer;
-using UnitWaypointBehavior = org.allbinary.game.layer.unit.UnitWaypointBehavior;
-using WorkSound = org.allbinary.media.audio.WorkSound;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalResource.dart';
+import 'package:allbinary/org/allbinary/game/layer/unit/UnitLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/unit/UnitWaypointBehavior.dart';
+import 'package:allbinary/org/allbinary/media/audio/WorkSound.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/Waypoint.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class WorkWaypoint extends Waypoint {
+    static final int ID = SmallIntegerSingletonFactory.getInstance().getAt(25);
+    
 
-public class WorkWaypoint : Waypoint
-{
-    public static readonly int? ID = SmallIntegerSingletonFactory.getInstance().getAt(25);
-    public WorkWaypoint(PathFindingLayerInterface ownerLayer) : base(ownerLayer, WorkSound.getInstance())
-    {
-        // base(ownerLayer, WorkSound.getInstance()) is called from the constructor declaration
+    WorkWaypoint(PathFindingLayerInterface ownerLayer) : super(ownerLayer, WorkSound.getInstance()) {
+        
+    }
+    
+
+    @override
+    void visit([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is UnitLayer) {
+            this.visit$1$UnitLayer(p0);
+            return;
+        }
+        if (!identical(p0, jnone) && p0 is PathFindingLayerInterface) {
+            this.visit$1$PathFindingLayerInterface(p0);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'visit');
     }
 
-    // throws Exception
-    public virtual void visit(UnitLayer unitLayer)
-    {
+    dynamic visit$1$PathFindingLayerInterface(dynamic p0) {
+        return super.visit(p0);
+    }
+
+    void visit$1$UnitLayer(UnitLayer unitLayer) {
         if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
             return;
         }
-        int size = this.getConnectedWaypointList().size();
+        final int size = this.getConnectedWaypointList().size();
         if (size > 0) {
-            BasicArrayList occupyList = this.ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList();
+            final BasicArrayList occupyList = this.ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList();
             bool outOfResources = true;
-            GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition = null;
-            GeologicalResource geologicalResource = null;
+            late GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition;
+            late GeologicalResource geologicalResource;
             for (int index = occupyList.size(); --index >= 0; ) {
-                geologicalGeographicMapCellPosition = ((GeologicalGeographicMapCellPosition) occupyList.get(index));
+                geologicalGeographicMapCellPosition = (occupyList.get(index) as GeologicalGeographicMapCellPosition);
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource();
                 if (geologicalResource.getTotal() >= 1) {
                     outOfResources = false;
-                    int maxResourceLoad = ((int) unitLayer.getMaxResourceLoad());
+                    final int maxResourceLoad = unitLayer.getMaxResourceLoad();
                     geologicalResource.remove(maxResourceLoad);
                     unitLayer.setLoad(maxResourceLoad);
                 }
             }
-            WaypointInfoHudPaintable waypointInfoHudPaintable = ((WaypointInfoHudPaintable) this.ownerLayer.getHudPaintable());
+            final WaypointInfoHudPaintable waypointInfoHudPaintable = (this.ownerLayer.getHudPaintable() as WaypointInfoHudPaintable);
             if (this.ownerLayer == waypointInfoHudPaintable.getRtsLayer()) {
                 waypointInfoHudPaintable.updateSelectionInfo();
             }
             if (!outOfResources) {
-                UnitWaypointBehavior unitWaypointBehavior = ((UnitWaypointBehavior) unitLayer.getWaypointBehavior());
-                RTSLayer rtsLayer = null;
+                final UnitWaypointBehavior unitWaypointBehavior = (unitLayer.getWaypointBehavior() as UnitWaypointBehavior);
+                late RTSLayer rtsLayer;
                 while (this.getConnectedWaypointList().size() > 0) {
-                    rtsLayer = ((RTSLayer) this.getConnectedWaypointList().get(0));
+                    rtsLayer = (this.getConnectedWaypointList().get(0) as RTSLayer);
                     if (rtsLayer.isDestroyed()) {
                         this.getConnectedWaypointList().remove(rtsLayer);
                     } else {
@@ -77,11 +94,11 @@ public class WorkWaypoint : Waypoint
             }
         }
     }
+    
 
-    public override int getType()
-    {
+    @override
+    int getType() {
         return 2;
     }
-
 }
 

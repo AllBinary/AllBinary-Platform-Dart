@@ -13,15 +13,15 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.dart';
 
-namespace org.allbinary.game.layer;
+abstract interface class DemoLockedWithCostLayerInterfaceFactoryInterface implements CostLayerInterfaceFactoryInterface {
+    
 
-public interface DemoLockedWithCostLayerInterfaceFactoryInterface : CostLayerInterfaceFactoryInterface
-{
     bool isDemoLocked();
-
 }
 

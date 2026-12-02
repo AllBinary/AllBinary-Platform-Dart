@@ -13,74 +13,85 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Screen = javax.microedition.lcdui.Screen;
-using ABCustomItem = org.allbinary.graphics.form.item.ABCustomItem;
-using ABCustomItemInterface = org.allbinary.graphics.form.item.ABCustomItemInterface;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/Screen.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItem.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItemInterface.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
 
-namespace org.allbinary.game.layer;
+class TileLayerItem extends ABCustomItem implements ABCustomItemInterface {
+    late AllBinaryTiledLayer tiledLayer;
 
-public class TileLayerItem : ABCustomItem, ABCustomItemInterface
-{
-    private readonly AllBinaryTiledLayer tiledLayer;
-    public TileLayerItem(string label, AllBinaryTiledLayer tiledLayer, int layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) : base(label, backgroundBasicColor, foregroundBasicColor)
-    {
-        // base(label, backgroundBasicColor, foregroundBasicColor) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsTileLayerItem() {
+    
+    }
+    
+
+    TileLayerItem(String label, AllBinaryTiledLayer tiledLayer, int layout, String altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) : super(label, backgroundBasicColor, foregroundBasicColor) {
+        this.initFieldsTileLayerItem();
+        
         this.tiledLayer = tiledLayer;
     }
+    
 
-    public override void setOwner(Screen owner)
-    {
+    @override
+    void setOwner(Screen owner) {
     }
+    
 
-    public override int getMinimumWidth()
-    {
+    @override
+    int getMinimumWidth() {
         return this.tiledLayer.getWidth();
     }
+    
 
-    public override int getMinimumHeight()
-    {
+    @override
+    int getMinimumHeight() {
         return this.tiledLayer.getHeight();
     }
+    
 
-    public virtual int getMinContentHeight()
-    {
+    int getMinContentHeight() {
         return this.tiledLayer.getHeight();
     }
+    
 
-    public virtual int getMinContentWidth()
-    {
+    int getMinContentWidth() {
         return this.tiledLayer.getWidth();
     }
+    
 
-    public virtual int getPrefContentHeight(int width)
-    {
+    int getPrefContentHeight(int width) {
         return this.tiledLayer.getHeight();
     }
+    
 
-    public virtual int getPrefContentWidth(int height)
-    {
+    int getPrefContentWidth(int height) {
         return this.tiledLayer.getWidth();
     }
+    
 
-    public override void paintXY(Graphics graphics, int x, int y)
-    {
+    @override
+    void paintXY(Graphics graphics, int x, int y) {
         this.tiledLayer.setPosition(x, y, this.tiledLayer.getZP());
         this.tiledLayer.paint(graphics);
     }
+    
 
-    public override void paintUnselected(Graphics graphics, int x, int y)
-    {
+    @override
+    void paintUnselected(Graphics graphics, int x, int y) {
     }
+    
 
-    public override string getLabel()
-    {
-        return base.getLabel();
+    @override
+    String getLabel() {
+        return super.getLabel();
     }
-
 }
 

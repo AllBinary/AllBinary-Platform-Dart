@@ -13,31 +13,38 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using PathFinderGraphVisitorFactoryBase = org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase;
-using PathFinderGraphVisitorBase = org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.dart';
+import 'package:allbinary/org/allbinary/game/media/graphics/geography/map/racetrack/PathFinderGraphHackVisitor.dart';
 
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+class PathFinderGraphHackVisitorFactory extends PathFinderGraphVisitorFactoryBase {
+    int edgeMinimum = 0;
+    int minPathWeight = 0;
+    int maxPathWeight = 0;
 
-public class PathFinderGraphHackVisitorFactory : PathFinderGraphVisitorFactoryBase
-{
-    private readonly int edgeMinimum;
-    private readonly int minPathWeight;
-    private readonly int maxPathWeight;
-    public PathFinderGraphHackVisitorFactory(int edgeMinimum, int minPathWeight, int maxPathWeight)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPathFinderGraphHackVisitorFactory() {
+    
+    
+    
+    }
+    
+
+    PathFinderGraphHackVisitorFactory(int edgeMinimum, int minPathWeight, int maxPathWeight) {
+        this.initFieldsPathFinderGraphHackVisitorFactory();
         this.edgeMinimum = edgeMinimum;
         this.minPathWeight = minPathWeight;
         this.maxPathWeight = maxPathWeight;
     }
+    
 
-    public override PathFinderGraphVisitorBase getInstance(BasicGeographicMap geographicMapInterface)
-    {
-        return new PathFinderGraphHackVisitor(geographicMapInterface, this.edgeMinimum, this.minPathWeight, this.maxPathWeight);
+    PathFinderGraphVisitorBase getInstance1(BasicGeographicMap geographicMapInterface) {
+        return PathFinderGraphHackVisitor(geographicMapInterface, this.edgeMinimum, this.minPathWeight, this.maxPathWeight);
     }
-
 }
 

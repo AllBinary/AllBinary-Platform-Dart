@@ -13,52 +13,61 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellTypeFactory {
+    static final GeographicMapCellTypeFactory instance = GeographicMapCellTypeFactory();
+    late LogUtil logUtil;
+    late List<GeographicMapCellType?> geographicMapCellTypeArray;
 
-public class GeographicMapCellTypeFactory
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly GeographicMapCellTypeFactory instance = new GeographicMapCellTypeFactory();
-    public static GeographicMapCellTypeFactory getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellTypeFactory() {
+    this.logUtil = LogUtil.getInstance();
+    this.geographicMapCellTypeArray = List<GeographicMapCellType?>.filled(512, null);
+    }
+
+    GeographicMapCellTypeFactory() {
+        this.initFieldsGeographicMapCellTypeFactory();
+    }
+    
+
+    static GeographicMapCellTypeFactory getInstance() {
         return GeographicMapCellTypeFactory.instance;
     }
+    
 
-    private readonly GeographicMapCellType[] geographicMapCellTypeArray = new GeographicMapCellType[512];
-    public virtual GeographicMapCellType get(int type)
-    {
-        return this.geographicMapCellTypeArray[type];
+    GeographicMapCellType get(int type) {
+        return this.geographicMapCellTypeArray[type]!;
     }
+    
 
-    public virtual GeographicMapCellType[] getGeographicMapCellTypeArray()
-    {
+    List<GeographicMapCellType?> getGeographicMapCellTypeArray() {
         return this.geographicMapCellTypeArray;
     }
+    
 
-    public virtual int getStartType()
-    {
-        throw new SystemException();
+    int getStartType() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getEndType()
-    {
-        throw new SystemException();
+    int getEndType() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getEmptyType()
-    {
-        throw new SystemException();
+    int getEmptyType() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isPath(GeographicMapCellType cellType)
-    {
-        throw new SystemException();
+    bool isPath(GeographicMapCellType cellType) {
+        throw JException('RuntimeException', '');
     }
-
 }
 

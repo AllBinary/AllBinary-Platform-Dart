@@ -13,96 +13,119 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using NullUtil = org.allbinary.logic.NullUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using PathFindingNode = org.allbinary.media.graphics.geography.pathfinding.PathFindingNode;
-using GeographicMapCellPositionFactoryInitVisitorInterface = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface;
-using CommonSeps = org.allbinary.@string.CommonSeps;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class BasePathFindingInfoFactory {
+    late LogUtil logUtil;
 
-public class BasePathFindingInfoFactory
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    // throws Exception
-    public virtual void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int[][] mapArray)
-    {
-        
-        geographicMapInterface.getGeographicMapCellPositionFactory().visit(new RaceTrackGeographicMapCellPositionFactoryInitVisitor(this));
+    // Java field initializers run after the base constructor
+    void initFieldsBasePathFindingInfoFactory() {
+    this.logUtil = LogUtil.getInstance();
     }
 
-    // throws Exception
-    private void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition)
-    {
-        pathFindingInfo.addStartPathFindingNode(new PathFindingNode(NullUtil.getInstance().NULL_OBJECT, startGeographicMapCellPosition));
+    BasePathFindingInfoFactory() {
+        this.initFieldsBasePathFindingInfoFactory();
     }
+    
 
-    // throws Exception
-    private void addEndPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition endGeographicMapCellPosition)
-    {
-        pathFindingInfo.addEndPathFindingNode(new PathFindingNode(NullUtil.getInstance().NULL_OBJECT, endGeographicMapCellPosition));
+    void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, List<List<int>?> mapArray) {
+        /* Java local class: move it to the top level
+class RaceTrackGeographicMapCellPositionFactoryInitVisitor implements GeographicMapCellPositionFactoryInitVisitorInterface {
+    int startLineId = 0;
+    int finishLineId = 0;
+    late BasePathFindingInfoFactory pathFindingInfoFactory;
+    late BasicGeographicMap geographicMapInterface;
+    late PathFindingInfo pathFindingInfo;
+    late List<List<int>?> mapArray;
+
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackGeographicMapCellPositionFactoryInitVisitor() {
+            
+            
+            
+            
+            
+            
     }
+            
 
-    // throws Exception
-    public virtual PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, int[][] graphArray)
-    {
-        throw new SystemException();
-    }
-
-        class RaceTrackGeographicMapCellPositionFactoryInitVisitor : GeographicMapCellPositionFactoryInitVisitorInterface
-        {
-            private int startLineId;
-            private int finishLineId;
-            private readonly BasePathFindingInfoFactory pathFindingInfoFactory;
-            public RaceTrackGeographicMapCellPositionFactoryInitVisitor(BasePathFindingInfoFactory pathFindingInfoFactory)
-            {
+            RaceTrackGeographicMapCellPositionFactoryInitVisitor(BasePathFindingInfoFactory pathFindingInfoFactory, BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, List<List<int>?> mapArray) {
+                this.initFieldsRaceTrackGeographicMapCellPositionFactoryInitVisitor();
                 this.pathFindingInfoFactory = pathFindingInfoFactory;
-                GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory();
+                this.geographicMapInterface = geographicMapInterface;
+                this.pathFindingInfo = pathFindingInfo;
+                this.mapArray = mapArray;
+                final GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory();
                 this.startLineId = raceTrackGeographicMapCellTypeFactory.getStartType();
                 this.finishLineId = raceTrackGeographicMapCellTypeFactory.getEndType();
             }
+            
 
-            // throws Exception
-            public virtual void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition)
-            {
-                int row = cellPosition.getRow();
-                int column = cellPosition.getColumn();
+            @override
+            void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition) {
+                final int row = cellPosition.getRow();
+                final int column = cellPosition.getColumn();
                 try {
-                    int cellTypeId = mapArray[row][column];
-                    int geographicCellType = geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId);
+                    final int cellTypeId = this.mapArray[row]![column];
+                    final int geographicCellType = this.geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId);
                     if (geographicCellType == this.startLineId) {
-                        this.pathFindingInfoFactory.addStartPathFindingNode(pathFindingInfo, cellPosition);
+                        this.pathFindingInfoFactory.addStartPathFindingNode(this.pathFindingInfo, cellPosition);
                     }
                     if (geographicCellType == this.finishLineId) {
                         if (geographicCellType == this.startLineId) {
-                            this.pathFindingInfoFactory.addEndPathFindingNode(pathFindingInfo, geographicMapInterface.getGeographicMapCellPositionFactoryInterface().getInstance(geographicMapInterface, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()));
+                            this.pathFindingInfoFactory.addEndPathFindingNode(this.pathFindingInfo, this.geographicMapInterface.getGeographicMapCellPositionFactoryInterface().getInstance7(this.geographicMapInterface, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()));
                         } else {
-                            this.pathFindingInfoFactory.addEndPathFindingNode(pathFindingInfo, cellPosition);
+                            this.pathFindingInfoFactory.addEndPathFindingNode(this.pathFindingInfo, cellPosition);
                         }
                     }
-                    GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory();
-                    GeographicMapCellTypeFactory geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
+                    final GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = this.geographicMapInterface.getGeographicMapCellTypeFactory();
+                    final GeographicMapCellTypeFactory geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
                     if (raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellTypeFactory.get(geographicCellType))) {
                         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().track(cellPosition);
                     } else {
                     }
-                } catch (Exception e) {
-                    CommonSeps commonSeps = CommonSeps.getInstance();
-                    this.pathFindingInfoFactory.logUtil.put(new StringMaker().append(commonSeps.BRACKET_OPEN).appendint(row).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(column).append("] in [").appendint(mapArray.Length).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(mapArray[0].Length).append(commonSeps.BRACKET_CLOSE).ToString(), this, "visit", e);
+                } catch (jcaught) {
+                    {
+                        final dynamic e = jcaught;
+                    final CommonSeps commonSeps = CommonSeps.getInstance();
+                    this.pathFindingInfoFactory.logUtil.put(StringMaker().append(commonSeps.BRACKET_OPEN).appendint(row).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(column).append("] in [").appendint(this.mapArray.length).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(this.mapArray[0]!.length).append(commonSeps.BRACKET_CLOSE).toString(), this, "visit", e);
                     throw e;
+                    }
                 }
             }
+}
+*/
+        geographicMapInterface.getGeographicMapCellPositionFactory().visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray));
+    }
+    
 
-        }
+    void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition) {
+        pathFindingInfo.addStartPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, startGeographicMapCellPosition));
+    }
+    
 
+    void addEndPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition endGeographicMapCellPosition) {
+        pathFindingInfo.addEndPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, endGeographicMapCellPosition));
+    }
+    
+
+    PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, List<List<int>?> graphArray) {
+        throw JException('RuntimeException', '');
+    }
 }
 

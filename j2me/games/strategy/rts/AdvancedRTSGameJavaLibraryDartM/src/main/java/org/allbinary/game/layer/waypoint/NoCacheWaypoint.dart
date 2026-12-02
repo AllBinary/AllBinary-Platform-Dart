@@ -13,137 +13,143 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using RTSLayerEvent = org.allbinary.game.layer.RTSLayerEvent;
-using BuildingEventListenerInterface = org.allbinary.game.layer.building.@event.BuildingEventListenerInterface;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using UnitWaypointBehavior = org.allbinary.game.layer.unit.UnitWaypointBehavior;
-using PathFindingInfoFactory = org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory;
-using ForcedLogUtil = org.allbinary.logic.communication.log.ForcedLogUtil;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using EventStrings = org.allbinary.logic.util.@event.EventStrings;
-using Sound = org.allbinary.media.audio.Sound;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
-using CustomMapGenerator = org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator;
-using RaceTrackGeographicMap = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using PathGenerator = org.allbinary.media.graphics.geography.pathfinding.PathGenerator;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerEvent.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/event/BuildingEventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/unit/UnitWaypointBehavior.dart';
+import 'package:allbinary/org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/ForcedLogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventStrings.dart';
+import 'package:allbinary/org/allbinary/media/audio/Sound.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathGenerator.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointBase.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class NoCacheWaypoint extends WaypointBase implements BuildingEventListenerInterface {
+    late PathFindingLayerInterface ownerLayer;
 
-public class NoCacheWaypoint : WaypointBase, BuildingEventListenerInterface
-{
-    public readonly PathFindingLayerInterface ownerLayer;
-    public NoCacheWaypoint(PathFindingLayerInterface ownerLayer, Sound sound) : base(sound)
-    {
-        // base(sound) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsNoCacheWaypoint() {
+    
+    }
+    
+
+    NoCacheWaypoint(PathFindingLayerInterface ownerLayer, Sound sound) : super(sound) {
+        this.initFieldsNoCacheWaypoint();
+        
         this.ownerLayer = ownerLayer;
     }
+    
 
-    // throws Exception
-    public override void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
-    {
-        base.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
+    @override
+    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+        super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
     }
+    
 
-    public virtual void releaseCachedPaths()
-    {
+    void releaseCachedPaths() {
     }
+    
 
-    // throws Exception
-    public override BasicArrayList getPathsListFromCacheOnly(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    BasicArrayList getPathsListFromCacheOnly(GeographicMapCellPosition geographicMapCellPosition) {
         return BasicArrayListUtil.getInstance().getImmutableInstance();
     }
+    
 
-    // throws Exception
-    public override BasicArrayList getPathsListRunnable(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    BasicArrayList getPathsListRunnable(GeographicMapCellPosition geographicMapCellPosition) {
         return this.createPaths(geographicMapCellPosition);
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getEndGeographicMapCellPosition(GeographicMapCellPosition startGeographicMapCellPosition)
-    {
-        BasicArrayList endList = this.ownerLayer.getEndGeographicMapCellPositionList();
-        GeographicMapCellPosition endGeographicMapCellPosition = ((GeographicMapCellPosition) BasicArrayListUtil.getInstance().getRandom(endList));
-        if (startGeographicMapCellPosition == endGeographicMapCellPosition) {
+    GeographicMapCellPosition getEndGeographicMapCellPosition(GeographicMapCellPosition startGeographicMapCellPosition) {
+        final BasicArrayList endList = this.ownerLayer.getEndGeographicMapCellPositionList();
+        GeographicMapCellPosition endGeographicMapCellPosition = (BasicArrayListUtil.getInstance().getRandom(endList) as GeographicMapCellPosition);
+        if (identical(startGeographicMapCellPosition, endGeographicMapCellPosition)) {
             for (int index = endList.size() - 1; index >= 0; index--) {
-                endGeographicMapCellPosition = ((GeographicMapCellPosition) endList.get(index));
-                if (startGeographicMapCellPosition != endGeographicMapCellPosition) {
+                endGeographicMapCellPosition = (endList.get(index) as GeographicMapCellPosition);
+                if (!identical(startGeographicMapCellPosition, endGeographicMapCellPosition)) {
                     break;
                 }
             }
         }
         return endGeographicMapCellPosition;
     }
+    
 
-    // throws Exception
-    private BasicArrayList createPaths(GeographicMapCellPosition startGeographicMapCellPosition)
-    {
-        GeographicMapCellPosition endGeographicMapCellPosition = this.getEndGeographicMapCellPosition(startGeographicMapCellPosition);
+    BasicArrayList createPaths(GeographicMapCellPosition startGeographicMapCellPosition) {
+        final GeographicMapCellPosition endGeographicMapCellPosition = this.getEndGeographicMapCellPosition(startGeographicMapCellPosition);
         if (endGeographicMapCellPosition == null) {
             return BasicArrayListUtil.getInstance().getImmutableInstance();
         }
-        if (startGeographicMapCellPosition == endGeographicMapCellPosition) {
+        if (identical(startGeographicMapCellPosition, endGeographicMapCellPosition)) {
             if (this.ownerLayer.shouldHandleStartSameAsEnd()) {
                 return BasicArrayListUtil.getInstance().getImmutableInstance();
             } else {
-                throw new Exception("Start should not be End: " + endGeographicMapCellPosition);
+                throw JException('Exception', "Start should not be End: " + jstr(endGeographicMapCellPosition));
             }
         }
-        GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
-        BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-        RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) geographicMapInterface);
-        GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = raceTrackGeographicMap.getGeographicMapCellTypeFactory();
-        CustomMapGenerator customMapGenerator = ((CustomMapGenerator) raceTrackGeographicMap.getCustomMapGenerator());
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
+        final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
+        final RaceTrackGeographicMap raceTrackGeographicMap = (geographicMapInterface as RaceTrackGeographicMap);
+        final GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = raceTrackGeographicMap.getGeographicMapCellTypeFactory();
+        final CustomMapGenerator customMapGenerator = (raceTrackGeographicMap.getCustomMapGenerator() as CustomMapGenerator);
         customMapGenerator.copyMapIntoCustomMap();
-        int[][] customMapArray = customMapGenerator.getCustomMapArray();
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
-        PathFindingInfo pathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
-        BasicArrayList list = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2);
+        final List<List<int>?> customMapArray = customMapGenerator.getCustomMapArray();
+        customMapArray[startGeographicMapCellPosition.getRow()]![startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType();
+        customMapArray[endGeographicMapCellPosition.getRow()]![endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType();
+        final PathFindingInfo pathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray);
+        final BasicArrayList list = PathGenerator.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2);
         if (list.size() < 1) {
-            throw new Exception("Path may have been cleared by clearing caching");
+            throw JException('Exception', "Path may have been cleared by clearing caching");
         }
         return list;
     }
+    
 
-    public override void onEvent(AllBinaryEventObject eventObject)
-    {
+    @override
+    void onEvent(AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
+    
 
-    // throws Exception
-    public virtual void onBuildingEvent(RTSLayerEvent @event)
-    {
+    @override
+    void onBuildingEvent(RTSLayerEvent event) {
     }
+    
 
-    public override void reset()
-    {
+    @override
+    void reset() {
         this.getConnectedWaypointList().clear();
     }
+    
 
-    // throws Exception
-    public override void visit(PathFindingLayerInterface unitLayer)
-    {
+    @override
+    void visit(PathFindingLayerInterface unitLayer) {
         if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
             return;
         }
-        int size = this.getConnectedWaypointList().size();
+        final int size = this.getConnectedWaypointList().size();
         if (size > 0) {
-            UnitWaypointBehavior unitWaypointBehavior = ((UnitWaypointBehavior) unitLayer.getWaypointBehavior());
+            final UnitWaypointBehavior unitWaypointBehavior = (unitLayer.getWaypointBehavior() as UnitWaypointBehavior);
             while (this.getConnectedWaypointList().size() > 0) {
-                CollidableDestroyableDamageableLayer rtsLayer = ((CollidableDestroyableDamageableLayer) this.getConnectedWaypointList().get(0));
+                final CollidableDestroyableDamageableLayer rtsLayer = (this.getConnectedWaypointList().get(0) as CollidableDestroyableDamageableLayer);
                 if (rtsLayer.isDestroyed()) {
                     this.getConnectedWaypointList().remove(rtsLayer);
                 } else {
@@ -154,6 +160,5 @@ public class NoCacheWaypoint : WaypointBase, BuildingEventListenerInterface
             }
         }
     }
-
 }
 

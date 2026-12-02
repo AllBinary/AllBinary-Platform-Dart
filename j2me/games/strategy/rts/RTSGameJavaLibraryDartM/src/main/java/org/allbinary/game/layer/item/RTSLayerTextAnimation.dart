@@ -13,46 +13,54 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.item
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using Image = javax.microedition.lcdui.Image;
-using Animation = org.allbinary.animation.Animation;
-using MyFontProcessor = org.allbinary.graphics.font.MyFontProcessor;
-using UpdateMyFontInterface = org.allbinary.graphics.font.UpdateMyFontInterface;
-using UpdateMyFontProcessor = org.allbinary.graphics.font.UpdateMyFontProcessor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/animation/Animation.dart';
+import 'package:allbinary/org/allbinary/graphics/font/MyFontProcessor.dart';
+import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontInterface.dart';
+import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontProcessor.dart';
 
-namespace org.allbinary.game.layer.item;
+class RTSLayerTextAnimation extends Animation implements UpdateMyFontInterface {
+    late Image image;
+    late String text;
+    late MyFontProcessor myFontProcessor;
+    int fontHeight = 0;
 
-public class RTSLayerTextAnimation : Animation, UpdateMyFontInterface
-{
-    private readonly Image image;
-    private readonly string text;
-    private MyFontProcessor myFontProcessor;
-    private int fontHeight = 0;
-    public RTSLayerTextAnimation(string text, Image image)
-    {
-        this.myFontProcessor = new UpdateMyFontProcessor(this);
+    // Java field initializers run after the base constructor
+    void initFieldsRTSLayerTextAnimation() {
+    
+    
+    this.myFontProcessor = UpdateMyFontProcessor(this);
+    this.fontHeight = 0;
+    }
+    
+
+    RTSLayerTextAnimation(String text, Image image) {
+        this.initFieldsRTSLayerTextAnimation();
         this.text = text;
         this.image = image;
     }
+    
 
-    public virtual void updateMeasurement(Graphics graphics)
-    {
-        Font font = graphics.getFont();
+    @override
+    void updateMeasurement(Graphics graphics) {
+        final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
+    
 
-    public override void paintXY(Graphics graphics, int x, int y)
-    {
+    @override
+    void paintXY(Graphics graphics, int x, int y) {
         this.myFontProcessor.process(graphics);
-        base.paintXY(graphics, x, y);
-        int adjustedCostY = this.image.getHeight() - this.fontHeight;
+        super.paintXY(graphics, x, y);
+        final int adjustedCostY = this.image.getHeight() - this.fontHeight;
         graphics.drawString(this.text, x, y + adjustedCostY, 0);
     }
-
 }
 

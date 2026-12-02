@@ -13,60 +13,69 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using NullPathFindingLayer = org.allbinary.game.layer.NullPathFindingLayer;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using SelectionHudPaintable = org.allbinary.game.layer.SelectionHudPaintable;
-using KeyValueDrawString = org.allbinary.graphics.draw.KeyValueDrawString;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
+import 'package:allbinary/org/allbinary/graphics/draw/KeyValueDrawString.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class WaypointInfoHudPaintable extends SelectionHudPaintable {
+    late KeyValueDrawString keyvalueDrawString;
+    late PathFindingLayerInterface rtsLayerP;
+    int textLine2Y = 0;
 
-public class WaypointInfoHudPaintable : SelectionHudPaintable
-{
-    private readonly KeyValueDrawString keyvalueDrawString;
-    public PathFindingLayerInterface rtsLayerP = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    private int textLine2Y = 0;
-    public WaypointInfoHudPaintable()
-    {
-        this.keyvalueDrawString = new KeyValueDrawString("Owner: ", this.textX);
+    // Java field initializers run after the base constructor
+    void initFieldsWaypointInfoHudPaintable() {
+    
+    this.rtsLayerP = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    this.textLine2Y = 0;
     }
+    
 
-    public override void updateMeasurement(Graphics graphics)
-    {
-        base.updateMeasurement(graphics);
-        Font font = graphics.getFont();
+    WaypointInfoHudPaintable() {
+        this.initFieldsWaypointInfoHudPaintable();
+        this.keyvalueDrawString = KeyValueDrawString("Owner: ", this.textX);
+    }
+    
+
+    @override
+    void updateMeasurement(Graphics graphics) {
+        super.updateMeasurement(graphics);
+        final Font font = graphics.getFont();
         this.textLine2Y = (this.y + font.getHeight());
     }
+    
 
-    public override void updateSelectionInfo()
-    {
-        RTSLayer rtsLayer = ((RTSLayer) this.rtsLayerP);
+    @override
+    void updateSelectionInfo() {
+        final RTSLayer rtsLayer = (this.rtsLayerP as RTSLayer);
         this.setName(rtsLayer.getName());
         this.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface());
         this.keyvalueDrawString.update(rtsLayer.getParentLayer().getName());
     }
+    
 
-    public virtual void setRtsLayer(RTSLayer rtsLayer)
-    {
+    void setRtsLayer(RTSLayer rtsLayer) {
         this.rtsLayerP = rtsLayer;
     }
+    
 
-    public virtual PathFindingLayerInterface getRtsLayer()
-    {
+    PathFindingLayerInterface getRtsLayer() {
         return this.rtsLayerP;
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
-        base.paint(graphics);
+    @override
+    void paint(Graphics graphics) {
+        super.paint(graphics);
         this.keyvalueDrawString.paint(graphics, this.textLine2Y);
         this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
     }
-
 }
 

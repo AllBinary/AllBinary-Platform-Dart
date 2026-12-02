@@ -13,21 +13,31 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLProcessor.dart';
 
-namespace org.allbinary.graphics.opengles;
+class OrthogonalLightingOpenGLProcessorFactory {
+    static final OrthogonalLightingOpenGLProcessorFactory instance = OrthogonalLightingOpenGLProcessorFactory();
+    late OpenGLProcessor sceneLightingOrthogonalModeOpenGLProcessor;
+    late OpenGLProcessor sceneLightsOrthogonalModeOpenGLProcessor;
 
-public class OrthogonalLightingOpenGLProcessorFactory
-{
-    private static readonly OrthogonalLightingOpenGLProcessorFactory instance = new OrthogonalLightingOpenGLProcessorFactory();
-    public static OrthogonalLightingOpenGLProcessorFactory getInstance()
-    {
-        return OrthogonalLightingOpenGLProcessorFactory.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsOrthogonalLightingOpenGLProcessorFactory() {
+    this.sceneLightingOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
+    this.sceneLightsOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
     }
 
-    public OpenGLProcessor sceneLightingOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
-    public OpenGLProcessor sceneLightsOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
+    OrthogonalLightingOpenGLProcessorFactory() {
+        this.initFieldsOrthogonalLightingOpenGLProcessorFactory();
+    }
+    
+
+    static OrthogonalLightingOpenGLProcessorFactory getInstance() {
+        return OrthogonalLightingOpenGLProcessorFactory.instance;
+    }
 }
 

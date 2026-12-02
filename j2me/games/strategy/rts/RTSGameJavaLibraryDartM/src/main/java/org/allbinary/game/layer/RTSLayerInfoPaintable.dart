@@ -13,42 +13,49 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using InitUpdatePaintable = org.allbinary.graphics.paint.InitUpdatePaintable;
-using NullInitUpdatePaintable = org.allbinary.graphics.paint.NullInitUpdatePaintable;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/InitUpdatePaintable.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/NullInitUpdatePaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayerInfoPaintable extends InitUpdatePaintable {
+    late InitUpdatePaintable initUpdatePaintable;
 
-public class RTSLayerInfoPaintable : InitUpdatePaintable
-{
-    private InitUpdatePaintable initUpdatePaintable = NullInitUpdatePaintable.getInstance();
-    public RTSLayerInfoPaintable()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRTSLayerInfoPaintable() {
+    this.initUpdatePaintable = NullInitUpdatePaintable.getInstance();
     }
+    
 
-    public override void update()
-    {
+    RTSLayerInfoPaintable() {
+        this.initFieldsRTSLayerInfoPaintable();
+    }
+    
+
+    @override
+    void update() {
         this.initUpdatePaintable.update();
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void paint(Graphics graphics) {
         this.initUpdatePaintable.paint(graphics);
     }
+    
 
-    public virtual void updateRTSLayerInfoInit(InitUpdatePaintable hudPaintable)
-    {
+    void updateRTSLayerInfoInit(InitUpdatePaintable hudPaintable) {
         this.initUpdatePaintable = hudPaintable;
     }
+    
 
-    public virtual void updateRTSLayerInfoSelection(SelectionHudPaintable hudPaintable)
-    {
+    void updateRTSLayerInfoSelection(SelectionHudPaintable hudPaintable) {
         hudPaintable.updateSelectionInfo();
         this.initUpdatePaintable = hudPaintable;
     }
-
 }
 

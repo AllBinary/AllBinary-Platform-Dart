@@ -13,82 +13,101 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using LayerDistanceUtil = org.allbinary.math.LayerDistanceUtil;
-using PriorityRunnable = org.allbinary.thread.PriorityRunnable;
-using RunnableInterface = org.allbinary.thread.RunnableInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/math/LayerDistanceUtil.dart';
+import 'package:allbinary/org/allbinary/thread/PriorityRunnable.dart';
+import 'package:allbinary/org/allbinary/thread/RunnableInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
 
-namespace org.allbinary.game.layer;
+class WaypointPathRunnableBase implements RunnableInterface, PriorityRunnable {
+    late LayerDistanceUtil layerDistanceUtil;
+    late PathFindingLayerInterface pathFindingLayer;
+    late PathFindingLayerInterface targetPathFindingLayer;
+    int priorityP = 0;
+    bool runningP = false;
 
-public class WaypointPathRunnableBase : RunnableInterface, PriorityRunnable
-{
-    private readonly LayerDistanceUtil layerDistanceUtil = LayerDistanceUtil.getInstance();
-    public PathFindingLayerInterface pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    public PathFindingLayerInterface targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    public int priorityP = int.MaxValue;
-    public bool runningP = false;
-    public virtual bool isRunning()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsWaypointPathRunnableBase() {
+    this.layerDistanceUtil = LayerDistanceUtil.getInstance();
+    this.pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    this.targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
+    this.priorityP = Integer.MAX_VALUE;
+    this.runningP = false;
+    }
+
+    WaypointPathRunnableBase() {
+        this.initFieldsWaypointPathRunnableBase();
+    }
+    
+
+    @override
+    bool isRunning() {
         return this.runningP;
     }
+    
 
-    public virtual void setRunning(bool isRunning)
-    {
+    @override
+    void setRunning(bool isRunning) {
         this.runningP = isRunning;
     }
+    
 
-    // throws Exception
-    public virtual void setThread(global::org.allbinary.thread.NullThread thread)
-    {
+    @override
+    void setThread(Thread thread) {
     }
+    
 
-    public virtual void setTargetLayer(PathFindingLayerInterface waypointLayer)
-    {
+    void setTargetLayer(PathFindingLayerInterface waypointLayer) {
         this.targetPathFindingLayer = waypointLayer;
         this.setPriority();
     }
+    
 
-    public virtual void setPriority()
-    {
-        AllBinaryLayer pathFindingLayer = ((AllBinaryLayer) this.pathFindingLayer);
-        AllBinaryLayer targetLayer = ((AllBinaryLayer) this.targetPathFindingLayer);
+    void setPriority() {
+        final AllBinaryLayer pathFindingLayer = (this.pathFindingLayer as AllBinaryLayer);
+        final AllBinaryLayer targetLayer = (this.targetPathFindingLayer as AllBinaryLayer);
         if (targetLayer != null) {
-            int distance = this.layerDistanceUtil.getDistance(targetLayer, pathFindingLayer);
-            int distanceCategory = distance / 70;
+            final int distance = this.layerDistanceUtil.getDistance(targetLayer, pathFindingLayer);
+            final int distanceCategory = distance ~/ 70;
             this.priorityP = distanceCategory;
         }
     }
+    
 
-    public virtual PathFindingLayerInterface getTargetLayer()
-    {
+    PathFindingLayerInterface getTargetLayer() {
         return this.targetPathFindingLayer;
     }
+    
 
-    public virtual void setUnitLayer(PathFindingLayerInterface unitLayer)
-    {
+    void setUnitLayer(PathFindingLayerInterface unitLayer) {
         this.pathFindingLayer = unitLayer;
     }
+    
 
-    public virtual int getPriority()
-    {
+    @override
+    int getPriority() {
         return this.priorityP;
     }
+    
 
-    public virtual bool isDone()
-    {
+    @override
+    bool isDone() {
         return true;
     }
+    
 
-    public virtual void run()
-    {
+    @override
+    void run() {
     }
+    
 
-    public virtual void reset()
-    {
+    @override
+    void reset() {
     }
-
 }
 

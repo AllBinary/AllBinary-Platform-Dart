@@ -1,19 +1,27 @@
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.image.opengles
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.image.opengles;
+class OpenGLStrings {
+    static final OpenGLStrings instance = OpenGLStrings();
+    late String GL_ERROR_LABEL;
+    late String SET;
 
-public class OpenGLStrings
-{
-    private static readonly OpenGLStrings instance = new OpenGLStrings();
-    public static OpenGLStrings getInstance()
-    {
-        return OpenGLStrings.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsOpenGLStrings() {
+    this.GL_ERROR_LABEL = "GLError: ";
+    this.SET = "set(GL10)";
     }
 
-    public readonly string GL_ERROR_LABEL = "GLError: ";
-    public readonly string SET = "set(GL10)";
+    OpenGLStrings() {
+        this.initFieldsOpenGLStrings();
+    }
+    
+
+    static OpenGLStrings getInstance() {
+        return OpenGLStrings.instance;
+    }
 }
 

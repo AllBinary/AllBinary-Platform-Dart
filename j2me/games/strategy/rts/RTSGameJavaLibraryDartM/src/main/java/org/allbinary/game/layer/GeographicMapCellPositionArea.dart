@@ -13,63 +13,77 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using CircularIndexUtil = org.allbinary.util.CircularIndexUtil;
-using LayerCoveringCellPositionsUtil = org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using CellPositionsUtil = org.allbinary.media.graphics.geography.map.CellPositionsUtil;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayListS = org.allbinary.util.BasicArrayListS;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/CircularIndexUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/CellPositionsUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/GeographicMapCellPositionAreaBase.dart';
 
-namespace org.allbinary.game.layer;
+class GeographicMapCellPositionArea extends GeographicMapCellPositionAreaBase {
+    late CellPositionsUtil cellPositionsUtil;
+    late LayerCoveringCellPositionsUtil layerCoveringCellPositionsUtil;
+    late BasicArrayList reusableOccupyingGeographicMapCellPositionList;
+    late BasicArrayList reusableSurroundingGeographicMapCellPositionList;
+    late CircularIndexUtil surroundingCircularIndexUtil;
+    late AllBinaryLayer layerInterface;
+    late BasicArrayList LIST;
+    late BasicArrayList occupyingGeographicMapCellPositionList;
+    late BasicArrayList surroundingGeographicMapCellPositionList;
 
-public class GeographicMapCellPositionArea : GeographicMapCellPositionAreaBase
-{
-    private readonly CellPositionsUtil cellPositionsUtil = CellPositionsUtil.getInstance();
-    private readonly LayerCoveringCellPositionsUtil layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance();
-    private readonly BasicArrayList reusableOccupyingGeographicMapCellPositionList = new BasicArrayListS(4);
-    private readonly BasicArrayList reusableSurroundingGeographicMapCellPositionList = new BasicArrayListS(12);
-    private readonly CircularIndexUtil surroundingCircularIndexUtil = CircularIndexUtil.createInstance(0);
-    private readonly AllBinaryLayer layerInterface;
-    private BasicArrayList LIST = BasicArrayListUtil.getInstance().getImmutableInstance();
-    private BasicArrayList occupyingGeographicMapCellPositionList;
-    private BasicArrayList surroundingGeographicMapCellPositionList;
-    public GeographicMapCellPositionArea(AllBinaryLayer layerInterface)
-    {
-        this.occupyingGeographicMapCellPositionList = this.LIST;
-        this.surroundingGeographicMapCellPositionList = this.LIST;
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPositionArea() {
+    this.cellPositionsUtil = CellPositionsUtil.getInstance();
+    this.layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance();
+    this.reusableOccupyingGeographicMapCellPositionList = BasicArrayListS(4);
+    this.reusableSurroundingGeographicMapCellPositionList = BasicArrayListS(12);
+    this.surroundingCircularIndexUtil = CircularIndexUtil.createInstance(0);
+    
+    this.LIST = BasicArrayListUtil.getInstance().getImmutableInstance();
+    this.occupyingGeographicMapCellPositionList = this.LIST;
+    this.surroundingGeographicMapCellPositionList = this.LIST;
+    }
+    
+
+    GeographicMapCellPositionArea(AllBinaryLayer layerInterface) {
+        this.initFieldsGeographicMapCellPositionArea();
         this.layerInterface = layerInterface;
     }
+    
 
-    // throws Exception
-    public override void update(BasicGeographicMap geographicMapInterface)
-    {
+    @override
+    void update(BasicGeographicMap geographicMapInterface) {
         this.occupyingGeographicMapCellPositionList = this.layerCoveringCellPositionsUtil.getAllXY(geographicMapInterface, this.layerInterface, this.layerInterface.getXP(), this.layerInterface.getYP(), this.reusableOccupyingGeographicMapCellPositionList);
         this.surroundingGeographicMapCellPositionList = this.cellPositionsUtil.getAllSurrounding(geographicMapInterface, this.occupyingGeographicMapCellPositionList, this.reusableSurroundingGeographicMapCellPositionList);
         this.surroundingCircularIndexUtil.setSize(this.surroundingGeographicMapCellPositionList.size());
     }
+    
 
-    public override BasicArrayList getOccupyingGeographicMapCellPositionList()
-    {
+    @override
+    BasicArrayList getOccupyingGeographicMapCellPositionList() {
         return this.occupyingGeographicMapCellPositionList;
     }
+    
 
-    public override BasicArrayList getSurroundingGeographicMapCellPositionList()
-    {
+    @override
+    BasicArrayList getSurroundingGeographicMapCellPositionList() {
         return this.surroundingGeographicMapCellPositionList;
     }
+    
 
-    public override GeographicMapCellPosition getNextSurroundingGeographicMapCellPosition()
-    {
-        GeographicMapCellPosition geographicMapCellPosition = ((GeographicMapCellPosition) this.surroundingGeographicMapCellPositionList.get(this.surroundingCircularIndexUtil.getIndex()));
+    @override
+    GeographicMapCellPosition getNextSurroundingGeographicMapCellPosition() {
+        final GeographicMapCellPosition geographicMapCellPosition = (this.surroundingGeographicMapCellPositionList.get(this.surroundingCircularIndexUtil.getIndex()) as GeographicMapCellPosition);
         this.surroundingCircularIndexUtil.next();
         return geographicMapCellPosition;
     }
-
 }
 

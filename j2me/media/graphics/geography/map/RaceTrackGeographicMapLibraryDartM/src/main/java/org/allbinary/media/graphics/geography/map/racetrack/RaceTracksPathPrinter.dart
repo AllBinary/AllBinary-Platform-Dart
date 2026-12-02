@@ -13,35 +13,33 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using CommonLabels = org.allbinary.@string.CommonLabels;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTracksPathPrinter {
+    
 
-public class RaceTracksPathPrinter
-{
-    private void printPath(BasicArrayList list)
-    {
-        int size = list.size();
+    void printPath(BasicArrayList list) {
+        final int size = list.size();
         for (int index = 0; index < size; index++) {
-            object anyType = list.get(index);
-            PreLogUtil.put(new StringMaker().append("pathList.add(cellPositionFactory.getInstance").append(anyType.ToString()).append(");").ToString(), this, "printPath");
+            Object anyType = list.get(index);
+            PreLogUtil.put(StringMaker().append("pathList.add(cellPositionFactory.getInstance").append(anyType.toString()).append(");").toString(), this, "printPath");
         }
     }
+    
 
-    public virtual void printPaths(BasicArrayList list)
-    {
-        int size = list.size();
+    void printPaths(BasicArrayList list) {
+        final int size = list.size();
         for (int index = 0; index < size; index++) {
-            Console.WriteLine(new StringMaker().append(" Path ").appendint(index).append(CommonLabels.getInstance().COLON_SEP).ToString());
-            this.printPath(((BasicArrayList) list.get(index)));
+            JSystem.println(jstr(StringMaker().append(" Path ").appendint(index).append(CommonLabels.getInstance().COLON_SEP).toString()));
+            this.printPath((list.get(index) as BasicArrayList));
         }
     }
-
 }
 

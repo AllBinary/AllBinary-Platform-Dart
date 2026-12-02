@@ -13,116 +13,130 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using Layer = org.allbinary.layer.Layer;
-using BasicGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellPositionFactoryInterface = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class NullRaceTrackGeographicMap implements RaceTrackGeographicMapInterface {
+    static final NullRaceTrackGeographicMap NULL_RACE_TRACK_GEOGRAPHIC_MAP = NullRaceTrackGeographicMap();
+    
 
-public class NullRaceTrackGeographicMap : RaceTrackGeographicMapInterface
-{
-    public static readonly NullRaceTrackGeographicMap NULL_RACE_TRACK_GEOGRAPHIC_MAP = new NullRaceTrackGeographicMap();
-    public virtual int? getId()
-    {
-        throw new SystemException();
+    @override
+    int getId() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual string getName()
-    {
-        throw new SystemException();
+    @override
+    String getName() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void reset()
-    {
-        throw new SystemException();
+    @override
+    void reset() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual AllBinaryTiledLayer getAllBinaryTiledLayer()
-    {
-        throw new SystemException();
+    @override
+    AllBinaryTiledLayer getAllBinaryTiledLayer() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual bool getCellPositionsAt(Layer layer, GeographicMapCellPosition[][] currentCellPositionArray, GeographicMapCellPosition[][] cellPositionArray)
-    {
-        throw new SystemException();
+    @override
+    bool getCellPositionsAt(Layer layer, List<List<GeographicMapCellPosition?>?> currentCellPositionArray, List<List<GeographicMapCellPosition?>?> cellPositionArray) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getCellPositionAtXY(int x, int y)
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPosition getCellPositionAtXY(int x, int y) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getCellPositionAtXYNoThrow(int x, int y)
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPosition getCellPositionAtXYNoThrow(int x, int y) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getCellTypeFromMapCellTypeInt(int cellTypeId)
-    {
-        throw new SystemException();
+    @override
+    int getCellTypeFromMapCellTypeInt(int cellTypeId) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellType getCellTypeAtXY(int x, int y)
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellType getCellTypeAtXY(int x, int y) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellType getCellTypeAt(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellType getCellTypeAt(GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicGeographicMapCellPositionFactory getGeographicMapCellPositionFactory()
-    {
-        throw new SystemException();
+    @override
+    BasicGeographicMapCellPositionFactory getGeographicMapCellPositionFactory() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual GeographicMapCellPositionFactoryInterface getGeographicMapCellPositionFactoryInterface()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPositionFactoryInterface getGeographicMapCellPositionFactoryInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicColor getForegroundBasicColor()
-    {
-        throw new SystemException();
+    @override
+    BasicColor getForegroundBasicColor() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicColor getBackgroundBasicColor()
-    {
-        throw new SystemException();
+    @override
+    BasicColor getBackgroundBasicColor() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual RaceTrackInfo getRaceTrackInfo()
-    {
-        throw new SystemException();
+    @override
+    RaceTrackInfo getRaceTrackInfo() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setRaceTrackInfo(RaceTrackInfo aRaceTrackInfo)
-    {
-        throw new SystemException();
+    @override
+    void setRaceTrackInfo(RaceTrackInfo aRaceTrackInfo) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual RaceTrackData getRaceTrackData()
-    {
-        throw new SystemException();
+    @override
+    RaceTrackData getRaceTrackData() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setRaceTrackData(RaceTrackData raceTrackData)
-    {
-        throw new SystemException();
+    @override
+    void setRaceTrackData(RaceTrackData raceTrackData) {
+        throw JException('RuntimeException', '');
     }
-
 }
 

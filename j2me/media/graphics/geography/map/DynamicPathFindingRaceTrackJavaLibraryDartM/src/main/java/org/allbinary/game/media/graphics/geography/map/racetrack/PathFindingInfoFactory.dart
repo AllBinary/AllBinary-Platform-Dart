@@ -13,90 +13,98 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BasicGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory;
-using BasicGeographicMapUtil = org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
-using BasePathFindingInfoFactory = org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory;
-using RaceTrackGeographicMapCellType = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType;
-using RaceTrackRoadsGeographicMapCellHistoryFactory = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory;
-using PathFindingNodeCostInfoFactoryBase = org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase;
-using BasicGeographicMapGraph = org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapGraph;
-using BasicGeographicMapPathFinder = org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapPathFinder;
-using PathFinderGraphVisitorFactoryBase = org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using PathFindingNodeCostInfoFactory = org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory;
-using BasicArrayListS = org.allbinary.util.BasicArrayListS;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/BasePathFindingInfoFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapGraph.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapPathFinder.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactory.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
+import 'package:allbinary/org/allbinary/game/media/graphics/geography/map/racetrack/SimplePathFinderGraphVisitorFactory.dart';
 
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+class PathFindingInfoFactory extends BasePathFindingInfoFactory {
+    static late PathFindingInfoFactory instance;
+    int MAX_DIRECTIONS = 0;
+    late PathFindingInfo pathFindingInfo;
+    late BasicGeographicMapGraph basicGeographicMapGraph;
+    late BasicGeographicMapPathFinder basicGeographicMapPathFinder;
+    late PathFinderGraphVisitorFactoryBase pathFinderGraphVisitorFactoryInterface;
 
-public class PathFindingInfoFactory : BasePathFindingInfoFactory
-{
-    private static PathFindingInfoFactory instance = null;
-    public static PathFindingInfoFactory getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPathFindingInfoFactory() {
+    this.MAX_DIRECTIONS = 4;
+    
+    
+    
+    
+    }
+    
+
+    static PathFindingInfoFactory getInstance() {
         return PathFindingInfoFactory.instance;
     }
+    
 
-    public static void initMax(int max)
-    {
-        PathFindingInfoFactory.instance = new PathFindingInfoFactory(new SimplePathFinderGraphVisitorFactory(1, 1, int.MaxValue), max);
+    static void initMax(int max) {
+        PathFindingInfoFactory.instance = PathFindingInfoFactory(SimplePathFinderGraphVisitorFactory(1, 1, Integer.MAX_VALUE), max);
     }
+    
 
-    private readonly int MAX_DIRECTIONS = 4;
-    private readonly PathFindingInfo pathFindingInfo;
-    private readonly BasicGeographicMapGraph basicGeographicMapGraph;
-    private readonly BasicGeographicMapPathFinder basicGeographicMapPathFinder;
-    private readonly PathFinderGraphVisitorFactoryBase pathFinderGraphVisitorFactoryInterface;
-    private PathFindingInfoFactory(PathFinderGraphVisitorFactoryBase pathFinderGraphVisitorFactoryInterface, int max)
-    {
-        CommonStrings commonStrings = CommonStrings.getInstance();
+    PathFindingInfoFactory(PathFinderGraphVisitorFactoryBase pathFinderGraphVisitorFactoryInterface, int max) {
+        this.initFieldsPathFindingInfoFactory();
+        final CommonStrings commonStrings = CommonStrings.getInstance();
         PreLogUtil.put("Using Dynamic Path Finding", this, commonStrings.GET_INSTANCE);
-        this.basicGeographicMapPathFinder = new BasicGeographicMapPathFinder(max);
-        this.pathFindingInfo = new PathFindingInfo(new PathFindingNodeCostInfoFactory(max), new BasicArrayListS(1), new BasicArrayListS(1));
-        this.basicGeographicMapGraph = new BasicGeographicMapGraph(((PathFindingNodeCostInfoFactory) this.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface()));
+        this.basicGeographicMapPathFinder = BasicGeographicMapPathFinder(max);
+        this.pathFindingInfo = PathFindingInfo(PathFindingNodeCostInfoFactory(max), BasicArrayListS(1), BasicArrayListS(1));
+        this.basicGeographicMapGraph = BasicGeographicMapGraph((this.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface() as PathFindingNodeCostInfoFactory));
         this.pathFinderGraphVisitorFactoryInterface = pathFinderGraphVisitorFactoryInterface;
     }
+    
 
-    // throws Exception
-    public override PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, int[][] mapArray)
-    {
-        PathFindingInfo pathFindingInfo = new PathFindingInfo(this.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), new BasicArrayListS(1), new BasicArrayListS(1));
+    @override
+    PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, List<List<int>?> mapArray) {
+        final PathFindingInfo pathFindingInfo = PathFindingInfo(this.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), BasicArrayListS(1), BasicArrayListS(1));
         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init();
         this.init(geographicMapInterface, pathFindingInfo, mapArray);
-        this.basicGeographicMapPathFinder.init(geographicMapInterface, this.basicGeographicMapGraph, this.pathFinderGraphVisitorFactoryInterface.getInstance(geographicMapInterface));
+        this.basicGeographicMapPathFinder.init(geographicMapInterface, this.basicGeographicMapGraph, this.pathFinderGraphVisitorFactoryInterface.getInstance1(geographicMapInterface));
         pathFindingInfo.setPathFinder(this.basicGeographicMapPathFinder);
         return pathFindingInfo;
     }
+    
 
-    // throws Exception
-    public override void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int[][] mapArray)
-    {
-        base.init(geographicMapInterface, pathFindingInfo, mapArray);
+    void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, List<List<int>?> mapArray) {
+        super.init(geographicMapInterface, pathFindingInfo, mapArray);
         this.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray);
     }
+    
 
-    // throws Exception
-    private void buildPathFindingNodesForCellPosition(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int[][] mapArray, GeographicMapCellPosition cellPosition)
-    {
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
-        int cellTypeId = mapArray[cellPosition.getRow()][cellPosition.getColumn()];
-        GeographicMapCellType geographicMapCellType = GeographicMapCellTypeFactory.getInstance().get(geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId));
-        RaceTrackGeographicMapCellType raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType) geographicMapCellType);
-        AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        PathFindingNodeCostInfoFactoryBase pathFindingNodeCostInfoFactoryInterface = pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface();
-        BasicGeographicMapUtil basicGeographicMapUtil = BasicGeographicMapUtil.getInstance();
+    void buildPathFindingNodesForCellPosition(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, List<List<int>?> mapArray, GeographicMapCellPosition cellPosition) {
+        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
+        final int cellTypeId = mapArray[cellPosition.getRow()]![cellPosition.getColumn()];
+        final GeographicMapCellType geographicMapCellType = GeographicMapCellTypeFactory.getInstance().get(geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId));
+        final RaceTrackGeographicMapCellType raceTrackGeographicMapCellType = (geographicMapCellType as RaceTrackGeographicMapCellType);
+        final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
+        final PathFindingNodeCostInfoFactoryBase pathFindingNodeCostInfoFactoryInterface = pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface();
+        final BasicGeographicMapUtil basicGeographicMapUtil = BasicGeographicMapUtil.getInstance();
         int row = 0;
         int column = 0;
-        GeographicMapCellPosition goingToGeographicMapCellPosition = null;
+        late GeographicMapCellPosition goingToGeographicMapCellPosition;
         int costFromStart = 0;
         int costToEnd = 0;
         for (int index = 0; index < this.MAX_DIRECTIONS; index++) {
@@ -110,20 +118,18 @@ public class PathFindingInfoFactory : BasePathFindingInfoFactory
             }
         }
     }
+    
 
-    // throws Exception
-    private void buildPathFindingNodes(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int[][] mapArray)
-    {
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
-        AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        int totalColumns = allBinaryTiledLayer.getColumns();
-        int totalRows = allBinaryTiledLayer.getRows();
+    void buildPathFindingNodes(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, List<List<int>?> mapArray) {
+        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
+        final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
+        final int totalColumns = allBinaryTiledLayer.getColumns();
+        final int totalRows = allBinaryTiledLayer.getRows();
         for (int column = 0; column < totalColumns; column++) {
             for (int row = 0; row < totalRows; row++) {
                 this.buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory.getAt(column, row));
             }
         }
     }
-
 }
 

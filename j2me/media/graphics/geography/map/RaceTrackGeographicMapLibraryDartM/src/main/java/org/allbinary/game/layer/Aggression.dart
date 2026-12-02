@@ -13,54 +13,60 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
 
-namespace org.allbinary.game.layer;
+class Aggression {
+    late int ram;
+    late int projectile;
+    late int drops;
 
-public class Aggression
-{
-    private int? ram = SmallIntegerSingletonFactory.getInstance().getAt(0);
-    private int? projectile = SmallIntegerSingletonFactory.getInstance().getAt(0);
-    private int? drops = SmallIntegerSingletonFactory.getInstance().getAt(0);
-    public Aggression(int? ram, int? projectile, int? drops)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsAggression() {
+    this.ram = SmallIntegerSingletonFactory.getInstance().getAt(0);
+    this.projectile = SmallIntegerSingletonFactory.getInstance().getAt(0);
+    this.drops = SmallIntegerSingletonFactory.getInstance().getAt(0);
+    }
+    
+
+    Aggression(int ram, int projectile, int drops) {
+        this.initFieldsAggression();
         this.setRam(ram);
         this.setProjectile(projectile);
         this.setDrops(drops);
     }
+    
 
-    public virtual int? getRam()
-    {
+    int getRam() {
         return this.ram;
     }
+    
 
-    public virtual void setRam(int? ram)
-    {
+    void setRam(int ram) {
         this.ram = ram;
     }
+    
 
-    public virtual int? getProjectile()
-    {
+    int getProjectile() {
         return this.projectile;
     }
+    
 
-    public virtual void setProjectile(int? projectile)
-    {
+    void setProjectile(int projectile) {
         this.projectile = projectile;
     }
+    
 
-    public virtual int? getDrops()
-    {
+    int getDrops() {
         return this.drops;
     }
+    
 
-    public virtual void setDrops(int? drops)
-    {
+    void setDrops(int drops) {
         this.drops = drops;
     }
-
 }
 

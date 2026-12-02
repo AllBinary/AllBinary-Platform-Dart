@@ -13,22 +13,22 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
 
-namespace org.allbinary.game.layer;
+class TiledLayerUtil {
+    static final TiledLayerUtil instance = TiledLayerUtil();
+    
 
-public class TiledLayerUtil
-{
-    private static readonly TiledLayerUtil instance = new TiledLayerUtil();
-    public static TiledLayerUtil getInstance()
-    {
+    static TiledLayerUtil getInstance() {
         return TiledLayerUtil.instance;
     }
+    
 
-    public virtual int keepOnBorderdMapX(AllBinaryTiledLayer terrainTiledLayer, int x, int width, int mapBorderBufferWidth)
-    {
+    int keepOnBorderdMapX(AllBinaryTiledLayer terrainTiledLayer, int x, int width, int mapBorderBufferWidth) {
         int newX = x;
         int maxRight = terrainTiledLayer.getWidth() - width - mapBorderBufferWidth;
         if (x + width > maxRight) {
@@ -39,9 +39,9 @@ public class TiledLayerUtil
         }
         return newX;
     }
+    
 
-    public virtual int keepOnBorderdMapY(AllBinaryTiledLayer terrainTiledLayer, int y, int height, int mapBorderBufferHeight)
-    {
+    int keepOnBorderdMapY(AllBinaryTiledLayer terrainTiledLayer, int y, int height, int mapBorderBufferHeight) {
         int newY = y;
         int maxBottom = terrainTiledLayer.getHeight() - height - mapBorderBufferHeight;
         if (y + height > maxBottom) {
@@ -52,9 +52,9 @@ public class TiledLayerUtil
         }
         return newY;
     }
+    
 
-    public virtual int keepOnMapX(AllBinaryTiledLayer terrainTiledLayer, int x, int width)
-    {
+    int keepOnMapX(AllBinaryTiledLayer terrainTiledLayer, int x, int width) {
         int newX = x;
         int maxRight = terrainTiledLayer.getWidth() - width;
         if (x >= maxRight) {
@@ -65,9 +65,9 @@ public class TiledLayerUtil
         }
         return newX;
     }
+    
 
-    public virtual int keepOnMapY(AllBinaryTiledLayer terrainTiledLayer, int y, int height)
-    {
+    int keepOnMapY(AllBinaryTiledLayer terrainTiledLayer, int y, int height) {
         int newY = y;
         int maxBottom = terrainTiledLayer.getHeight() - height;
         if (y >= maxBottom) {
@@ -78,6 +78,5 @@ public class TiledLayerUtil
         }
         return newY;
     }
-
 }
 

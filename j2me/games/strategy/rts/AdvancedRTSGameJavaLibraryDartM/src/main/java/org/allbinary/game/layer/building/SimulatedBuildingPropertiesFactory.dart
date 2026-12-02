@@ -13,54 +13,58 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.building
 
-using System;
-using System.Linq;
-using DamageFloaters = org.allbinary.game.combat.damage.DamageFloaters;
-using TrackingEvent = org.allbinary.game.tracking.TrackingEvent;
-using TrackingEventHandler = org.allbinary.game.tracking.TrackingEventHandler;
-using NullPaintable = org.allbinary.graphics.paint.NullPaintable;
-using Paintable = org.allbinary.graphics.paint.Paintable;
-using StdUtil = org.allbinary.logic.StdUtil;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/combat/damage/DamageFloaters.dart';
+import 'package:allbinary/org/allbinary/game/tracking/TrackingEvent.dart';
+import 'package:allbinary/org/allbinary/game/tracking/TrackingEventHandler.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/NullPaintable.dart';
+import 'package:allbinary/org/allbinary/graphics/paint/Paintable.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/BuildingPropertiesFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/building/BuildingLayer.dart';
 
-namespace org.allbinary.game.layer.building;
+class SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactory {
+    static final SimulatedBuildingPropertiesFactory instanceC = SimulatedBuildingPropertiesFactory();
+    
 
-public class SimulatedBuildingPropertiesFactory : BuildingPropertiesFactory
-{
-    private static readonly SimulatedBuildingPropertiesFactory instanceC = new SimulatedBuildingPropertiesFactory();
-    public static SimulatedBuildingPropertiesFactory getInstance()
-    {
+    static SimulatedBuildingPropertiesFactory getInstance() {
         return SimulatedBuildingPropertiesFactory.instanceC;
     }
+    
 
-    public override int getEfficiencyPerLevel(BuildingLayer buildingLayer)
-    {
+    @override
+    int getEfficiencyPerLevel(BuildingLayer buildingLayer) {
         return 0;
     }
+    
 
-    public override DamageFloaters getDamageFloaters(BuildingLayer buildingLayer)
-    {
-        DamageFloaters damageFloaters = DamageFloaters.getInstance();
+    @override
+    DamageFloaters getDamageFloaters(BuildingLayer buildingLayer) {
+        final DamageFloaters damageFloaters = DamageFloaters.getInstance();
         this.damageFloatersPaintableInterface = damageFloaters;
         return damageFloaters;
     }
+    
 
-    // throws Exception
-    public override Paintable getHealthBar(BuildingLayer buildingLayer)
-    {
+    @override
+    Paintable getHealthBar(BuildingLayer buildingLayer) {
         return NullPaintable.getInstance();
     }
+    
 
-    public override ABHashtable<object, object> getHashtable()
-    {
+    @override
+    ABHashtable getHashtable() {
         return StdUtil.getInstance().NULL_TABLE;
     }
+    
 
-    public override TrackingEvent getTrackingEvent(BuildingLayer buildingLayer)
-    {
-        return new TrackingEvent(TrackingEventHandler.getInstance());
+    @override
+    TrackingEvent getTrackingEvent(BuildingLayer buildingLayer) {
+        return TrackingEvent(TrackingEventHandler.getInstance());
     }
-
 }
 

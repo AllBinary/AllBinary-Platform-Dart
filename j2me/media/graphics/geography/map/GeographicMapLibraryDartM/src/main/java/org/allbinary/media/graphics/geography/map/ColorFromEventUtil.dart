@@ -13,41 +13,46 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using AllBinaryGameCanvas = org.allbinary.game.displayable.canvas.AllBinaryGameCanvas;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class ColorFromEventUtil {
+    static final ColorFromEventUtil instance = ColorFromEventUtil();
+    late BasicColor YELLOW;
+    int COLOR_INT = 0;
 
-public class ColorFromEventUtil
-{
-    private static readonly ColorFromEventUtil instance = new ColorFromEventUtil();
-    public static ColorFromEventUtil getInstance()
-    {
-        return ColorFromEventUtil.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsColorFromEventUtil() {
+    this.YELLOW = BasicColorFactory.getInstance().YELLOW;
+    this.COLOR_INT = (this.YELLOW).toInt();
     }
 
-    private readonly BasicColor YELLOW = BasicColorFactory.getInstance().YELLOW;
-    public readonly int COLOR_INT;
-    public virtual BasicColor getForegroundColor(AllBinaryGameCanvas gameCanvasInterface)
-    {
+    ColorFromEventUtil() {
+        this.initFieldsColorFromEventUtil();
+    }
+    
+
+    static ColorFromEventUtil getInstance() {
+        return ColorFromEventUtil.instance;
+    }
+    
+
+    BasicColor getForegroundColor(AllBinaryGameCanvas gameCanvasInterface) {
         BasicColor color = this.YELLOW;
-        GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) gameCanvasInterface.getLayerManager());
-        BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = (gameCanvasInterface.getLayerManager() as GeographicMapCompositeInterface);
+        final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         if (geographicMapInterface != null) {
-            BasicColor foregroundBasicColor = geographicMapInterface.getForegroundBasicColor();
+            final BasicColor foregroundBasicColor = geographicMapInterface.getForegroundBasicColor();
             color = foregroundBasicColor;
         }
         return color;
     }
-
-    public ColorFromEventUtil()
-    {
-        this.COLOR_INT = this.YELLOW.intValue();
-    }
-
 }
 

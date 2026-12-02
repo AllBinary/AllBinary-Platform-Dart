@@ -13,90 +13,77 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using Canvas = javax.microedition.lcdui.Canvas;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using LockedFeatureNotificationUtil = org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil;
-using LockedUtil = org.allbinary.logic.system.security.licensing.LockedUtil;
-using Processor = org.allbinary.canvas.Processor;
-using AllBinaryGameCanvas = org.allbinary.game.displayable.canvas.AllBinaryGameCanvas;
-using PreGameSelectorPaintable = org.allbinary.game.displayable.canvas.PreGameSelectorPaintable;
-using GameKeyEventHandler = org.allbinary.game.input.@event.GameKeyEventHandler;
-using GameKeyEventUtil = org.allbinary.game.input.@event.GameKeyEventUtil;
-using GameState = org.allbinary.game.state.GameState;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using SecondaryPlayerQueueFactory = org.allbinary.media.audio.SecondaryPlayerQueueFactory;
-using SelectSound = org.allbinary.media.audio.SelectSound;
-using ABRunnable = org.allbinary.thread.ABRunnable;
-using ThreadObjectUtil = org.allbinary.thread.ThreadObjectUtil;
-using TimeDelayHelper = org.allbinary.time.TimeDelayHelper;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Canvas.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/system/security/licensing/LockedFeatureNotificationUtil.dart';
+import 'package:allbinary/org/allbinary/logic/system/security/licensing/LockedUtil.dart';
+import 'package:allbinary/org/allbinary/canvas/Processor.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEventUtil.dart';
+import 'package:allbinary/org/allbinary/game/state/GameState.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/audio/SecondaryPlayerQueueFactory.dart';
+import 'package:allbinary/org/allbinary/media/audio/SelectSound.dart';
+import 'package:allbinary/org/allbinary/thread/ABRunnable.dart';
+import 'package:allbinary/org/allbinary/thread/ThreadObjectUtil.dart';
+import 'package:allbinary/org/allbinary/time/TimeDelayHelper.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessorInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInputCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInput.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessorComposite.dart';
 
-namespace org.allbinary.game.input;
+class PreGameSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface, PlayerGameInputCompositeInterface {
+    late LogUtil logUtil;
+    late AllBinaryGameCanvas gameCanvas;
+    late PreGameSelectorPaintable preGameSelectorPaintable;
+    late TimeDelayHelper inputTimeHelper;
+    late GameState nextGameState;
+    late PlayerGameInput playerGameInput;
+    int lockedIndex = 0;
+    late ABRunnable abRunnable;
 
-public class PreGameSelectionGameInputProcessor : Processor, GameInputProcessorInterface, PlayerGameInputCompositeInterface
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly AllBinaryGameCanvas gameCanvas;
-    private readonly PreGameSelectorPaintable preGameSelectorPaintable;
-    private readonly TimeDelayHelper inputTimeHelper = new TimeDelayHelper(650);
-    private readonly GameState nextGameState;
-    private readonly PlayerGameInput playerGameInput;
-    private readonly int lockedIndex;
-    public class PreGameSelectionRunnable : ABRunnable
-    {
-        private readonly PreGameSelectionGameInputProcessor outer;
-
-        private readonly PreGameSelectionGameInputProcessor inputProcessor;
-        public PreGameSelectionRunnable(PreGameSelectionGameInputProcessor outer, PreGameSelectionGameInputProcessor inputProcessor)
-        {
-            this.outer = outer;
-            this.inputProcessor = inputProcessor;
-        }
-
-        public override void run()
-        {
-            try {
-                this.setRunning(true);
-                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
-                this.inputProcessor.gameCanvas.setGameState(this.inputProcessor.nextGameState);
-                GameKeyEventHandler.getInstance().removeListener(this.inputProcessor.getPlayerGameInput());
-                this.setRunning(false);
-            } catch (Exception e) {
-                this.setRunning(false);
-                LogUtil logUtil = LogUtil.getInstance();
-                CommonStrings commonStrings = CommonStrings.getInstance();
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
+    // Java field initializers run after the base constructor
+    void initFieldsPreGameSelectionGameInputProcessor() {
+    this.logUtil = LogUtil.getInstance();
+    
+    
+    this.inputTimeHelper = TimeDelayHelper(650);
+    
+    
+    
+    this.abRunnable = PreGameSelectionRunnable(this);
     }
-    private readonly ABRunnable abRunnable;
-    public PreGameSelectionGameInputProcessor(AllBinaryGameCanvas gameCanvas, PreGameSelectorPaintable preGameSelectorPaintable, GameState nextGameState, int lockedIndex)
-    {
-        this.abRunnable = new PreGameSelectionRunnable(this, this);
+    
+
+    PreGameSelectionGameInputProcessor(AllBinaryGameCanvas gameCanvas, PreGameSelectorPaintable preGameSelectorPaintable, GameState nextGameState, int lockedIndex) {
+        this.initFieldsPreGameSelectionGameInputProcessor();
         this.gameCanvas = gameCanvas;
         this.preGameSelectorPaintable = preGameSelectorPaintable;
         this.nextGameState = nextGameState;
-        this.playerGameInput = new GameInputProcessorComposite("Pre Game Selection", this);
+        this.playerGameInput = GameInputProcessorComposite("Pre Game Selection", this);
         this.lockedIndex = lockedIndex;
     }
+    
 
-    // throws Exception
-    public override void process()
-    {
+    @override
+    void process() {
         this.getPlayerGameInput().update();
     }
+    
 
-    // throws Exception
-    public virtual void onInput(BasicArrayList list)
-    {
+    @override
+    void onInput(BasicArrayList list) {
         int size = list.size();
         for (int index = 0; index < size; index++) {
-            object anyType = list.get(index);
+            Object anyType = list.get(index);
             int key = GameKeyEventUtil.getKey(anyType);
             if (key == Canvas.LEFT || key == Canvas.RIGHT || key == Canvas.UP || key == Canvas.DOWN) {
                 if (this.inputTimeHelper.isTimeTNT()) {
@@ -107,9 +94,9 @@ public class PreGameSelectionGameInputProcessor : Processor, GameInputProcessorI
             } else if (key == Canvas.KEY_NUM0) {
                 int selectedIndex = this.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex();
                 if (selectedIndex < this.lockedIndex || !LockedUtil.getInstance().isLocked()) {
-                    if (!abRunnable.isRunning()) {
-                        abRunnable.setRunning(true);
-                        ThreadObjectUtil.getInstance().processThread(abRunnable);
+                    if (!this.abRunnable.isRunning()) {
+                        this.abRunnable.setRunning(true);
+                        ThreadObjectUtil.getInstance().processThread(this.abRunnable);
                     }
                     break;
                 } else {
@@ -119,30 +106,67 @@ public class PreGameSelectionGameInputProcessor : Processor, GameInputProcessorI
         }
         list.clear();
     }
+    
 
-    public virtual PreGameSelectorPaintable getPreGameSelectorPaintable()
-    {
+    PreGameSelectorPaintable getPreGameSelectorPaintable() {
         return this.preGameSelectorPaintable;
     }
+    
 
-    // throws Exception
-    public virtual void processInput(AllBinaryLayerManager layerManager)
-    {
+    @override
+    void processInput(AllBinaryLayerManager layerManager) {
     }
+    
 
-    public virtual void initInputProcessors()
-    {
+    @override
+    void initInputProcessors() {
     }
+    
 
-    public virtual string getName()
-    {
-        return this.ToString();
+    @override
+    String getName() {
+        return this.toString();
     }
+    
 
-    public virtual PlayerGameInput getPlayerGameInput()
-    {
+    @override
+    PlayerGameInput getPlayerGameInput() {
         return this.playerGameInput;
     }
+}
 
+class PreGameSelectionRunnable extends ABRunnable {
+    late PreGameSelectionGameInputProcessor inputProcessor;
+
+    // Java field initializers run after the base constructor
+    void initFieldsPreGameSelectionRunnable() {
+        
+    }
+        
+
+        PreGameSelectionRunnable(PreGameSelectionGameInputProcessor inputProcessor) {
+            this.initFieldsPreGameSelectionRunnable();
+            this.inputProcessor = inputProcessor;
+        }
+        
+
+        @override
+        void run() {
+            try {
+                this.setRunning(true);
+                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
+                this.inputProcessor.gameCanvas.setGameState(this.inputProcessor.nextGameState);
+                GameKeyEventHandler.getInstance().removeListener(this.inputProcessor.getPlayerGameInput());
+                this.setRunning(false);
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
+                this.setRunning(false);
+                final LogUtil logUtil = LogUtil.getInstance();
+                final CommonStrings commonStrings = CommonStrings.getInstance();
+                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
+                }
+            }
+        }
 }
 

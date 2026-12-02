@@ -13,52 +13,62 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.drop
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using CellPositionFactory = org.allbinary.graphics.CellPositionFactory;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
 
-namespace org.allbinary.media.graphics.geography.map.drop;
+class DropCellPositionHistory {
+    static final DropCellPositionHistory SINGLETON = DropCellPositionHistory();
+    late CellPositionFactory cellPositionFactory;
+    late BasicArrayList positionList;
+    late BasicArrayList layerList;
 
-public class DropCellPositionHistory
-{
-    private static readonly DropCellPositionHistory SINGLETON = new DropCellPositionHistory();
-    public static DropCellPositionHistory getInstance()
-    {
-        return DropCellPositionHistory.SINGLETON;
+    // Java field initializers run after the base constructor
+    void initFieldsDropCellPositionHistory() {
+    this.cellPositionFactory = CellPositionFactory.getInstance();
+    this.positionList = BasicArrayListD();
+    this.layerList = BasicArrayListD();
     }
 
-    private readonly CellPositionFactory cellPositionFactory = CellPositionFactory.getInstance();
-    private BasicArrayList positionList = new BasicArrayListD();
-    private BasicArrayList layerList = new BasicArrayListD();
-    public virtual void add(CellPosition cellPosition, AllBinaryLayer layerInterface)
-    {
+    DropCellPositionHistory() {
+        this.initFieldsDropCellPositionHistory();
+    }
+    
+
+    static DropCellPositionHistory getInstance() {
+        return DropCellPositionHistory.SINGLETON;
+    }
+    
+
+    void add(CellPosition cellPosition, AllBinaryLayer layerInterface) {
         this.positionList.add(cellPosition);
         this.layerList.add(layerInterface);
     }
+    
 
-    public virtual void addAll(BasicArrayList list, AllBinaryLayer layerInterface)
-    {
+    void addAll(BasicArrayList list, AllBinaryLayer layerInterface) {
         for (int index = list.size() - 1; index >= 0; index--) {
-            this.add(((CellPosition) list.get(index)), layerInterface);
+            this.add((list.get(index) as CellPosition), layerInterface);
         }
     }
+    
 
-    public virtual void remove(CellPosition cellPosition)
-    {
+    void remove(CellPosition cellPosition) {
         int index = this.positionList.indexOf(cellPosition);
         if (index >= 0) {
             this.positionList.removeAt(index);
             this.layerList.removeAt(index);
         }
     }
+    
 
-    public virtual void removeAll(AllBinaryLayer layerInterface)
-    {
+    void removeAll(AllBinaryLayer layerInterface) {
         int index = 0;
         while (index != -1) {
             index = this.layerList.indexOf(layerInterface);
@@ -68,49 +78,48 @@ public class DropCellPositionHistory
             }
         }
     }
+    
 
-    public virtual void clear()
-    {
+    void clear() {
         this.positionList.clear();
         this.layerList.clear();
     }
+    
 
-    public virtual bool isCellPositionWithDrop(CellPosition cellPosition)
-    {
+    bool isCellPositionWithDrop(CellPosition cellPosition) {
         return this.positionList.contains(cellPosition);
     }
+    
 
-    public virtual bool anyCellPositionWithDrop(BasicArrayList list)
-    {
+    bool anyCellPositionWithDrop(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
-            if (this.isCellPositionWithDrop(((CellPosition) list.get(index)))) {
+            if (this.isCellPositionWithDrop((list.get(index) as CellPosition))) {
                 return true;
             }
         }
         return false;
     }
+    
 
-    public virtual CellPosition getCellPositionWithDrop(BasicArrayList list)
-    {
-        CellPosition cellPosition = null;
+    CellPosition getCellPositionWithDrop(BasicArrayList list) {
+        late CellPosition cellPosition;
         for (int index = list.size() - 1; index >= 0; index--) {
-            cellPosition = ((CellPosition) list.get(index));
+            cellPosition = (list.get(index) as CellPosition);
             if (this.isCellPositionWithDrop(cellPosition)) {
                 return cellPosition;
             }
         }
         return this.cellPositionFactory.NONE;
     }
+    
 
-    public virtual AllBinaryLayer getLayerInterface(CellPosition cellPosition)
-    {
+    AllBinaryLayer getLayerInterface(CellPosition cellPosition) {
         int index = this.positionList.indexOf(cellPosition);
         if (index >= 0) {
-            return ((AllBinaryLayer) this.layerList.get(index));
+            return (this.layerList.get(index) as AllBinaryLayer);
         } else {
             return AllBinaryLayer.NULL_ALLBINARY_LAYER;
         }
     }
-
 }
 

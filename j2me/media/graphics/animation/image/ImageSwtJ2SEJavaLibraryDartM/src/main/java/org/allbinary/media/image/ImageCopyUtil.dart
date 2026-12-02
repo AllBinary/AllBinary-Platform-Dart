@@ -13,66 +13,82 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using Features = org.allbinary.game.configuration.feature.Features;
-using GameFeatureFactory = org.allbinary.game.configuration.feature.GameFeatureFactory;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using OpenGLFeatureFactory = org.allbinary.graphics.opengles.OpenGLFeatureFactory;
-using OpenGLUtil = org.allbinary.graphics.opengles.OpenGLUtil;
-using OpenGLESDeviceImageTranslate = org.allbinary.image.opengles.OpenGLESDeviceImageTranslate;
-using OpenGLESImage = org.allbinary.image.opengles.OpenGLESImage;
-using OpenGLESImageExclusionUtil = org.allbinary.image.opengles.OpenGLESImageExclusionUtil;
-using OpenGLESImageProperties = org.allbinary.image.opengles.OpenGLESImageProperties;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using ImageData = org.eclipse.swt.graphics.ImageData;
-using SwtDeviceComponent = org.microemu.app.ui.swt.SwtDeviceComponent;
-using PostLoadSwtImmutableImageProcessor = org.microemu.device.swt.PostLoadSwtImmutableImageProcessor;
-using PostLoadSwtMutableImageProcessor = org.microemu.device.swt.PostLoadSwtMutableImageProcessor;
-using SwtImmutableImage = org.microemu.device.swt.SwtImmutableImage;
-using SwtMutableImage = org.microemu.device.swt.SwtMutableImage;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/GameFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLUtil.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESDeviceImageTranslate.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImage.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImageExclusionUtil.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImageProperties.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/ImageData.dart';
+import 'package:allbinary/org/microemu/app/ui/swt/SwtDeviceComponent.dart';
+import 'package:allbinary/org/microemu/device/swt/PostLoadSwtImmutableImageProcessor.dart';
+import 'package:allbinary/org/microemu/device/swt/PostLoadSwtMutableImageProcessor.dart';
+import 'package:allbinary/org/microemu/device/swt/SwtImmutableImage.dart';
+import 'package:allbinary/org/microemu/device/swt/SwtMutableImage.dart';
+import 'package:allbinary/org/allbinary/media/image/SwtOpenGLESImageBridge.dart';
 
-namespace org.allbinary.media.image;
+class ImageCopyUtil {
+    static final ImageCopyUtil instance = ImageCopyUtil();
+    late LogUtil logUtil;
+    late CommonStrings commonStrings;
+    late GameFeatureFactory gameFeatureFactory;
+    late Features features;
+    late OpenGLFeatureFactory openGLFeatureFactory;
+    late OpenGLUtil openGLUtil;
+    late OpenGLESImageExclusionUtil openGLESImageExclusionUtil;
+    late String NO_COPY;
+    late String UNABLE;
+    late String INFORMATION;
+    late String LEADERBOARD;
 
-public class ImageCopyUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly ImageCopyUtil instance = new ImageCopyUtil();
-    public static ImageCopyUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsImageCopyUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+    this.gameFeatureFactory = GameFeatureFactory.getInstance();
+    this.features = Features.getInstance();
+    this.openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+    this.openGLUtil = OpenGLUtil.getInstance();
+    this.openGLESImageExclusionUtil = OpenGLESImageExclusionUtil.getInstance();
+    this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
+    this.UNABLE = "Unable to scale image without dimensions";
+    this.INFORMATION = "about_";
+    this.LEADERBOARD = "leaderboard";
+    }
+    
+
+    static ImageCopyUtil getInstance() {
         return ImageCopyUtil.instance;
     }
+    
 
-    private ImageCopyUtil()
-    {
+    ImageCopyUtil() {
+        this.initFieldsImageCopyUtil();
     }
+    
 
-    private readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly GameFeatureFactory gameFeatureFactory = GameFeatureFactory.getInstance();
-    private readonly Features features = Features.getInstance();
-    private readonly OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
-    private readonly OpenGLUtil openGLUtil = OpenGLUtil.getInstance();
-    private readonly OpenGLESImageExclusionUtil openGLESImageExclusionUtil = OpenGLESImageExclusionUtil.getInstance();
-    private readonly string NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
-    private readonly string UNABLE = "Unable to scale image without dimensions";
-    // throws Exception
-    public virtual Image createImageForRotation(Image originalImage)
-    {
+    Image createImageForRotation(Image originalImage) {
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
             Image image = originalImage;
-            image = this.openGLUtil.addImage(image);
+            image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
             return image;
         } else {
             return this.createImage(originalImage);
         }
     }
+    
 
-    // throws Exception
-    public virtual Image createImage(Image originalImage)
-    {
+    Image createImage(Image originalImage) {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
@@ -80,162 +96,157 @@ public class ImageCopyUtil
         Image originalImage2 = originalImage;
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
             if (originalImage.getType() >= OpenGLESImage.TYPE) {
-                OpenGLESImage openGLESImage = (((OpenGLESImage) originalImage));
-                originalImage2 = openGLESImage.openGLBitmap.getImage();
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage);
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
             }
         }
-        Image image = null;
+        late Image image;
         if (originalImage2.isMutable()) {
-            SwtMutableImage originalMutableImage = ((SwtMutableImage) originalImage2);
-            image = new SwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.image.getImageData()));
+            final SwtMutableImage originalMutableImage = (originalImage2 as SwtMutableImage);
+            image = SwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.image.getImageData()));
         } else {
-            SwtImmutableImage originalImmutableImage = ((SwtImmutableImage) originalImage2);
-            image = new SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.image.getImageData()));
+            final SwtImmutableImage originalImmutableImage = (originalImage2 as SwtImmutableImage);
+            image = SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.image.getImageData()));
         }
-        image = this.openGLUtil.addImage(image);
+        image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
         return image;
     }
+    
 
-    // throws Exception
-    public virtual Image createImageWH(Image originalImage, int width, int height, bool mutable)
-    {
+    Image createImageWH(Image originalImage, int width, int height, bool mutable) {
         Image originalImage2 = originalImage;
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
-            if (this.openGLESImageExclusionUtil.isCustomScaling(originalImage)) {
+            if (SwtOpenGLESImageBridge.isCustomScaling(this.openGLESImageExclusionUtil, originalImage)) {
                 return this.createImage2(originalImage, width, height, mutable);
             }
             if (originalImage.getType() >= OpenGLESImage.TYPE) {
-                OpenGLESImage openGLESImage = (((OpenGLESImage) originalImage));
-                originalImage2 = openGLESImage.openGLBitmap.getImage();
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage);
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
             }
         }
-        Image image = null;
+        late Image image;
         if (originalImage2.isMutable() && mutable) {
-            SwtMutableImage originalMutableImage = ((SwtMutableImage) originalImage2);
+            final SwtMutableImage originalMutableImage = (originalImage2 as SwtMutableImage);
             if (originalMutableImage.getImage() != null) {
-                ImageData imageData2 = originalMutableImage.image.getImageData();
-                ImageData imageData = imageData2.scaledTo(width, height);
-                image = new SwtMutableImage(SwtDeviceComponent.createImage(imageData));
+                final ImageData imageData2 = originalMutableImage.image.getImageData();
+                final ImageData imageData = imageData2.scaledTo(width, height);
+                image = SwtMutableImage(SwtDeviceComponent.createImage(imageData));
             } else {
-                image = new SwtMutableImage(originalMutableImage.getName(), new PostLoadSwtMutableImageProcessor(originalMutableImage));
+                image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage));
             }
         } else {
-            SwtImmutableImage originalImmutableImage = ((SwtImmutableImage) originalImage2);
+            final SwtImmutableImage originalImmutableImage = (originalImage2 as SwtImmutableImage);
             if (originalImmutableImage.getImage() != null) {
-                ImageData imageData2 = originalImmutableImage.image.getImageData();
+                final ImageData imageData2 = originalImmutableImage.image.getImageData();
                 if (width > 0 && height > 0) {
-                    ImageData imageData = imageData2.scaledTo(width, height);
-                    image = new SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
+                    final ImageData imageData = imageData2.scaledTo(width, height);
+                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
                 } else {
-                    this.logUtil.putF(UNABLE, this, this.commonStrings.CONSTRUCTOR);
-                    image = new SwtImmutableImage(originalImmutableImage.getName(), new PostLoadSwtImmutableImageProcessor(originalImmutableImage));
+                    this.logUtil.putF(this.UNABLE, this, this.commonStrings.CONSTRUCTOR);
+                    image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
                 }
             } else {
-                image = new SwtImmutableImage(originalImmutableImage.getName(), new PostLoadSwtImmutableImageProcessor(originalImmutableImage));
+                image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
             }
         }
-        image = this.openGLUtil.addImage(image);
+        image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
         return image;
     }
+    
 
-    private readonly string INFORMATION = "about_";
-    private readonly string LEADERBOARD = "leaderboard";
-    // throws Exception
-    public virtual Image createImage2(Image originalImage, int width, int height, bool mutable)
-    {
+    Image createImage2(Image originalImage, int width, int height, bool mutable) {
         Image originalImage2 = originalImage;
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
-        Image image = null;
+        late Image image;
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
-            DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
+            final DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
             if (originalImage.getType() >= OpenGLESImage.TYPE) {
-                OpenGLESImage openGLESImage = (((OpenGLESImage) originalImage));
-                OpenGLESImageProperties openGLESImageProperties = openGLESImage.openGLESImageProperties;
-                int openGLWidth = openGLESImage.openGLBitmap.getWidth();
-                int openGLHeight = openGLESImage.openGLBitmap.getHeight();
-                openGLESImageProperties.scaleX2 = ((((float) width)) / ((float) openGLWidth));
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage);
+                final OpenGLESImageProperties openGLESImageProperties = openGLESImage.openGLESImageProperties;
+                final int openGLWidth = openGLESImage.openGLBitmap.getWidth();
+                final int openGLHeight = openGLESImage.openGLBitmap.getHeight();
+                openGLESImageProperties.scaleX2 = (((width).toDouble()) / (openGLWidth).toDouble());
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2;
-                openGLESImageProperties.scaleY2 = ((((float) height)) / ((float) openGLHeight));
+                openGLESImageProperties.scaleY2 = (((height).toDouble()) / (openGLHeight).toDouble());
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2;
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75f;
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75f;
-                if (originalImage.getHeight() % 2 != 0) {
-                    openGLESImageProperties.scaleX2 += 1.0f / ((float) openGLWidth);
-                    openGLESImageProperties.scaleY2 += 1.0f / ((float) openGLHeight);
+                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75;
+                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75;
+                if ((originalImage.getHeight()).remainder(2) != 0) {
+                    openGLESImageProperties.scaleX2 += 1.0 / (openGLWidth).toDouble();
+                    openGLESImageProperties.scaleY2 += 1.0 / (openGLHeight).toDouble();
                 }
-                image = openGLESImage;
+                image = SwtOpenGLESImageBridge.asImage(openGLESImage);
             } else {
                 image = originalImage;
-                OpenGLESImage openGLESImage = ((OpenGLESImage) this.openGLUtil.addImage(image));
-                OpenGLESImageProperties openGLESImageProperties = openGLESImage.openGLESImageProperties;
-                openGLESImageProperties.scaleX2 = ((float) ((((float) width)) / openGLESImage.getWidth()));
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(this.openGLUtil, image));
+                final OpenGLESImageProperties openGLESImageProperties = openGLESImage.openGLESImageProperties;
+                openGLESImageProperties.scaleX2 = (((width).toDouble()) / (openGLESImage.getWidth()).toDouble());
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2;
-                openGLESImageProperties.scaleY2 = ((float) ((((float) height)) / openGLESImage.getHeight()));
+                openGLESImageProperties.scaleY2 = (((height).toDouble()) / (openGLESImage.getHeight()).toDouble());
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2;
-                if (image.getName().StartsWith(this.INFORMATION)) {
-                    openGLESImage.openGLESImageTranslate = new OpenGLESDeviceImageTranslate();
-                    OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate = ((OpenGLESDeviceImageTranslate) openGLESImage.openGLESImageTranslate);
-                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4f / openGLESImageProperties.scaleX;
+                if (image.getName().startsWith(this.INFORMATION)) {
+                    openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate();
+                    final OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate = (openGLESImage.openGLESImageTranslate as OpenGLESDeviceImageTranslate);
+                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4 / openGLESImageProperties.scaleX;
                     openGLESDeviceImageTranslate.translateY = displayInfoSingleton.getLastHeight() / 4 / openGLESImageProperties.scaleY;
-                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25f;
-                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25f;
+                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25;
+                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25;
                 } else {
-                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75f;
-                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75f;
-                    if (image.getName().StartsWith(this.LEADERBOARD)) {
-                        openGLESImage.openGLESImageTranslate = new OpenGLESDeviceImageTranslate();
-                        OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate = ((OpenGLESDeviceImageTranslate) openGLESImage.openGLESImageTranslate);
+                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75;
+                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75;
+                    if (image.getName().startsWith(this.LEADERBOARD)) {
+                        openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate();
+                        final OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate = (openGLESImage.openGLESImageTranslate as OpenGLESDeviceImageTranslate);
                         openGLESDeviceImageTranslate.translateX = -displayInfoSingleton.getLastWidth() / 40 / openGLESImageProperties.scaleX;
                     }
-                    if (image.getName().StartsWith(this.LEADERBOARD)) {
+                    if (image.getName().startsWith(this.LEADERBOARD)) {
                     } else {
-                        openGLESImageProperties.scaleX = 1.0f;
-                        openGLESImageProperties.scaleY = 1.0f;
+                        openGLESImageProperties.scaleX = 1.0;
+                        openGLESImageProperties.scaleY = 1.0;
                     }
                 }
-                image = openGLESImage;
+                image = SwtOpenGLESImageBridge.asImage(openGLESImage);
             }
         } else {
             if (originalImage2.isMutable() && mutable) {
-                SwtMutableImage originalMutableImage = ((SwtMutableImage) originalImage2);
+                final SwtMutableImage originalMutableImage = (originalImage2 as SwtMutableImage);
                 if (originalMutableImage.getImage() != null) {
-                    ImageData imageData2 = originalMutableImage.image.getImageData();
-                    ImageData imageData = imageData2.scaledTo(width, height);
-                    image = new SwtMutableImage(SwtDeviceComponent.createImage(imageData));
+                    final ImageData imageData2 = originalMutableImage.image.getImageData();
+                    final ImageData imageData = imageData2.scaledTo(width, height);
+                    image = SwtMutableImage(SwtDeviceComponent.createImage(imageData));
                 } else {
-                    image = new SwtMutableImage(originalMutableImage.getName(), new PostLoadSwtMutableImageProcessor(originalMutableImage));
+                    image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage));
                 }
             } else {
-                SwtImmutableImage originalImmutableImage = ((SwtImmutableImage) originalImage2);
+                final SwtImmutableImage originalImmutableImage = (originalImage2 as SwtImmutableImage);
                 if (originalImmutableImage.getImage() != null) {
-                    ImageData imageData2 = originalImmutableImage.image.getImageData();
-                    ImageData imageData = imageData2.scaledTo(width, height);
-                    image = new SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
+                    final ImageData imageData2 = originalImmutableImage.image.getImageData();
+                    final ImageData imageData = imageData2.scaledTo(width, height);
+                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
                 } else {
-                    image = new SwtImmutableImage(originalImmutableImage.getName(), new PostLoadSwtImmutableImageProcessor(originalImmutableImage));
+                    image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
                 }
             }
-            image = this.openGLUtil.addImage(image);
+            image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
         }
         return image;
     }
+    
 
-    // throws Exception
-    public virtual Image createImageScale(Image originalImage, float canvasScale, bool resize)
-    {
+    Image createImageScale(Image originalImage, double canvasScale, bool resize) {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
-        int newWidth = ((int) (originalImage.getWidth() * canvasScale));
-        int newHeight = ((int) (originalImage.getHeight() * canvasScale));
+        int newWidth = JMath.toInt32(((originalImage.getWidth()).toDouble() * canvasScale));
+        int newHeight = JMath.toInt32(((originalImage.getHeight()).toDouble() * canvasScale));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;
@@ -244,47 +255,46 @@ public class ImageCopyUtil
                 newHeight = newWidth;
             }
         }
-        Image image = this.createImageWH(originalImage, newWidth, newHeight, true);
+        final Image image = this.createImageWH(originalImage, newWidth, newHeight, true);
         if (image.isMutable()) {
-            ImageData originalImageData = (((org.eclipse.swt.graphics.Image) originalImage.getImage())).getImageData();
-            SwtMutableImage mutableImage2 = ((SwtMutableImage) image);
-            int halfWidthDelta = (newWidth - originalImage.getWidth()) / 2;
-            int halfHeightDelta = (newHeight - originalImage.getHeight()) / 2;
-            int[] originalPixelArray = new int[originalImage.getWidth() * originalImage.getHeight()];
-            int[] newPixelArray = new int[image.getWidth() * image.getHeight()];
-            int width = originalImage.getWidth();
-            int height = originalImage.getHeight();
-            for (int i_3 = 0; i_3 < height; i_3++) {
-                originalImageData.getPixels(0, i_3, width, originalPixelArray, (i_3 * width));
+            ImageData originalImageData = ((originalImage.getImage() as Image)).getImageData();
+            final SwtMutableImage mutableImage2 = (image as SwtMutableImage);
+            final int halfWidthDelta = (newWidth - originalImage.getWidth()) ~/ 2;
+            final int halfHeightDelta = (newHeight - originalImage.getHeight()) ~/ 2;
+            final List<int> originalPixelArray = List<int>.filled(originalImage.getWidth() * originalImage.getHeight(), 0);
+            final List<int> newPixelArray = List<int>.filled(image.getWidth() * image.getHeight(), 0);
+            final int width = originalImage.getWidth();
+            final int height = originalImage.getHeight();
+            for (int i = 0; i < height; i++) {
+                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width));
             }
-            for (int index_4 = halfWidthDelta; index_4 < width; index_4++) {
-                for (int index2_4 = halfHeightDelta; index2_4 < height; index2_4++) {
-                    newPixelArray[index_4 + (index2_4 * width)] = originalPixelArray[(index_4 - halfWidthDelta) + ((index2_4 - halfHeightDelta) * width)];
+            for (int index = halfWidthDelta; index < width; index++) {
+                for (int index2 = halfHeightDelta; index2 < height; index2++) {
+                    newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            (((org.eclipse.swt.graphics.Image) mutableImage2.getImage())).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            ((mutableImage2.getImage() as Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
             return image;
         } else {
-            SwtImmutableImage originalImmutableImage = ((SwtImmutableImage) image);
-            ImageData originalImageData = (((org.eclipse.swt.graphics.Image) originalImage.getImage())).getImageData();
-            int halfWidthDelta = (newWidth - originalImage.getWidth()) / 2;
-            int halfHeightDelta = (newHeight - originalImage.getHeight()) / 2;
-            int[] originalPixelArray = new int[originalImage.getWidth() * originalImage.getHeight()];
-            int[] newPixelArray = new int[image.getWidth() * image.getHeight()];
-            int width = originalImage.getWidth();
-            int height = originalImage.getHeight();
-            for (int i_0 = 0; i_0 < height; i_0++) {
-                originalImageData.getPixels(0, i_0, width, originalPixelArray, (i_0 * width));
+            final SwtImmutableImage originalImmutableImage = (image as SwtImmutableImage);
+            ImageData originalImageData = ((originalImage.getImage() as Image)).getImageData();
+            final int halfWidthDelta = (newWidth - originalImage.getWidth()) ~/ 2;
+            final int halfHeightDelta = (newHeight - originalImage.getHeight()) ~/ 2;
+            final List<int> originalPixelArray = List<int>.filled(originalImage.getWidth() * originalImage.getHeight(), 0);
+            final List<int> newPixelArray = List<int>.filled(image.getWidth() * image.getHeight(), 0);
+            final int width = originalImage.getWidth();
+            final int height = originalImage.getHeight();
+            for (int i = 0; i < height; i++) {
+                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width));
             }
-            for (int index_1 = halfWidthDelta; index_1 < width; index_1++) {
-                for (int index2_1 = halfHeightDelta; index2_1 < height; index2_1++) {
-                    newPixelArray[index_1 + (index2_1 * width)] = originalPixelArray[(index_1 - halfWidthDelta) + ((index2_1 - halfHeightDelta) * width)];
+            for (int index = halfWidthDelta; index < width; index++) {
+                for (int index2 = halfHeightDelta; index2 < height; index2++) {
+                    newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            (((org.eclipse.swt.graphics.Image) originalImmutableImage.getImage())).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
+            ((originalImmutableImage.getImage() as Image)).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0);
             return image;
         }
     }
-
 }
 

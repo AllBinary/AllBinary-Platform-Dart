@@ -13,61 +13,70 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using AllBinaryGameLayer = org.allbinary.game.layer.AllBinaryGameLayer;
-using EventListenerInterface = org.allbinary.logic.util.@event.EventListenerInterface;
-using BasicEventHandler = org.allbinary.logic.util.@event.handler.BasicEventHandler;
-using EventStrings = org.allbinary.logic.util.@event.EventStrings;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayer.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/handler/BasicEventHandler.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventStrings.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapEventHandler extends BasicEventHandler {
+    static GeographicMapEventHandler instance = GeographicMapEventHandler();
+    late BasicArrayList list;
 
-public class GeographicMapEventHandler : BasicEventHandler
-{
-    private static GeographicMapEventHandler instance = new GeographicMapEventHandler();
-    public static GeographicMapEventHandler getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapEventHandler() {
+    this.list = BasicArrayListD();
+    }
+    
+
+    static GeographicMapEventHandler getInstance() {
         return GeographicMapEventHandler.instance;
     }
+    
 
-    private readonly BasicArrayList list = new BasicArrayListD();
-    private GeographicMapEventHandler()
-    {
+    GeographicMapEventHandler() {
+        this.initFieldsGeographicMapEventHandler();
     }
+    
 
-    public virtual void addListener(AllBinaryGameLayer gameLayer)
-    {
+    void addListener(AllBinaryGameLayer gameLayer) {
         if (!this.list.contains(gameLayer)) {
             this.list.add(gameLayer);
         }
     }
+    
 
-    public override void removeAllListeners()
-    {
+    @override
+    void removeAllListeners() {
         this.list.clear();
-        base.removeAllListeners();
+        super.removeAllListeners();
     }
+    
 
-    public override void removeListener(EventListenerInterface eventListenerInterface)
-    {
+    @override
+    void removeListener(EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
-        base.removeListener(eventListenerInterface);
+        super.removeListener(eventListenerInterface);
     }
+    
 
-    public virtual void fireEvent()
-    {
+    void fireEvent() {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
-                AllBinaryGameLayer gameLayer = ((AllBinaryGameLayer) this.list.get(index));
+                AllBinaryGameLayer gameLayer = (this.list.get(index) as AllBinaryGameLayer);
                 gameLayer.move();
-            } catch (Exception e) {
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
+                }
             }
         }
     }
-
 }
 

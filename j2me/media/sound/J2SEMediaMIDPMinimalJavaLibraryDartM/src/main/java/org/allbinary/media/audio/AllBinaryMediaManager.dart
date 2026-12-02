@@ -13,108 +13,105 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.audio
 
-using System;
-using System.Linq;
-using System.Runtime.CompilerServices;
-//using BufferedInputStream = java.io.BufferedInputStream;
-using ByteArrayInputStream = java.io.ByteArrayInputStream;
-//using IOException = java.io.IOException;
-using InputStream = java.io.InputStream;
-using Manager = javax.microedition.media.Manager;
-using MediaException = javax.microedition.media.MediaException;
-using Player = javax.microedition.media.Player;
-using TsUtil = org.allbinary.TsUtil;
-using AudioContentTypeDataFactory = org.allbinary.audio.AudioContentTypeDataFactory;
-using ResourceUtil = org.allbinary.data.resource.ResourceUtil;
-using Features = org.allbinary.game.configuration.feature.Features;
-using GameFeatureFactory = org.allbinary.game.configuration.feature.GameFeatureFactory;
-using ProgressCanvasFactory = org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
-using NullUtil = org.allbinary.logic.NullUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-
-namespace org.allbinary.media.audio;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/java/io/BufferedInputStream.dart';
+import 'package:allbinary/java/io/ByteArrayInputStream.dart';
+import 'package:allbinary/java/io/InputStream.dart';
+import 'package:allbinary/javax/microedition/media/Manager.dart';
+import 'package:allbinary/javax/microedition/media/MediaException.dart';
+import 'package:allbinary/javax/microedition/media/Player.dart';
+import 'package:allbinary/org/allbinary/TsUtil.dart';
+import 'package:allbinary/org/allbinary/audio/AudioContentTypeDataFactory.dart';
+import 'package:allbinary/org/allbinary/data/resource/ResourceUtil.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/GameFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/audio/Sounds.dart';
+import 'package:allbinary/org/allbinary/media/audio/SoundsFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/audio/NoPlayer.dart';
+import 'package:allbinary/org/allbinary/media/audio/PCClipWavPlayer.dart';
 
 //J2SEMediaMIDPMinimalJavaLibrary
-public class AllBinaryMediaManager
-{
-    private const string THIS = "AllBinaryMediaManagerPC";
-    private AllBinaryMediaManager()
-    {
-    }
+class AllBinaryMediaManager {
+    static const String THIS = "AllBinaryMediaManagerPC";
+    static const String CREATE_PLAYER = "createPlayer";
+    
 
-    public static bool isMuted()
-    {
+    AllBinaryMediaManager() {
+    }
+    
+
+    static bool isMuted() {
         return false;
     }
+    
 
-    public static void setMuted(bool aMuted)
-    {
+    static void setMuted(bool aMuted) {
     }
+    
 
-    public static bool update()
-    {
+    static bool update() {
         return true;
     }
+    
 
-    // throws Exception
-    public static void init(SoundsFactoryInterface soundsFactoryInterface)
-    {
-        LogUtil logUtil = LogUtil.getInstance();
-        CommonStrings commonString = CommonStrings.getInstance();
+    static void init(SoundsFactoryInterface soundsFactoryInterface) {
+        final LogUtil logUtil = LogUtil.getInstance();
+        final CommonStrings commonString = CommonStrings.getInstance();
         logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT);
         ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager");
-        new Sounds(soundsFactoryInterface).init();
+        Sounds(soundsFactoryInterface).init();
     }
+    
 
-    // throws Exception
-    public static void shutdown(SoundsFactoryInterface soundsFactoryInterface)
-    {
-        new Sounds(soundsFactoryInterface).stopAll();
-        new Sounds(soundsFactoryInterface).closeAll();
+    static void shutdown(SoundsFactoryInterface soundsFactoryInterface) {
+        Sounds(soundsFactoryInterface).stopAll();
+        Sounds(soundsFactoryInterface).closeAll();
         TsUtil.getInstance().gc();
     }
+    
 
-    private const string CREATE_PLAYER = "createPlayer";
-    // throws Exception
-    public static Player createPlayer(string resource)
-    {
-        if (resource.StartsWith(Manager.TONE_DEVICE_LOCATOR)) {
-            return AllBinaryMediaManager.createPlayerFromInputStream(new ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName());
+    static Player createPlayer(String resource) {
+        if (resource.startsWith(Manager.TONE_DEVICE_LOCATOR)) {
+            return AllBinaryMediaManager.createPlayerFromInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName());
         } else if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND)) {
             try {
-                InputStream inputStream = ResourceUtil.getInstance().getResourceAsStream(resource);
-                BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream);
-                return new PCClipWavPlayer(bufferedInputStream);
-            } catch (Exception e) {
-                LogUtil logUtil = LogUtil.getInstance();
-                CommonStrings commonString = CommonStrings.getInstance();
-                logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, CREATE_PLAYER, e);
+                final InputStream inputStream = ResourceUtil.getInstance().getResourceAsStream(resource);
+                final BufferedInputStream bufferedInputStream = BufferedInputStream(inputStream);
+                return PCClipWavPlayer(bufferedInputStream);
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
+                final LogUtil logUtil = LogUtil.getInstance();
+                final CommonStrings commonString = CommonStrings.getInstance();
+                logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e);
                 return NoPlayer.NO_PLAYER;
+                }
             }
         } else {
             return NoPlayer.NO_PLAYER;
         }
     }
+    
 
-    // throws IOException, MediaException
-    public static Player createPlayerFromInputStream(InputStream stream, string type)
-    {
-        throw new MediaException("No Impl");
+    static Player createPlayerFromInputStream(InputStream stream, String type) {
+        throw MediaException.with1("No Impl");
     }
+    
 
-    // throws MediaException
-    [MethodImpl(MethodImplOptions.Synchronized)]
-    public static void playTone(int frequency, int time, int volume)
-    {
-        throw new MediaException("No Impl");
+    static void playTone(int frequency, int time, int volume) {
+        throw MediaException.with1("No Impl");
     }
+    
 
-    public static bool isInitialized()
-    {
+    static bool isInitialized() {
         return true;
     }
-
 }
 

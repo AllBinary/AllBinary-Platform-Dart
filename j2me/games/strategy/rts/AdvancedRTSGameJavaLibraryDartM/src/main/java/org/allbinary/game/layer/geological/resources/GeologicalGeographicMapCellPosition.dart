@@ -13,26 +13,31 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geological.resources
 
-using System;
-using System.Linq;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalResource.dart';
 
-namespace org.allbinary.game.layer.geological.resources;
+class GeologicalGeographicMapCellPosition extends GeographicMapCellPosition {
+    late GeologicalResource geologicalResource;
 
-public class GeologicalGeographicMapCellPosition : GeographicMapCellPosition
-{
-    private readonly GeologicalResource geologicalResource;
-    public GeologicalGeographicMapCellPosition(int column, int row, int columns, int rows, int width, int height, GeologicalResource geologicalResource) : base(column, row, columns, rows, width, height)
-    {
-        // base(column, row, columns, rows, width, height) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsGeologicalGeographicMapCellPosition() {
+    
+    }
+    
+
+    GeologicalGeographicMapCellPosition(int column, int row, int columns, int rows, int width, int height, GeologicalResource geologicalResource) : super(column, row, columns, rows, width, height) {
+        this.initFieldsGeologicalGeographicMapCellPosition();
+        
         this.geologicalResource = geologicalResource;
     }
+    
 
-    public virtual GeologicalResource getGeologicalResource()
-    {
+    GeologicalResource getGeologicalResource() {
         return this.geologicalResource;
     }
-
 }
 

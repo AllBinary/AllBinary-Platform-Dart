@@ -13,591 +13,672 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using RTSFormInput = org.allbinary.game.input.form.RTSFormInput;
-using MultiPlayerGameLayer = org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer;
-using Animation = org.allbinary.animation.Animation;
-using AnimationInterfaceFactoryInterface = org.allbinary.animation.AnimationInterfaceFactoryInterface;
-using IndexedAnimation = org.allbinary.animation.IndexedAnimation;
-using NullAnimationFactory = org.allbinary.animation.NullAnimationFactory;
-using NullIndexedAnimationFactory = org.allbinary.animation.NullIndexedAnimationFactory;
-using ProceduralAnimationInterfaceFactoryInterface = org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface;
-using RotationAnimation = org.allbinary.animation.RotationAnimation;
-using CaptionAnimationHelperBase = org.allbinary.animation.caption.CaptionAnimationHelperBase;
-using DestroyedLayerProcessor = org.allbinary.game.combat.destroy.DestroyedLayerProcessor;
-using Health = org.allbinary.game.health.Health;
-using Group = org.allbinary.game.identification.Group;
-using GroupFactory = org.allbinary.game.identification.GroupFactory;
-using GameInputInterface = org.allbinary.game.input.GameInputInterface;
-using GameInputProcessor = org.allbinary.game.input.GameInputProcessor;
-using GameInputProcessorUtil = org.allbinary.game.input.GameInputProcessorUtil;
-using GameKeyEventSourceInterface = org.allbinary.game.input.GameKeyEventSourceInterface;
-using InputFactory = org.allbinary.game.input.InputFactory;
-using NullRTSFormInputFactory = org.allbinary.game.input.form.NullRTSFormInputFactory;
-using Waypoint2LogHelper = org.allbinary.game.layer.waypoint.Waypoint2LogHelper;
-using WaypointLogHelper = org.allbinary.game.layer.waypoint.WaypointLogHelper;
-using WaypointRunnableLogHelper = org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper;
-using TickableInterface = org.allbinary.game.tick.TickableInterface;
-using TrackingEvent = org.allbinary.game.tracking.TrackingEvent;
-using TileLayerPositionIntoViewPosition = org.allbinary.game.view.TileLayerPositionIntoViewPosition;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using RectangleFactory = org.allbinary.graphics.RectangleFactory;
-using ScrollSelectionForm = org.allbinary.graphics.form.ScrollSelectionForm;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using TimeDelayHelper = org.allbinary.time.TimeDelayHelper;
-using ViewPositionEventHandler = org.allbinary.view.@event.ViewPositionEventHandler;
-using RemoteInfo = org.allbinary.game.multiplayer.layer.RemoteInfo;
-using StdUtil = org.allbinary.logic.StdUtil;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using LayerDistanceUtil = org.allbinary.math.LayerDistanceUtil;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
-using org.allbinary.util;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using ViewPositionBase = org.allbinary.view.ViewPositionBase;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/game/input/form/RTSFormInput.dart';
+import 'package:allbinary/org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.dart';
+import 'package:allbinary/org/allbinary/animation/Animation.dart';
+import 'package:allbinary/org/allbinary/animation/AnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/animation/IndexedAnimation.dart';
+import 'package:allbinary/org/allbinary/animation/NullAnimationFactory.dart';
+import 'package:allbinary/org/allbinary/animation/NullIndexedAnimationFactory.dart';
+import 'package:allbinary/org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/animation/RotationAnimation.dart';
+import 'package:allbinary/org/allbinary/animation/caption/CaptionAnimationHelperBase.dart';
+import 'package:allbinary/org/allbinary/game/combat/destroy/DestroyedLayerProcessor.dart';
+import 'package:allbinary/org/allbinary/game/health/Health.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/identification/GroupFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessorUtil.dart';
+import 'package:allbinary/org/allbinary/game/input/GameKeyEventSourceInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/InputFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/form/NullRTSFormInputFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/Waypoint2LogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/tick/TickableInterface.dart';
+import 'package:allbinary/org/allbinary/game/tracking/TrackingEvent.dart';
+import 'package:allbinary/org/allbinary/game/view/TileLayerPositionIntoViewPosition.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/graphics/RectangleFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollSelectionForm.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/time/TimeDelayHelper.dart';
+import 'package:allbinary/org/allbinary/view/event/ViewPositionEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/multiplayer/layer/RemoteInfo.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/math/LayerDistanceUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/view/ViewPositionBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer2LogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/GeographicMapCellPositionAreaBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/GeographicMapCellPositionArea.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameInputInterface, GameKeyEventSourceInterface, RTSInterface, PathFindingLayerInterface {
+    static const int id = 0;
+    static const int MAIN_INDEX = 0;
+    static const int SECONDARY_INDEX = 1;
+    bool debug = false;
+    bool showMoreCaptionStates = false;
+    late List<GameInputProcessor?> inputProcessorArray;
+    late RTSLayer2LogHelper rtsLayer2LogHelper;
+    late WaypointLogHelper waypointLogHelperP;
+    late Waypoint2LogHelper waypoint2LogHelperP;
+    late WaypointRunnableLogHelper waypointRunnableLogHelperP;
+    late RTSFormInput rtsFormInput;
+    late IndexedAnimation verticleBuildAnimationInterface;
+    late Animation rangeAnimation;
+    late Animation initRangeAnimation;
+    late Animation sensorRangeAnimation;
+    late Animation initSensorRangeAnimation;
+    late Animation baseAnimationInterface;
+    late TimeDelayHelper buildFrameTimeHelper;
+    late Animation buildAnimationInterface;
+    late Animation animationInterface;
+    late IndexedAnimation initAnimationInterface;
+    late IndexedAnimation indexedButShouldBeRotationAnimationInterface;
+    late IndexedAnimation emptyAnimationInterface;
+    late IndexedAnimation destroyAnimationInterface;
+    late TimeDelayHelper fireTimeHelper;
+    late String rootName;
+    late ABHashtable hashtable;
+    int BUILD_VALUE = 0;
+    late GeographicMapCellPositionAreaBase geographicMapCellPositionAreaBase;
+    late Health healthInterface;
+    int level = 0;
+    int maxLevel = 0;
+    int hackVerticleBuild = 0;
+    int slightAngle = 0;
+    int percentCompleteP = 0;
+    bool destroyed = false;
+    bool selected = false;
+    late RTSLayerUtil rtsLayerUtil;
+    late LayerDistanceUtil layerDistanceUtil;
 
-public class RTSLayer : MultiPlayerGameLayer, TickableInterface, GameInputInterface, GameKeyEventSourceInterface, RTSInterface, PathFindingLayerInterface
-{
-    // throws Exception
-    public static RTSLayer createSimulatedInstance(RemoteInfo remoteInfo)
-    {
-        AnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance();
-        AnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance();
-        return new RTSLayer(RemoteInfo.REMOTE_INFO, GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, new TileLayerPositionIntoViewPosition());
+    // Java field initializers run after the base constructor
+    void initFieldsRTSLayer() {
+    this.debug = true;
+    this.showMoreCaptionStates = this.debug;
+    this.inputProcessorArray = List<GameInputProcessor?>.filled(InputFactory.getInstance().MAX, null);
+    this.rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance();
+    this.waypointLogHelperP = WaypointLogHelper.getInstance();
+    this.waypoint2LogHelperP = Waypoint2LogHelper.getInstance();
+    this.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance();
+    
+    
+    
+    
+    
+    
+    
+    this.buildFrameTimeHelper = TimeDelayHelper(50);
+    
+    
+    
+    
+    
+    
+    this.fireTimeHelper = TimeDelayHelper(700);
+    
+    this.hashtable = StdUtil.getInstance().createHashtable();
+    this.BUILD_VALUE = 63;
+    
+    this.healthInterface = Health.NULL_HEALTH;
+    this.level = 1;
+    this.maxLevel = 1;
+    this.hackVerticleBuild = this.BUILD_VALUE;
+    this.slightAngle = 0;
+    this.percentCompleteP = 0;
+    this.destroyed = false;
+    this.selected = false;
+    this.rtsLayerUtil = RTSLayerUtil.getInstance();
+    this.layerDistanceUtil = LayerDistanceUtil.getInstance();
     }
+    
 
-    public readonly bool debug = true;
-    public readonly bool showMoreCaptionStates;
-    public readonly GameInputProcessor[] inputProcessorArray = new GameInputProcessor[InputFactory.getInstance().MAX];
-    public RTSLayer2LogHelper rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance();
-    public WaypointLogHelper waypointLogHelperP = WaypointLogHelper.getInstance();
-    public Waypoint2LogHelper waypoint2LogHelperP = Waypoint2LogHelper.getInstance();
-    public WaypointRunnableLogHelper waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance();
-    private readonly RTSFormInput rtsFormInput;
-    private IndexedAnimation verticleBuildAnimationInterface;
-    public Animation rangeAnimation;
-    public Animation initRangeAnimation;
-    public Animation sensorRangeAnimation;
-    public Animation initSensorRangeAnimation;
-    public readonly Animation baseAnimationInterface;
-    private readonly TimeDelayHelper buildFrameTimeHelper = new TimeDelayHelper(50);
-    private readonly Animation buildAnimationInterface;
-    private Animation animationInterface;
-    public readonly IndexedAnimation initAnimationInterface;
-    public IndexedAnimation indexedButShouldBeRotationAnimationInterface;
-    public readonly IndexedAnimation emptyAnimationInterface;
-    public readonly IndexedAnimation destroyAnimationInterface;
-    public readonly TimeDelayHelper fireTimeHelper = new TimeDelayHelper(700);
-    private readonly string rootName;
-    public readonly ABHashtable<object, object> hashtable = StdUtil.getInstance().createHashtable();
-    private readonly int BUILD_VALUE = 63;
-    public readonly GeographicMapCellPositionAreaBase geographicMapCellPositionAreaBase;
-    private Health healthInterface = Health.NULL_HEALTH;
-    private const int id = 0;
-    private int level = 1;
-    private int maxLevel = 1;
-    private int hackVerticleBuild;
-    public int slightAngle = 0;
-    public const int MAIN_INDEX = 0;
-    public const int SECONDARY_INDEX = 1;
-    public int percentCompleteP = 0;
-    private bool destroyed = false;
-    private bool selected = false;
-    public RTSLayer(RemoteInfo remoteInfo, Group[] groupInterface, string rootName, string name, Health healthInterface, RTSFormInput rtsFormInput, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y, ViewPositionBase viewPosition) : base(remoteInfo, groupInterface, name, rectangle, viewPosition)
-    {
-        this.showMoreCaptionStates = this.debug;
-        this.hackVerticleBuild = this.BUILD_VALUE;
-        // base(remoteInfo, groupInterface, name, rectangle, viewPosition) is called from the constructor declaration
+    static RTSLayer createSimulatedInstance(RemoteInfo remoteInfo) {
+        final AnimationInterfaceFactoryInterface nullAnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance();
+        final AnimationInterfaceFactoryInterface nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance();
+        return RTSLayer(RemoteInfo.REMOTE_INFO, GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition());
+    }
+    
+
+    RTSLayer(RemoteInfo remoteInfo, List<Group?> groupInterface, String rootName, String name, Health healthInterface, RTSFormInput rtsFormInput, AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface, Rectangle rectangle, int x, int y, ViewPositionBase viewPosition) : super(remoteInfo, groupInterface, name, rectangle, viewPosition) {
+        this.initFieldsRTSLayer();
+        
         this.initInputProcessors();
         this.rootName = rootName;
         this.healthInterface = healthInterface;
         this.rtsFormInput = rtsFormInput;
         this.setPosition(x, y, this.z);
-        this.verticleBuildAnimationInterface = ((IndexedAnimation) verticleBuildAnimationInterfaceFactoryInterface.getInstance(0));
-        this.buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance(0);
-        this.baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance(0);
-        this.emptyAnimationInterface = ((IndexedAnimation) emptyAnimationInterfaceFactoryInterface.getInstance(0));
-        this.indexedButShouldBeRotationAnimationInterface = ((IndexedAnimation) animationInterfaceFactoryInterface.getInstance(0));
+        this.verticleBuildAnimationInterface = (verticleBuildAnimationInterfaceFactoryInterface.getInstance1(0) as IndexedAnimation);
+        this.buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance1(0);
+        this.baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance1(0);
+        this.emptyAnimationInterface = (emptyAnimationInterfaceFactoryInterface.getInstance1(0) as IndexedAnimation);
+        this.indexedButShouldBeRotationAnimationInterface = (animationInterfaceFactoryInterface.getInstance1(0) as IndexedAnimation);
         this.initAnimationInterface = this.indexedButShouldBeRotationAnimationInterface;
-        this.destroyAnimationInterface = ((IndexedAnimation) proceduralAnimationInterfaceFactoryInterface.getInstanceAnimation(this.indexedButShouldBeRotationAnimationInterface));
-        Animation animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+        this.destroyAnimationInterface = (proceduralAnimationInterfaceFactoryInterface.getInstanceAnimation(this.indexedButShouldBeRotationAnimationInterface) as IndexedAnimation);
+        final Animation animation = NullAnimationFactory.getFactoryInstance().getInstance1(0);
         this.rangeAnimation = animation;
         this.initRangeAnimation = animation;
         this.sensorRangeAnimation = animation;
         this.initSensorRangeAnimation = animation;
         this.animationInterface = this.initAnimationInterface;
-        this.geographicMapCellPositionAreaBase = new GeographicMapCellPositionArea(this);
+        this.geographicMapCellPositionAreaBase = GeographicMapCellPositionArea(this);
     }
+    
 
-    // throws Exception
-    public override void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
-    {
-        base.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
-        BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-        AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        TileLayerPositionIntoViewPosition viewPosition2 = ((TileLayerPositionIntoViewPosition) this.getViewPosition());
+    @override
+    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+        super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
+        final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
+        final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
+        final TileLayerPositionIntoViewPosition viewPosition2 = (this.getViewPosition() as TileLayerPositionIntoViewPosition);
         viewPosition2.setTiledLayer(tiledLayer);
         this.updateWaypointBehavior(geographicMapInterface);
     }
+    
 
-    // throws Exception
-    public virtual void updateWaypointBehavior(BasicGeographicMap geographicMapInterface)
-    {
+    void updateWaypointBehavior(BasicGeographicMap geographicMapInterface) {
         this.geographicMapCellPositionAreaBase.update(geographicMapInterface);
     }
+    
 
-    // throws Exception
-    public virtual void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface)
-    {
-        ViewPositionEventHandler.getInstance().addListener(((AllBinaryLayer) this));
+    void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+        ViewPositionEventHandler.getInstance().addListener((this as AllBinaryLayer));
         this.animationInterface = this.buildAnimationInterface;
         this.hackVerticleBuild = 0;
     }
+    
 
-    public virtual void select()
-    {
+    void select() {
         this.rangeAnimation = this.initRangeAnimation;
         this.sensorRangeAnimation = this.initSensorRangeAnimation;
         this.setSelected(true);
     }
+    
 
-    public virtual void deselect()
-    {
-        Animation animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
+    void deselect() {
+        final Animation animation = NullAnimationFactory.getFactoryInstance().getInstance1(0);
         this.rangeAnimation = animation;
         this.sensorRangeAnimation = animation;
         this.setSelected(false);
     }
+    
 
-    public virtual void setSelected(bool selected)
-    {
+    void setSelected(bool selected) {
         this.selected = selected;
     }
+    
 
-    public virtual bool isSelected()
-    {
+    @override
+    bool isSelected() {
         return this.selected;
     }
+    
 
-    public virtual int getPercentComplete()
-    {
+    @override
+    int getPercentComplete() {
         return this.percentCompleteP;
     }
+    
 
-    public virtual ScrollSelectionForm getScrollSelectionForm()
-    {
+    ScrollSelectionForm getScrollSelectionForm() {
         return ScrollSelectionForm.getNullScrollSelectionForm();
     }
+    
 
-    public virtual void initInputProcessors()
-    {
+    @override
+    void initInputProcessors() {
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
+    
 
-    // throws Exception
-    public virtual void processBuiltTick(AllBinaryLayerManager allBinaryLayerManager)
-    {
+    void processBuiltTick(AllBinaryLayerManager allBinaryLayerManager) {
         this.animationInterface = this.indexedButShouldBeRotationAnimationInterface;
     }
+    
 
-    public override void processTick(AllBinaryLayerManager allBinaryLayerManager)
-    {
+    @override
+    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
         try {
             if (this.isCompleted()) {
                 this.processBuiltTick(allBinaryLayerManager);
             } else {
                 this.build();
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "processTick", e);
+            }
         }
     }
+    
 
-    // throws Exception
-    public override void processInput(AllBinaryLayerManager layerManager)
-    {
+    @override
+    void processInput(AllBinaryLayerManager layerManager) {
     }
+    
 
-    public virtual void reload()
-    {
+    void reload() {
     }
+    
 
-    public virtual void onMovement(TrackingEvent trackingEvent)
-    {
+    void onMovement(TrackingEvent trackingEvent) {
     }
+    
 
-    // throws Exception
-    public virtual void onMovementFound(TrackingEvent trackingEvent)
-    {
+    void onMovementFound(TrackingEvent trackingEvent) {
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
-        base.paintFirst(graphics);
-        ViewPositionBase viewPosition = this.getViewPosition();
-        int viewX = viewPosition.getX();
-        int viewY = viewPosition.getY();
+    @override
+    void paint(Graphics graphics) {
+        super.paintFirst(graphics);
+        final ViewPositionBase viewPosition = this.getViewPosition();
+        final int viewX = viewPosition.getX();
+        final int viewY = viewPosition.getY();
         this.getAnimationInterface().paintXY(graphics, viewX, viewY);
     }
+    
 
-    // throws Exception
-    public override void damage(int damage, int damageType)
-    {
+    @override
+    void damage(int damage, int damageType) {
     }
+    
 
-    public virtual int getSourceId()
-    {
+    @override
+    int getSourceId() {
         return RTSLayer.id;
     }
+    
 
-    private readonly RTSLayerUtil rtsLayerUtil = RTSLayerUtil.getInstance();
-    public virtual void downgrade()
-    {
+    @override
+    void downgrade() {
         this.rtsLayerUtil.downgrade(this);
     }
+    
 
-    public virtual void upgrade()
-    {
+    @override
+    void upgrade() {
         this.rtsLayerUtil.upgrade(this);
     }
+    
 
-    public virtual bool isCompleted()
-    {
+    @override
+    bool isCompleted() {
         if (this.hackVerticleBuild < this.BUILD_VALUE) {
             return false;
         } else {
             return true;
         }
     }
+    
 
-    // throws Exception
-    private void build()
-    {
+    void build() {
         if (this.buildFrameTimeHelper.isTimeTNT()) {
             this.animationInterface = this.buildAnimationInterface;
             this.verticleBuildAnimationInterface.nextFrame();
             this.hackVerticleBuild++;
         }
-        this.percentCompleteP = 100 * this.hackVerticleBuild / this.BUILD_VALUE;
+        this.percentCompleteP = 100 * this.hackVerticleBuild ~/ this.BUILD_VALUE;
         this.getHudPaintable().updateInfo();
     }
+    
 
-    public virtual bool isSelfUpgradeable()
-    {
+    @override
+    bool isSelfUpgradeable() {
         return true;
     }
+    
 
-    public virtual int getCost()
-    {
+    @override
+    int getCost() {
         return this.rtsLayerUtil.getCost(this);
     }
+    
 
-    public virtual int getDowngradeCost()
-    {
+    @override
+    int getDowngradeCost() {
         return this.rtsLayerUtil.getDowngradeCost(this);
     }
+    
 
-    public virtual int getUpgradeCost()
-    {
+    @override
+    int getUpgradeCost() {
         return this.rtsLayerUtil.getUpgradeCost(this);
     }
+    
 
-    public virtual bool isUpgradeable()
-    {
+    @override
+    bool isUpgradeable() {
         if (this.getLevel() < this.getMaxLevel()) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual bool isDowngradeable()
-    {
+    @override
+    bool isDowngradeable() {
         if (this.getLevel() > 1) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual int getLevel()
-    {
+    @override
+    int getLevel() {
         return this.level;
     }
+    
 
-    public virtual void setLevel(int level)
-    {
+    void setLevel(int level) {
         this.level = level;
     }
+    
 
-    public virtual Animation getVerticleBuildAnimationInterface()
-    {
+    Animation getVerticleBuildAnimationInterface() {
         return this.verticleBuildAnimationInterface;
     }
+    
 
-    public virtual Animation getAnimationInterface()
-    {
+    Animation getAnimationInterface() {
         return this.animationInterface;
     }
+    
 
-    public virtual void setAnimationInterface(Animation animationInterface)
-    {
+    void setAnimationInterface(Animation animationInterface) {
         this.animationInterface = animationInterface;
     }
+    
 
-    private readonly LayerDistanceUtil layerDistanceUtil = LayerDistanceUtil.getInstance();
-    // throws Exception
-    public virtual void setTarget(PathFindingLayerInterface targetGameLayer)
-    {
-        int anotherTargetDistance = this.layerDistanceUtil.getDistance(((AllBinaryLayer) this), ((AllBinaryLayer) targetGameLayer));
-        WaypointBehaviorBase waypointBehaviorBase = this.getWaypointBehavior();
-        waypointBehaviorBase.setTargetWithDistance(((PathFindingLayerInterface) targetGameLayer), anotherTargetDistance);
+    @override
+    void setTarget(PathFindingLayerInterface targetGameLayer) {
+        final int anotherTargetDistance = this.layerDistanceUtil.getDistance((this as AllBinaryLayer), (targetGameLayer as AllBinaryLayer));
+        final WaypointBehaviorBase waypointBehaviorBase = this.getWaypointBehavior();
+        waypointBehaviorBase.setTargetWithDistance((targetGameLayer as PathFindingLayerInterface), anotherTargetDistance);
     }
+    
 
-    public virtual SelectionHudPaintable createHudPaintable()
-    {
-        throw new SystemException();
+    SelectionHudPaintable createHudPaintable() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual SelectionHudPaintable getHudPaintable()
-    {
-        throw new SystemException();
+    @override
+    SelectionHudPaintable getHudPaintable() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getMaxLevel()
-    {
+    @override
+    int getMaxLevel() {
         return this.maxLevel;
     }
+    
 
-    public virtual void setMaxLevel(int maxLevel)
-    {
+    void setMaxLevel(int maxLevel) {
         this.maxLevel = maxLevel;
     }
+    
 
-    public virtual Health getHealthInterface()
-    {
+    Health getHealthInterface() {
         return this.healthInterface;
     }
+    
 
-    public virtual void setHealthInterface(Health healthInterface)
-    {
+    void setHealthInterface(Health healthInterface) {
         this.healthInterface = healthInterface;
     }
+    
 
-    public virtual RTSFormInput getRTSFormInput()
-    {
+    RTSFormInput getRTSFormInput() {
         return this.rtsFormInput;
     }
+    
 
-    // throws Exception
-    public override bool isDestroyed()
-    {
+    @override
+    bool isDestroyed() {
         return this.destroyed;
     }
+    
 
-    // throws Exception
-    public virtual void setDestroyed(bool destroyed)
-    {
+    void setDestroyed(bool destroyed) {
         this.destroyed = destroyed;
         if (this.isDestroyed()) {
             DestroyedLayerProcessor.getInstance().add(this);
             ViewPositionEventHandler.getInstance().removeListener(this);
         }
     }
+    
 
-    public virtual BasicArrayList getEndGeographicMapCellPositionList()
-    {
+    @override
+    BasicArrayList getEndGeographicMapCellPositionList() {
         return this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
     }
+    
 
-    public virtual GeographicMapCellPositionAreaBase getGeographicMapCellPositionArea()
-    {
+    @override
+    GeographicMapCellPositionAreaBase getGeographicMapCellPositionArea() {
         return this.geographicMapCellPositionAreaBase;
     }
+    
 
-    public virtual bool shouldHandleStartSameAsEnd()
-    {
+    @override
+    bool shouldHandleStartSameAsEnd() {
         return true;
     }
+    
 
-    // throws Exception
-    public virtual void handleCost(PathFindingLayerInterface ownerLayer)
-    {
+    @override
+    void handleCost(PathFindingLayerInterface ownerLayer) {
     }
+    
 
-    public virtual WaypointBehaviorBase getWaypointBehavior()
-    {
-        throw new SystemException();
+    @override
+    WaypointBehaviorBase getWaypointBehavior() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual PathFindingLayerInterface getParentLayer()
-    {
-        throw new SystemException();
+    @override
+    PathFindingLayerInterface getParentLayer() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual RTSLayer2LogHelper getRTSLayer2LogHelper()
-    {
+    @override
+    RTSLayer2LogHelper getRTSLayer2LogHelper() {
         return this.rtsLayer2LogHelper;
     }
+    
 
-    public virtual WaypointLogHelper getWaypointLogHelper()
-    {
+    @override
+    WaypointLogHelper getWaypointLogHelper() {
         return this.waypointLogHelperP;
     }
+    
 
-    public virtual Waypoint2LogHelper getWaypoint2LogHelper()
-    {
+    @override
+    Waypoint2LogHelper getWaypoint2LogHelper() {
         return this.waypoint2LogHelperP;
     }
+    
 
-    public virtual WaypointRunnableLogHelper getWaypointRunnableLogHelper()
-    {
+    @override
+    WaypointRunnableLogHelper getWaypointRunnableLogHelper() {
         return this.waypointRunnableLogHelperP;
     }
+    
 
-    public virtual bool shouldAddWaypointFromBuilding()
-    {
+    @override
+    bool shouldAddWaypointFromBuilding() {
         return false;
     }
+    
 
-    public virtual CaptionAnimationHelperBase getCaptionAnimationHelper()
-    {
-        throw new SystemException();
+    @override
+    CaptionAnimationHelperBase getCaptionAnimationHelper() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isShowMoreCaptionStates()
-    {
+    @override
+    bool isShowMoreCaptionStates() {
         return this.showMoreCaptionStates;
     }
+    
 
-    // throws Exception
-    public virtual void init(GeographicMapCellHistory geographicMapCellHistory, BasicArrayList geographicMapCellPositionBasicArrayList)
-    {
+    @override
+    void init(GeographicMapCellHistory geographicMapCellHistory, BasicArrayList geographicMapCellPositionBasicArrayList) {
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getCurrentGeographicMapCellPosition()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPosition getCurrentGeographicMapCellPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getTopLeftGeographicMapCellPosition()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPosition getTopLeftGeographicMapCellPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void setClosestGeographicMapCellHistory(BasicArrayList pathsList)
-    {
+    @override
+    void setClosestGeographicMapCellHistory(BasicArrayList pathsList) {
     }
+    
 
-    public virtual void teleportTo(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    @override
+    void teleportTo(GeographicMapCellPosition geographicMapCellPosition) {
     }
+    
 
-    // throws Exception
-    public virtual void setLoad(int resource)
-    {
+    @override
+    void setLoad(int resource) {
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getSurroundingGeographicMapCellPositionList()
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getSurroundingGeographicMapCellPositionList() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void trackTo(string reason)
-    {
+    @override
+    void trackTo(String reason) {
     }
+    
 
-    // throws Exception
-    public virtual void trackToDXY(int dx, int dy)
-    {
+    @override
+    void trackToDXY(int dx, int dy) {
     }
+    
 
-    public virtual bool isWaypointListEmptyOrOnlyTargets()
-    {
+    @override
+    bool isWaypointListEmptyOrOnlyTargets() {
         return false;
     }
+    
 
-    public virtual TrackingEvent getTrackingEvent()
-    {
-        throw new SystemException();
+    @override
+    TrackingEvent getTrackingEvent() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition)
-    {
+    @override
+    bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition) {
         return false;
     }
+    
 
-    public virtual void allStop()
-    {
+    @override
+    void allStop() {
     }
+    
 
-    public static int getMinStaticType()
-    {
+    static int getMinStaticType() {
         return 1;
     }
+    
 
-    public static int getMaxStaticType()
-    {
+    static int getMaxStaticType() {
         return 4;
     }
+    
 
-    public static bool isRTSLayer(AllBinaryLayer layerInterface)
-    {
+    static bool isRTSLayer(AllBinaryLayer layerInterface) {
         if (layerInterface.getType() >= RTSLayer.getMinStaticType() && layerInterface.getType() <= RTSLayer.getMaxStaticType()) {
             return true;
         }
         return false;
     }
+    
 
-    public override bool implmentsTickableInterface()
-    {
+    @override
+    bool implmentsTickableInterface() {
         return true;
     }
+    
 
-    public override bool implmentsGameInputInterface()
-    {
+    @override
+    bool implmentsGameInputInterface() {
         return true;
     }
+    
 
-    public virtual string getRootName()
-    {
+    String getRootName() {
         return this.rootName;
     }
+    
 
-    public virtual RotationAnimation getRotationAnimationInterface()
-    {
-        return ((RotationAnimation) this.indexedButShouldBeRotationAnimationInterface);
+    RotationAnimation getRotationAnimationInterface() {
+        return (this.indexedButShouldBeRotationAnimationInterface as RotationAnimation);
     }
+    
 
-    public virtual void setFrame(int index)
-    {
+    void setFrame(int index) {
         this.getRotationAnimationInterface().setFrame(index);
     }
+    
 
-    public virtual void setRotationAnimationInterface(RotationAnimation rotationAnimationInterface)
-    {
+    void setRotationAnimationInterface(RotationAnimation rotationAnimationInterface) {
         this.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface;
     }
-
 }
 

@@ -13,36 +13,37 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles.shader
 
-using System;
-using System.Linq;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using NullOpenGLProcessorFactory = org.allbinary.graphics.opengles.NullOpenGLProcessorFactory;
-using OpenGLCapabilities = org.allbinary.graphics.opengles.OpenGLCapabilities;
-using OpenGLProcessor = org.allbinary.graphics.opengles.OpenGLProcessor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLCapabilities.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLProcessor.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/shader/ShaderComposite.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/shader/Shader.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/shader/ShaderInitializer.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/shader/ModelViewProjection.dart';
 
-namespace org.allbinary.graphics.opengles.shader;
+class NullShaderComposite extends ShaderComposite {
+    static final NullShaderComposite instance = NullShaderComposite(OpenGLCapabilities.getInstance().VERSION_2_0, <Shader?>[Shader(), Shader()], CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance()) /* Java anonymous class body: implement it as a named subclass
+        
 
-public class NullShaderComposite : ShaderComposite
-{
-    private static readonly NullShaderComposite instance = new NullShaderComposite(OpenGLCapabilities.getInstance().VERSION_2_0, new Shader[] { new Shader(), new Shader() }, CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())
-#if JAVA_ANONYMOUS_CLASS_BODY
-        public virtual void init(GL10 gl)
-        {
-        }
+        @override
+        void init(GL10 gl) {
+        } */;
+    
 
-#endif
-;
-    public static ShaderComposite getInstance()
-    {
+    static ShaderComposite getInstance() {
         return NullShaderComposite.instance;
     }
+    
 
-    public NullShaderComposite(string requiresOpenGLVersion, Shader[] shaderArray, CompositeShaderUpdater compositeShaderUpdater, ShaderInitializer shaderInitializer, ModelViewProjection modelViewProjection, OpenGLProcessor colorOpenGLProcessor, OpenGLProcessor vertexOpenGLProcessor, OpenGLProcessor disableProgramShaderOpenGLProcessor) : base(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
-    {
-        // base(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor) is called from the constructor declaration
+    NullShaderComposite(String requiresOpenGLVersion, List<Shader?> shaderArray, CompositeShaderUpdater compositeShaderUpdater, ShaderInitializer shaderInitializer, ModelViewProjection modelViewProjection, OpenGLProcessor colorOpenGLProcessor, OpenGLProcessor vertexOpenGLProcessor, OpenGLProcessor disableProgramShaderOpenGLProcessor) : super(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor) {
+        
         this.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
     }
-
 }
 

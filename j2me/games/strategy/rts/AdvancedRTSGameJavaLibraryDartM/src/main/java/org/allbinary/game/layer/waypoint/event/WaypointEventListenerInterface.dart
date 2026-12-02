@@ -12,18 +12,16 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint.event
 
-using System;
-using System.Linq;
-using RTSLayerEvent = org.allbinary.game.layer.RTSLayerEvent;
-using EventListenerInterface = org.allbinary.logic.util.@event.EventListenerInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerEvent.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventListenerInterface.dart';
 
-namespace org.allbinary.game.layer.waypoint.@event;
+abstract interface class WaypointEventListenerInterface implements EventListenerInterface {
+    
 
-public interface WaypointEventListenerInterface : EventListenerInterface
-{
-    // throws Exception
-    void onWaypointEvent(RTSLayerEvent @event);
-
+    void onWaypointEvent(RTSLayerEvent event);
 }
 

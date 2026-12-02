@@ -12,41 +12,50 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using GameInfo = org.allbinary.game.GameInfo;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/GameInfo.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
 
-namespace org.allbinary.game.layer;
+class FakeLayerManager extends AllBinaryGameLayerManager implements GeographicMapCompositeInterface {
+    late List<BasicGeographicMap?> geographicMapInterfaceArray;
+    late List<GeographicMapCellType?> cachedGeographicMapCellTypes;
 
-public class FakeLayerManager : AllBinaryGameLayerManager, GeographicMapCompositeInterface
-{
-    private BasicGeographicMap[] geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
-    private GeographicMapCellType[] geographicMapCellTypeArray = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
-    public FakeLayerManager(GameInfo gameInfo) : base(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo)
-    {
-        // base(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsFakeLayerManager() {
+    this.geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
+    this.cachedGeographicMapCellTypes = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
     }
+    
 
-    public virtual BasicGeographicMap[] getGeographicMapInterface()
-    {
+    FakeLayerManager(GameInfo gameInfo) : super(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo) {
+        this.initFieldsFakeLayerManager();
+        
+    }
+    
+
+    @override
+    List<BasicGeographicMap?> getGeographicMapInterface() {
         return this.geographicMapInterfaceArray;
     }
+    
 
-    public virtual void setGeographicMapInterface(BasicGeographicMap[] geographicMapInterfaceArray)
-    {
+    @override
+    void setGeographicMapInterface(List<BasicGeographicMap?> geographicMapInterfaceArray) {
         this.geographicMapInterfaceArray = geographicMapInterfaceArray;
-        this.geographicMapCellTypeArray = new GeographicMapCellType[this.geographicMapInterfaceArray.Length];
+        this.cachedGeographicMapCellTypes = List<GeographicMapCellType?>.filled(this.geographicMapInterfaceArray.length, null);
     }
+    
 
-    public virtual GeographicMapCellType[] geographicMapCellTypeArray()
-    {
-        return this.geographicMapCellTypeArray;
+    @override
+    List<GeographicMapCellType?> geographicMapCellTypeArray() {
+        return this.cachedGeographicMapCellTypes;
     }
-
 }
 

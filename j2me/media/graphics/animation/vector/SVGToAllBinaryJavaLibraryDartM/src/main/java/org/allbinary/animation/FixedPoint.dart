@@ -1,43 +1,50 @@
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.animation
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.animation;
+class FixedPoint {
+    static final FixedPoint instance = FixedPoint();
+    int ONE = 0;
 
-public class FixedPoint
-{
-    private static readonly FixedPoint instance = new FixedPoint();
-    public static FixedPoint getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsFixedPoint() {
+    this.ONE = 1 << 16;
+    }
+
+    FixedPoint() {
+        this.initFieldsFixedPoint();
+    }
+    
+
+    static FixedPoint getInstance() {
         return FixedPoint.instance;
     }
+    
 
-    public readonly int ONE = 1 << 16;
-    public virtual int toFixed(double val)
-    {
-        return ((int) (val * 65536.0));
+    int toFixed(double val) {
+        return JMath.toInt32((val * 65536.0));
     }
+    
 
-    public virtual int toFixed(float val)
-    {
-        return ((int) (val * 65536.0f));
+    int toFixed(double val) {
+        return JMath.toInt32((val * 65536.0));
     }
+    
 
-    public virtual int mul(int a, int b)
-    {
-        return ((int) ((((long) a) * ((long) b)) >> 16));
+    int mul(int a, int b) {
+        return (((a * b) >> 16)).toSigned(32);
     }
+    
 
-    public virtual int div(int a, int b)
-    {
-        return ((int) (((((long) a)) << 16) / ((long) b)));
+    int div(int a, int b) {
+        return ((((a) << 16) ~/ b)).toSigned(32);
     }
+    
 
-    public virtual int toInt(int @fixed)
-    {
-        return @fixed >> 16;
+    int toInt(int fixed) {
+        return fixed >> 16;
     }
-
 }
 

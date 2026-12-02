@@ -13,31 +13,36 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using GameNotificationHudCompositeInterface = org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface;
-using BuildMenuCompositeInterface = org.allbinary.game.input.BuildMenuCompositeInterface;
-using RTSFormInput = org.allbinary.game.input.form.RTSFormInput;
-using Capital = org.allbinary.game.layer.capital.Capital;
-using DestroyedEventListenerInterface = org.allbinary.game.combat.destroy.@event.DestroyedEventListenerInterface;
-using PlayerGameInputCompositeInterface = org.allbinary.game.input.PlayerGameInputCompositeInterface;
-using TickableInterface = org.allbinary.game.tick.TickableInterface;
-using Sound = org.allbinary.media.audio.Sound;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHudCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/BuildMenuCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/form/RTSFormInput.dart';
+import 'package:allbinary/org/allbinary/game/layer/capital/Capital.dart';
+import 'package:allbinary/org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInputCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/tick/TickableInterface.dart';
+import 'package:allbinary/org/allbinary/media/audio/Sound.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/PlayerOwnedRTSLayers.dart';
 
-namespace org.allbinary.game.layer;
+abstract interface class RTSPlayerLayerInterface implements GameNotificationHudCompositeInterface, BuildMenuCompositeInterface, PlayerGameInputCompositeInterface, DestroyedEventListenerInterface, TickableInterface, PathFindingLayerInterface {
+    
 
-public interface RTSPlayerLayerInterface : GameNotificationHudCompositeInterface, BuildMenuCompositeInterface, PlayerGameInputCompositeInterface, DestroyedEventListenerInterface, TickableInterface, PathFindingLayerInterface
-{
     Capital getCapital();
+    
 
     RTSFormInput getRTSFormInput();
+    
 
     void add(Sound sound);
+    
 
     PlayerOwnedRTSLayers getPlayerOwnedRTSLayers();
+    
 
     bool implmentsArtificialIntelligenceCompositeInterface();
-
 }
 

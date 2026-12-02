@@ -13,50 +13,55 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.platform
 
-using System;
-using System.Linq;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListS = org.allbinary.util.BasicArrayListS;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
 
-namespace org.allbinary.media.graphics.geography.map.platform;
+class BasicPlatormGeographicMapCellType {
+    late List<int> types;
 
-public class BasicPlatormGeographicMapCellType
-{
-    private readonly int[] types;
-    public static BasicPlatormGeographicMapCellType createType(int type)
-    {
-        BasicArrayList types = new BasicArrayListS(1);
+    // Java field initializers run after the base constructor
+    void initFieldsBasicPlatormGeographicMapCellType() {
+    
+    }
+    
+
+    static BasicPlatormGeographicMapCellType createType(int type) {
+        final BasicArrayList types = BasicArrayListS(1);
         types.add(SmallIntegerSingletonFactory.getInstance().getAt(type));
-        BasicPlatormGeographicMapCellType basicPlatormGeographicMapCellType = new BasicPlatormGeographicMapCellType(types);
+        final BasicPlatormGeographicMapCellType basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType(types);
         return basicPlatormGeographicMapCellType;
     }
+    
 
-    public BasicPlatormGeographicMapCellType(BasicArrayList types)
-    {
-        int size = types.size();
-        int[] typeArray = new int[size];
-        int? typeAsInteger = null;
+    BasicPlatormGeographicMapCellType(BasicArrayList types) {
+        this.initFieldsBasicPlatormGeographicMapCellType();
+        final int size = types.size();
+        final List<int> typeArray = List<int>.filled(size, 0);
+        late int typeAsInteger;
         int type = 0;
         for (int index = 0; index < size; index++) {
-            typeAsInteger = (((int?) types.get(index)));
-            type = ((int) typeAsInteger);
-            new GeographicMapCellType(type, 0);
+            typeAsInteger = ((types.get(index) as int));
+            type = (typeAsInteger).toInt();
+            GeographicMapCellType(type, 0);
             typeArray[index] = type;
         }
         this.types = typeArray;
     }
+    
 
-    public virtual bool isType(GeographicMapCellType type)
-    {
+    bool isType(GeographicMapCellType type) {
         return this.hasType(type.getType());
     }
+    
 
-    public virtual bool hasType(int type)
-    {
-        int size = types.Length;
+    bool hasType(int type) {
+        final int size = this.types.length;
         for (int index = 0; index < size; index++) {
             if (this.types[index] == type) {
                 return true;
@@ -64,6 +69,5 @@ public class BasicPlatormGeographicMapCellType
         }
         return false;
     }
-
 }
 

@@ -13,34 +13,40 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles
 
-using System;
-using System.Linq;
-using Features = org.allbinary.game.configuration.feature.Features;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLConfiguration.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.dart';
 
-namespace org.allbinary.graphics.opengles;
+class OpenGLFeatureUtil {
+    static final OpenGLFeatureUtil instance = OpenGLFeatureUtil();
+    bool anyThreed = false;
 
-public class OpenGLFeatureUtil
-{
-    private static readonly OpenGLFeatureUtil instance = new OpenGLFeatureUtil();
-    public static OpenGLFeatureUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsOpenGLFeatureUtil() {
+    
+    }
+    
+
+    static OpenGLFeatureUtil getInstance() {
         return OpenGLFeatureUtil.instance;
     }
+    
 
-    private readonly bool anyThreed;
-    public OpenGLFeatureUtil()
-    {
-        OpenGLConfiguration openGLConfiguration = OpenGLConfiguration.getInstance();
-        Features features = Features.getInstance();
-        OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+    OpenGLFeatureUtil() {
+        this.initFieldsOpenGLFeatureUtil();
+        final OpenGLConfiguration openGLConfiguration = OpenGLConfiguration.getInstance();
+        final Features features = Features.getInstance();
+        final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
         this.anyThreed = openGLConfiguration.isOpenGL() && (features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) || features.isFeature(openGLFeatureFactory.OPENGL_3D));
     }
+    
 
-    public virtual bool isAnyThreed()
-    {
+    bool isAnyThreed() {
         return this.anyThreed;
     }
-
 }
 

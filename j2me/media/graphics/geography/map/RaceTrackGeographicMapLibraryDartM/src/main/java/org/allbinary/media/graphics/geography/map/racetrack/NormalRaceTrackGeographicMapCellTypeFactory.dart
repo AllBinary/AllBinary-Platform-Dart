@@ -13,26 +13,26 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/EmptyRaceRaceTrackGeographicMapCellTypeFactory.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class NormalRaceTrackGeographicMapCellTypeFactory extends RaceTrackGeographicMapCellTypeFactory {
+    static final NormalRaceTrackGeographicMapCellTypeFactory instanceC = NormalRaceTrackGeographicMapCellTypeFactory();
+    
 
-public class NormalRaceTrackGeographicMapCellTypeFactory : RaceTrackGeographicMapCellTypeFactory
-{
-    private static readonly NormalRaceTrackGeographicMapCellTypeFactory instanceC = new NormalRaceTrackGeographicMapCellTypeFactory();
-    public static NormalRaceTrackGeographicMapCellTypeFactory getInstance()
-    {
+    static NormalRaceTrackGeographicMapCellTypeFactory getInstance() {
         return NormalRaceTrackGeographicMapCellTypeFactory.instanceC;
     }
+    
 
-    private NormalRaceTrackGeographicMapCellTypeFactory()
-    {
+    NormalRaceTrackGeographicMapCellTypeFactory() {
         this.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE;
         this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE;
         this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
     }
-
 }
 

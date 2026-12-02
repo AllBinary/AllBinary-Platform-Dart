@@ -13,64 +13,81 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using Canvas = javax.microedition.lcdui.Canvas;
-using Graphics = javax.microedition.lcdui.Graphics;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using Features = org.allbinary.game.configuration.feature.Features;
-using InputFeatureFactory = org.allbinary.game.configuration.feature.InputFeatureFactory;
-using GameKeyEvent = org.allbinary.game.input.@event.GameKeyEvent;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using ScrollMapEvent = org.allbinary.layer.@event.ScrollMapEvent;
-using ScrollMapEventHandler = org.allbinary.layer.@event.ScrollMapEventHandler;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Canvas.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/InputFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEvent.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/layer/event/ScrollMapEvent.dart';
+import 'package:allbinary/org/allbinary/layer/event/ScrollMapEventHandler.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInput.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/InputFactory.dart';
+import 'package:allbinary/org/allbinary/game/input/ScrollMapUpGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/ScrollMapDownGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/ScrollMapRightGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/ScrollMapLeftGameInputProcessor.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessorUtil.dart';
 
-namespace org.allbinary.game.input;
+class ScrollMapPlayerGameInput extends PlayerGameInput {
+    late List<GameInputProcessor?> inputProcessorArray;
+    int border = 0;
+    late BasicArrayList inputList;
+    bool isSingleKeyProcessing = false;
+    late BasicGeographicMap geographicMapInterface;
+    int maxBottom = 0;
+    int maxRight = 0;
+    late ScrollMapEvent scrollMapEvent;
 
-public class ScrollMapPlayerGameInput : PlayerGameInput
-{
-    public readonly GameInputProcessor[] inputProcessorArray = new GameInputProcessor[InputFactory.getInstance().MAX];
-    private readonly int border = 150;
-    private readonly BasicArrayList inputList;
-    public readonly bool isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
-    private readonly BasicGeographicMap geographicMapInterface;
-    private int maxBottom = 0;
-    private int maxRight = 0;
-    public ScrollMapPlayerGameInput(BasicGeographicMap geographicMapInterface, BasicArrayList list, int playerInputId) : base(list, new BasicArrayListD(), playerInputId)
-    {
-        this.scrollMapEvent = new ScrollMapEvent(this);
-        // base(list, new BasicArrayListD(), playerInputId) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsScrollMapPlayerGameInput() {
+    this.inputProcessorArray = List<GameInputProcessor?>.filled(InputFactory.getInstance().MAX, null);
+    this.border = 150;
+    
+    this.isSingleKeyProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
+    
+    this.maxBottom = 0;
+    this.maxRight = 0;
+    this.scrollMapEvent = ScrollMapEvent(this);
+    }
+    
+
+    ScrollMapPlayerGameInput(BasicGeographicMap geographicMapInterface, BasicArrayList list, int playerInputId) : super(list, BasicArrayListD(), playerInputId) {
+        this.initFieldsScrollMapPlayerGameInput();
+        
         this.initInputProcessors();
         this.geographicMapInterface = geographicMapInterface;
         this.inputList = list;
         this.init();
     }
+    
 
-    private readonly ScrollMapEvent scrollMapEvent;
-    // throws Exception
-    private void move(int dx, int dy)
-    {
+    void move(int dx, int dy) {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         terrainTiledLayer.moveDXY(-dx, -dy);
         this.scrollMapEvent.setDxDy(-dx, -dy);
         ScrollMapEventHandler.getInstance().fireEvent(this.scrollMapEvent);
     }
+    
 
-    public virtual void init()
-    {
+    void init() {
         this.maxBottom = this.getSpecialHeight();
         this.maxRight = this.getSpecialWidth();
     }
+    
 
-    // throws Exception
-    public virtual void scrollMiddleX()
-    {
+    void scrollMiddleX() {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         this.move(-terrainTiledLayer.getXP(), 0);
@@ -82,10 +99,9 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             this.move(diffX, 0);
         }
     }
+    
 
-    // throws Exception
-    public virtual void scrollY(int anchor)
-    {
+    void scrollY(int anchor) {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         if (anchor == Graphics.TOP) {
@@ -99,69 +115,63 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             int diffY = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight()) / 2;
             this.move(0, diffY);
         } else {
-            throw new Exception("No Such Anchor Supported");
+            throw JException('Exception', "No Such Anchor Supported");
         }
     }
+    
 
-    // throws Exception
-    public virtual void up()
-    {
+    void up() {
         int y = this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10;
         if (this.keepOnMapMinY(y)) {
             this.move(0, -10);
         }
     }
+    
 
-    // throws Exception
-    public virtual void down()
-    {
+    void down() {
         int y = -this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10;
         if (this.keepOnMapMaxY(y)) {
             this.move(0, 10);
         }
     }
+    
 
-    // throws Exception
-    public virtual void right()
-    {
+    void right() {
         int x = this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10;
         if (this.keepOnMapMinX(x)) {
             this.move(10, 0);
         }
     }
+    
 
-    // throws Exception
-    public virtual void left()
-    {
+    void left() {
         int x = -this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10;
         if (this.keepOnMapMaxX(x)) {
             this.move(-10, 0);
         }
     }
+    
 
-    public virtual void initInputProcessors()
-    {
-        this.inputProcessorArray[Canvas.UP] = new ScrollMapUpGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.DOWN] = new ScrollMapDownGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.KEY_NUM9] = new ScrollMapRightGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.KEY_NUM7] = new ScrollMapLeftGameInputProcessor(this);
+    void initInputProcessors() {
+        this.inputProcessorArray[Canvas.UP] = ScrollMapUpGameInputProcessor(this);
+        this.inputProcessorArray[Canvas.DOWN] = ScrollMapDownGameInputProcessor(this);
+        this.inputProcessorArray[Canvas.KEY_NUM9] = ScrollMapRightGameInputProcessor(this);
+        this.inputProcessorArray[Canvas.KEY_NUM7] = ScrollMapLeftGameInputProcessor(this);
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
+    
 
-    // throws Exception
-    public virtual void processInputKey(int key)
-    {
-        this.inputProcessorArray[key].processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE);
+    void processInputKey(int key) {
+        this.inputProcessorArray[key]!.processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE);
     }
+    
 
-    // throws Exception
-    public virtual void processInput(AllBinaryLayerManager layerManager)
-    {
+    void processInput(AllBinaryLayerManager layerManager) {
         try {
             int size = this.inputList.size();
             int key = 0;
             for (int index = 0; index < size; index++) {
-                GameKeyEvent gameKeyEvent = ((GameKeyEvent) this.inputList.get(index));
+                GameKeyEvent gameKeyEvent = (this.inputList.get(index) as GameKeyEvent);
                 key = gameKeyEvent.getKey();
                 this.processInputKey(key);
             }
@@ -170,13 +180,16 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             } else {
                 this.update();
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.PROCESS_INPUT, e);
+            }
         }
     }
+    
 
-    private int getSpecialHeight()
-    {
+    int getSpecialHeight() {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         if (terrainTiledLayer.getHeight() > displayInfo.getLastHeight()) {
@@ -185,9 +198,9 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             return displayInfo.getLastHeight() - terrainTiledLayer.getHeight() + terrainTiledLayer.getCellHeight();
         }
     }
+    
 
-    private int getSpecialWidth()
-    {
+    int getSpecialWidth() {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         if (terrainTiledLayer.getWidth() > displayInfo.getLastWidth()) {
@@ -196,9 +209,9 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             return displayInfo.getLastWidth() - terrainTiledLayer.getWidth() + terrainTiledLayer.getCellWidth();
         }
     }
+    
 
-    public virtual bool keepOnMapMaxY(int newY)
-    {
+    bool keepOnMapMaxY(int newY) {
         int y = this.geographicMapInterface.getAllBinaryTiledLayer().getYP();
         if (y > this.maxBottom + this.border) {
             return false;
@@ -206,9 +219,9 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             return true;
         }
     }
+    
 
-    public virtual bool keepOnMapMinY(int newY)
-    {
+    bool keepOnMapMinY(int newY) {
         int y = this.geographicMapInterface.getAllBinaryTiledLayer().getYP();
         if (y < -this.border) {
             return false;
@@ -216,9 +229,9 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             return true;
         }
     }
+    
 
-    public virtual bool keepOnMapMaxX(int newX)
-    {
+    bool keepOnMapMaxX(int newX) {
         int x = this.geographicMapInterface.getAllBinaryTiledLayer().getXP();
         if (x < -this.maxRight - this.border) {
             return false;
@@ -226,9 +239,9 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             return true;
         }
     }
+    
 
-    public virtual bool keepOnMapMinX(int newX)
-    {
+    bool keepOnMapMinX(int newX) {
         int x = this.geographicMapInterface.getAllBinaryTiledLayer().getXP();
         if (x > this.border) {
             return false;
@@ -236,6 +249,5 @@ public class ScrollMapPlayerGameInput : PlayerGameInput
             return true;
         }
     }
-
 }
 

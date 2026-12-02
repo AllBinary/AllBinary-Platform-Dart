@@ -13,94 +13,95 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using AllBinaryGameLayerManager = org.allbinary.game.layer.AllBinaryGameLayerManager;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using ForcedLogUtil = org.allbinary.logic.communication.log.ForcedLogUtil;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using EventListenerInterface = org.allbinary.logic.util.@event.EventListenerInterface;
-using EventStrings = org.allbinary.logic.util.@event.EventStrings;
-using NoSound = org.allbinary.media.audio.NoSound;
-using Sound = org.allbinary.media.audio.Sound;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using MultipassState = org.allbinary.media.graphics.geography.pathfinding.MultipassState;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/ForcedLogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventStrings.dart';
+import 'package:allbinary/org/allbinary/media/audio/NoSound.dart';
+import 'package:allbinary/org/allbinary/media/audio/Sound.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/MultipassState.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class WaypointBase implements EventListenerInterface {
+    static WaypointBase NULL_WAYPOINT_BASE = WaypointBase(NoSound.getInstance());
+    late BasicArrayList connectedWaypointList;
+    late Sound sound;
+    late AllBinaryGameLayerManager allBinaryGameLayerManagerP;
 
-public class WaypointBase : EventListenerInterface
-{
-    public static WaypointBase NULL_WAYPOINT_BASE = new WaypointBase(NoSound.getInstance());
-    private readonly BasicArrayList connectedWaypointList = new BasicArrayListD();
-    private readonly Sound sound;
-    public AllBinaryGameLayerManager allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance();
-    public WaypointBase(Sound sound)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsWaypointBase() {
+    this.connectedWaypointList = BasicArrayListD();
+    
+    this.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance();
+    }
+    
+
+    WaypointBase(Sound sound) {
+        this.initFieldsWaypointBase();
         this.sound = sound;
     }
+    
 
-    public virtual Sound getSound()
-    {
+    Sound getSound() {
         return this.sound;
     }
+    
 
-    // throws Exception
-    public virtual void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager)
-    {
+    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
         this.allBinaryGameLayerManagerP = allBinaryGameLayerManager;
     }
+    
 
-    public virtual BasicArrayList getConnectedWaypointList()
-    {
+    BasicArrayList getConnectedWaypointList() {
         return this.connectedWaypointList;
     }
+    
 
-    public virtual void onEvent(AllBinaryEventObject eventObject)
-    {
+    @override
+    void onEvent(AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
+    
 
-    // throws Exception
-    public virtual PathFindingInfo getPathFindingInfo(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    PathFindingInfo getPathFindingInfo(GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getPathsList(GeographicMapCellPosition geographicMapCellPosition, PathFindingInfo pathFindingInfo, MultipassState multipassState)
-    {
-        throw new SystemException();
+    BasicArrayList getPathsList(GeographicMapCellPosition geographicMapCellPosition, PathFindingInfo pathFindingInfo, MultipassState multipassState) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getPathsListRunnable(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    BasicArrayList getPathsListRunnable(GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getPathsListFromCacheOnly(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    BasicArrayList getPathsListFromCacheOnly(GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void visit(PathFindingLayerInterface unitLayer)
-    {
+    void visit(PathFindingLayerInterface unitLayer) {
     }
+    
 
-    public virtual void reset()
-    {
+    void reset() {
     }
+    
 
-    public virtual int getType()
-    {
+    int getType() {
         return 0;
     }
-
 }
 

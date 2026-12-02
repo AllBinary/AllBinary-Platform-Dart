@@ -13,50 +13,55 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.event
 
-using System;
-using System.Linq;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using CellPositionFactory = org.allbinary.graphics.CellPositionFactory;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
 
-namespace org.allbinary.media.graphics.geography.map.@event;
+class GeographicMapCellPositionEvent extends AllBinaryEventObject {
+    late CellPosition geographicMapCellPosition;
 
-public class GeographicMapCellPositionEvent : AllBinaryEventObject
-{
-    private CellPosition geographicMapCellPosition = CellPositionFactory.getInstance().NONE;
-    public GeographicMapCellPositionEvent(object anyType, CellPosition geographicMapCellPosition) : base(anyType)
-    {
-        // base(anyType) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPositionEvent() {
+    this.geographicMapCellPosition = CellPositionFactory.getInstance().NONE;
+    }
+    
+
+    GeographicMapCellPositionEvent(Object anyType, CellPosition geographicMapCellPosition) : super(anyType) {
+        this.initFieldsGeographicMapCellPositionEvent();
+        
         this.geographicMapCellPosition = geographicMapCellPosition;
     }
+    
 
-    public virtual void init(object anyType)
-    {
+    void init(Object anyType) {
         this.setSource(anyType);
     }
+    
 
-    public virtual void setGeographicMapCellPosition(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    void setGeographicMapCellPosition(GeographicMapCellPosition geographicMapCellPosition) {
         this.geographicMapCellPosition = geographicMapCellPosition;
     }
+    
 
-    public virtual GeographicMapCellPosition getGeographicMapCellPosition()
-    {
-        return ((GeographicMapCellPosition) this.geographicMapCellPosition);
+    GeographicMapCellPosition getGeographicMapCellPosition() {
+        return (this.geographicMapCellPosition as GeographicMapCellPosition);
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("CellPositionEvent: ");
         stringBuffer.append("\nGeographicMapCellPosition: ");
-        stringBuffer.append(StringUtil.getInstance().toString(this.getGeographicMapCellPosition()));
-        return stringBuffer.ToString();
+        stringBuffer.append(StringUtil.getInstance().toString1(this.getGeographicMapCellPosition()));
+        return stringBuffer.toString();
     }
-
 }
 

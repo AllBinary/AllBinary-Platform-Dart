@@ -13,37 +13,43 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using VelocityProperties = org.allbinary.game.physics.velocity.VelocityProperties;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/physics/velocity/VelocityProperties.dart';
+import 'package:allbinary/org/allbinary/game/layer/VehicleFrictionProperties.dart';
 
-namespace org.allbinary.game.layer;
+class VehicleProperties {
+    late VelocityProperties velocityProperties;
+    late VehicleFrictionProperties vehicleFrictionProperties;
 
-public class VehicleProperties
-{
-    private readonly VelocityProperties velocityProperties;
-    private VehicleFrictionProperties vehicleFrictionProperties;
-    public VehicleProperties(VelocityProperties velocityProperties, VehicleFrictionProperties vehicleFrictionProperties)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsVehicleProperties() {
+    
+    
+    }
+    
+
+    VehicleProperties(VelocityProperties velocityProperties, VehicleFrictionProperties vehicleFrictionProperties) {
+        this.initFieldsVehicleProperties();
         this.velocityProperties = velocityProperties;
         this.vehicleFrictionProperties = vehicleFrictionProperties;
     }
+    
 
-    public virtual VehicleFrictionProperties getVehicleFrictionProperties()
-    {
+    VehicleFrictionProperties getVehicleFrictionProperties() {
         return this.vehicleFrictionProperties;
     }
+    
 
-    public virtual void setVehicleFrictionProperties(VehicleFrictionProperties vehicleFrictionProperties)
-    {
+    void setVehicleFrictionProperties(VehicleFrictionProperties vehicleFrictionProperties) {
         this.vehicleFrictionProperties = vehicleFrictionProperties;
     }
+    
 
-    public virtual VelocityProperties getVelocityProperties()
-    {
+    VelocityProperties getVelocityProperties() {
         return this.velocityProperties;
     }
-
 }
 

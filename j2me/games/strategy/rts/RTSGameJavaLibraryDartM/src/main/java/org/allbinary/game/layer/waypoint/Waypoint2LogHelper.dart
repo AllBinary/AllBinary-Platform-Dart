@@ -13,107 +13,105 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using WaypointBehaviorBase = org.allbinary.game.layer.WaypointBehaviorBase;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class Waypoint2LogHelper {
+    static final Waypoint2LogHelper instance = Waypoint2LogHelper();
+    
 
-public class Waypoint2LogHelper
-{
-    private static readonly Waypoint2LogHelper instance = new Waypoint2LogHelper();
-    public static Waypoint2LogHelper getInstance()
-    {
+    static Waypoint2LogHelper getInstance() {
         return Waypoint2LogHelper.instance;
     }
+    
 
-    public virtual void initRange(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int closeRange, int sensorRange)
-    {
+    void initRange(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int closeRange, int sensorRange) {
     }
+    
 
-    public virtual void processPossibleTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance, bool isShorterThanCurrentTargetDistance, bool isCurrentTargetDestroyed)
-    {
+    void processPossibleTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance, bool isShorterThanCurrentTargetDistance, bool isCurrentTargetDestroyed) {
     }
+    
 
-    public virtual void processSetTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance)
-    {
+    void processSetTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
     }
+    
 
-    public virtual void processPossibleTargetCloser(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance)
-    {
+    void processPossibleTargetCloser(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
     }
+    
 
-    public virtual void setTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance)
-    {
+    void setTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
     }
+    
 
-    public virtual void setTargetPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void setTargetPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void setTargetPathIgnoreNewPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2)
-    {
+    void setTargetPathIgnoreNewPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2) {
     }
+    
 
-    public virtual void processWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface targetLayer, int size)
-    {
+    void processWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface targetLayer, int size) {
     }
+    
 
-    public virtual void processWaypointTracked(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2)
-    {
+    void processWaypointTracked(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2) {
     }
+    
 
-    public virtual void processWaypointTrackedVisit(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition geographicMapCellPosition)
-    {
+    void processWaypointTrackedVisit(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition geographicMapCellPosition) {
     }
+    
 
-    public virtual void processWaypointTrackedWithoutProgress(PathFindingLayerInterface associatedAdvancedRTSGameLayer, string reason)
-    {
+    void processWaypointTrackedWithoutProgress(PathFindingLayerInterface associatedAdvancedRTSGameLayer, String reason) {
     }
+    
 
-    public virtual void wander(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void wander(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void targetDestroyed(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void targetDestroyed(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void processTargeting(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy)
-    {
+    void processTargeting(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy) {
     }
+    
 
-    public virtual void processTargetingNonWayPoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy)
-    {
+    void processTargetingNonWayPoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy) {
     }
+    
 
-    public virtual void removeWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface waypointLayer, string reason)
-    {
+    void removeWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface waypointLayer, String reason) {
     }
+    
 
-    public virtual void removeWaypointList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, BasicArrayList list)
-    {
+    void removeWaypointList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, BasicArrayList list) {
     }
+    
 
-    public virtual void removeWaypointClear(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void removeWaypointClear(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void clearTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void clearTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
+    
 
-    public virtual void addWaypointFromUser(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer)
-    {
+    void addWaypointFromUser(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer) {
     }
+    
 
-    public virtual void targetMovedSoRetarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
+    void targetMovedSoRetarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
     }
-
 }
 

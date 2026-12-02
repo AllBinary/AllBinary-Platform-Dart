@@ -13,72 +13,82 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using AdvancedRTSGameLayer = org.allbinary.game.layer.AdvancedRTSGameLayer;
-using WaypointLayer = org.allbinary.game.layer.waypoint.WaypointLayer;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using BasicGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
-using DropCellPositionHistory = org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSGameLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class CustomMapGenerator extends CustomMapGeneratorBase {
+    late List<List<int>?> customMapArray;
+    late RaceTrackGeographicMap raceTrackGeographicMap;
+    late GeographicMapCellTypeFactory geographicMapCellTypeFactory;
+    late DropCellPositionHistory dropCellPositionHistory;
 
-public class CustomMapGenerator : CustomMapGeneratorBase
-{
-    private readonly int[][] customMapArray;
-    private readonly RaceTrackGeographicMap raceTrackGeographicMap;
-    private readonly GeographicMapCellTypeFactory geographicMapCellTypeFactory;
-    public CustomMapGenerator(RaceTrackGeographicMap raceTrackGeographicMap)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsCustomMapGenerator() {
+    
+    
+    
+    this.dropCellPositionHistory = DropCellPositionHistory.getInstance();
+    }
+    
+
+    CustomMapGenerator(RaceTrackGeographicMap raceTrackGeographicMap) {
+        this.initFieldsCustomMapGenerator();
         this.raceTrackGeographicMap = raceTrackGeographicMap;
         this.geographicMapCellTypeFactory = this.raceTrackGeographicMap.getGeographicMapCellTypeFactory();
-        int[][] mapArray = raceTrackGeographicMap.getRaceTrackData().getMapArray();
-        int size2 = mapArray[0].Length;
-        this.customMapArray = System.Linq.Enumerable.Range(0, mapArray.Length).Select(_ => new int[size2]).ToArray();
-        if (mapArray.Length != this.customMapArray.Length || mapArray[0].Length != this.customMapArray[0].Length) {
-            throw new Exception("Array Incorrect");
+        final List<List<int>?> mapArray = raceTrackGeographicMap.getRaceTrackData().getMapArray();
+        final int size2 = mapArray[0]!.length;
+        this.customMapArray = List<List<int>>.generate(mapArray.length, (_) => List<int>.filled(size2, 0));
+        if (mapArray.length != this.customMapArray.length || mapArray[0]!.length != this.customMapArray[0]!.length) {
+            throw JException('Exception', "Array Incorrect");
         }
     }
+    
 
-    // throws Exception
-    public override void copyMapIntoCustomMap()
-    {
-        int[][] mapArray = this.raceTrackGeographicMap.getRaceTrackData().getMapArray();
-        int startIndex2 = mapArray[0].Length - 1;
-        for (int index = mapArray.Length - 1; index >= 0; index--) {
+    @override
+    void copyMapIntoCustomMap() {
+        List<List<int>?> mapArray = this.raceTrackGeographicMap.getRaceTrackData().getMapArray();
+        int startIndex2 = mapArray[0]!.length - 1;
+        for (int index = mapArray.length - 1; index >= 0; index--) {
             for (int index2 = startIndex2; index2 >= 0; index2--) {
-                this.customMapArray[index][index2] = this.getCustomType(index2, index, mapArray[index][index2]);
+                this.customMapArray[index]![index2] = this.getCustomType(index2, index, mapArray[index]![index2]);
             }
         }
     }
+    
 
-    private readonly DropCellPositionHistory dropCellPositionHistory = DropCellPositionHistory.getInstance();
-    // throws Exception
-    public override int getCustomType(int column, int row, int currentType)
-    {
-        int emptyType = this.geographicMapCellTypeFactory.getEmptyType();
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.raceTrackGeographicMap.getGeographicMapCellPositionFactory();
-        CellPosition cellPosition = geographicMapCellPositionFactory.getAt(column, row);
+    @override
+    int getCustomType(int column, int row, int currentType) {
+        final int emptyType = this.geographicMapCellTypeFactory.getEmptyType();
+        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.raceTrackGeographicMap.getGeographicMapCellPositionFactory();
+        final CellPosition cellPosition = geographicMapCellPositionFactory.getAt(column, row);
         if (this.dropCellPositionHistory.isCellPositionWithDrop(cellPosition)) {
-            AllBinaryLayer layer = this.dropCellPositionHistory.getLayerInterface(cellPosition);
+            final AllBinaryLayer layer = this.dropCellPositionHistory.getLayerInterface(cellPosition);
             if (layer == AllBinaryLayer.NULL_ALLBINARY_LAYER) {
                 return emptyType;
             }
-            AdvancedRTSGameLayer rtsLayer = ((AdvancedRTSGameLayer) layer);
+            final AdvancedRTSGameLayer rtsLayer = (layer as AdvancedRTSGameLayer);
             if (!(rtsLayer.getType() == WaypointLayer.getStaticType())) {
                 return emptyType;
             }
         }
         return currentType;
     }
+    
 
-    public override int[][] getCustomMapArray()
-    {
+    @override
+    List<List<int>?> getCustomMapArray() {
         return this.customMapArray;
     }
-
 }
 

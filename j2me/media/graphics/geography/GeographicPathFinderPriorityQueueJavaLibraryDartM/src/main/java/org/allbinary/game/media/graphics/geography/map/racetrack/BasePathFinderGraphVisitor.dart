@@ -13,57 +13,66 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using PathFinderGraphVisitorBase = org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase;
-using PathFindingNode = org.allbinary.media.graphics.geography.pathfinding.PathFindingNode;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
 
 //1.4.2
-public class BasePathFinderGraphVisitor : PathFinderGraphVisitorBase
-{
-    public BasicGeographicMap geographicMapInterface;
-    public readonly int edgeMinimum;
-    public readonly int minPathWeight;
-    public readonly int maxPathWeight;
-    public BasePathFinderGraphVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight)
-    {
+class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
+    late BasicGeographicMap geographicMapInterface;
+    int edgeMinimum = 0;
+    int minPathWeight = 0;
+    int maxPathWeight = 0;
+
+    // Java field initializers run after the base constructor
+    void initFieldsBasePathFinderGraphVisitor() {
+    
+    
+    
+    
+    }
+    
+
+    BasePathFinderGraphVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight) {
+        this.initFieldsBasePathFinderGraphVisitor();
         this.geographicMapInterface = geographicMapInterface;
         this.edgeMinimum = edgeMinimum;
         this.minPathWeight = minPathWeight;
         this.maxPathWeight = maxPathWeight;
     }
+    
 
-    // throws Exception
-    public override void visit(object graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
-    {
+    @override
+    void visit(Object graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
     }
+    
 
-    // throws Exception
-    public override void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
-    {
-        PathFindingNode startPathFindingNode = null;
+    @override
+    void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
+        late PathFindingNode startPathFindingNode;
         for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
-            startPathFindingNode = ((PathFindingNode) startPathFindingNodeList.get(index));
+            startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             pathList.remove(startPathFindingNode.geographicMapCellPosition);
             pathList.addAt(0, startPathFindingNode.geographicMapCellPosition);
         }
     }
+    
 
-    public override bool isValid(object graphPath)
-    {
+    @override
+    bool isValid(Object graphPath) {
         return false;
     }
+    
 
-    public override string getInvalidReason(object graphPath)
-    {
+    @override
+    String getInvalidReason(Object graphPath) {
         return StringUtil.getInstance().EMPTY_STRING;
     }
-
 }
 

@@ -13,64 +13,73 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using CommonLabels = org.allbinary.@string.CommonLabels;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathFindingNodeCost extends PathFindingNode implements Comparable {
+    static final List<List<PathFindingNodeCost?>?> NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = List<List<PathFindingNodeCost?>>.generate(0, (_) => List<PathFindingNodeCost?>.filled(0, null));
+    late CommonSeps commonSeps;
+    late PathFindingNodeCostInfo pathFindingNodeCostInfoP;
 
-public class PathFindingNodeCost : PathFindingNode, global::java.lang.Comparable<PathFindingNodeCost>
-{
-    public static readonly PathFindingNodeCost[][] NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = System.Linq.Enumerable.Range(0, 0).Select(_ => new PathFindingNodeCost[0]).ToArray();
-    private readonly CommonSeps commonSeps = CommonSeps.getInstance();
-    public PathFindingNodeCostInfo pathFindingNodeCostInfoP;
-    public PathFindingNodeCost(object parent, GeographicMapCellPosition geographicMapCellPosition, PathFindingNodeCostInfo pathFindingNodeCostInfo) : base(parent, geographicMapCellPosition)
-    {
-        // base(parent, geographicMapCellPosition) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsPathFindingNodeCost() {
+    this.commonSeps = CommonSeps.getInstance();
+    
+    }
+    
+
+    PathFindingNodeCost(Object parent, GeographicMapCellPosition geographicMapCellPosition, PathFindingNodeCostInfo pathFindingNodeCostInfo) : super(parent, geographicMapCellPosition) {
+        this.initFieldsPathFindingNodeCost();
+        
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
         if (this.geographicMapCellPosition == null) {
-            throw new Exception("No GeographicMapCellPosition");
+            throw JException('Exception', "No GeographicMapCellPosition");
         }
         if (this.getPathFindingNodeCostInfo() == null) {
-            throw new Exception("No PathFindingNodeCostInfo");
+            throw JException('Exception', "No PathFindingNodeCostInfo");
         }
     }
+    
 
-    public virtual PathFindingNodeCostInfo getPathFindingNodeCostInfo()
-    {
+    PathFindingNodeCostInfo getPathFindingNodeCostInfo() {
         return this.pathFindingNodeCostInfoP;
     }
+    
 
-    public virtual void setPathFindingNodeCostInfo(PathFindingNodeCostInfo pathFindingNodeCostInfo)
-    {
+    void setPathFindingNodeCostInfo(PathFindingNodeCostInfo pathFindingNodeCostInfo) {
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
     }
+    
 
-    public virtual int compareTo(PathFindingNodeCost pathFindingNodeCost)
-    {
+    @override
+    int compareTo(PathFindingNodeCost pathFindingNodeCost) {
         return this.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP);
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append(this.GetType().FullName);
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
+        stringBuffer.append(jClassName(this));
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP);
-        stringBuffer.append(this.getPathFindingNodeCostInfo().ToString());
+        stringBuffer.append(this.getPathFindingNodeCostInfo().toString());
         stringBuffer.append(" Path: ");
-        stringBuffer.append(this.geographicMapCellPosition.ToString());
-        PathFindingNode pathFindingNode = ((PathFindingNode) this.parent);
+        stringBuffer.append(this.geographicMapCellPosition.toString());
+        PathFindingNode pathFindingNode = (this.parent as PathFindingNode);
         while (pathFindingNode != null) {
-            stringBuffer.append(pathFindingNode.geographicMapCellPosition.ToString());
+            stringBuffer.append(pathFindingNode.geographicMapCellPosition.toString());
             stringBuffer.append(this.commonSeps.SPACE);
-            pathFindingNode = ((PathFindingNode) pathFindingNode.parent);
+            pathFindingNode = (pathFindingNode.parent as PathFindingNode);
         }
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
-
 }
 

@@ -1,55 +1,50 @@
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.platform
 
-using System;
-using System.Linq;
-using InputStream = java.io.InputStream;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/java/io/InputStream.dart';
 
-namespace org.platform;
+class OpenGLResources {
+    static final OpenGLResources instance = OpenGLResources();
+    
 
-public class OpenGLResources
-{
-    private static readonly OpenGLResources instance = new OpenGLResources();
-    public static OpenGLResources getInstance()
-    {
+    static OpenGLResources getInstance() {
         return OpenGLResources.instance;
     }
+    
 
-    public virtual void init()
-    {
+    void init() {
     }
+    
 
-    public virtual bool isExcluded(string name)
-    {
-        throw new SystemException();
+    bool isExcluded(String name) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getIdentifier(string name, string defType, string defPackage)
-    {
-        throw new SystemException();
+    int getIdentifier(String name, String defType, String defPackage) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual InputStream openRawResource(int id)
-    {
-        throw new SystemException();
+    InputStream openRawResource(int id) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual InputStream openRawResourceFromName(string resourceName)
-    {
-        throw new SystemException();
+    InputStream openRawResourceFromName(String resourceName) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual InputStream getResourceAsStream(string resourceName)
-    {
-        throw new SystemException();
+    InputStream getResourceAsStream(String resourceName) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual string getPackageName()
-    {
-        throw new SystemException();
+    String getPackageName() {
+        throw JException('RuntimeException', '');
     }
-
 }
 

@@ -13,17 +13,16 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+abstract interface class GeographicMapCellPositionFactoryInitVisitorInterface {
+    
 
-public interface GeographicMapCellPositionFactoryInitVisitorInterface
-{
-    // throws Exception
     void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition);
-
 }
 

@@ -13,29 +13,33 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackGeographicMapCellType extends GeographicMapCellType {
+    late String name;
+    int travelCost = 0;
 
-public class RaceTrackGeographicMapCellType : GeographicMapCellType
-{
-    public readonly string name;
-    private readonly int travelCost;
-    public RaceTrackGeographicMapCellType(string name, int type, int travelCost, int reset) : base(type, reset)
-    {
-        // base(type, reset) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackGeographicMapCellType() {
+    
+    
+    }
+    
+
+    RaceTrackGeographicMapCellType(String name, int type, int travelCost, int reset) : super(type, reset) {
+        this.initFieldsRaceTrackGeographicMapCellType();
+        
         this.name = name;
         this.travelCost = travelCost;
     }
+    
 
-    public virtual int getTravelCost()
-    {
+    int getTravelCost() {
         return this.travelCost;
     }
-
 }
 

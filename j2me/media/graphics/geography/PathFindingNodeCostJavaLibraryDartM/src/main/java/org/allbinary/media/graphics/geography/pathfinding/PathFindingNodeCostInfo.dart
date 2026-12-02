@@ -13,58 +13,67 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using CommonLabels = org.allbinary.@string.CommonLabels;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathFindingNodeCostInfo implements Comparable {
+    late PathFindingNodeCostInfoData pathFindingNodeCostInfoData;
+    int costFromStartP = 0;
+    int costToEndP = 0;
+    int totalCostP = 0;
 
-public class PathFindingNodeCostInfo : global::java.lang.Comparable<PathFindingNodeCostInfo>
-{
-    private readonly PathFindingNodeCostInfoData pathFindingNodeCostInfoData = PathFindingNodeCostInfoData.getInstance();
-    public long costFromStartP;
-    public long costToEndP;
-    public long totalCostP = 0L;
-    public PathFindingNodeCostInfo(long costFromStart, long costToGoal)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPathFindingNodeCostInfo() {
+    this.pathFindingNodeCostInfoData = PathFindingNodeCostInfoData.getInstance();
+    
+    
+    this.totalCostP = 0;
+    }
+    
+
+    PathFindingNodeCostInfo(int costFromStart, int costToGoal) {
+        this.initFieldsPathFindingNodeCostInfo();
         this.costFromStartP = costFromStart;
         this.costToEndP = costToGoal;
         this.setCalculatedTotalCost();
     }
+    
 
-    public virtual void setCostToEnd(long costToEnd)
-    {
+    void setCostToEnd(int costToEnd) {
         this.costToEndP = costToEnd;
     }
+    
 
-    public virtual void setTotalCost(long totalCost)
-    {
+    void setTotalCost(int totalCost) {
         this.totalCostP = totalCost;
     }
+    
 
-    // throws Exception
-    public virtual void setCalculatedTotalCost()
-    {
+    void setCalculatedTotalCost() {
         this.totalCostP = this.costFromStartP + this.costToEndP;
         if (this.totalCostP > this.pathFindingNodeCostInfoData.MAX_NODE_COST) {
-            throw new Exception("Max Cost Exceeded");
+            throw JException('Exception', "Max Cost Exceeded");
         }
     }
+    
 
-    public virtual void setCostFromStart(long cost)
-    {
+    void setCostFromStart(int cost) {
         this.costFromStartP = cost;
     }
+    
 
-    public virtual void addCostFromStart(long cost)
-    {
+    void addCostFromStart(int cost) {
         this.costFromStartP += cost;
     }
+    
 
-    public virtual int compareTo(PathFindingNodeCostInfo pathFindingNodeCostInfo)
-    {
+    @override
+    int compareTo(PathFindingNodeCostInfo pathFindingNodeCostInfo) {
         if (this.totalCostP < pathFindingNodeCostInfo.totalCostP) {
             return -1;
         } else if (this.totalCostP > pathFindingNodeCostInfo.totalCostP) {
@@ -72,11 +81,12 @@ public class PathFindingNodeCostInfo : global::java.lang.Comparable<PathFindingN
         }
         return 0;
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append(this.GetType().FullName);
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
+        stringBuffer.append(jClassName(this));
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP);
         stringBuffer.append("CostFromStart: ");
         stringBuffer.appendlong(this.costFromStartP);
@@ -84,8 +94,7 @@ public class PathFindingNodeCostInfo : global::java.lang.Comparable<PathFindingN
         stringBuffer.appendlong(this.costToEndP);
         stringBuffer.append(" TotalCost: ");
         stringBuffer.appendlong(this.totalCostP);
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
-
 }
 

@@ -13,37 +13,53 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory {
+    static final RaceTrackGeographicMapCellTypeFactory instanceC = RaceTrackGeographicMapCellTypeFactory();
+    late GeographicMapCellType EMPTY_CELL_TYPE;
+    late GeographicMapCellType EASY_CELL_TYPE;
+    late RaceTrackGeographicMapCellType BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType TOP_LEFT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType TOP_RIGHT_TURN_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType VERTICAL_STRAIGHT_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType START_LINE_ROAD_CELL_TYPE;
+    late RaceTrackGeographicMapCellType DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
+    late GeographicMapCellType FINISH_LINE_ROAD_CELL_TYPE;
 
-public class RaceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory
-{
-    private static readonly RaceTrackGeographicMapCellTypeFactory instanceC = new RaceTrackGeographicMapCellTypeFactory();
-    public static RaceTrackGeographicMapCellTypeFactory getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRaceTrackGeographicMapCellTypeFactory() {
+    this.EMPTY_CELL_TYPE = GeographicMapCellType(0, -1);
+    this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE;
+    
+    
+    
+    
+    
+    
+    
+    
+    this.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+    }
+    
+
+    static RaceTrackGeographicMapCellTypeFactory getInstance() {
         return RaceTrackGeographicMapCellTypeFactory.instanceC;
     }
+    
 
-    public GeographicMapCellType EMPTY_CELL_TYPE = new GeographicMapCellType(0, -1);
-    public GeographicMapCellType EASY_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType TOP_LEFT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType TOP_RIGHT_TURN_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType VERTICAL_STRAIGHT_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType START_LINE_ROAD_CELL_TYPE;
-    public readonly RaceTrackGeographicMapCellType DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
-    public GeographicMapCellType FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
-    public RaceTrackGeographicMapCellTypeFactory()
-    {
-        this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE;
-        RaceTrackGeographicMapCellTypes raceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance();
+    RaceTrackGeographicMapCellTypeFactory() {
+        this.initFieldsRaceTrackGeographicMapCellTypeFactory();
+        final RaceTrackGeographicMapCellTypes raceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance();
         this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
         this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
         this.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_LEFT_TURN_ROAD_CELL_TYPE;
@@ -53,29 +69,32 @@ public class RaceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactor
         this.START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.START_LINE_ROAD_CELL_TYPE;
         this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
     }
+    
 
-    public override int getStartType()
-    {
+    @override
+    int getStartType() {
         return this.START_LINE_ROAD_CELL_TYPE.getType();
     }
+    
 
-    public override int getEndType()
-    {
+    @override
+    int getEndType() {
         return this.FINISH_LINE_ROAD_CELL_TYPE.getType();
     }
+    
 
-    public override int getEmptyType()
-    {
+    @override
+    int getEmptyType() {
         return this.EMPTY_CELL_TYPE.getType();
     }
+    
 
-    public override bool isPath(GeographicMapCellType cellType)
-    {
-        if (cellType != this.EMPTY_CELL_TYPE && cellType != this.EASY_CELL_TYPE) {
+    @override
+    bool isPath(GeographicMapCellType cellType) {
+        if (!identical(cellType, this.EMPTY_CELL_TYPE) && !identical(cellType, this.EASY_CELL_TYPE)) {
             return true;
         }
         return false;
     }
-
 }
 

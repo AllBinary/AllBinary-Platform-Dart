@@ -13,128 +13,99 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.unit
 
-using System;
-using System.Linq;
-using Canvas = javax.microedition.lcdui.Canvas;
-using SteeringVisitor = org.allbinary.game.layer.SteeringVisitor;
-using AdvancedRTSGameLayer = org.allbinary.game.layer.AdvancedRTSGameLayer;
-using CollidableCompositeLayer = org.allbinary.game.layer.CollidableCompositeLayer;
-using CollidableRTSBehavior = org.allbinary.game.layer.CollidableRTSBehavior;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using GameKeyEventFactory = org.allbinary.game.input.@event.GameKeyEventFactory;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using TiledLayerUtil = org.allbinary.game.layer.TiledLayerUtil;
-using LayerPartialCellPositionsUtil = org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil;
-using NullUtil = org.allbinary.logic.NullUtil;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using BooleanFactory = org.allbinary.logic.java.@bool.BooleanFactory;
-using AngleInfo = org.allbinary.math.AngleInfo;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCompositeInterface = org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface;
-using DropCellPositionHistory = org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory;
-using CommonStrings = org.allbinary.@string.CommonStrings;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Canvas.dart';
+import 'package:allbinary/org/allbinary/game/layer/SteeringVisitor.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedRTSGameLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/CollidableCompositeLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/CollidableRTSBehavior.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEventFactory.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/TiledLayerUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/geographic/map/LayerPartialCellPositionsUtil.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/java/bool/BooleanFactory.dart';
+import 'package:allbinary/org/allbinary/math/AngleInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/game/layer/unit/UnitLayer.dart';
 
-namespace org.allbinary.game.layer.unit;
+class CollidableUnitBehavior extends CollidableRTSBehavior {
+    late LayerPartialCellPositionsUtil layerPartialCellPositionsUtil;
+    late SimpleSteeringVisitor simpleSteeringVisitor;
 
-public class CollidableUnitBehavior : CollidableRTSBehavior
-{
-    private readonly LayerPartialCellPositionsUtil layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
-    public CollidableUnitBehavior(bool collidable) : base(collidable)
-    {
-        this.simpleSteeringVisitor = new SimpleSteeringVisitor(this);
-        // base(collidable) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsCollidableUnitBehavior() {
+    this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
+    this.simpleSteeringVisitor = SimpleSteeringVisitor();
     }
+    
 
-    // throws Exception
-    public override void collideNone(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
-    {
+    CollidableUnitBehavior(bool collidable) : super(collidable) {
+        this.initFieldsCollidableUnitBehavior();
+        
+    }
+    
+
+    @override
+    void collideNone(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
         this.chase(ownerLayer, collidableInterfaceCompositeInterface);
-        AdvancedRTSGameLayer rtsLayer = ((AdvancedRTSGameLayer) collidableInterfaceCompositeInterface);
+        final AdvancedRTSGameLayer rtsLayer = (collidableInterfaceCompositeInterface as AdvancedRTSGameLayer);
         if (rtsLayer.getType() == UnitLayer.getStaticType()) {
-            this.collideUnit(ownerLayer, ((UnitLayer) rtsLayer));
+            this.collideUnit(ownerLayer, (rtsLayer as UnitLayer));
         }
     }
+    
 
-    private class SimpleSteeringVisitor : SteeringVisitor
-    {
-        private readonly CollidableUnitBehavior outer;
-
-        public override object visit(object anyType)
-        {
-            LogUtil logUtil = LogUtil.getInstance();
-            try {
-                CollidableCompositeLayer ownerLayer = ((CollidableCompositeLayer) anyType);
-                if (this.getList().size() > 0) {
-                    CollidableCompositeLayer allbinaryLayer = ((CollidableCompositeLayer) this.getList().get(0));
-                    bool clear = this.outer.steer(ownerLayer, allbinaryLayer);
-                    if (clear) {
-                        this.getList().clear();
-                        return NullUtil.getInstance().NULL_OBJECT;
-                    }
-                    return BooleanFactory.getInstance().TRUE;
-                }
-                return NullUtil.getInstance().NULL_OBJECT;
-            } catch (Exception e) {
-                CommonStrings commonStrings = CommonStrings.getInstance();
-                logUtil.put(commonStrings.EXCEPTION, this, "visit", e);
-                return NullUtil.getInstance().NULL_OBJECT;
-            }
-        }
-
-        public SimpleSteeringVisitor(CollidableUnitBehavior outer)
-        {
-            this.outer = outer;
-        }
-
-    }
-    private readonly SimpleSteeringVisitor simpleSteeringVisitor;
-    // throws Exception
-    private bool steer(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
-    {
-        UnitLayer ownerUnitLayer = ((UnitLayer) ownerLayer);
-        UnitLayer unitLayer = ((UnitLayer) collidableInterfaceCompositeInterface);
-        AngleInfo angleInfo2 = unitLayer.getRotationAnimationInterface().getAngleInfoP();
-        AngleInfo angleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP();
-        int angle = angleInfo.getAngle() - angleInfo2.getAngle();
+    bool steer(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+        final UnitLayer ownerUnitLayer = (ownerLayer as UnitLayer);
+        final UnitLayer unitLayer = (collidableInterfaceCompositeInterface as UnitLayer);
+        final AngleInfo angleInfo2 = unitLayer.getRotationAnimationInterface().getAngleInfoP();
+        final AngleInfo angleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP();
+        final int angle = angleInfo.getAngle() - angleInfo2.getAngle();
         if (angle < 90 || angle > 270) {
             return true;
         } else if (angle >= 90 || angle <= 270) {
             ownerUnitLayer.getGameKeyEventList().add(GameKeyEventFactory.getInstance().getInstanceForKey(ownerUnitLayer, Canvas.RIGHT));
             return false;
         }
-        throw new Exception("Error");
+        throw JException('Exception', "Error");
     }
+    
 
-    // throws Exception
-    private void chase(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface)
-    {
-        AdvancedRTSGameLayer rtsLayer = ((AdvancedRTSGameLayer) collidableInterfaceCompositeInterface);
+    void chase(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+        final AdvancedRTSGameLayer rtsLayer = (collidableInterfaceCompositeInterface as AdvancedRTSGameLayer);
         if (rtsLayer.getType() == UnitLayer.getStaticType()) {
             if (!this.simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface)) {
                 this.simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface);
             }
-            UnitLayer ownerUnitLayer = ((UnitLayer) ownerLayer);
-            BasicArrayList list = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList();
+            final UnitLayer ownerUnitLayer = (ownerLayer as UnitLayer);
+            final BasicArrayList list = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList();
             if (!list.contains(this.simpleSteeringVisitor)) {
                 list.add(this.simpleSteeringVisitor);
             }
         }
     }
+    
 
-    // throws Exception
-    public virtual void collideUnit(CollidableCompositeLayer ownerLayer, UnitLayer unitLayer)
-    {
-        UnitLayer ownerUnitLayer = ((UnitLayer) ownerLayer);
-        BasicArrayList partialPositionList = UnitLayer.getPartialpositionlist();
-        GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) ownerUnitLayer.allBinaryGameLayerManagerP);
-        BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-        BasicGeographicMap basicGeographicMap = geographicMapInterface;
-        DropCellPositionHistory dropCellPositionHistory = DropCellPositionHistory.getInstance();
-        TiledLayerUtil tiledLayerUtil = TiledLayerUtil.getInstance();
-        AllBinaryTiledLayer tiledLayer = basicGeographicMap.getAllBinaryTiledLayer();
+    void collideUnit(CollidableCompositeLayer ownerLayer, UnitLayer unitLayer) {
+        final UnitLayer ownerUnitLayer = (ownerLayer as UnitLayer);
+        final BasicArrayList partialPositionList = UnitLayer.getPartialpositionlist();
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = (ownerUnitLayer.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
+        final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
+        final BasicGeographicMap basicGeographicMap = geographicMapInterface;
+        final DropCellPositionHistory dropCellPositionHistory = DropCellPositionHistory.getInstance();
+        final TiledLayerUtil tiledLayerUtil = TiledLayerUtil.getInstance();
+        final AllBinaryTiledLayer tiledLayer = basicGeographicMap.getAllBinaryTiledLayer();
         if (ownerLayer.getXP() < unitLayer.getXP() && ownerLayer.getX2() > unitLayer.getXP()) {
-            int diff = ownerLayer.getWidth() + 1;
+            final int diff = ownerLayer.getWidth() + 1;
             this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) {
                 int x = unitLayer.getXP() - diff;
@@ -172,6 +143,34 @@ public class CollidableUnitBehavior : CollidableRTSBehavior
             }
         }
     }
+}
 
+class SimpleSteeringVisitor extends SteeringVisitor {
+        
+
+        @override
+        Object visit(Object anyType) {
+            final LogUtil logUtil = LogUtil.getInstance();
+            try {
+                final CollidableCompositeLayer ownerLayer = (anyType as CollidableCompositeLayer);
+                if (this.getList().size() > 0) {
+                    final CollidableCompositeLayer allbinaryLayer = (this.getList().get(0) as CollidableCompositeLayer);
+                    bool clear = this.steer(ownerLayer, allbinaryLayer);
+                    if (clear) {
+                        this.getList().clear();
+                        return NullUtil.getInstance().NULL_OBJECT;
+                    }
+                    return BooleanFactory.getInstance().TRUE;
+                }
+                return NullUtil.getInstance().NULL_OBJECT;
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
+                final CommonStrings commonStrings = CommonStrings.getInstance();
+                logUtil.put(commonStrings.EXCEPTION, this, "visit", e);
+                return NullUtil.getInstance().NULL_OBJECT;
+                }
+            }
+        }
 }
 

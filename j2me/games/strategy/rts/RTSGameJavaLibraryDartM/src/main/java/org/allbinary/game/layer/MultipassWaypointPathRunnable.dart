@@ -13,206 +13,243 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using NullUtil = org.allbinary.logic.NullUtil;
-using ARunnable = org.allbinary.thread.ARunnable;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using MultipassState = org.allbinary.media.graphics.geography.pathfinding.MultipassState;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/thread/ARunnable.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/MultipassState.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointPathRunnableBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
 
-namespace org.allbinary.game.layer;
+class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
+    late LogUtil logUtil;
+    late BasicArrayListUtil basicArrayListUtil;
+    late MultipassState multipassState;
+    bool done = false;
+    late BasicArrayList list;
+    late Object pathFindingInfo;
+    late Runnable FIRST_RUNNABLE;
+    late Runnable SECOND_RUNNABLE;
+    late Runnable END_RUNNABLE;
+    late Runnable ALREADY_ENDED_RUNNABLE;
+    late Runnable currentPassRunnable;
 
-public class MultipassWaypointPathRunnable : WaypointPathRunnableBase
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly BasicArrayListUtil basicArrayListUtil = BasicArrayListUtil.getInstance();
-    private readonly MultipassState multipassState = new MultipassState();
-    private bool done = false;
-    private BasicArrayList list;
-    private object pathFindingInfo = NullUtil.getInstance().NULL_OBJECT;
-    private class FirstRunnable : ARunnable
-    {
-        private readonly MultipassWaypointPathRunnable outer;
+    // Java field initializers run after the base constructor
+    void initFieldsMultipassWaypointPathRunnable() {
+    this.logUtil = LogUtil.getInstance();
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance();
+    this.multipassState = MultipassState();
+    this.done = false;
+    this.list = this.basicArrayListUtil.getImmutableInstance();
+    this.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT;
+    this.FIRST_RUNNABLE = FirstRunnable(this);
+    this.SECOND_RUNNABLE = SecondRunnable(this);
+    this.END_RUNNABLE = EndRunnable(this);
+    this.ALREADY_ENDED_RUNNABLE = ARunnable() /* Java anonymous class body: implement it as a named subclass
+        
 
-        private readonly MultipassWaypointPathRunnable multipassWaypointPathRunnable;
-        public FirstRunnable(MultipassWaypointPathRunnable outer, MultipassWaypointPathRunnable multipassWaypointPathRunnable)
-        {
-            this.outer = outer;
-            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
-        }
-
-        public override void run()
-        {
-            this.multipassWaypointPathRunnable.processFirstRunnable();
-        }
-
+        @override
+        void run() {
+            throw JException('RuntimeException', '');
+        } */;
+    this.currentPassRunnable = this.FIRST_RUNNABLE;
     }
-    private readonly global::java.lang.Runnable FIRST_RUNNABLE;
-    //    private boolean first = true;
-    private class SecondRunnable : ARunnable
-    {
-        private readonly MultipassWaypointPathRunnable outer;
+    
 
-        private readonly MultipassWaypointPathRunnable multipassWaypointPathRunnable;
-        public SecondRunnable(MultipassWaypointPathRunnable outer, MultipassWaypointPathRunnable multipassWaypointPathRunnable)
-        {
-            this.outer = outer;
-            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
-        }
-
-        public override void run()
-        {
-            this.multipassWaypointPathRunnable.processSecondRunnable();
-        }
-
+    MultipassWaypointPathRunnable() {
+        this.initFieldsMultipassWaypointPathRunnable();
     }
-    private readonly global::java.lang.Runnable SECOND_RUNNABLE;
-    private class EndRunnable : ARunnable
-    {
-        private readonly MultipassWaypointPathRunnable outer;
+    
 
-        private readonly MultipassWaypointPathRunnable multipassWaypointPathRunnable;
-        public EndRunnable(MultipassWaypointPathRunnable outer, MultipassWaypointPathRunnable multipassWaypointPathRunnable)
-        {
-            this.outer = outer;
-            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
-        }
-
-        public override void run()
-        {
-            this.multipassWaypointPathRunnable.processEndRunnable();
-        }
-
-    }
-    private readonly global::java.lang.Runnable END_RUNNABLE;
-    private readonly global::java.lang.Runnable ALREADY_ENDED_RUNNABLE = new ARunnable()
-#if JAVA_ANONYMOUS_CLASS_BODY
-        public virtual void run()
-        {
-            throw new SystemException();
-        }
-
-#endif
-;
-    private global::java.lang.Runnable currentPassRunnable;
-    public MultipassWaypointPathRunnable()
-    {
-        this.list = this.basicArrayListUtil.getImmutableInstance();
-        this.FIRST_RUNNABLE = new FirstRunnable(this, this);
-        this.SECOND_RUNNABLE = new SecondRunnable(this, this);
-        this.END_RUNNABLE = new EndRunnable(this, this);
-        this.currentPassRunnable = this.FIRST_RUNNABLE;
-    }
-
-    public override void setRunning(bool isRunning)
-    {
+    @override
+    void setRunning(bool isRunning) {
         this.runningP = isRunning;
         if (this.runningP) {
             this.reset();
             this.done = false;
         }
     }
+    
 
-    public override void run()
-    {
-        LogUtil logUtil = LogUtil.getInstance();
+    @override
+    void run() {
+        final LogUtil logUtil = LogUtil.getInstance();
         try {
             this.currentPassRunnable.run();
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
             this.setRunning(false);
+            }
         }
     }
+    
 
-    private void reset2()
-    {
+    void reset2() {
         this.multipassState.step = 0;
         this.multipassState.iteration = 0;
         this.multipassState.iteration2 = 0;
         this.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT;
     }
+    
 
-    private void finish()
-    {
+    void finish() {
         this.reset2();
         this.currentPassRunnable = this.ALREADY_ENDED_RUNNABLE;
         this.done = true;
     }
+    
 
-    public override bool isDone()
-    {
+    @override
+    bool isDone() {
         return this.done;
     }
+    
 
-    public override void reset()
-    {
+    @override
+    void reset() {
         this.reset2();
         this.currentPassRunnable = this.FIRST_RUNNABLE;
         this.done = false;
     }
+    
 
-    private void processFirstRunnable()
-    {
+    void processFirstRunnable() {
         try {
             this.pathFindingLayer.getWaypointRunnableLogHelper().start(this.pathFindingLayer);
             this.reset2();
-            GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
+            final GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
             if (geographicMapCellPosition == null) {
-                throw new Exception("Should never be running here");
+                throw JException('Exception', "Should never be running here");
             }
             this.pathFindingInfo = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition);
-            PathFindingInfo localPathFindingInfo = ((PathFindingInfo) this.pathFindingInfo);
+            final PathFindingInfo localPathFindingInfo = (this.pathFindingInfo as PathFindingInfo);
             this.list = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
             if (this.list != this.basicArrayListUtil.getImmutableInstance()) {
                 this.END_RUNNABLE.run();
             } else {
                 this.currentPassRunnable = this.SECOND_RUNNABLE;
             }
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
             this.setRunning(false);
             this.finish();
+            }
         }
     }
+    
 
-    private void processSecondRunnable()
-    {
+    void processSecondRunnable() {
         try {
-            GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
-            PathFindingInfo localPathFindingInfo = ((PathFindingInfo) this.pathFindingInfo);
+            final GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
+            final PathFindingInfo localPathFindingInfo = (this.pathFindingInfo as PathFindingInfo);
             this.list = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
             if (this.list != this.basicArrayListUtil.getImmutableInstance()) {
                 this.END_RUNNABLE.run();
             }
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
             this.setRunning(false);
             this.finish();
+            }
         }
     }
+    
 
-    private void processEndRunnable()
-    {
+    void processEndRunnable() {
         try {
-            WaypointBehaviorBase waypointBehavior = this.pathFindingLayer.getWaypointBehavior();
+            final WaypointBehaviorBase waypointBehavior = this.pathFindingLayer.getWaypointBehavior();
             waypointBehavior.setWaypointPathsList(this.list);
             this.pathFindingLayer.getWaypointRunnableLogHelper().end(this.pathFindingLayer);
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
             this.setRunning(false);
+            }
         }
         this.finish();
     }
+}
 
+class FirstRunnable extends ARunnable {
+    late MultipassWaypointPathRunnable multipassWaypointPathRunnable;
+
+    // Java field initializers run after the base constructor
+    void initFieldsFirstRunnable() {
+        
+    }
+        
+
+        FirstRunnable(MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
+            this.initFieldsFirstRunnable();
+            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
+        }
+        
+
+        @override
+        void run() {
+            this.multipassWaypointPathRunnable.processFirstRunnable();
+        }
+}
+
+//    private boolean first = true;
+class SecondRunnable extends ARunnable {
+    late MultipassWaypointPathRunnable multipassWaypointPathRunnable;
+
+    // Java field initializers run after the base constructor
+    void initFieldsSecondRunnable() {
+        
+    }
+        
+
+        SecondRunnable(MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
+            this.initFieldsSecondRunnable();
+            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
+        }
+        
+
+        @override
+        void run() {
+            this.multipassWaypointPathRunnable.processSecondRunnable();
+        }
+}
+
+class EndRunnable extends ARunnable {
+    late MultipassWaypointPathRunnable multipassWaypointPathRunnable;
+
+    // Java field initializers run after the base constructor
+    void initFieldsEndRunnable() {
+        
+    }
+        
+
+        EndRunnable(MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
+            this.initFieldsEndRunnable();
+            this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
+        }
+        
+
+        @override
+        void run() {
+            this.multipassWaypointPathRunnable.processEndRunnable();
+        }
 }
 

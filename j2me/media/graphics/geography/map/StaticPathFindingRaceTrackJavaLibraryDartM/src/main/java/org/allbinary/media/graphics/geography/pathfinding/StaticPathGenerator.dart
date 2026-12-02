@@ -13,86 +13,95 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using SmallIntegerSingletonFactory = org.allbinary.logic.math.SmallIntegerSingletonFactory;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BasicGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using PathData = org.allbinary.media.graphics.geography.map.PathData;
-using BasicArrayListUtil = org.allbinary.util.BasicArrayListUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/math/SmallIntegerSingletonFactory.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/PathData.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathCacheFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class StaticPathGenerator implements PathGeneratorInterface {
+    late LogUtil logUtil;
+    late BasicArrayListUtil basicArrayListUtil;
 
-public class StaticPathGenerator : PathGeneratorInterface
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly BasicArrayListUtil basicArrayListUtil = BasicArrayListUtil.getInstance();
-    public StaticPathGenerator()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsStaticPathGenerator() {
+    this.logUtil = LogUtil.getInstance();
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance();
+    }
+    
+
+    StaticPathGenerator() {
+        this.initFieldsStaticPathGenerator();
         PreLogUtil.put("Using Static Path Finding", this, CommonStrings.getInstance().CONSTRUCTOR);
     }
+    
 
-    // throws Exception
-    public virtual void init(object geographicMapInterface, int totalPaths)
-    {
+    void init(Object geographicMapInterface, int totalPaths) {
     }
+    
 
-    // throws Exception
-    private BasicArrayList getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory, BasicArrayList pathList)
-    {
-        BasicArrayList list = new BasicArrayListD();
-        int size = pathList.size();
-        CellPosition basicGeographicMapCellPosition = null;
-        GeographicMapCellPosition geographicMapCellPosition = null;
+    BasicArrayList getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory, BasicArrayList pathList) {
+        final BasicArrayList list = BasicArrayListD();
+        final int size = pathList.size();
+        late CellPosition basicGeographicMapCellPosition;
+        late GeographicMapCellPosition geographicMapCellPosition;
         for (int index = 0; index < size; index++) {
-            basicGeographicMapCellPosition = ((CellPosition) pathList.get(index));
+            basicGeographicMapCellPosition = (pathList.get(index) as CellPosition);
             geographicMapCellPosition = geographicMapCellPositionFactory.getAt(basicGeographicMapCellPosition.getColumn(), basicGeographicMapCellPosition.getRow());
             list.add(geographicMapCellPosition);
         }
         return list;
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList createList(BasicGeographicMap geographicMapInterface, GeographicMapCellHistory geographicMapCellHistory, PathFindingInfo pathFindingInfo, int totalPaths)
-    {
-        CommonStrings commonStrings = CommonStrings.getInstance();
+    @override
+    BasicArrayList createList(BasicGeographicMap geographicMapInterface, GeographicMapCellHistory geographicMapCellHistory, PathFindingInfo pathFindingInfo, int totalPaths) {
+        final CommonStrings commonStrings = CommonStrings.getInstance();
         try {
-            PathCacheFactory pathCacheFactory = PathCacheFactory.getInstance();
-            int? mapIdInteger = geographicMapInterface.getAllBinaryTiledLayer().getDataId();
+            final PathCacheFactory pathCacheFactory = PathCacheFactory.getInstance();
+            final int mapIdInteger = geographicMapInterface.getAllBinaryTiledLayer().getDataId();
             BasicArrayList list = pathCacheFactory.getOrCreate(mapIdInteger);
             if (list == this.basicArrayListUtil.getImmutableInstance()) {
-                list = new BasicArrayListD();
-                SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
-                BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
-                int id = PathData.getInstance().OFFSET + ((int) mapIdInteger);
-                BasicArrayList basicList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id));
-                int size = basicList.size();
-                BasicArrayList pathList = null;
+                list = BasicArrayListD();
+                final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
+                final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
+                final int id = PathData.getInstance().OFFSET + (mapIdInteger).toInt();
+                final BasicArrayList basicList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id));
+                final int size = basicList.size();
+                late BasicArrayList pathList;
                 for (int index = 0; index < size; index++) {
-                    pathList = this.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, ((BasicArrayList) basicList.get(index)));
+                    pathList = this.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, (basicList.get(index) as BasicArrayList));
                     list.add(pathList);
                 }
                 pathCacheFactory.add(mapIdInteger, list);
                 pathCacheFactory.remove(smallIntegerSingletonFactory.getAt(id));
             }
-            this.logUtil.putF(new StringMaker().append("Using Cached Path(s): ").append(StringUtil.getInstance().toString(list)).ToString(), this, commonStrings.GET_INSTANCE);
+            this.logUtil.putF(StringMaker().append("Using Cached Path(s): ").append(StringUtil.getInstance().toString1(list)).toString(), this, commonStrings.GET_INSTANCE);
             return list;
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);
-            return new BasicArrayListD();
+            return BasicArrayListD();
+            }
         }
     }
-
 }
 

@@ -13,25 +13,30 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathFindingNodeCostInfoData {
+    static final PathFindingNodeCostInfoData instance = PathFindingNodeCostInfoData();
+    int MAX_TOTAL_COST = 0;
+    int MAX_NODE_COST = 0;
 
-public class PathFindingNodeCostInfoData
-{
-    private static readonly PathFindingNodeCostInfoData instance = new PathFindingNodeCostInfoData();
-    public static PathFindingNodeCostInfoData getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPathFindingNodeCostInfoData() {
+    this.MAX_TOTAL_COST = Integer.MAX_VALUE;
+    this.MAX_NODE_COST = Integer.MAX_VALUE ~/ 10000;
+    }
+    
+
+    static PathFindingNodeCostInfoData getInstance() {
         return PathFindingNodeCostInfoData.instance;
     }
+    
 
-    private PathFindingNodeCostInfoData()
-    {
+    PathFindingNodeCostInfoData() {
+        this.initFieldsPathFindingNodeCostInfoData();
     }
-
-    public int MAX_TOTAL_COST = int.MaxValue;
-    public int MAX_NODE_COST = int.MaxValue / 10000;
 }
 

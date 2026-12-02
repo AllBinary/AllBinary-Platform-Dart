@@ -13,44 +13,53 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using Graphics = javax.microedition.lcdui.Graphics;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayerCompositePaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
 
-namespace org.allbinary.game.layer;
+class UpgradableWideRTSLayerPaintable extends RTSLayerCompositePaintable {
+    late String cost;
 
-public class UpgradableWideRTSLayerPaintable : RTSLayerCompositePaintable
-{
-    private string cost = StringUtil.getInstance().EMPTY_STRING;
-    public UpgradableWideRTSLayerPaintable(UpgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable) : base(upgradableRTSLayerHudPaintable)
-    {
-        // base(upgradableRTSLayerHudPaintable) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsUpgradableWideRTSLayerPaintable() {
+    this.cost = StringUtil.getInstance().EMPTY_STRING;
     }
+    
 
-    public override void update(RTSLayer rtsLayer)
-    {
-        base.update(rtsLayer);
-        this.setCost(new StringMaker().append(this.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(this.getDownGradeCost()).ToString());
+    UpgradableWideRTSLayerPaintable(UpgradableRTSLayerHudPaintable upgradableRTSLayerHudPaintable) : super(upgradableRTSLayerHudPaintable) {
+        this.initFieldsUpgradableWideRTSLayerPaintable();
+        
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
+    @override
+    void update(RTSLayer rtsLayer) {
+        super.update(rtsLayer);
+        this.setCost(StringMaker().append(this.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(this.getDownGradeCost()).toString());
+    }
+    
+
+    @override
+    void paint(Graphics graphics) {
         graphics.drawString(this.getCost(), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY, 0);
     }
+    
 
-    public virtual void setCost(string cost)
-    {
+    void setCost(String cost) {
         this.cost = cost;
     }
+    
 
-    public virtual string getCost()
-    {
+    String getCost() {
         return this.cost;
     }
-
 }
 

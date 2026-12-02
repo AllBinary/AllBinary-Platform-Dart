@@ -13,58 +13,64 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.hud
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
 
-namespace org.allbinary.game.layer.hud;
+class LapInfo {
+    static LapInfo NULL_LAP_INFO = LapInfo(-1);
+    int numberOfLaps = 0;
+    int totalLaps = 0;
 
-public class LapInfo
-{
-    public static LapInfo NULL_LAP_INFO = new LapInfo(-1);
-    private int numberOfLaps;
-    private int totalLaps;
-    public LapInfo(int totalLaps)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsLapInfo() {
+    
+    
+    }
+    
+
+    LapInfo(int totalLaps) {
+        this.initFieldsLapInfo();
         this.totalLaps = totalLaps;
         this.numberOfLaps = 1;
     }
+    
 
-    public virtual void add()
-    {
+    void add() {
         this.numberOfLaps++;
     }
+    
 
-    public virtual int getCurrentLap()
-    {
+    int getCurrentLap() {
         return this.numberOfLaps;
     }
+    
 
-    public virtual int getTotalLaps()
-    {
+    int getTotalLaps() {
         return this.totalLaps;
     }
+    
 
-    public virtual bool isDone()
-    {
+    bool isDone() {
         if (this.numberOfLaps >= this.totalLaps) {
             return true;
         }
         return false;
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("isDone: ");
         stringBuffer.appendboolean(this.isDone());
         stringBuffer.append(" CurrentLap: ");
         stringBuffer.appendint(this.getCurrentLap());
         stringBuffer.append(" Total Laps: ");
         stringBuffer.appendint(this.getTotalLaps());
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
-
 }
 

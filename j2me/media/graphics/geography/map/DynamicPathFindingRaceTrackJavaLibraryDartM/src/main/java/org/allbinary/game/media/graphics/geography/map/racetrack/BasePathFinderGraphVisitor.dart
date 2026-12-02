@@ -13,71 +13,114 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using GraphPath = org.jgrapht.GraphPath;
-using SimpleWeightedGraph = org.jgrapht.graph.SimpleWeightedGraph;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using PathFinderGraphVisitorBase = org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase;
-using PathFindingNode = org.allbinary.media.graphics.geography.pathfinding.PathFindingNode;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/jgrapht/GraphPath.dart';
+import 'package:allbinary/org/jgrapht/graph/SimpleWeightedGraph.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
 
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
+    late BasicGeographicMap geographicMapInterface;
+    int edgeMinimum = 0;
+    int minPathWeight = 0;
+    int maxPathWeight = 0;
 
-public class BasePathFinderGraphVisitor<V, E> : PathFinderGraphVisitorBase
-{
-    public BasicGeographicMap geographicMapInterface;
-    public readonly int edgeMinimum;
-    public readonly int minPathWeight;
-    public readonly int maxPathWeight;
-    public BasePathFinderGraphVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsBasePathFinderGraphVisitor() {
+    
+    
+    
+    
+    }
+    
+
+    BasePathFinderGraphVisitor(BasicGeographicMap geographicMapInterface, int edgeMinimum, int minPathWeight, int maxPathWeight) {
+        this.initFieldsBasePathFinderGraphVisitor();
         this.geographicMapInterface = geographicMapInterface;
         this.edgeMinimum = edgeMinimum;
         this.minPathWeight = minPathWeight;
         this.maxPathWeight = maxPathWeight;
     }
+    
 
-    // throws Exception
-    public virtual void visit(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList)
-    {
+    @override
+    void visit([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p2, jnone) && p0 is SimpleWeightedGraph && p1 is BasicArrayList && p2 is BasicArrayList) {
+            this.visit$3$SimpleWeightedGraph_BasicArrayList_BasicArrayList(p0, p1, p2);
+            return;
+        }
+        if (!identical(p2, jnone) && p1 is BasicArrayList && p2 is BasicArrayList) {
+            this.visit$3$O_BasicArrayList_BasicArrayList(p0, p1, p2);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'visit');
     }
 
-    // throws Exception
-    public override void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList)
-    {
+    @override
+    void visit$3$SimpleWeightedGraph_BasicArrayList_BasicArrayList(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
+    }
+    
+
+    void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
         for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
-            PathFindingNode startPathFindingNode = ((PathFindingNode) startPathFindingNodeList.get(index));
+            PathFindingNode startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             pathList.remove(startPathFindingNode.geographicMapCellPosition);
             pathList.addAt(0, startPathFindingNode.geographicMapCellPosition);
         }
     }
+    
 
-    public virtual bool isValid(GraphPath graphPath)
-    {
+    @override
+    bool isValid([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is GraphPath) {
+            return this.isValid$1$GraphPath(p0);
+        }
+        if (!identical(p0, jnone)) {
+            return this.isValid$1$O(p0);
+        }
+        throw JException('NoSuchMethodError', 'isValid');
+    }
+
+    @override
+    bool isValid$1$GraphPath(GraphPath graphPath) {
         if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    public virtual string getInvalidReason(GraphPath graphPath)
-    {
-        StringMaker stringBuffer = new StringMaker();
-        if (graphPath.getEdgeList().size() < this.edgeMinimum) {
-            stringBuffer.append("Ignoring Small: " + graphPath.getEdgeList().size());
+    @override
+    String getInvalidReason([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is GraphPath) {
+            return this.getInvalidReason$1$GraphPath(p0);
         }
-        if (graphPath.getWeight() <= this.minPathWeight) {
-            stringBuffer.append(" Low Weighted Path: " + graphPath.getWeight());
+        if (!identical(p0, jnone)) {
+            return this.getInvalidReason$1$O(p0);
         }
-        if (graphPath.getWeight() >= this.maxPathWeight) {
-            stringBuffer.append(" To High Weighted Path: " + graphPath.getWeight());
-        }
-        return stringBuffer.ToString();
+        throw JException('NoSuchMethodError', 'getInvalidReason');
     }
 
+    @override
+    String getInvalidReason$1$GraphPath(GraphPath graphPath) {
+        final StringMaker stringBuffer = StringMaker();
+        if (graphPath.getEdgeList().size() < this.edgeMinimum) {
+            stringBuffer.append("Ignoring Small: " + jstr(graphPath.getEdgeList().size()));
+        }
+        if (graphPath.getWeight() <= this.minPathWeight) {
+            stringBuffer.append(" Low Weighted Path: " + jstr(graphPath.getWeight()));
+        }
+        if (graphPath.getWeight() >= this.maxPathWeight) {
+            stringBuffer.append(" To High Weighted Path: " + jstr(graphPath.getWeight()));
+        }
+        return stringBuffer.toString();
+    }
 }
 

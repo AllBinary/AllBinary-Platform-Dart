@@ -13,99 +13,113 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.event
 
-using System;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using MiniMapLayer = org.allbinary.game.layer.geographic.map.MiniMapLayer;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
-using EventListenerInterface = org.allbinary.logic.util.@event.EventListenerInterface;
-using EventStrings = org.allbinary.logic.util.@event.EventStrings;
-using BasicEventHandler = org.allbinary.logic.util.@event.handler.BasicEventHandler;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/game/layer/geographic/map/MiniMapLayer.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventListenerInterface.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/EventStrings.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/handler/BasicEventHandler.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.map.@event;
+class GeographicMapCellPositionEventHandler extends BasicEventHandler {
+    static GeographicMapCellPositionEventHandler instance = GeographicMapCellPositionEventHandler();
+    late BasicArrayList list;
 
-public class GeographicMapCellPositionEventHandler : BasicEventHandler
-{
-    private static GeographicMapCellPositionEventHandler instance = new GeographicMapCellPositionEventHandler();
-    public static GeographicMapCellPositionEventHandler getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPositionEventHandler() {
+    this.list = BasicArrayListD();
+    }
+    
+
+    static GeographicMapCellPositionEventHandler getInstance() {
         return GeographicMapCellPositionEventHandler.instance;
     }
+    
 
-    private readonly BasicArrayList list = new BasicArrayListD();
-    private GeographicMapCellPositionEventHandler()
-    {
+    GeographicMapCellPositionEventHandler() {
+        this.initFieldsGeographicMapCellPositionEventHandler();
     }
+    
 
-    public virtual void addListener(MiniMapLayer miniMapLayer)
-    {
+    void addListener(MiniMapLayer miniMapLayer) {
         if (!this.list.contains(miniMapLayer)) {
             this.list.add(miniMapLayer);
         }
     }
+    
 
-    public override void removeAllListeners()
-    {
+    @override
+    void removeAllListeners() {
         this.list.clear();
-        base.removeAllListeners();
+        super.removeAllListeners();
     }
+    
 
-    public override void removeListener(EventListenerInterface eventListenerInterface)
-    {
+    @override
+    void removeListener(EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
-        base.removeListener(eventListenerInterface);
+        super.removeListener(eventListenerInterface);
     }
+    
 
-    // throws Exception
-    public override void fireEvent(AllBinaryEventObject eventObject)
-    {
+    @override
+    void fireEvent(AllBinaryEventObject eventObject) {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
-                MiniMapLayer miniMapLayer = ((MiniMapLayer) this.list.get(index));
-                miniMapLayer.onGeographicMapCellPositionEvent(((GeographicMapCellPositionEvent) eventObject));
-            } catch (Exception e) {
+                MiniMapLayer miniMapLayer = (this.list.get(index) as MiniMapLayer);
+                miniMapLayer.onGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
+                }
             }
         }
-        base.fireEvent(eventObject);
+        super.fireEvent(eventObject);
     }
+    
 
-    // throws Exception
-    [MethodImpl(MethodImplOptions.Synchronized)]
-    public virtual void fireRemoveEvent(AllBinaryEventObject eventObject)
-    {
+    void fireRemoveEvent(AllBinaryEventObject eventObject) {
         BasicArrayList list = this.eventListenerInterfaceList;
-        for (int index_1 = this.list.size(); --index_1 >= 0; ) {
+        for (int index = this.list.size(); --index >= 0; ) {
             try {
-                MiniMapLayer miniMapLayer = ((MiniMapLayer) this.list.get(index_1));
-                miniMapLayer.onRemoveGeographicMapCellPositionEvent(((GeographicMapCellPositionEvent) eventObject));
-            } catch (Exception e) {
+                MiniMapLayer miniMapLayer = (this.list.get(index) as MiniMapLayer);
+                miniMapLayer.onRemoveGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
+                }
             }
         }
-        EventListenerInterface eventListenerInterface = null;
-        GeographicMapCellPositionEventListenerInterface geographicMapCellPositionEventListenerInterface = null;
-        int size = list.size();
-        for (int index_2 = 0; index_2 < size; index_2++) {
+        late EventListenerInterface eventListenerInterface;
+        late GeographicMapCellPositionEventListenerInterface geographicMapCellPositionEventListenerInterface;
+        final int size = list.size();
+        for (int index = 0; index < size; index++) {
             try {
-                eventListenerInterface = ((EventListenerInterface) list.get(index_2));
-                geographicMapCellPositionEventListenerInterface = (((GeographicMapCellPositionEventListenerInterface) eventListenerInterface));
-                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(((GeographicMapCellPositionEvent) eventObject));
-            } catch (Exception e) {
+                eventListenerInterface = (list.get(index) as EventListenerInterface);
+                geographicMapCellPositionEventListenerInterface = ((eventListenerInterface as GeographicMapCellPositionEventListenerInterface));
+                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
+                }
             }
         }
     }
+    
 
-    // throws Exception
-    public override void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface)
-    {
-        GeographicMapCellPositionEventListenerInterface geographicMapCellPositionEventListenerInterface = (((GeographicMapCellPositionEventListenerInterface) eventListenerInterface));
-        geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent(((GeographicMapCellPositionEvent) eventObject));
+    @override
+    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
+        GeographicMapCellPositionEventListenerInterface geographicMapCellPositionEventListenerInterface = ((eventListenerInterface as GeographicMapCellPositionEventListenerInterface));
+        geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
     }
-
 }
 

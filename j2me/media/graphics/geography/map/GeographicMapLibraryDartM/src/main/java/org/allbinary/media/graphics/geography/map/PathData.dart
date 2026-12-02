@@ -13,20 +13,27 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class PathData {
+    static final PathData instance = PathData();
+    int OFFSET = 0;
 
-public class PathData
-{
-    private static readonly PathData instance = new PathData();
-    public readonly int OFFSET = 400;
-    public static PathData getInstance()
-    {
-        return PathData.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsPathData() {
+    this.OFFSET = 400;
     }
 
+    PathData() {
+        this.initFieldsPathData();
+    }
+    
+
+    static PathData getInstance() {
+        return PathData.instance;
+    }
 }
 

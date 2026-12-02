@@ -13,71 +13,77 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using Features = org.allbinary.game.configuration.feature.Features;
-using GameFeatureFactory = org.allbinary.game.configuration.feature.GameFeatureFactory;
-using ImageCache = org.allbinary.image.ImageCache;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/GameFeatureFactory.dart';
+import 'package:allbinary/org/allbinary/image/ImageCache.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/image/ImageCopyUtil.dart';
 
-namespace org.allbinary.media.image;
+class ImageScaleUtil {
+    static final ImageScaleUtil instance = ImageScaleUtil();
+    late LogUtil logUtil;
+    late CommonStrings commonStrings;
+    late ImageCopyUtil imageCopyUtil;
+    late GameFeatureFactory gameFeatureFactory;
+    late Features features;
+    late String NO_COPY;
 
-public class ImageScaleUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly ImageScaleUtil instance = new ImageScaleUtil();
-    public static ImageScaleUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsImageScaleUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+    this.imageCopyUtil = ImageCopyUtil.getInstance();
+    this.gameFeatureFactory = GameFeatureFactory.getInstance();
+    this.features = Features.getInstance();
+    this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
+    }
+    
+
+    static ImageScaleUtil getInstance() {
         return ImageScaleUtil.instance;
     }
+    
 
-    private readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly ImageCopyUtil imageCopyUtil = ImageCopyUtil.getInstance();
-    private readonly GameFeatureFactory gameFeatureFactory = GameFeatureFactory.getInstance();
-    private readonly Features features = Features.getInstance();
-    private readonly string NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored";
-    private ImageScaleUtil()
-    {
+    ImageScaleUtil() {
+        this.initFieldsImageScaleUtil();
     }
+    
 
-    // throws Exception
-    public virtual Image createImage2(ImageCache imageCache, Image originalImage, float scaleNominatorX, float scaleDenominatorX, float scaleNominatorY, float scaleDenominatorY, bool cached)
-    {
+    Image createImage2(ImageCache imageCache, Image originalImage, double scaleNominatorX, double scaleDenominatorX, double scaleNominatorY, double scaleDenominatorY, bool cached) {
         return this.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true);
     }
+    
 
-    // throws Exception
-    public virtual Image createImage3(ImageCache imageCache, Image originalImage, float scaleNominatorX, float scaleDenominatorX, float scaleNominatorY, float scaleDenominatorY, bool cached, bool mutable)
-    {
+    Image createImage3(ImageCache imageCache, Image originalImage, double scaleNominatorX, double scaleDenominatorX, double scaleNominatorY, double scaleDenominatorY, bool cached, bool mutable) {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR);
             return originalImage;
         }
-        int width = originalImage.getWidth();
-        int height = originalImage.getHeight();
-        float scaleX = scaleNominatorX / scaleDenominatorX;
-        float scaleY = scaleNominatorY / scaleDenominatorY;
-        Image scaledImage = this.imageCopyUtil.createImageWH(originalImage, ((int) (scaleX * ((float) width))), ((int) (scaleY * ((float) height))), mutable);
+        final int width = originalImage.getWidth();
+        final int height = originalImage.getHeight();
+        final double scaleX = scaleNominatorX / scaleDenominatorX;
+        final double scaleY = scaleNominatorY / scaleDenominatorY;
+        final Image scaledImage = this.imageCopyUtil.createImageWH(originalImage, JMath.toInt32((scaleX * (width).toDouble())), JMath.toInt32((scaleY * (height).toDouble())), mutable);
         return scaledImage;
     }
+    
 
-    // throws Exception
-    public virtual void scale2(Image originalImage, Image[] originalImageArray, Image[] ximageToShowArray, int unused, float scaleX, float scaleY, float maxScaleX, float maxScaleY)
-    {
+    void scale2(Image originalImage, List<Image?> originalImageArray, List<Image?> ximageToShowArray, int unused, double scaleX, double scaleY, double maxScaleX, double maxScaleY) {
         this.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true);
     }
+    
 
-    // throws Exception
-    public virtual void scale(Image originalImage, Image[] originalImageArray, Image[] ximageToShowArray, int unused, float scaleX, float scaleY, float maxScaleX, float maxScaleY, bool mutable)
-    {
-        int width = originalImage.getWidth();
-        int height = originalImage.getHeight();
-        Image scaledImage = this.imageCopyUtil.createImageWH(originalImage, ((int) (scaleX * ((float) width))), ((int) (scaleY * ((float) height))), mutable);
+    void scale(Image originalImage, List<Image?> originalImageArray, List<Image?> ximageToShowArray, int unused, double scaleX, double scaleY, double maxScaleX, double maxScaleY, bool mutable) {
+        final int width = originalImage.getWidth();
+        final int height = originalImage.getHeight();
+        final Image scaledImage = this.imageCopyUtil.createImageWH(originalImage, JMath.toInt32((scaleX * (width).toDouble())), JMath.toInt32((scaleY * (height).toDouble())), mutable);
         originalImageArray[0] = scaledImage;
     }
-
 }
 

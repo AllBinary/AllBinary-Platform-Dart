@@ -13,70 +13,67 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/MultipassState.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathGenerator implements PathGeneratorInterface {
+    static final PathGenerator SINGLETON = PathGenerator();
+    
 
-public class PathGenerator : PathGeneratorInterface
-{
-    private static readonly PathGenerator SINGLETON = new PathGenerator();
-    public static PathGenerator getInstance()
-    {
+    static PathGenerator getInstance() {
         return PathGenerator.SINGLETON;
     }
+    
 
-    private PathGenerator()
-    {
+    PathGenerator() {
     }
+    
 
-    // throws Exception
-    public virtual void init(object geographicMapInterface, int totalPaths)
-    {
+    void init(Object geographicMapInterface, int totalPaths) {
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getInstanceNoCache(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int totalPaths)
-    {
-        BasicArrayList geographicMapCellPositionBasicArrayList = this.create(geographicMapInterface, pathFindingInfo, totalPaths);
+    BasicArrayList getInstanceNoCache(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int totalPaths) {
+        final BasicArrayList geographicMapCellPositionBasicArrayList = this.create(geographicMapInterface, pathFindingInfo, totalPaths);
         return geographicMapCellPositionBasicArrayList;
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList createList(BasicGeographicMap geographicMapInterface, GeographicMapCellHistory geographicMapCellHistory, PathFindingInfo pathFindingInfo, int totalPaths)
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList createList(BasicGeographicMap geographicMapInterface, GeographicMapCellHistory geographicMapCellHistory, PathFindingInfo pathFindingInfo, int totalPaths) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    private BasicArrayList create(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int totalPaths)
-    {
-        BasicArrayList startPathFindingNodeList = pathFindingInfo.getStartPathFindingNodeList();
-        BasicArrayList endPathFindingNodeList = pathFindingInfo.getEndPathFindingNodeList();
-        GeographicPathFinderBase geographicPathFinderInterface = pathFindingInfo.getPathFinder();
-        BasicArrayList geographicMapCellPositionBasicArrayList = geographicPathFinderInterface.searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths);
+    BasicArrayList create(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int totalPaths) {
+        final BasicArrayList startPathFindingNodeList = pathFindingInfo.getStartPathFindingNodeList();
+        final BasicArrayList endPathFindingNodeList = pathFindingInfo.getEndPathFindingNodeList();
+        final GeographicPathFinderBase geographicPathFinderInterface = pathFindingInfo.getPathFinder();
+        final BasicArrayList geographicMapCellPositionBasicArrayList = geographicPathFinderInterface.searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths);
         return geographicMapCellPositionBasicArrayList;
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList createN(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int totalPaths, MultipassState multipassState)
-    {
-        BasicArrayList startPathFindingNodeList = pathFindingInfo.getStartPathFindingNodeList();
-        BasicArrayList endPathFindingNodeList = pathFindingInfo.getEndPathFindingNodeList();
-        GeographicPathFinderBase geographicPathFinderInterface = pathFindingInfo.getPathFinder();
-        BasicArrayList geographicMapCellPositionBasicArrayList = geographicPathFinderInterface.searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState);
+    BasicArrayList createN(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, int totalPaths, MultipassState multipassState) {
+        final BasicArrayList startPathFindingNodeList = pathFindingInfo.getStartPathFindingNodeList();
+        final BasicArrayList endPathFindingNodeList = pathFindingInfo.getEndPathFindingNodeList();
+        final GeographicPathFinderBase geographicPathFinderInterface = pathFindingInfo.getPathFinder();
+        final BasicArrayList geographicMapCellPositionBasicArrayList = geographicPathFinderInterface.searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState);
         return geographicMapCellPositionBasicArrayList;
     }
+    
 
-    // throws Exception
-    private bool isValid(BasicArrayList pathList, GeographicMapCellHistory geographicMapCellHistory)
-    {
-        throw new SystemException();
+    bool isValid(BasicArrayList pathList, GeographicMapCellHistory geographicMapCellHistory) {
+        throw JException('RuntimeException', '');
     }
-
 }
 

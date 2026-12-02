@@ -13,23 +13,33 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles.shader
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.graphics.opengles.shader;
+class ShaderStrings {
+    static final ShaderStrings instance = ShaderStrings();
+    late String NO_PROGRAM_HANDLE;
+    late String UNIFORM_BLOCK_HANDLE;
+    late String UNIFORM_HANDLE;
+    late String UNIFORM_ATTRIBUTE_HANDLE;
 
-public class ShaderStrings
-{
-    private static readonly ShaderStrings instance = new ShaderStrings();
-    public static ShaderStrings getInstance()
-    {
-        return ShaderStrings.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsShaderStrings() {
+    this.NO_PROGRAM_HANDLE = "No program handle";
+    this.UNIFORM_BLOCK_HANDLE = "Uniform Block Handle: ";
+    this.UNIFORM_HANDLE = "Uniform Handle: ";
+    this.UNIFORM_ATTRIBUTE_HANDLE = "Uniform Attribute Handle: ";
     }
 
-    public readonly string NO_PROGRAM_HANDLE = "No program handle";
-    public readonly string UNIFORM_BLOCK_HANDLE = "Uniform Block Handle: ";
-    public readonly string UNIFORM_HANDLE = "Uniform Handle: ";
-    public readonly string UNIFORM_ATTRIBUTE_HANDLE = "Uniform Attribute Handle: ";
+    ShaderStrings() {
+        this.initFieldsShaderStrings();
+    }
+    
+
+    static ShaderStrings getInstance() {
+        return ShaderStrings.instance;
+    }
 }
 

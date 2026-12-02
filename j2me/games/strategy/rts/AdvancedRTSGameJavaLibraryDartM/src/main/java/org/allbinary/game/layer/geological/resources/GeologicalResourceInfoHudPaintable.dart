@@ -13,53 +13,62 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geological.resources
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using WaypointInfoHudPaintable = org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using KeyValueDrawCharArray = org.allbinary.graphics.draw.KeyValueDrawCharArray;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/graphics/draw/KeyValueDrawCharArray.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.dart';
 
-namespace org.allbinary.game.layer.geological.resources;
+class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
+    static const String RESOURCES = "Resources: ";
+    late KeyValueDrawCharArray keyvalueDrawString;
+    int fontHeight = 0;
 
-public class GeologicalResourceInfoHudPaintable : WaypointInfoHudPaintable
-{
-    private const string RESOURCES = "Resources: ";
-    private readonly KeyValueDrawCharArray keyvalueDrawString;
-    private int fontHeight = 0;
-    public GeologicalResourceInfoHudPaintable()
-    {
-        this.keyvalueDrawString = new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
+    // Java field initializers run after the base constructor
+    void initFieldsGeologicalResourceInfoHudPaintable() {
+    
+    this.fontHeight = 0;
     }
+    
 
-    public override void updateMeasurement(Graphics graphics)
-    {
-        base.updateMeasurement(graphics);
-        Font font = graphics.getFont();
+    GeologicalResourceInfoHudPaintable() {
+        this.initFieldsGeologicalResourceInfoHudPaintable();
+        this.keyvalueDrawString = KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
+    }
+    
+
+    @override
+    void updateMeasurement(Graphics graphics) {
+        super.updateMeasurement(graphics);
+        final Font font = graphics.getFont();
         this.fontHeight = (2 * font.getHeight());
     }
+    
 
-    public override void updateSelectionInfo()
-    {
-        base.updateSelectionInfo();
-        RTSLayer rtsLayer = ((RTSLayer) this.rtsLayerP);
-        BasicArrayList list = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
+    @override
+    void updateSelectionInfo() {
+        super.updateSelectionInfo();
+        final RTSLayer rtsLayer = (this.rtsLayerP as RTSLayer);
+        final BasicArrayList list = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
         int total = 0;
         for (int index = list.size(); --index >= 0; ) {
-            GeologicalGeographicMapCellPosition geographicMapCellPosition = ((GeologicalGeographicMapCellPosition) list.get(index));
+            GeologicalGeographicMapCellPosition geographicMapCellPosition = (list.get(index) as GeologicalGeographicMapCellPosition);
             total += geographicMapCellPosition.getGeologicalResource().getTotal();
         }
         this.keyvalueDrawString.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits());
     }
+    
 
-    public override void paint(Graphics graphics)
-    {
-        base.paint(graphics);
+    @override
+    void paint(Graphics graphics) {
+        super.paint(graphics);
         this.keyvalueDrawString.paint(graphics, (this.y + this.fontHeight));
     }
-
 }
 

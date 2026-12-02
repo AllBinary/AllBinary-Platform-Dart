@@ -13,24 +13,28 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.game.layer;
+class LayerCaptionResources {
+    static final LayerCaptionResources instance = LayerCaptionResources();
+    late String RESOURCE;
 
-public class LayerCaptionResources
-{
-    private static readonly LayerCaptionResources instance = new LayerCaptionResources();
-    public static LayerCaptionResources getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsLayerCaptionResources() {
+    this.RESOURCE = "/unit_message_bubbled_box.png";
+    }
+    
+
+    static LayerCaptionResources getInstance() {
         return LayerCaptionResources.instance;
     }
+    
 
-    private LayerCaptionResources()
-    {
+    LayerCaptionResources() {
+        this.initFieldsLayerCaptionResources();
     }
-
-    public readonly string RESOURCE = "/unit_message_bubbled_box.png";
 }
 

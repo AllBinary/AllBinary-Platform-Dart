@@ -63,7 +63,7 @@
         <module>../../../../workdart/j2me/media/graphics/FormJSEJavaLibraryDartM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryDartM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryDartM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryDartM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryDartM</module>-->
 

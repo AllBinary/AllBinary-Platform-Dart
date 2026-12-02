@@ -13,22 +13,17 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using Color = org.eclipse.swt.graphics.Color;
-using RGB = org.eclipse.swt.graphics.RGB;
-using BareMain = org.microemu.app.BareMain;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.media.image;
+class ImageSwtUtil {
+    static final ImageSwtUtil instance = ImageSwtUtil();
+    
 
-public class ImageSwtUtil
-{
-    private static readonly ImageSwtUtil instance = new ImageSwtUtil();
-    public static ImageSwtUtil getInstance()
-    {
+    static ImageSwtUtil getInstance() {
         return ImageSwtUtil.instance;
     }
-
 }
 

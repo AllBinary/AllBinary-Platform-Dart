@@ -12,40 +12,47 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using AllBinaryEventObject = org.allbinary.logic.util.@event.AllBinaryEventObject;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.dart';
+import 'package:allbinary/org/allbinary/game/layer/NullPathFindingLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayerEvent extends AllBinaryEventObject {
+    late PathFindingLayerInterface rtsLayer;
 
-public class RTSLayerEvent : AllBinaryEventObject
-{
-    private PathFindingLayerInterface rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-    public RTSLayerEvent(PathFindingLayerInterface rtsLayer) : base(rtsLayer)
-    {
-        // base(rtsLayer) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsRTSLayerEvent() {
+    this.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
+    RTSLayerEvent(PathFindingLayerInterface rtsLayer) : super(rtsLayer) {
+        this.initFieldsRTSLayerEvent();
+        
+    }
+    
+
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("RTSLayerEvent: \n");
         stringBuffer.append("RTSLayer: ");
-        stringBuffer.append(this.getRtsLayer().ToString());
-        return stringBuffer.ToString();
+        stringBuffer.append(this.getRtsLayer().toString());
+        return stringBuffer.toString();
     }
+    
 
-    public virtual PathFindingLayerInterface getRtsLayer()
-    {
+    PathFindingLayerInterface getRtsLayer() {
         return this.rtsLayer;
     }
+    
 
-    public virtual void setRtsLayer(PathFindingLayerInterface rtsLayer)
-    {
+    void setRtsLayer(PathFindingLayerInterface rtsLayer) {
         this.rtsLayer = rtsLayer;
     }
-
 }
 

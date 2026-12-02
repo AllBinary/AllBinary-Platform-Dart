@@ -13,154 +13,159 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using WaypointBase = org.allbinary.game.layer.waypoint.WaypointBase;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using TickableInterface = org.allbinary.game.tick.TickableInterface;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayListS = org.allbinary.util.BasicArrayListS;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointBase.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/game/tick/TickableInterface.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
 
-namespace org.allbinary.game.layer;
+class WaypointBehaviorBase implements TickableInterface {
+    late BasicArrayList ownedWaypointList;
+    bool waypointOverridesAttacking = false;
+    late WaypointBase waypoint;
+    late BasicArrayList steeringVisitorList;
 
-public class WaypointBehaviorBase : TickableInterface
-{
-    private readonly BasicArrayList ownedWaypointList;
-    public bool waypointOverridesAttacking = true;
-    private WaypointBase waypoint = WaypointBase.NULL_WAYPOINT_BASE;
-    public WaypointBehaviorBase()
-    {
-        this.ownedWaypointList = new BasicArrayListS(1);
+    // Java field initializers run after the base constructor
+    void initFieldsWaypointBehaviorBase() {
+    
+    this.waypointOverridesAttacking = true;
+    this.waypoint = WaypointBase.NULL_WAYPOINT_BASE;
+    this.steeringVisitorList = BasicArrayListD();
     }
+    
 
-    public virtual string getName()
-    {
-        return this.GetType().FullName;
+    WaypointBehaviorBase() {
+        this.initFieldsWaypointBehaviorBase();
+        this.ownedWaypointList = BasicArrayListS(1);
     }
+    
 
-    public virtual bool isRunning()
-    {
+    @override
+    String getName() {
+        return jClassName(this);
+    }
+    
+
+    bool isRunning() {
         return false;
     }
+    
 
-    // throws Exception
-    public virtual void processTick(AllBinaryLayerManager allBinaryLayerManager)
-    {
+    @override
+    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
     }
+    
 
-    public virtual BasicArrayList getOwnedWaypointList()
-    {
+    BasicArrayList getOwnedWaypointList() {
         return this.ownedWaypointList;
     }
+    
 
-    public virtual WaypointBase getWaypoint()
-    {
+    WaypointBase getWaypoint() {
         return this.waypoint;
     }
+    
 
-    public virtual void setWaypoint(WaypointBase waypoint)
-    {
+    void setWaypoint(WaypointBase waypoint) {
         this.waypoint = waypoint;
     }
+    
 
-    public virtual BasicArrayList getSteeringVisitorList()
-    {
+    BasicArrayList getSteeringVisitorList() {
         return this.steeringVisitorList;
     }
+    
 
-    public virtual string getMovementLogicAsString()
-    {
-        throw new SystemException();
+    String getMovementLogicAsString() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isWaypointListEmptyOrOnlyTargets()
-    {
-        throw new SystemException();
+    bool isWaypointListEmptyOrOnlyTargets() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isInSensorRange(CollidableDestroyableDamageableLayer layerInterface, int targetDistance)
-    {
-        throw new SystemException();
+    bool isInSensorRange(CollidableDestroyableDamageableLayer layerInterface, int targetDistance) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual CollidableDestroyableDamageableLayer getCurrentTargetLayerInterface()
-    {
-        throw new SystemException();
+    CollidableDestroyableDamageableLayer getCurrentTargetLayerInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual string getCurrentTargetingStateString()
-    {
-        throw new SystemException();
+    String getCurrentTargetingStateString() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isTrackingWaypoint()
-    {
-        throw new SystemException();
+    bool isTrackingWaypoint() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual GeographicMapCellPosition getCurrentPathGeographicMapCellPosition()
-    {
-        throw new SystemException();
+    GeographicMapCellPosition getCurrentPathGeographicMapCellPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual GeographicMapCellHistory getCurrentGeographicMapCellHistory()
-    {
-        throw new SystemException();
+    GeographicMapCellHistory getCurrentGeographicMapCellHistory() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isWaypointOverridesAttacking()
-    {
+    bool isWaypointOverridesAttacking() {
         return this.waypointOverridesAttacking;
     }
+    
 
-    public virtual GeographicMapCellPosition getNextUnvisitedPathGeographicMapCellPosition()
-    {
-        throw new SystemException();
+    GeographicMapCellPosition getNextUnvisitedPathGeographicMapCellPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool needToMove()
-    {
-        throw new SystemException();
+    bool needToMove() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void setWaypointPathsList(BasicArrayList waypointPathsList)
-    {
-        throw new SystemException();
+    void setWaypointPathsList(BasicArrayList waypointPathsList) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicArrayList getWaypointPathsList()
-    {
-        throw new SystemException();
+    BasicArrayList getWaypointPathsList() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void setTarget(PathFindingLayerInterface layerInterface)
-    {
-        throw new SystemException();
+    void setTarget(PathFindingLayerInterface layerInterface) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void setTargetWithDistance(PathFindingLayerInterface layerInterface, int anotherTargetDistance)
-    {
-        throw new SystemException();
+    void setTargetWithDistance(PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void clearTarget()
-    {
-        throw new SystemException();
+    void clearTarget() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void updatePathOnTargetMove(string reason)
-    {
+    void updatePathOnTargetMove(String reason) {
     }
-
-    private readonly BasicArrayList steeringVisitorList = new BasicArrayListD();
 }
 

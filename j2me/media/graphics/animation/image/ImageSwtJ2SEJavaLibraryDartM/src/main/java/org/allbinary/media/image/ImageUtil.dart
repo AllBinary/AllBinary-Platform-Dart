@@ -13,139 +13,146 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.image
 
-using System;
-using System.Linq;
-using SWT = org.eclipse.swt.SWT;
-using Canvas = org.eclipse.swt.widgets.Canvas;
-using Composite = org.eclipse.swt.widgets.Composite;
-using GC = org.eclipse.swt.graphics.GC;
-using ImageData = org.eclipse.swt.graphics.ImageData;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using CommonLabels = org.allbinary.@string.CommonLabels;
-using PaintEvent = org.eclipse.swt.events.PaintEvent;
-using PaintListener = org.eclipse.swt.events.PaintListener;
-using Transform = org.eclipse.swt.graphics.Transform;
-using Display = org.eclipse.swt.widgets.Display;
-using BareMain = org.microemu.app.BareMain;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/eclipse/swt/SWT.dart';
+import 'package:allbinary/org/eclipse/swt/widgets/Canvas.dart';
+import 'package:allbinary/org/eclipse/swt/widgets/Composite.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/GC.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/ImageData.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
+import 'package:allbinary/org/eclipse/swt/events/PaintEvent.dart';
+import 'package:allbinary/org/eclipse/swt/events/PaintListener.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/Transform.dart';
+import 'package:allbinary/org/eclipse/swt/widgets/Display.dart';
+import 'package:allbinary/org/microemu/app/BareMain.dart';
+import 'package:allbinary/org/eclipse/swt/graphics/Image.dart';
 
-namespace org.allbinary.media.image;
+class ImageUtil {
+    static final ImageUtil instance = ImageUtil();
+    late LogUtil logUtil;
+    late CommonStrings commonStrings;
+    late CommonSeps commonSeps;
+    late String IIOIMAGE_POOL_NAME;
+    late String CREATE_BUFFERED_IMAGE;
 
-public class ImageUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly ImageUtil instance = new ImageUtil();
-    public static ImageUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsImageUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+    this.commonSeps = CommonSeps.getInstance();
+    this.IIOIMAGE_POOL_NAME = "IIOIMAGE_POOL_NAME";
+    this.CREATE_BUFFERED_IMAGE = "createBufferedImage";
+    }
+    
+
+    static ImageUtil getInstance() {
         return ImageUtil.instance;
     }
+    
 
-    private readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly CommonSeps commonSeps = CommonSeps.getInstance();
-    private string IIOIMAGE_POOL_NAME = "IIOIMAGE_POOL_NAME";
-    private readonly string CREATE_BUFFERED_IMAGE = "createBufferedImage";
-    private ImageUtil()
-    {
+    ImageUtil() {
+        this.initFieldsImageUtil();
         try {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
+            }
         }
     }
+    
 
-    public virtual org.eclipse.swt.graphics.Image create(int width, int height)
-    {
-        Display display = BareMain.shell.getDisplay();
-        return new org.eclipse.swt.graphics.Image(display, width, height);
+    Image create(int width, int height) {
+        final Display display = BareMain.shell.getDisplay();
+        return Image(display, width, height);
     }
+    
 
-    // throws Exception
-    public virtual org.eclipse.swt.graphics.Image[] createBufferedImage(org.eclipse.swt.graphics.Image[] bufferedImageArray, int percent, bool scale)
-    {
-        int size = bufferedImageArray.Length;
-        org.eclipse.swt.graphics.Image[] scaledBufferedImageArray = new org.eclipse.swt.graphics.Image[size];
-        org.eclipse.swt.graphics.Image bufferedImage = null;
-        ImageData imageData = null;
+    List<Image?> createBufferedImage(List<Image?> bufferedImageArray, int percent, bool scale) {
+        final int size = bufferedImageArray.length;
+        final List<Image?> scaledBufferedImageArray = List<Image?>.filled(size, null);
+        late Image bufferedImage;
+        late ImageData imageData;
         for (int index = 0; index < size; index++) {
-            bufferedImage = bufferedImageArray[index];
+            bufferedImage = bufferedImageArray[index]!;
             imageData = bufferedImage.getImageData();
-            int newWidth = ((int) (imageData.width * percent / 100));
-            int newHeight = ((int) (imageData.height * percent / 100));
+            final int newWidth = (imageData.width * percent ~/ 100);
+            final int newHeight = (imageData.height * percent ~/ 100);
             scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
     }
+    
 
-    // throws Exception
-    public virtual org.eclipse.swt.graphics.Image[] createBufferedImage2(org.eclipse.swt.graphics.Image[] bufferedImageArray, float percent, bool scale)
-    {
-        int size = bufferedImageArray.Length;
-        org.eclipse.swt.graphics.Image[] scaledBufferedImageArray = new org.eclipse.swt.graphics.Image[size];
-        org.eclipse.swt.graphics.Image bufferedImage = null;
-        ImageData imageData = null;
+    List<Image?> createBufferedImage2(List<Image?> bufferedImageArray, double percent, bool scale) {
+        final int size = bufferedImageArray.length;
+        final List<Image?> scaledBufferedImageArray = List<Image?>.filled(size, null);
+        late Image bufferedImage;
+        late ImageData imageData;
         for (int index = 0; index < size; index++) {
-            bufferedImage = bufferedImageArray[index];
+            bufferedImage = bufferedImageArray[index]!;
             imageData = bufferedImage.getImageData();
-            int newWidth = ((int) (imageData.width * percent));
-            int newHeight = ((int) (imageData.height * percent));
+            final int newWidth = JMath.toInt32(((imageData.width).toDouble() * percent));
+            final int newHeight = JMath.toInt32(((imageData.height).toDouble() * percent));
             scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
     }
+    
 
-    // throws Exception
-    public virtual org.eclipse.swt.graphics.Image[] createBufferedImage3(org.eclipse.swt.graphics.Image[] bufferedImageArray, int width, int height, bool scale)
-    {
-        int size = bufferedImageArray.Length;
-        org.eclipse.swt.graphics.Image[] scaledBufferedImageArray = new org.eclipse.swt.graphics.Image[size];
+    List<Image?> createBufferedImage3(List<Image?> bufferedImageArray, int width, int height, bool scale) {
+        final int size = bufferedImageArray.length;
+        final List<Image?> scaledBufferedImageArray = List<Image?>.filled(size, null);
         for (int index = 0; index < size; index++) {
-            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImageArray[index], width, height, scale);
+            scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImageArray[index]!, width, height, scale);
         }
         return scaledBufferedImageArray;
     }
+    
 
-    // throws Exception
-    public virtual org.eclipse.swt.graphics.Image createBufferedImage4(org.eclipse.swt.graphics.Image bufferedImage, int newWidth, int newHeight)
-    {
+    Image createBufferedImage4(Image bufferedImage, int newWidth, int newHeight) {
         return this.createBufferedImage5(bufferedImage, newWidth, newHeight, true);
     }
+    
 
-    // throws Exception
-    public virtual org.eclipse.swt.graphics.Image createBufferedImage5(org.eclipse.swt.graphics.Image bufferedImage, int newWidth, int newHeight, bool scale)
-    {
+    Image createBufferedImage5(Image bufferedImage, int newWidth, int newHeight, bool scale) {
         return this.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false);
     }
+    
 
-    // throws Exception
-    public virtual org.eclipse.swt.graphics.Image createBufferedImage6(org.eclipse.swt.graphics.Image bufferedImage, int newWidth, int newHeight, bool scale, bool allowTranslate)
-    {
-        ImageData imageData = bufferedImage.getImageData();
-        float width = imageData.width;
-        float height = imageData.height;
-        float d_newWidth = ((float) newWidth);
-        float d_newHeight = ((float) newHeight);
-        float widthRatio = d_newWidth / width;
-        float heightRatio = d_newHeight / height;
-        float ratioX = 1.0f;
-        float ratioY = 1.0f;
+    Image createBufferedImage6(Image bufferedImage, int newWidth, int newHeight, bool scale, bool allowTranslate) {
+        final ImageData imageData = bufferedImage.getImageData();
+        final double width = (imageData.width).toDouble();
+        final double height = (imageData.height).toDouble();
+        final double d_newWidth = (newWidth).toDouble();
+        final double d_newHeight = (newHeight).toDouble();
+        final double widthRatio = d_newWidth / width;
+        final double heightRatio = d_newHeight / height;
+        double ratioX = 1.0;
+        double ratioY = 1.0;
         if (scale) {
             ratioX = widthRatio;
             ratioY = heightRatio;
         }
-        this.logUtil.putF(new StringMaker().appendfloat(width).append(this.commonSeps.FORWARD_SLASH).appendfloat(height).append(this.commonSeps.COLON).appendint(newWidth).append(this.commonSeps.FORWARD_SLASH).appendint(newHeight).append(this.commonSeps.COLON).appendfloat(widthRatio).append(this.commonSeps.FORWARD_SLASH).appendfloat(heightRatio).ToString(), this, this.CREATE_BUFFERED_IMAGE);
-        float dx = 0f;
-        float dy = 0f;
+        this.logUtil.putF(StringMaker().appendfloat(width).append(this.commonSeps.FORWARD_SLASH).appendfloat(height).append(this.commonSeps.COLON).appendint(newWidth).append(this.commonSeps.FORWARD_SLASH).appendint(newHeight).append(this.commonSeps.COLON).appendfloat(widthRatio).append(this.commonSeps.FORWARD_SLASH).appendfloat(heightRatio).toString(), this, this.CREATE_BUFFERED_IMAGE);
+        double dx = 0.0;
+        double dy = 0.0;
         if (!scale && allowTranslate) {
-            dx = (((float) newWidth) - width) / 2f;
-            dy = (((float) newHeight) - height) / 2f;
-            this.logUtil.putF(new StringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).ToString(), this, this.CREATE_BUFFERED_IMAGE);
+            dx = ((newWidth).toDouble() - width) / 2.0;
+            dy = ((newHeight).toDouble() - height) / 2.0;
+            this.logUtil.putF(StringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).toString(), this, this.CREATE_BUFFERED_IMAGE);
         }
-        org.eclipse.swt.graphics.Image newBufferedImage = new org.eclipse.swt.graphics.Image(BareMain.shell.getDisplay(), newWidth, newHeight);
-        GC gc = new GC(newBufferedImage);
-        Transform affineTransform = new Transform(gc.getDevice());
+        final Image newBufferedImage = Image(BareMain.shell.getDisplay(), newWidth, newHeight);
+        final GC gc = GC(newBufferedImage);
+        final Transform affineTransform = Transform(gc.getDevice());
         affineTransform.scale(ratioX, ratioY);
         affineTransform.translate(dx, dy);
         gc.setTransform(affineTransform);
@@ -155,41 +162,37 @@ public class ImageUtil
         gc.dispose();
         return newBufferedImage;
     }
+    
 
-    public virtual Canvas drawTransformedImage(org.eclipse.swt.graphics.Image image, Composite parent, int dx, int dy, int width, int height)
-    {
-        Canvas imageCanvas = new Canvas(parent, SWT.NONE);
-        imageCanvas.addPaintListener(new PaintListener()
-#if JAVA_ANONYMOUS_CLASS_BODY
-            public virtual void paintControl(PaintEvent @event)
-            {
-                GC gc = @event.gc;
-                Transform affineTransform = new Transform(gc.getDevice());
+    Canvas drawTransformedImage(Image image, Composite parent, int dx, int dy, int width, int height) {
+        final Canvas imageCanvas = Canvas(parent, SWT.NONE);
+        imageCanvas.addPaintListener(PaintListener() /* Java anonymous class body: implement it as a named subclass
+            
+
+            void paintControl(PaintEvent event) {
+                final GC gc = event.gc;
+                final Transform affineTransform = Transform(gc.getDevice());
                 affineTransform.translate(dx, dy);
                 gc.setAntialias(SWT.ON);
                 gc.setInterpolation(SWT.HIGH);
                 gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height);
-            }
-
-#endif
-);
+            } */);
         return imageCanvas;
     }
+    
 
-    public virtual string toString(org.eclipse.swt.graphics.Image bufferedImage)
-    {
-        CommonLabels commonLabels = CommonLabels.getInstance();
-        StringMaker stringBuffer = new StringMaker();
-        ImageData imageData = bufferedImage.getImageData();
+    String toString1(Image bufferedImage) {
+        final CommonLabels commonLabels = CommonLabels.getInstance();
+        final StringMaker stringBuffer = StringMaker();
+        final ImageData imageData = bufferedImage.getImageData();
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ");
         stringBuffer.append(commonLabels.WIDTH_LABEL);
-        stringBuffer.appendint(((int) imageData.width));
+        stringBuffer.appendint(imageData.width);
         stringBuffer.append(commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint(((int) imageData.height));
+        stringBuffer.appendint(imageData.height);
         stringBuffer.append(" Type: ");
-        stringBuffer.appendint(((int) imageData.type));
-        return stringBuffer.ToString();
+        stringBuffer.appendint(imageData.type);
+        return stringBuffer.toString();
     }
-
 }
 

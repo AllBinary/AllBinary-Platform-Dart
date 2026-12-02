@@ -13,207 +13,231 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using CaptionAnimationHelperBase = org.allbinary.animation.caption.CaptionAnimationHelperBase;
-using Group = org.allbinary.game.identification.Group;
-using Waypoint2LogHelper = org.allbinary.game.layer.waypoint.Waypoint2LogHelper;
-using WaypointLogHelper = org.allbinary.game.layer.waypoint.WaypointLogHelper;
-using WaypointRunnableLogHelper = org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper;
-using TrackingEvent = org.allbinary.game.tracking.TrackingEvent;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/animation/caption/CaptionAnimationHelperBase.dart';
+import 'package:allbinary/org/allbinary/game/identification/Group.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/Waypoint2LogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.dart';
+import 'package:allbinary/org/allbinary/game/tracking/TrackingEvent.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/GeographicMapCellPositionAreaBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/SelectionHudPaintable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer2LogHelper.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
 
-namespace org.allbinary.game.layer;
+class NullPathFindingLayer implements PathFindingLayerInterface {
+    static final NullPathFindingLayer NULL_PATH_FINDING_LAYER = NullPathFindingLayer();
+    
 
-public class NullPathFindingLayer : PathFindingLayerInterface
-{
-    public static readonly NullPathFindingLayer NULL_PATH_FINDING_LAYER = new NullPathFindingLayer();
-    public virtual string getName()
-    {
-        throw new SystemException();
+    @override
+    String getName() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getEndGeographicMapCellPositionList()
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getEndGeographicMapCellPositionList() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool shouldHandleStartSameAsEnd()
-    {
-        throw new SystemException();
+    @override
+    bool shouldHandleStartSameAsEnd() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual GeographicMapCellPositionAreaBase getGeographicMapCellPositionArea()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPositionAreaBase getGeographicMapCellPositionArea() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual SelectionHudPaintable getHudPaintable()
-    {
-        throw new SystemException();
+    @override
+    SelectionHudPaintable getHudPaintable() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void handleCost(PathFindingLayerInterface ownerLayer)
-    {
-        throw new SystemException();
+    @override
+    void handleCost(PathFindingLayerInterface ownerLayer) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual PathFindingLayerInterface getParentLayer()
-    {
-        throw new SystemException();
+    @override
+    PathFindingLayerInterface getParentLayer() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual RTSLayer2LogHelper getRTSLayer2LogHelper()
-    {
-        throw new SystemException();
+    @override
+    RTSLayer2LogHelper getRTSLayer2LogHelper() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void setTarget(PathFindingLayerInterface targetGameLayer)
-    {
-        throw new SystemException();
+    @override
+    void setTarget(PathFindingLayerInterface targetGameLayer) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void init(GeographicMapCellHistory geographicMapCellHistory, BasicArrayList geographicMapCellPositionBasicArrayList)
-    {
-        throw new SystemException();
+    @override
+    void init(GeographicMapCellHistory geographicMapCellHistory, BasicArrayList geographicMapCellPositionBasicArrayList) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void setClosestGeographicMapCellHistory(BasicArrayList pathsList)
-    {
-        throw new SystemException();
+    @override
+    void setClosestGeographicMapCellHistory(BasicArrayList pathsList) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void teleportTo(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        throw new SystemException();
+    @override
+    void teleportTo(GeographicMapCellPosition geographicMapCellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void setLoad(int resource)
-    {
-        throw new SystemException();
+    @override
+    void setLoad(int resource) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual BasicArrayList getSurroundingGeographicMapCellPositionList()
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getSurroundingGeographicMapCellPositionList() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isSelected()
-    {
-        throw new SystemException();
+    @override
+    bool isSelected() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool shouldAddWaypointFromBuilding()
-    {
-        throw new SystemException();
+    @override
+    bool shouldAddWaypointFromBuilding() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isShowMoreCaptionStates()
-    {
-        throw new SystemException();
+    @override
+    bool isShowMoreCaptionStates() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void trackTo(string reason)
-    {
-        throw new SystemException();
+    @override
+    void trackTo(String reason) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void trackToDXY(int dx, int dy)
-    {
-        throw new SystemException();
+    @override
+    void trackToDXY(int dx, int dy) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition)
-    {
-        throw new SystemException();
+    @override
+    bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition) {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual TrackingEvent getTrackingEvent()
-    {
-        throw new SystemException();
+    @override
+    TrackingEvent getTrackingEvent() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual void allStop()
-    {
-        throw new SystemException();
+    @override
+    void allStop() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual bool isWaypointListEmptyOrOnlyTargets()
-    {
-        throw new SystemException();
+    @override
+    bool isWaypointListEmptyOrOnlyTargets() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getCurrentGeographicMapCellPosition()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPosition getCurrentGeographicMapCellPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getTopLeftGeographicMapCellPosition()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPosition getTopLeftGeographicMapCellPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual CaptionAnimationHelperBase getCaptionAnimationHelper()
-    {
-        throw new SystemException();
+    @override
+    CaptionAnimationHelperBase getCaptionAnimationHelper() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual WaypointBehaviorBase getWaypointBehavior()
-    {
-        throw new SystemException();
+    @override
+    WaypointBehaviorBase getWaypointBehavior() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual WaypointLogHelper getWaypointLogHelper()
-    {
-        throw new SystemException();
+    @override
+    WaypointLogHelper getWaypointLogHelper() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual Waypoint2LogHelper getWaypoint2LogHelper()
-    {
-        throw new SystemException();
+    @override
+    Waypoint2LogHelper getWaypoint2LogHelper() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual WaypointRunnableLogHelper getWaypointRunnableLogHelper()
-    {
-        throw new SystemException();
+    @override
+    WaypointRunnableLogHelper getWaypointRunnableLogHelper() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual Group[] getGroupInterface()
-    {
-        throw new SystemException();
+    @override
+    List<Group?> getGroupInterface() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual bool isDestroyed()
-    {
-        throw new SystemException();
+    @override
+    bool isDestroyed() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual int getSourceId()
-    {
-        throw new SystemException();
+    @override
+    int getSourceId() {
+        throw JException('RuntimeException', '');
     }
-
 }
 

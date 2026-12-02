@@ -13,38 +13,40 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/GeographicMapCellPositionAreaInterface.dart';
 
-namespace org.allbinary.game.layer;
+class GeographicMapCellPositionAreaBase implements GeographicMapCellPositionAreaInterface {
+    static final GeographicMapCellPositionAreaBase NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = GeographicMapCellPositionAreaBase();
+    
 
-public class GeographicMapCellPositionAreaBase : GeographicMapCellPositionAreaInterface
-{
-    public static readonly GeographicMapCellPositionAreaBase NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = new GeographicMapCellPositionAreaBase();
-    public virtual GeographicMapCellPosition getNextSurroundingGeographicMapCellPosition()
-    {
-        throw new SystemException();
+    @override
+    GeographicMapCellPosition getNextSurroundingGeographicMapCellPosition() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicArrayList getOccupyingGeographicMapCellPositionList()
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getOccupyingGeographicMapCellPositionList() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    public virtual BasicArrayList getSurroundingGeographicMapCellPositionList()
-    {
-        throw new SystemException();
+    @override
+    BasicArrayList getSurroundingGeographicMapCellPositionList() {
+        throw JException('RuntimeException', '');
     }
+    
 
-    // throws Exception
-    public virtual void update(BasicGeographicMap geographicMapInterface)
-    {
-        throw new SystemException();
+    @override
+    void update(BasicGeographicMap geographicMapInterface) {
+        throw JException('RuntimeException', '');
     }
-
 }
 

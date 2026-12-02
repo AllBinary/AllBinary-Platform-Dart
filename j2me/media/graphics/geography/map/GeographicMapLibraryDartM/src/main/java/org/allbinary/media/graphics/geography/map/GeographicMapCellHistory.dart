@@ -13,162 +13,179 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
-using Font = javax.microedition.lcdui.Font;
-using Graphics = javax.microedition.lcdui.Graphics;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using BooleanFactory = org.allbinary.logic.java.@bool.BooleanFactory;
-using Animation = org.allbinary.animation.Animation;
-using AnimationBehavior = org.allbinary.animation.AnimationBehavior;
-using TextAnimation = org.allbinary.animation.text.TextAnimation;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using GPoint = org.allbinary.graphics.GPoint;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using MyFontProcessor = org.allbinary.graphics.font.MyFontProcessor;
-using UpdateMyFontInterface = org.allbinary.graphics.font.UpdateMyFontInterface;
-using UpdateMyFontProcessor = org.allbinary.graphics.font.UpdateMyFontProcessor;
-using BasicDecimal = org.allbinary.logic.math.BasicDecimal;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Font.dart';
+import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/java/bool/BooleanFactory.dart';
+import 'package:allbinary/org/allbinary/animation/Animation.dart';
+import 'package:allbinary/org/allbinary/animation/AnimationBehavior.dart';
+import 'package:allbinary/org/allbinary/animation/text/TextAnimation.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/font/MyFontProcessor.dart';
+import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontInterface.dart';
+import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontProcessor.dart';
+import 'package:allbinary/org/allbinary/logic/math/BasicDecimal.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellHistory implements UpdateMyFontInterface {
+    static final List<GeographicMapCellHistory?> NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = List<GeographicMapCellHistory?>.filled(0, null);
+    late LogUtil logUtil;
+    late BooleanFactory booleanFactory;
+    late BasicArrayList list;
+    late BasicArrayList visitedList;
+    late String MISSED_INFO;
+    late Animation animation;
+    late MyFontProcessor myFontProcessor;
+    int totalVisited = 0;
+    int halfWidth = 0;
+    int fontHeight = 0;
+    int RED = 0;
 
-public class GeographicMapCellHistory : UpdateMyFontInterface
-{
-    public static readonly GeographicMapCellHistory[] NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = new GeographicMapCellHistory[0];
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly BooleanFactory booleanFactory = BooleanFactory.getInstance();
-    private readonly BasicArrayList list;
-    private readonly BasicArrayList visitedList;
-    private readonly string MISSED_INFO = "Missed";
-    private readonly Animation animation;
-    private MyFontProcessor myFontProcessor;
-    private int totalVisited = 0;
-    private int halfWidth = 0;
-    private int fontHeight = 0;
-    public GeographicMapCellHistory()
-    {
-        this.animation = new TextAnimation(this.MISSED_INFO, AnimationBehavior.getInstance());
-        this.myFontProcessor = new UpdateMyFontProcessor(this);
-        this.list = new BasicArrayListD();
-        this.visitedList = new BasicArrayListD();
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellHistory() {
+    this.logUtil = LogUtil.getInstance();
+    this.booleanFactory = BooleanFactory.getInstance();
+    
+    
+    this.MISSED_INFO = "Missed";
+    this.animation = TextAnimation(this.MISSED_INFO, AnimationBehavior.getInstance());
+    this.myFontProcessor = UpdateMyFontProcessor(this);
+    this.totalVisited = 0;
+    this.halfWidth = 0;
+    this.fontHeight = 0;
+    this.RED = (BasicColorFactory.getInstance().RED).toInt();
+    }
+    
+
+    GeographicMapCellHistory() {
+        this.initFieldsGeographicMapCellHistory();
+        this.list = BasicArrayListD();
+        this.visitedList = BasicArrayListD();
         this.init();
     }
+    
 
-    public virtual void updateMeasurement(Graphics graphics)
-    {
-        Font font = graphics.getFont();
+    @override
+    void updateMeasurement(Graphics graphics) {
+        final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
+    
 
-    public virtual int getTotalVisited()
-    {
+    int getTotalVisited() {
         return this.totalVisited;
     }
+    
 
-    public virtual int getTotalNotVisited()
-    {
+    int getTotalNotVisited() {
         return this.getSize() - this.totalVisited;
     }
+    
 
-    public virtual int getSize()
-    {
+    int getSize() {
         return this.list.size();
     }
+    
 
-    public virtual void trackAll(BasicArrayList list)
-    {
-        int size = list.size();
+    void trackAll(BasicArrayList list) {
+        final int size = list.size();
         this.list.ensureCapacity(size);
         this.visitedList.ensureCapacity(size);
-        GeographicMapCellPosition geographicMapCellPosition = null;
+        late GeographicMapCellPosition geographicMapCellPosition;
         for (int index = 0; index < size; index++) {
-            geographicMapCellPosition = ((GeographicMapCellPosition) list.get(index));
+            geographicMapCellPosition = (list.get(index) as GeographicMapCellPosition);
             this.track(geographicMapCellPosition);
         }
     }
+    
 
-    public virtual void track(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    void track(GeographicMapCellPosition geographicMapCellPosition) {
         if (!this.list.contains(geographicMapCellPosition)) {
             this.list.add(geographicMapCellPosition);
             this.visitedList.add(this.booleanFactory.FALSE);
         }
     }
+    
 
-    public virtual BasicArrayList getTracked()
-    {
+    BasicArrayList getTracked() {
         return this.list;
     }
+    
 
-    public virtual BasicArrayList getVisited()
-    {
+    BasicArrayList getVisited() {
         return this.visitedList;
     }
+    
 
-    public virtual GeographicMapCellPosition getAfterIfNotLast(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        BasicArrayList localList = this.list;
-        int index = localList.indexOf(geographicMapCellPosition);
+    GeographicMapCellPosition getAfterIfNotLast(GeographicMapCellPosition geographicMapCellPosition) {
+        final BasicArrayList localList = this.list;
+        final int index = localList.indexOf(geographicMapCellPosition);
         if (localList.size() > index + 1) {
-            return ((GeographicMapCellPosition) localList.get(index + 1));
+            return (localList.get(index + 1) as GeographicMapCellPosition);
         }
         return geographicMapCellPosition;
     }
+    
 
-    public virtual GeographicMapCellPosition getFirstUnvisited()
-    {
-        BasicArrayList localList = this.list;
-        BasicArrayList localVisitedList = this.visitedList;
-        int size = localVisitedList.size();
-        bool? value = null;
+    GeographicMapCellPosition getFirstUnvisited() {
+        final BasicArrayList localList = this.list;
+        final BasicArrayList localVisitedList = this.visitedList;
+        final int size = localVisitedList.size();
+        late bool value;
         for (int index = 0; index < size; index++) {
-            value = ((bool?) this.visitedList.get(index));
+            value = (this.visitedList.get(index) as bool);
             if (value == this.booleanFactory.FALSE) {
-                return ((GeographicMapCellPosition) localList.get(index));
+                return (localList.get(index) as GeographicMapCellPosition);
             }
         }
-        return ((GeographicMapCellPosition) localList.get(0));
+        return (localList.get(0) as GeographicMapCellPosition);
     }
+    
 
-    public virtual int getFirstUnvisitedIndex()
-    {
+    int getFirstUnvisitedIndex() {
         BasicArrayList localVisitedList = this.visitedList;
         int size = localVisitedList.size();
-        bool? value = null;
+        late bool value;
         for (int index = 0; index < size; index++) {
-            value = ((bool?) this.visitedList.get(index));
+            value = (this.visitedList.get(index) as bool);
             if (value == this.booleanFactory.FALSE) {
                 return index;
             }
         }
         return 0;
     }
+    
 
-    public virtual BasicArrayList getInPathButNotTracked(BasicArrayList pathList)
-    {
-        BasicArrayList inPathButNotTrackedList = new BasicArrayListD();
-        BasicArrayList localList = this.list;
-        int size = pathList.size();
-        GeographicMapCellPosition geographicMapCellPosition = null;
+    BasicArrayList getInPathButNotTracked(BasicArrayList pathList) {
+        final BasicArrayList inPathButNotTrackedList = BasicArrayListD();
+        final BasicArrayList localList = this.list;
+        final int size = pathList.size();
+        late GeographicMapCellPosition geographicMapCellPosition;
         for (int index = 0; index < size; index++) {
-            geographicMapCellPosition = ((GeographicMapCellPosition) pathList.get(index));
+            geographicMapCellPosition = (pathList.get(index) as GeographicMapCellPosition);
             if (!localList.contains(geographicMapCellPosition)) {
                 inPathButNotTrackedList.add(geographicMapCellPosition);
             }
         }
         return inPathButNotTrackedList;
     }
+    
 
-    public virtual bool isVisited(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    bool isVisited(GeographicMapCellPosition geographicMapCellPosition) {
         int index = this.list.indexOf(geographicMapCellPosition);
         if (index != -1) {
-            bool? value = ((bool?) this.visitedList.get(index));
+            bool value = (this.visitedList.get(index) as bool);
             if (value == this.booleanFactory.TRUE) {
                 return true;
             }
@@ -176,15 +193,15 @@ public class GeographicMapCellHistory : UpdateMyFontInterface
         }
         return false;
     }
+    
 
-    public virtual bool visit(GeographicMapCellPosition geographicMapCellPosition)
-    {
-        int index = this.list.indexOf(geographicMapCellPosition);
-        bool? value = null;
+    bool visit(GeographicMapCellPosition geographicMapCellPosition) {
+        final int index = this.list.indexOf(geographicMapCellPosition);
+        late bool value;
         if (index != -1) {
-            value = ((bool?) this.visitedList.get(index));
-            bool? TRUE = this.booleanFactory.TRUE;
-            if (value != TRUE) {
+            value = (this.visitedList.get(index) as bool);
+            bool TRUE = this.booleanFactory.TRUE;
+            if (!identical(value, TRUE)) {
                 this.visitedList.set(index, TRUE);
                 this.totalVisited++;
                 return true;
@@ -193,92 +210,89 @@ public class GeographicMapCellHistory : UpdateMyFontInterface
         }
         return false;
     }
+    
 
-    // throws Exception
-    public virtual bool isAllVisited()
-    {
+    bool isAllVisited() {
         if (this.totalVisited == this.getSize() - 1) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    // throws Exception
-    public virtual bool isAllVisited2()
-    {
+    bool isAllVisited2() {
         if (this.totalVisited == this.getSize()) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    // throws Exception
-    public virtual bool isPortionVisited(BasicDecimal basicDecimal)
-    {
-        int size = this.getSize();
-        int numberRequired = (size << basicDecimal.getScaledFactor()) / ((int) basicDecimal.getUnscaled());
-        int numberNotVisited = this.getSize() - 1 - this.totalVisited;
+    bool isPortionVisited(BasicDecimal basicDecimal) {
+        final int size = this.getSize();
+        final int numberRequired = (size << basicDecimal.getScaledFactor()) ~/ basicDecimal.getUnscaled();
+        final int numberNotVisited = this.getSize() - 1 - this.totalVisited;
         if (size - numberNotVisited > numberRequired) {
             return true;
         } else {
             return false;
         }
     }
+    
 
-    // throws Exception
-    public virtual void reset()
-    {
-        BasicArrayList localVisitedList = this.visitedList;
-        bool? localFalseBoolean = this.booleanFactory.FALSE;
+    void reset() {
+        final BasicArrayList localVisitedList = this.visitedList;
+        final bool localFalseBoolean = this.booleanFactory.FALSE;
         int size = localVisitedList.size();
         for (int index = size - 1; index >= 0; index--) {
             localVisitedList.set(index, localFalseBoolean);
         }
         this.totalVisited = 0;
     }
+    
 
-    private void paintNotVisitedRelativeToPoint(Graphics graphics, AllBinaryTiledLayer tiledLayer, GPoint point)
-    {
-        int x = point.getX() - tiledLayer.getXP();
-        int y = point.getY() - tiledLayer.getYP();
+    void paintNotVisitedRelativeToPoint(Graphics graphics, AllBinaryTiledLayer tiledLayer, GPoint point) {
+        final int x = point.getX() - tiledLayer.getXP();
+        final int y = point.getY() - tiledLayer.getYP();
         if (this.halfWidth == 0) {
             this.halfWidth = (graphics.getFont().stringWidth(this.MISSED_INFO) >> 1);
         }
-        int height = 2 * this.fontHeight;
+        final int height = 2 * this.fontHeight;
         this.animation.paintXY(graphics, x + this.halfWidth, y + (height));
     }
+    
 
-    private readonly int RED = global::java.lang.JavaNumber.intValue(BasicColorFactory.getInstance().RED);
-    public virtual void paintNotVisited(Graphics graphics, BasicGeographicMap geographicMapInterface)
-    {
+    void paintNotVisited(Graphics graphics, BasicGeographicMap geographicMapInterface) {
         try {
             this.myFontProcessor.process(graphics);
             graphics.setColor(this.RED);
-            BasicArrayList localVisitedList = this.visitedList;
-            int size = localVisitedList.size();
-            GeographicMapCellPosition geographicMapCellPosition = null;
-            bool? isCellVisitedBoolean = null;
+            final BasicArrayList localVisitedList = this.visitedList;
+            final int size = localVisitedList.size();
+            late GeographicMapCellPosition geographicMapCellPosition;
+            late bool isCellVisitedBoolean;
             for (int index = size; --index >= 0; ) {
-                geographicMapCellPosition = ((GeographicMapCellPosition) this.list.get(index));
-                isCellVisitedBoolean = ((bool?) localVisitedList.get(index));
-                if (!isCellVisitedBoolean.Value) {
+                geographicMapCellPosition = (this.list.get(index) as GeographicMapCellPosition);
+                isCellVisitedBoolean = (localVisitedList.get(index) as bool);
+                if (!isCellVisitedBoolean) {
                     this.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition.getPoint());
                 }
             }
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, "paintNotVisited", e);
+            }
         }
     }
+    
 
-    public virtual void init()
-    {
+    void init() {
         this.list.clear();
         this.visitedList.clear();
         this.totalVisited = 0;
     }
-
 }
 

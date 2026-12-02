@@ -13,164 +13,175 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using GroupCommonFactory = org.allbinary.game.identification.GroupCommonFactory;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using DirectionFactory = org.allbinary.direction.DirectionFactory;
-using GameInfo = org.allbinary.game.GameInfo;
-using WeaponProperties = org.allbinary.game.combat.weapon.WeaponProperties;
-using BasicGroupFactory = org.allbinary.game.identification.BasicGroupFactory;
-using PartInterface = org.allbinary.game.part.PartInterface;
-using BasicWeaponPart = org.allbinary.game.part.weapon.BasicWeaponPart;
-using StdUtil = org.allbinary.logic.StdUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BaseRaceTrackGeographicMap = org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap;
-using org.allbinary.util;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/identification/GroupCommonFactory.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/direction/DirectionFactory.dart';
+import 'package:allbinary/org/allbinary/game/GameInfo.dart';
+import 'package:allbinary/org/allbinary/game/combat/weapon/WeaponProperties.dart';
+import 'package:allbinary/org/allbinary/game/identification/BasicGroupFactory.dart';
+import 'package:allbinary/org/allbinary/game/part/PartInterface.dart';
+import 'package:allbinary/org/allbinary/game/part/weapon/BasicWeaponPart.dart';
+import 'package:allbinary/org/allbinary/logic/StdUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.dart';
+import 'package:allbinary/org/allbinary/util/ABHashtable.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/game/layer/FakeLayerManager.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryGameLayerManager.dart';
 
-namespace org.allbinary.game.layer;
+class RTSLayerUtil {
+    static final RTSLayerUtil instance = RTSLayerUtil();
+    late LogUtil logUtil;
+    late GroupCommonFactory groupCommonFactory;
+    int MAX_RELOAD_TIME = 0;
 
-public class RTSLayerUtil
-{
-    private static readonly RTSLayerUtil instance = new RTSLayerUtil();
-    public static RTSLayerUtil getInstance()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsRTSLayerUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.groupCommonFactory = GroupCommonFactory.getInstance();
+    this.MAX_RELOAD_TIME = Integer.MAX_VALUE ~/ 100000;
+    }
+
+    RTSLayerUtil() {
+        this.initFieldsRTSLayerUtil();
+    }
+    
+
+    static RTSLayerUtil getInstance() {
         return RTSLayerUtil.instance;
     }
+    
 
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly GroupCommonFactory groupCommonFactory = GroupCommonFactory.getInstance();
-    private WeaponProperties createWeaponProperties(WeaponProperties weaponProperties, int currentLevel, int lastLevel)
-    {
-        long reloadTime = weaponProperties.getReloadTime();
+    WeaponProperties createWeaponProperties(WeaponProperties weaponProperties, int currentLevel, int lastLevel) {
+        int reloadTime = weaponProperties.getReloadTime();
         if (lastLevel > currentLevel) {
-            reloadTime = reloadTime + 50L;
+            reloadTime = reloadTime + 50;
         } else if (lastLevel < currentLevel) {
-            reloadTime = reloadTime - 50L;
+            reloadTime = reloadTime - 50;
         }
-        WeaponProperties newWeaponProperties = new WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation());
+        final WeaponProperties newWeaponProperties = WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation());
         return newWeaponProperties;
     }
+    
 
-    public virtual void downgrade(RTSLayer rtsLayer)
-    {
+    void downgrade(RTSLayer rtsLayer) {
         rtsLayer.setLevel(rtsLayer.getLevel() - 1);
-        PartInterface[] partInterfaceArray = rtsLayer.getPartInterfaceArray();
-        int size = partInterfaceArray.Length;
-        BasicWeaponPart partInterface = null;
+        final List<PartInterface?> partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        final int size = partInterfaceArray.length;
+        late BasicWeaponPart partInterface;
         for (int index = size; --index >= 0; ) {
-            partInterface = ((BasicWeaponPart) partInterfaceArray[index]);
+            partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1));
         }
         rtsLayer.select();
     }
+    
 
-    public virtual void upgrade(RTSLayer rtsLayer)
-    {
+    void upgrade(RTSLayer rtsLayer) {
         rtsLayer.setLevel(rtsLayer.getLevel() + 1);
-        PartInterface[] partInterfaceArray = rtsLayer.getPartInterfaceArray();
-        int size = partInterfaceArray.Length;
-        BasicWeaponPart partInterface = null;
+        final List<PartInterface?> partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        final int size = partInterfaceArray.length;
+        late BasicWeaponPart partInterface;
         for (int index = size; --index >= 0; ) {
-            partInterface = ((BasicWeaponPart) partInterfaceArray[index]);
+            partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1));
         }
         rtsLayer.select();
     }
+    
 
-    private readonly long MAX_RELOAD_TIME = ((long) int.MaxValue) / 100000L;
-    public virtual long getCostExponential(long cost)
-    {
-        return ((cost * cost * cost) / (cost * 1000L));
+    int getCostExponential(int cost) {
+        return ((cost * cost * cost) ~/ (cost * 1000));
     }
+    
 
-    private int getWeaponPropertiesCost(WeaponProperties weaponProperties)
-    {
-        long cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((this.MAX_RELOAD_TIME / weaponProperties.getReloadTime()) >> 1));
+    int getWeaponPropertiesCost(WeaponProperties weaponProperties) {
+        int cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((this.MAX_RELOAD_TIME / weaponProperties.getReloadTime()) >> 1));
         cost = this.getCostExponential(cost);
-        return ((int) cost);
+        return (cost).toSigned(32);
     }
+    
 
-    public virtual int getCost(RTSLayer rtsLayer)
-    {
+    int getCost(RTSLayer rtsLayer) {
         int total = 0;
-        PartInterface[] partInterfaceArray = rtsLayer.getPartInterfaceArray();
-        int size = partInterfaceArray.Length;
-        BasicWeaponPart partInterface = null;
-        WeaponProperties weaponProperties = null;
+        final List<PartInterface?> partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        final int size = partInterfaceArray.length;
+        late BasicWeaponPart partInterface;
+        late WeaponProperties weaponProperties;
         for (int index = size - 1; index >= 0; index--) {
-            partInterface = ((BasicWeaponPart) partInterfaceArray[index]);
+            partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             weaponProperties = partInterface.getWeaponProperties();
             total += this.getWeaponPropertiesCost(weaponProperties);
         }
         return total;
     }
+    
 
-    public virtual int getDowngradeCost(RTSLayer rtsLayer)
-    {
-        PartInterface[] partInterfaceArray = rtsLayer.getPartInterfaceArray();
-        int size = partInterfaceArray.Length;
+    int getDowngradeCost(RTSLayer rtsLayer) {
+        final List<PartInterface?> partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        final int size = partInterfaceArray.length;
         int downgradeCost = 0;
-        BasicWeaponPart partInterface = null;
-        WeaponProperties weaponProperties = null;
+        late BasicWeaponPart partInterface;
+        late WeaponProperties weaponProperties;
         int downgradeWeaponCost = 0;
         int currentWeaponCost = 0;
         for (int index = size - 1; index >= 0; index--) {
-            partInterface = ((BasicWeaponPart) partInterfaceArray[index]);
+            partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             weaponProperties = partInterface.getWeaponProperties();
             downgradeWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);
             downgradeCost += (currentWeaponCost - downgradeWeaponCost);
         }
-        downgradeCost = downgradeCost * 9 / 10;
-        this.logUtil.putF(new StringMaker().append("Total Cost: ").appendint(downgradeCost).ToString(), this, "getDowngradeCost");
+        downgradeCost = downgradeCost * 9 ~/ 10;
+        this.logUtil.putF(StringMaker().append("Total Cost: ").appendint(downgradeCost).toString(), this, "getDowngradeCost");
         return downgradeCost;
     }
+    
 
-    public virtual int getUpgradeCost(RTSLayer rtsLayer)
-    {
+    int getUpgradeCost(RTSLayer rtsLayer) {
         int upgradeCost = 0;
-        PartInterface[] partInterfaceArray = rtsLayer.getPartInterfaceArray();
-        int size = partInterfaceArray.Length;
-        BasicWeaponPart partInterface = null;
-        WeaponProperties weaponProperties = null;
+        final List<PartInterface?> partInterfaceArray = rtsLayer.getPartInterfaceArray();
+        final int size = partInterfaceArray.length;
+        late BasicWeaponPart partInterface;
+        late WeaponProperties weaponProperties;
         int upgradedWeaponCost = 0;
         int currentWeaponCost = 0;
         for (int index = size - 1; index >= 0; index--) {
-            partInterface = ((BasicWeaponPart) partInterfaceArray[index]);
+            partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             weaponProperties = partInterface.getWeaponProperties();
             upgradedWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);
             upgradeCost += (upgradedWeaponCost - currentWeaponCost);
         }
-        this.logUtil.putF(new StringMaker().append("Total Cost: ").appendint(upgradeCost).ToString(), this, "getUpgradeCost");
+        this.logUtil.putF(StringMaker().append("Total Cost: ").appendint(upgradeCost).toString(), this, "getUpgradeCost");
         return upgradeCost;
     }
+    
 
-    // throws Exception
-    public void destroyAndClear(BasicArrayList list)
-    {
-        RTSLayer rtsLayer = null;
+    void destroyAndClear(BasicArrayList list) {
+        late RTSLayer rtsLayer;
         for (int index = list.size() - 1; index >= 0; index--) {
-            rtsLayer = ((RTSLayer) list.get(index));
+            rtsLayer = (list.get(index) as RTSLayer);
             rtsLayer.setDestroyed(true);
         }
         list.clear();
     }
+    
 
-    public ABHashtable<object, object> createFakeRTSLayerHashtable(BaseRaceTrackGeographicMap baseRaceTrackGeographicMap)
-    {
-        ABHashtable<object, object> hashtable = StdUtil.getInstance().createHashtable();
-        FakeLayerManager layerManager = new FakeLayerManager(GameInfo.NONE);
-        layerManager.setGeographicMapInterface(new BasicGeographicMap[] { baseRaceTrackGeographicMap });
+    ABHashtable createFakeRTSLayerHashtable(BaseRaceTrackGeographicMap baseRaceTrackGeographicMap) {
+        final ABHashtable hashtable = StdUtil.getInstance().createHashtable();
+        final FakeLayerManager layerManager = FakeLayerManager(GameInfo.NONE);
+        layerManager.setGeographicMapInterface(<BasicGeographicMap?>[baseRaceTrackGeographicMap]);
         hashtable.put(AllBinaryGameLayerManager.ID, layerManager);
         hashtable.put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().LEFT);
         hashtable.put(this.groupCommonFactory.ID, BasicGroupFactory.getInstance().NONE_ARRAY);
         return hashtable;
     }
-
 }
 

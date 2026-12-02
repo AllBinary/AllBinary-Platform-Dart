@@ -13,19 +13,21 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class SimpleGeographicMapCellPositionFactory implements GeographicMapCellPositionFactoryInterface {
+    static final GeographicMapCellPosition NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition(-1, -1, -1, -1, -1, -1);
+    
 
-public class SimpleGeographicMapCellPositionFactory : GeographicMapCellPositionFactoryInterface
-{
-    public static readonly GeographicMapCellPosition NULL_GEOGRAPHIC_MAP_CELL_POSITION = new GeographicMapCellPosition(-1, -1, -1, -1, -1, -1);
-    public virtual GeographicMapCellPosition getInstance(BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height)
-    {
-        return new GeographicMapCellPosition(i_column, i_row, columns, rows, width, height);
+    @override
+    GeographicMapCellPosition getInstance7(BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height) {
+        return GeographicMapCellPosition(i_column, i_row, columns, rows, width, height);
     }
-
 }
 

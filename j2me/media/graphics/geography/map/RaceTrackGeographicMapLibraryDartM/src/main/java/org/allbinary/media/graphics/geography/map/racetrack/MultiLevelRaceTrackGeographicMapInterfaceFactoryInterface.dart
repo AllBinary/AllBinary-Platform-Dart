@@ -13,20 +13,21 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterfaceFactoryInterface.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+abstract interface class MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface implements RaceTrackGeographicMapInterfaceFactoryInterface {
+    
 
-public interface MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface : RaceTrackGeographicMapInterfaceFactoryInterface
-{
-    // throws Exception
     int getFirstWaveWithTrack(int track);
+    
 
     int getTotalTracks();
+    
 
     int getTotalLevels();
-
 }
 

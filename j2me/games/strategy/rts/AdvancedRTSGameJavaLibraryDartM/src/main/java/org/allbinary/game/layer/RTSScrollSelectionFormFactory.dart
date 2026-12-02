@@ -13,35 +13,32 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using ABCustomItem = org.allbinary.graphics.form.item.ABCustomItem;
-using PointFactory = org.allbinary.graphics.PointFactory;
-using Rectangle = org.allbinary.graphics.Rectangle;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using FormTypeFactory = org.allbinary.graphics.form.FormTypeFactory;
-using MultipleScrollSelectionHorizontalForm = org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm;
-using ScrollSelectionForm = org.allbinary.graphics.form.ScrollSelectionForm;
-using CommonButtons = org.allbinary.input.motion.button.CommonButtons;
-using TouchButtonLocationHelper = org.allbinary.input.motion.button.TouchButtonLocationHelper;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/form/item/ABCustomItem.dart';
+import 'package:allbinary/org/allbinary/graphics/PointFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/Rectangle.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/graphics/form/FormTypeFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollSelectionForm.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/CommonButtons.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/TouchButtonLocationHelper.dart';
 
-namespace org.allbinary.game.layer;
+class RTSScrollSelectionFormFactory {
+    
 
-public class RTSScrollSelectionFormFactory
-{
-    // throws Exception
-    public static ScrollSelectionForm getInstance(string formLabel, ABCustomItem[] items)
-    {
-        BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
-        TouchButtonLocationHelper touchButtonLocationHelper = new TouchButtonLocationHelper();
-        DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
-        int menuX = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf();
-        int width = displayInfo.getLastWidth() - (menuX * 2);
-        Rectangle menuRectangle = new Rectangle(PointFactory.getInstance().createXY(menuX, 16), width, CommonButtons.getInstance().STANDARD_BUTTON_SIZE);
+    static ScrollSelectionForm getInstance2(String formLabel, List<ABCustomItem?> items) {
+        final BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
+        final TouchButtonLocationHelper touchButtonLocationHelper = TouchButtonLocationHelper();
+        final DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
+        final int menuX = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf();
+        final int width = displayInfo.getLastWidth() - (menuX * 2);
+        final Rectangle menuRectangle = Rectangle(PointFactory.getInstance().createXY(menuX, 16), width, CommonButtons.getInstance().STANDARD_BUTTON_SIZE);
         return MultipleScrollSelectionHorizontalForm.createForm(formLabel, items, menuRectangle, FormTypeFactory.getInstance().HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE);
     }
-
 }
 

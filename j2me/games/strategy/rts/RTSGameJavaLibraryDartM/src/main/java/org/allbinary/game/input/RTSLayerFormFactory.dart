@@ -13,20 +13,20 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using RTSLayer = org.allbinary.game.layer.RTSLayer;
-using ScrollSelectionForm = org.allbinary.graphics.form.ScrollSelectionForm;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSLayer.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollSelectionForm.dart';
+import 'package:allbinary/org/allbinary/game/input/RTSLayerFormFactoryInterface.dart';
 
-namespace org.allbinary.game.input;
+class RTSLayerFormFactory implements RTSLayerFormFactoryInterface {
+    
 
-public class RTSLayerFormFactory : RTSLayerFormFactoryInterface
-{
-    public virtual ScrollSelectionForm getInstance(RTSLayer rtsLayer)
-    {
-        throw new SystemException();
+    @override
+    ScrollSelectionForm getInstance1(RTSLayer rtsLayer) {
+        throw JException('RuntimeException', '');
     }
-
 }
 

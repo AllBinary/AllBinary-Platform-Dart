@@ -13,43 +13,50 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.view
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using Layer = org.allbinary.layer.Layer;
-using NullLayer = org.allbinary.layer.NullLayer;
-using ViewPosition = org.allbinary.view.ViewPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/layer/Layer.dart';
+import 'package:allbinary/org/allbinary/layer/NullLayer.dart';
+import 'package:allbinary/org/allbinary/view/ViewPosition.dart';
 
-namespace org.allbinary.game.view;
+class TileLayerPositionIntoViewPosition extends ViewPosition {
+    late Layer tiledLayer;
 
-public class TileLayerPositionIntoViewPosition : ViewPosition
-{
-    private Layer tiledLayer = NullLayer.getInstance();
-    public TileLayerPositionIntoViewPosition() : base(0, 0, 0)
-    {
-        // base(0, 0, 0) is called from the constructor declaration
+    // Java field initializers run after the base constructor
+    void initFieldsTileLayerPositionIntoViewPosition() {
+    this.tiledLayer = NullLayer.getInstance();
     }
+    
 
-    public override int getX()
-    {
-        return base.getX() - this.tiledLayer.getXP();
+    TileLayerPositionIntoViewPosition() : super(0, 0, 0) {
+        this.initFieldsTileLayerPositionIntoViewPosition();
+        
     }
+    
 
-    public override int getY()
-    {
-        return base.getY() - this.tiledLayer.getYP();
+    @override
+    int getX() {
+        return super.getX() - this.tiledLayer.getXP();
     }
+    
 
-    public override int getZ()
-    {
-        return base.getZ() - this.tiledLayer.getZP();
+    @override
+    int getY() {
+        return super.getY() - this.tiledLayer.getYP();
     }
+    
 
-    public virtual void setTiledLayer(AllBinaryTiledLayer tiledLayer)
-    {
+    @override
+    int getZ() {
+        return super.getZ() - this.tiledLayer.getZP();
+    }
+    
+
+    void setTiledLayer(AllBinaryTiledLayer tiledLayer) {
         this.tiledLayer = tiledLayer;
     }
-
 }
 

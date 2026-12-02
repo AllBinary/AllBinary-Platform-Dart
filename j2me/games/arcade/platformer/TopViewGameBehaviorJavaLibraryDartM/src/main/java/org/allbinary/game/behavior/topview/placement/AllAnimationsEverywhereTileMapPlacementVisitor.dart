@@ -13,31 +13,31 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview.placement
 
-using System;
-using System.Linq;
-using TiledMap = org.mapeditor.core.TiledMap;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/mapeditor/core/TiledMap.dart';
+import 'package:allbinary/org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.dart';
 
-namespace org.allbinary.game.behavior.topview.placement;
+class AllAnimationsEverywhereTileMapPlacementVisitor extends TileMapPlacementVisitor {
+    
 
-public class AllAnimationsEverywhereTileMapPlacementVisitor : TileMapPlacementVisitor
-{
-    public override void visit(TiledMap lastMap, int[][] mapData)
-    {
-        int size = mapData.Length;
-        int size2 = mapData[0].Length - 7;
+    @override
+    void visit(TiledMap lastMap, List<List<int>?> mapData) {
+        final int size = mapData.length;
+        final int size2 = mapData[0]!.length - 7;
         for (int index = 0; index < size; index++) {
             for (int index2 = 0; index2 < size2; index2 += 7) {
-                mapData[index][index2] = 1;
-                mapData[index][index2 + 1] = 17;
-                mapData[index][index2 + 2] = 33;
-                mapData[index][index2 + 3] = 49;
-                mapData[index][index2 + 4] = 65;
-                mapData[index][index2 + 5] = 81;
-                mapData[index][index2 + 6] = 97;
+                mapData[index]![index2] = 1;
+                mapData[index]![index2 + 1] = 17;
+                mapData[index]![index2 + 2] = 33;
+                mapData[index]![index2 + 3] = 49;
+                mapData[index]![index2 + 4] = 65;
+                mapData[index]![index2 + 5] = 81;
+                mapData[index]![index2 + 6] = 97;
             }
         }
     }
-
 }
 

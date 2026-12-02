@@ -13,44 +13,52 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.topview
 
-using System;
-using System.Linq;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using GeographicMapCellType = org.allbinary.media.graphics.geography.map.GeographicMapCellType;
-using GeographicMapCellTypeFactory = org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
-using RaceTrackGeographicMapCellType = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListS = org.allbinary.util.BasicArrayListS;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
 
-namespace org.allbinary.media.graphics.geography.map.topview;
+class BasicTopViewGeographicMapCellType {
+    late LogUtil logUtil;
+    late String name;
+    int cost = 0;
+    late List<int> types;
 
-public class BasicTopViewGeographicMapCellType
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public readonly string name;
-    public readonly int cost;
-    private readonly int[] types;
-    public static BasicTopViewGeographicMapCellType createType(string name, int type, int cost)
-    {
-        BasicArrayList types = new BasicArrayListS(1);
-        types.add(type);
-        return new BasicTopViewGeographicMapCellType(name, types, cost);
+    // Java field initializers run after the base constructor
+    void initFieldsBasicTopViewGeographicMapCellType() {
+    this.logUtil = LogUtil.getInstance();
+    
+    
+    
     }
+    
 
-    public BasicTopViewGeographicMapCellType(string name, BasicArrayList types, int cost)
-    {
-        int size = types.size();
-        int[] typeArray = new int[size];
-        int? typeAsInteger = null;
+    static BasicTopViewGeographicMapCellType createType(String name, int type, int cost) {
+        final BasicArrayList types = BasicArrayListS(1);
+        types.add(type);
+        return BasicTopViewGeographicMapCellType(name, types, cost);
+    }
+    
+
+    BasicTopViewGeographicMapCellType(String name, BasicArrayList types, int cost) {
+        this.initFieldsBasicTopViewGeographicMapCellType();
+        final int size = types.size();
+        final List<int> typeArray = List<int>.filled(size, 0);
+        late int typeAsInteger;
         int type = 0;
         for (int index = 0; index < size; index++) {
-            typeAsInteger = (((int?) types.get(index)));
-            type = ((int) typeAsInteger);
+            typeAsInteger = ((types.get(index) as int));
+            type = (typeAsInteger).toInt();
             if (GeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[type] == null) {
-                new RaceTrackGeographicMapCellType(name, type, cost, 0);
+                RaceTrackGeographicMapCellType(name, type, cost, 0);
             } else {
             }
             typeArray[index] = type;
@@ -59,15 +67,15 @@ public class BasicTopViewGeographicMapCellType
         this.cost = cost;
         this.types = typeArray;
     }
+    
 
-    public virtual bool isType(GeographicMapCellType type)
-    {
+    bool isType(GeographicMapCellType type) {
         return this.hasType(type.getType());
     }
+    
 
-    public virtual bool hasType(int type)
-    {
-        int size = this.types.Length;
+    bool hasType(int type) {
+        final int size = this.types.length;
         for (int index = 0; index < size; index++) {
             if (this.types[index] == type) {
                 return true;
@@ -75,21 +83,21 @@ public class BasicTopViewGeographicMapCellType
         }
         return false;
     }
+    
 
-    public virtual int[] getTypes()
-    {
+    List<int> getTypes() {
         return this.types;
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringMaker = new StringMaker();
-        int size = this.types.Length;
+    @override
+    String toString() {
+        final StringMaker stringMaker = StringMaker();
+        final int size = this.types.length;
         for (int index = 0; index < size; index++) {
             stringMaker.appendint(this.types[index]).append(CommonSeps.getInstance().COMMA);
         }
-        return stringMaker.ToString();
+        return stringMaker.toString();
     }
-
 }
 

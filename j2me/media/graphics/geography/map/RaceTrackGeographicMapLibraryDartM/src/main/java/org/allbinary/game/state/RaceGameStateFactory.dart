@@ -13,26 +13,37 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.state
 
-using System;
-using System.Linq;
-using NullUtil = org.allbinary.logic.NullUtil;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/game/state/GameStateFactory.dart';
+import 'package:allbinary/org/allbinary/game/state/GameState.dart';
 
-namespace org.allbinary.game.state;
+class RaceGameStateFactory {
+    static Object instance = NullUtil.getInstance().NULL_OBJECT;
+    late GameState START_GAME_STATE;
+    late GameState YELLOW_LIGHT_GAME_STATE;
+    late GameState RED_LIGHT_GAME_STATE;
 
-public class RaceGameStateFactory
-{
-    private static object instance = NullUtil.getInstance().NULL_OBJECT;
-    public static RaceGameStateFactory getInstance()
-    {
-        if (RaceGameStateFactory.instance == NullUtil.getInstance().NULL_OBJECT) {
-            RaceGameStateFactory.instance = new RaceGameStateFactory();
-        }
-        return ((RaceGameStateFactory) RaceGameStateFactory.instance);
+    // Java field initializers run after the base constructor
+    void initFieldsRaceGameStateFactory() {
+    this.START_GAME_STATE = GameStateFactory.getInstance().createGameState("START_GAME_STATE");
+    this.YELLOW_LIGHT_GAME_STATE = GameStateFactory.getInstance().createGameState("YELLOW_LIGHT_GAME_STATE");
+    this.RED_LIGHT_GAME_STATE = GameStateFactory.getInstance().createGameState("RED_LIGHT_GAME_STATE");
     }
 
-    public readonly GameState START_GAME_STATE = GameStateFactory.getInstance().createGameState("START_GAME_STATE");
-    public readonly GameState YELLOW_LIGHT_GAME_STATE = GameStateFactory.getInstance().createGameState("YELLOW_LIGHT_GAME_STATE");
-    public readonly GameState RED_LIGHT_GAME_STATE = GameStateFactory.getInstance().createGameState("RED_LIGHT_GAME_STATE");
+    RaceGameStateFactory() {
+        this.initFieldsRaceGameStateFactory();
+    }
+    
+
+    static RaceGameStateFactory getInstance() {
+        if (RaceGameStateFactory.instance == NullUtil.getInstance().NULL_OBJECT) {
+            RaceGameStateFactory.instance = RaceGameStateFactory();
+        }
+        return (RaceGameStateFactory.instance as RaceGameStateFactory);
+    }
 }
 

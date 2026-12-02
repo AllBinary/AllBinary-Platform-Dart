@@ -13,29 +13,34 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.displayable.canvas
 
-using System;
-using System.Linq;
-using ItemPaintable = org.allbinary.graphics.form.ItemPaintable;
-using ItemPaintableFactory = org.allbinary.graphics.form.ItemPaintableFactory;
-using PaintableForm = org.allbinary.graphics.form.PaintableForm;
-using ScrollCurrentSelectionForm = org.allbinary.graphics.form.ScrollCurrentSelectionForm;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ItemPaintable.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ItemPaintableFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/form/PaintableForm.dart';
+import 'package:allbinary/org/allbinary/graphics/form/ScrollCurrentSelectionForm.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/PreGameLockablePaintable.dart';
 
-namespace org.allbinary.game.displayable.canvas;
+class PreGameLockableFormPaintableFactory extends ItemPaintableFactory {
+    int lockedIndex = 0;
 
-public class PreGameLockableFormPaintableFactory : ItemPaintableFactory
-{
-    private readonly int lockedIndex;
-    public PreGameLockableFormPaintableFactory(int lockedIndex)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPreGameLockableFormPaintableFactory() {
+    
+    }
+    
+
+    PreGameLockableFormPaintableFactory(int lockedIndex) {
+        this.initFieldsPreGameLockableFormPaintableFactory();
         this.lockedIndex = lockedIndex;
     }
+    
 
-    // throws Exception
-    public override ItemPaintable getInstanceItemPaintable(PaintableForm paintableForm)
-    {
-        return new PreGameLockablePaintable(((ScrollCurrentSelectionForm) paintableForm), this.lockedIndex);
+    @override
+    ItemPaintable getInstanceItemPaintable(PaintableForm paintableForm) {
+        return PreGameLockablePaintable((paintableForm as ScrollCurrentSelectionForm), this.lockedIndex);
     }
-
 }
 

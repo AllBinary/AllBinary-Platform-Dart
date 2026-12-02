@@ -13,76 +13,87 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.behavior.topview.placement
 
-using System;
-using System.Linq;
-using MyRandomFactory = org.allbinary.game.rand.MyRandomFactory;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using TileLayer = org.mapeditor.core.TileLayer;
-using TiledMap = org.mapeditor.core.TiledMap;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/rand/MyRandomFactory.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/mapeditor/core/TileLayer.dart';
+import 'package:allbinary/org/mapeditor/core/TiledMap.dart';
+import 'package:allbinary/org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.dart';
 
-namespace org.allbinary.game.behavior.topview.placement;
+class PropsTileMapPlacementVisitor extends TileMapPlacementVisitor {
+    late LogUtil logUtil;
+    late MyRandomFactory randomFactory;
 
-public class PropsTileMapPlacementVisitor : TileMapPlacementVisitor
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly MyRandomFactory randomFactory = MyRandomFactory.getInstance();
-    public override void visit(TiledMap lastMap, int[][] mapData)
-    {
-        int layerIndex = 0;
-        TileLayer tileLayer = (((TileLayer) lastMap.getLayer(layerIndex)));
-        int[][] mapArray = tileLayer.getMapArray();
-        int size = mapData.Length;
-        int size2 = mapData[0].Length;
+    // Java field initializers run after the base constructor
+    void initFieldsPropsTileMapPlacementVisitor() {
+    this.logUtil = LogUtil.getInstance();
+    this.randomFactory = MyRandomFactory.getInstance();
+    }
+
+    PropsTileMapPlacementVisitor() {
+        this.initFieldsPropsTileMapPlacementVisitor();
+    }
+    
+
+    @override
+    void visit(TiledMap lastMap, List<List<int>?> mapData) {
+        final int layerIndex = 0;
+        final TileLayer tileLayer = ((lastMap.getLayer(layerIndex) as TileLayer));
+        final List<List<int>?> mapArray = tileLayer.getMapArray();
+        final int size = mapData.length;
+        final int size2 = mapData[0]!.length;
         for (int index = 0; index < size; index++) {
             for (int index2 = 0; index2 < size2; index2++) {
-                if (mapArray[index][index2] == 14) {
+                if (mapArray[index]![index2] == 14) {
                 } else {
                     this.visit2(mapArray, mapData, index, index2);
                 }
-                if (index % 7 == 0) {
-                    if (mapArray[index][index2] == 19) {
-                        int randomInt = this.randomFactory.getAbsoluteNextIntAllowZero(3);
+                if ((index).remainder(7) == 0) {
+                    if (mapArray[index]![index2] == 19) {
+                        final int randomInt = this.randomFactory.getAbsoluteNextIntAllowZero(3);
                         if (randomInt == 0) {
-                            mapData[index][index2] = 1;
+                            mapData[index]![index2] = 1;
                         } else if (randomInt == 1) {
-                            mapData[index][index2] = 81;
+                            mapData[index]![index2] = 81;
                         } else if (randomInt == 2) {
-                            mapData[index][index2] = 97;
+                            mapData[index]![index2] = 97;
                         }
-                    } else if (mapArray[index][index2] == 17) {
-                        int randomInt = this.randomFactory.getAbsoluteNextIntAllowZero(3);
+                    } else if (mapArray[index]![index2] == 17) {
+                        final int randomInt = this.randomFactory.getAbsoluteNextIntAllowZero(3);
                         if (randomInt == 0) {
-                            mapData[index][index2] = 17;
+                            mapData[index]![index2] = 17;
                         } else if (randomInt == 1) {
-                            mapData[index][index2] = 81;
+                            mapData[index]![index2] = 81;
                         } else if (randomInt == 2) {
-                            mapData[index][index2] = 97;
+                            mapData[index]![index2] = 97;
                         }
                     }
                 }
-                if (index2 % 7 == 0) {
-                    if (mapArray[index][index2] == 34) {
-                        int randomInt = this.randomFactory.getAbsoluteNextIntAllowZero(4);
+                if ((index2).remainder(7) == 0) {
+                    if (mapArray[index]![index2] == 34) {
+                        final int randomInt = this.randomFactory.getAbsoluteNextIntAllowZero(4);
                         if (randomInt == 0) {
-                            mapData[index][index2] = 33;
+                            mapData[index]![index2] = 33;
                         } else if (randomInt == 1) {
-                            mapData[index][index2] = 65;
+                            mapData[index]![index2] = 65;
                         } else if (randomInt == 2) {
-                            mapData[index][index2] = 81;
+                            mapData[index]![index2] = 81;
                         } else if (randomInt == 3) {
-                            mapData[index][index2] = 97;
+                            mapData[index]![index2] = 97;
                         }
                     }
                 }
             }
         }
     }
+    
 
-    public virtual void visit2(int[][] mapArray, int[][] mapData, int index, int index2)
-    {
-        CommonStrings commonStrings = CommonStrings.getInstance();
+    void visit2(List<List<int>?> mapArray, List<List<int>?> mapData, int index, int index2) {
+        final CommonStrings commonStrings = CommonStrings.getInstance();
         int countX = 0;
         int countY = 0;
         int index3 = index - 1;
@@ -91,18 +102,18 @@ public class PropsTileMapPlacementVisitor : TileMapPlacementVisitor
             if (index3 < 0 || index4 < 0) {
                 return;
             }
-            if (mapArray[index3][index4] != 14 || mapData[index3][index4] != 0) {
+            if (mapArray[index3]![index4] != 14 || mapData[index3]![index4] != 0) {
                 if (countX > 10 && countY > 10) {
                     for (int index5 = index3 + 1; index5 < index - 1; index5++) {
                         for (int index6 = index4 + 1; index6 < index2 - 1; index6++) {
-                            if (mapArray[index5][index6] != 14 || mapData[index5][index6] != 0) {
+                            if (mapArray[index5]![index6] != 14 || mapData[index5]![index6] != 0) {
                                 return;
                             }
                         }
                     }
-                    int x = index - (countX / 2);
-                    int y = index2 - (countY / 2);
-                    if (x >= 0 && y >= 0 && x < mapData.Length && y < mapData[0].Length) {
+                    final int x = index - (countX ~/ 2);
+                    final int y = index2 - (countY ~/ 2);
+                    if (x >= 0 && y >= 0 && x < mapData.length && y < mapData[0]!.length) {
                     }
                 }
                 return;
@@ -111,6 +122,5 @@ public class PropsTileMapPlacementVisitor : TileMapPlacementVisitor
             countX++;
         }
     }
-
 }
 

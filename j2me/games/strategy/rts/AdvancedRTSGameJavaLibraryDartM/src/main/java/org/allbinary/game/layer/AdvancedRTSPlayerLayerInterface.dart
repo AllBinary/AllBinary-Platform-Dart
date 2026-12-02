@@ -13,23 +13,27 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using GameType = org.allbinary.game.GameType;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/GameType.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/game/layer/RTSPlayerLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers.dart';
 
-namespace org.allbinary.game.layer;
+abstract interface class AdvancedRTSPlayerLayerInterface implements RTSPlayerLayerInterface {
+    
 
-public interface AdvancedRTSPlayerLayerInterface : RTSPlayerLayerInterface
-{
     AdvancedPlayerOwnedRTSLayers getAdvancedPlayerOwnedRTSLayers();
+    
 
     bool isLocalPlayer();
+    
 
     GameType getGameType();
+    
 
     BasicColor getDecalBasicColor();
-
 }
 

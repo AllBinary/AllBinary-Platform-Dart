@@ -13,24 +13,22 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using GeographicMapCellHistory = org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.dart';
 
-namespace org.allbinary.media.graphics.geography.map.racetrack;
+class RaceTrackRoadsGeographicMapCellHistoryFactory {
+    static GeographicMapCellHistory geographicMapCellHistory = GeographicMapCellHistory();
+    
 
-public class RaceTrackRoadsGeographicMapCellHistoryFactory
-{
-    private static GeographicMapCellHistory geographicMapCellHistory = new GeographicMapCellHistory();
-    private RaceTrackRoadsGeographicMapCellHistoryFactory()
-    {
+    RaceTrackRoadsGeographicMapCellHistoryFactory() {
     }
+    
 
-    public static GeographicMapCellHistory getInstance()
-    {
+    static GeographicMapCellHistory getInstance() {
         return RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory;
     }
-
 }
 

@@ -13,56 +13,62 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using NullUtil = org.allbinary.logic.NullUtil;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using SimpleGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
-using CommonLabels = org.allbinary.@string.CommonLabels;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/NullUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class PathFindingNode {
+    late Object parent;
+    dynamic geographicMapCellPosition;
 
-public class PathFindingNode
-{
-    public object parent = NullUtil.getInstance().NULL_OBJECT;
-    public GeographicMapCellPosition geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    public PathFindingNode(object parent, GeographicMapCellPosition geographicMapCellPosition)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsPathFindingNode() {
+    this.parent = NullUtil.getInstance().NULL_OBJECT;
+    this.geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    }
+    
+
+    PathFindingNode(Object parent, GeographicMapCellPosition geographicMapCellPosition) {
+        this.initFieldsPathFindingNode();
         this.parent = parent;
         this.setGeographicMapCellPositionP(geographicMapCellPosition);
         if (this.geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            throw new Exception("No GeographicMapCellPosition");
+            throw JException('Exception', "No GeographicMapCellPosition");
         }
     }
+    
 
-    public virtual PathFindingNode getParentP()
-    {
-        return ((PathFindingNode) this.parent);
+    PathFindingNode getParentP() {
+        return (this.parent as PathFindingNode);
     }
+    
 
-    public virtual void setGeographicMapCellPositionP(GeographicMapCellPosition geographicMapCellPosition)
-    {
+    void setGeographicMapCellPositionP(GeographicMapCellPosition geographicMapCellPosition) {
         this.geographicMapCellPosition = geographicMapCellPosition;
     }
+    
 
-    public override string ToString()
-    {
-        StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append(this.GetType().FullName);
+    @override
+    String toString() {
+        final StringMaker stringBuffer = StringMaker();
+        stringBuffer.append(jClassName(this));
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP);
         stringBuffer.append(" Path: ");
-        stringBuffer.append(this.geographicMapCellPosition.ToString());
+        stringBuffer.append(this.geographicMapCellPosition.toString());
         PathFindingNode pathFindingNode = this.getParentP();
         while (pathFindingNode != null) {
-            stringBuffer.append(pathFindingNode.geographicMapCellPosition.ToString());
+            stringBuffer.append(pathFindingNode.geographicMapCellPosition.toString());
             stringBuffer.append(CommonSeps.getInstance().SPACE);
             pathFindingNode = pathFindingNode.getParentP();
         }
-        return stringBuffer.ToString();
+        return stringBuffer.toString();
     }
-
 }
 

@@ -13,36 +13,35 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.canvas
 
-using System;
-using System.Linq;
-using Canvas = javax.microedition.lcdui.Canvas;
-using Features = org.allbinary.game.configuration.feature.Features;
-using MainFeatureFactory = org.allbinary.game.configuration.feature.MainFeatureFactory;
-using CommandListener = javax.microedition.lcdui.CommandListener;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Canvas.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/Features.dart';
+import 'package:allbinary/org/allbinary/game/configuration/feature/MainFeatureFactory.dart';
+import 'package:allbinary/javax/microedition/lcdui/CommandListener.dart';
+import 'package:allbinary/org/allbinary/canvas/RunnableCanvas.dart';
 
-namespace org.allbinary.canvas;
+class FullScreenUtil {
+    static final FullScreenUtil instance = FullScreenUtil();
+    
 
-public class FullScreenUtil
-{
-    private static readonly FullScreenUtil instance = new FullScreenUtil();
-    public static FullScreenUtil getInstance()
-    {
+    static FullScreenUtil getInstance() {
         return FullScreenUtil.instance;
     }
+    
 
-    // throws Exception
-    public void initOnRun(Canvas fullScreenInterface, CommandListener commandListener)
-    {
-        (((RunnableCanvas) fullScreenInterface)).waitOnNotify(0);
+    void initOnRun(Canvas fullScreenInterface, CommandListener commandListener) {
+        ((fullScreenInterface as RunnableCanvas)).waitOnNotify(0);
         if (commandListener != null) {
             this.init(fullScreenInterface);
         }
     }
+    
 
-    public void init(Canvas fullScreenInterface)
-    {
-        MainFeatureFactory mainFeatureFactory = MainFeatureFactory.getInstance();
+    void init(Canvas fullScreenInterface) {
+        final MainFeatureFactory mainFeatureFactory = MainFeatureFactory.getInstance();
         Features features = Features.getInstance();
         if (features.isFeature(mainFeatureFactory.FULL_SCREEN)) {
             fullScreenInterface.setFullScreenMode(true);
@@ -50,9 +49,9 @@ public class FullScreenUtil
             fullScreenInterface.setFullScreenMode(false);
         }
     }
+    
 
-    public bool isScreenChange(bool isFullScreen)
-    {
+    bool isScreenChange(bool isFullScreen) {
         MainFeatureFactory mainFeatureFactory = MainFeatureFactory.getInstance();
         Features features = Features.getInstance();
         if (features.isFeature(mainFeatureFactory.FULL_SCREEN) != isFullScreen) {
@@ -60,11 +59,10 @@ public class FullScreenUtil
         }
         return false;
     }
+    
 
-    public bool isScreenChangeCanvas(Canvas fullScreenInterface)
-    {
+    bool isScreenChangeCanvas(Canvas fullScreenInterface) {
         return this.isScreenChange(fullScreenInterface.isFullScreenMode());
     }
-
 }
 

@@ -13,28 +13,26 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.image.opengles
 
-using System;
-using System.Linq;
-using GL10 = javax.microedition.khronos.opengles.GL10;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
 
-namespace org.allbinary.image.opengles;
+class OpenGLESImageDraw {
+    static final OpenGLESImageDraw instance = OpenGLESImageDraw();
+    
 
-public class OpenGLESImageDraw
-{
-    private static readonly OpenGLESImageDraw instance = new OpenGLESImageDraw();
-    public static OpenGLESImageDraw getInstance()
-    {
+    static OpenGLESImageDraw getInstance() {
         return OpenGLESImageDraw.instance;
     }
+    
 
-    public virtual void drawRegion(GL10 gl, int viewHeight, float x_src, float y_src, float width, float height, int x, int y, int z)
-    {
+    void drawRegion(GL10 gl, int viewHeight, double x_src, double y_src, double width, double height, int x, int y, int z) {
     }
+    
 
-    public virtual void draw(GL10 gl, int x, int y, int z)
-    {
+    void draw(GL10 gl, int x, int y, int z) {
     }
-
 }
 

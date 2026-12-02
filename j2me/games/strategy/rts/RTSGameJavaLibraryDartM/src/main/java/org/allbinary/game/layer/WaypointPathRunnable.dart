@@ -13,45 +13,56 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointPathRunnableBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
 
-namespace org.allbinary.game.layer;
+class WaypointPathRunnable extends WaypointPathRunnableBase {
+    late LogUtil logUtil;
 
-public class WaypointPathRunnable : WaypointPathRunnableBase
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public WaypointPathRunnable()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsWaypointPathRunnable() {
+    this.logUtil = LogUtil.getInstance();
     }
+    
 
-    public override void run()
-    {
+    WaypointPathRunnable() {
+        this.initFieldsWaypointPathRunnable();
+    }
+    
+
+    @override
+    void run() {
         try {
             this.pathFindingLayer.getWaypointRunnableLogHelper().start(this.pathFindingLayer);
-            WaypointBehaviorBase waypointBehavior = this.pathFindingLayer.getWaypointBehavior();
-            GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
+            final WaypointBehaviorBase waypointBehavior = this.pathFindingLayer.getWaypointBehavior();
+            final GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
             if (geographicMapCellPosition == null) {
-                throw new Exception("Should never be running here");
+                throw JException('Exception', "Should never be running here");
             }
             waypointBehavior.setWaypointPathsList(this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition));
             this.pathFindingLayer.getWaypointRunnableLogHelper().end(this.pathFindingLayer);
-            System.Threading.Thread.Sleep((int) (15L + (this.priorityP * 2)));
-        } catch (Exception e) {
-            CommonStrings commonStrings = CommonStrings.getInstance();
+            Thread.sleep(15 + (this.priorityP * 2));
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
+            final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
             this.setRunning(false);
+            }
         }
     }
+    
 
-    public override bool isDone()
-    {
+    @override
+    bool isDone() {
         return true;
     }
-
 }
 

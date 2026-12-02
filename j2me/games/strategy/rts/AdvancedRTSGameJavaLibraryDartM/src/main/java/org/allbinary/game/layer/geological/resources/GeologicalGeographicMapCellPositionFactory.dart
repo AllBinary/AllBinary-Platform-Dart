@@ -13,32 +13,38 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geological.resources
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using MyRandomFactory = org.allbinary.game.rand.MyRandomFactory;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellPositionFactoryInterface = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/game/rand/MyRandomFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalResource.dart';
 
-namespace org.allbinary.game.layer.geological.resources;
+class GeologicalGeographicMapCellPositionFactory implements GeographicMapCellPositionFactoryInterface {
+    late List<int> resourcePerMapCellType;
 
-public class GeologicalGeographicMapCellPositionFactory : GeographicMapCellPositionFactoryInterface
-{
-    private readonly int[] resourcePerMapCellType;
-    public GeologicalGeographicMapCellPositionFactory(int[] resourcePerMapCellType)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeologicalGeographicMapCellPositionFactory() {
+    
+    }
+    
+
+    GeologicalGeographicMapCellPositionFactory(List<int> resourcePerMapCellType) {
+        this.initFieldsGeologicalGeographicMapCellPositionFactory();
         this.resourcePerMapCellType = resourcePerMapCellType;
     }
+    
 
-    // throws Exception
-    public virtual GeographicMapCellPosition getInstance(BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height)
-    {
+    @override
+    GeographicMapCellPosition getInstance7(BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height) {
         AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         int resources = this.resourcePerMapCellType[tiledLayer.getCell(i_column, i_row)] + MyRandomFactory.getInstance().getAbsoluteNextInt(1000);
-        return new GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, new GeologicalResource(resources));
+        return GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, GeologicalResource(resources));
     }
-
 }
 

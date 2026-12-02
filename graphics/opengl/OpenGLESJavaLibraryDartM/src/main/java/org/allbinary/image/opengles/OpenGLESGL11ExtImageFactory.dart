@@ -13,21 +13,22 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.image.opengles
 
-using System;
-using System.Linq;
-using Image = javax.microedition.lcdui.Image;
-using PlatformBitmapBaseFactory = org.allbinary.platform.graphics.PlatformBitmapBaseFactory;
-using PlatformTextureBaseFactory = org.allbinary.platform.opengles.PlatformTextureBaseFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/platform/graphics/PlatformBitmapBaseFactory.dart';
+import 'package:allbinary/org/allbinary/platform/opengles/PlatformTextureBaseFactory.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLImageFactory.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESGL11ExtImage.dart';
 
-namespace org.allbinary.image.opengles;
+class OpenGLESGL11ExtImageFactory extends OpenGLImageFactory {
+    
 
-public class OpenGLESGL11ExtImageFactory : OpenGLImageFactory
-{
-    public override Image getInstance(Image image, PlatformBitmapBaseFactory bitmapFactory, PlatformTextureBaseFactory textureFactory)
-    {
-        return new OpenGLESGL11ExtImage(image, bitmapFactory, textureFactory);
+    @override
+    Image getInstance3(Image image, PlatformBitmapBaseFactory bitmapFactory, PlatformTextureBaseFactory textureFactory) {
+        return OpenGLESGL11ExtImage(image, bitmapFactory, textureFactory);
     }
-
 }
 

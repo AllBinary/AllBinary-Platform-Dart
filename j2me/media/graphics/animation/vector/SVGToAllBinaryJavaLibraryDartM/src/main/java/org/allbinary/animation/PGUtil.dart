@@ -1,24 +1,24 @@
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.animation
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/animation/FixedPoint.dart';
 
-namespace org.allbinary.animation;
+class PGUtil {
+    static final PGUtil instance = PGUtil();
+    
 
-public class PGUtil
-{
-    private static readonly PGUtil instance = new PGUtil();
-    public static PGUtil getInstance()
-    {
+    static PGUtil getInstance() {
         return PGUtil.instance;
     }
+    
 
-    public virtual void flattenCubicBezier(int x0, int y0, int x1, int y1, int x2, int y2, int x3, int y3, int[] outX, int[] outY, int[] count, int maxPoints)
-    {
-        FixedPoint fixedPoint = FixedPoint.getInstance();
+    void flattenCubicBezier(int x0, int y0, int x1, int y1, int x2, int y2, int x3, int y3, List<int> outX, List<int> outY, List<int> count, int maxPoints) {
+        final FixedPoint fixedPoint = FixedPoint.getInstance();
         int steps = 10;
         for (int i = 1; i <= steps; i++) {
-            int t = fixedPoint.div(fixedPoint.toFixed(((double) i)), fixedPoint.toFixed(steps));
+            int t = fixedPoint.div(fixedPoint.toFixed((i).toDouble()), fixedPoint.toFixed(steps));
             int mt = fixedPoint.ONE - t;
             int mt3 = fixedPoint.mul(fixedPoint.mul(mt, mt), mt);
             int mt2t3 = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t);
@@ -33,6 +33,5 @@ public class PGUtil
             }
         }
     }
-
 }
 

@@ -13,55 +13,60 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geological.resources
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
 
-namespace org.allbinary.game.layer.geological.resources;
+class GeologicalResource {
+    int total = 0;
+    int initTotal = 0;
 
-public class GeologicalResource
-{
-    private int total = 0;
-    private int initTotal;
-    public GeologicalResource(int initTotal)
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeologicalResource() {
+    this.total = 0;
+    
+    }
+    
+
+    GeologicalResource(int initTotal) {
+        this.initFieldsGeologicalResource();
         this.initTotal = initTotal;
         this.init();
     }
+    
 
-    public virtual void init()
-    {
+    void init() {
         this.setTotal(this.initTotal);
     }
+    
 
-    public virtual void add(int value)
-    {
-        int max = int.MaxValue;
+    void add(int value) {
+        final int max = Integer.MAX_VALUE;
         if (this.getTotal() + value > max) {
             this.setTotal(max);
         } else {
             this.setTotal(this.getTotal() + value);
         }
     }
+    
 
-    public virtual void remove(int value)
-    {
+    void remove(int value) {
         if (this.getTotal() - value < 0) {
             this.setTotal(0);
         } else {
             this.setTotal(this.getTotal() - value);
         }
     }
+    
 
-    public virtual int getTotal()
-    {
+    int getTotal() {
         return this.total;
     }
+    
 
-    public virtual void setTotal(int total)
-    {
+    void setTotal(int total) {
         this.total = total;
     }
-
 }
 

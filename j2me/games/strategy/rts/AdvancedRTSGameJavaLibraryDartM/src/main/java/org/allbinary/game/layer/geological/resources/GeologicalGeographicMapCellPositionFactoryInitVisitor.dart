@@ -13,23 +13,22 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.geological.resources
 
-using System;
-using System.Linq;
-using AllBinaryTiledLayer = org.allbinary.game.layer.AllBinaryTiledLayer;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using GeographicMapCellPositionFactoryInitVisitorInterface = org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/AllBinaryTiledLayer.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.dart';
 
-namespace org.allbinary.game.layer.geological.resources;
+class GeologicalGeographicMapCellPositionFactoryInitVisitor implements GeographicMapCellPositionFactoryInitVisitorInterface {
+    
 
-public class GeologicalGeographicMapCellPositionFactoryInitVisitor : GeographicMapCellPositionFactoryInitVisitorInterface
-{
-    // throws Exception
-    public virtual void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition)
-    {
-        GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition = (((GeologicalGeographicMapCellPosition) cellPosition));
+    @override
+    void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition) {
+        final GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition = ((cellPosition as GeologicalGeographicMapCellPosition));
         geologicalGeographicMapCellPosition.getGeologicalResource().init();
     }
-
 }
 

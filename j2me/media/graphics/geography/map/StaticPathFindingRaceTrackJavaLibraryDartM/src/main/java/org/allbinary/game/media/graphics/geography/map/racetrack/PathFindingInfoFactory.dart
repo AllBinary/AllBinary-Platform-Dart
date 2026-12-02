@@ -13,42 +13,40 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.media.graphics.geography.map.racetrack
 
-using System;
-using System.Linq;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using BasePathFindingInfoFactory = org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory;
-using RaceTrackRoadsGeographicMapCellHistoryFactory = org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory;
-using PathFindingInfo = org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo;
-using PathFindingNodeCostInfoFactoryBase = org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase;
-using BasicArrayListS = org.allbinary.util.BasicArrayListS;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/BasePathFindingInfoFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
 
-namespace org.allbinary.game.media.graphics.geography.map.racetrack;
+class PathFindingInfoFactory extends BasePathFindingInfoFactory {
+    static final PathFindingInfoFactory instance = PathFindingInfoFactory();
+    
 
-public class PathFindingInfoFactory : BasePathFindingInfoFactory
-{
-    private static readonly PathFindingInfoFactory instance = new PathFindingInfoFactory();
-    public static PathFindingInfoFactory getInstance()
-    {
+    static PathFindingInfoFactory getInstance() {
         return PathFindingInfoFactory.instance;
     }
+    
 
-    private PathFindingInfoFactory()
-    {
+    PathFindingInfoFactory() {
     }
+    
 
-    // throws Exception
-    public override PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, int[][] graphArray)
-    {
-        CommonStrings commonStrings = CommonStrings.getInstance();
+    @override
+    PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, List<List<int>?> graphArray) {
+        final CommonStrings commonStrings = CommonStrings.getInstance();
         PreLogUtil.put(commonStrings.START, this, commonStrings.GET_INSTANCE);
-        PathFindingInfo pathFindingInfo = new PathFindingInfo(new PathFindingNodeCostInfoFactoryBase(), new BasicArrayListS(1), new BasicArrayListS(1));
+        final PathFindingInfo pathFindingInfo = PathFindingInfo(PathFindingNodeCostInfoFactoryBase(), BasicArrayListS(1), BasicArrayListS(1));
         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init();
         this.init(geographicMapInterface, pathFindingInfo, graphArray);
         return pathFindingInfo;
     }
-
 }
 

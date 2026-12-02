@@ -13,70 +13,81 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.pathfinding
 
-using System;
-using System.Linq;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using SimpleGeographicMapCellPositionFactory = org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.dart';
 
-namespace org.allbinary.media.graphics.geography.pathfinding;
+class GeographicMapCellPathHistoryInfo {
+    late GeographicMapCellPosition previousGeographicMapCellPosition;
+    late GeographicMapCellPosition previousOnPathGeographicMapCellPosition;
+    late GeographicMapCellPosition nextUnvisitedOnPathGeographicMapCellPosition;
+    late GeographicMapCellPosition nextOnPathGeographicMapCellPosition;
+    late GeographicMapCellPosition nextChosenOnPathGeographicMapCellPosition;
 
-public class GeographicMapCellPathHistoryInfo
-{
-    private GeographicMapCellPosition previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition previousOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition nextUnvisitedOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition nextOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition nextChosenOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    public virtual GeographicMapCellPosition getPreviousGeographicMapCellPosition()
-    {
+    // Java field initializers run after the base constructor
+    void initFieldsGeographicMapCellPathHistoryInfo() {
+    this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.previousOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.nextUnvisitedOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.nextOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this.nextChosenOnPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    }
+
+    GeographicMapCellPathHistoryInfo() {
+        this.initFieldsGeographicMapCellPathHistoryInfo();
+    }
+    
+
+    GeographicMapCellPosition getPreviousGeographicMapCellPosition() {
         return this.previousGeographicMapCellPosition;
     }
+    
 
-    public virtual void setPreviousGeographicMapCellPosition(GeographicMapCellPosition previousGeographicMapCellPosition)
-    {
+    void setPreviousGeographicMapCellPosition(GeographicMapCellPosition previousGeographicMapCellPosition) {
         this.previousGeographicMapCellPosition = previousGeographicMapCellPosition;
     }
+    
 
-    public virtual GeographicMapCellPosition getPreviousOnPathGeographicMapCellPosition()
-    {
+    GeographicMapCellPosition getPreviousOnPathGeographicMapCellPosition() {
         return this.previousOnPathGeographicMapCellPosition;
     }
+    
 
-    public virtual void setPreviousOnPathGeographicMapCellPosition(GeographicMapCellPosition previousOnPathGeographicMapCellPosition)
-    {
+    void setPreviousOnPathGeographicMapCellPosition(GeographicMapCellPosition previousOnPathGeographicMapCellPosition) {
         this.previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition;
     }
+    
 
-    public virtual GeographicMapCellPosition getNextUnvisitedOnPathGeographicMapCellPosition()
-    {
+    GeographicMapCellPosition getNextUnvisitedOnPathGeographicMapCellPosition() {
         return this.nextUnvisitedOnPathGeographicMapCellPosition;
     }
+    
 
-    public virtual void setNextUnvisitedOnPathGeographicMapCellPosition(GeographicMapCellPosition nextUnvisitedOnPathGeographicMapCellPosition)
-    {
+    void setNextUnvisitedOnPathGeographicMapCellPosition(GeographicMapCellPosition nextUnvisitedOnPathGeographicMapCellPosition) {
         this.nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition;
     }
+    
 
-    public virtual GeographicMapCellPosition getNextOnPathGeographicMapCellPosition()
-    {
+    GeographicMapCellPosition getNextOnPathGeographicMapCellPosition() {
         return this.nextOnPathGeographicMapCellPosition;
     }
+    
 
-    public virtual void setNextOnPathGeographicMapCellPosition(GeographicMapCellPosition nextOnPathGeographicMapCellPosition)
-    {
+    void setNextOnPathGeographicMapCellPosition(GeographicMapCellPosition nextOnPathGeographicMapCellPosition) {
         this.nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition;
     }
+    
 
-    public virtual GeographicMapCellPosition getNextChosenOnPathGeographicMapCellPosition()
-    {
+    GeographicMapCellPosition getNextChosenOnPathGeographicMapCellPosition() {
         return this.nextChosenOnPathGeographicMapCellPosition;
     }
+    
 
-    public virtual void setNextChosenOnPathGeographicMapCellPosition(GeographicMapCellPosition nextChosenOnPathGeographicMapCellPosition)
-    {
+    void setNextChosenOnPathGeographicMapCellPosition(GeographicMapCellPosition nextChosenOnPathGeographicMapCellPosition) {
         this.nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition;
     }
-
 }
 

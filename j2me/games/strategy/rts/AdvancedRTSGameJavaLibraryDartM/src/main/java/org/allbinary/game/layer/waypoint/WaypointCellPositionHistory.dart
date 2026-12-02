@@ -13,50 +13,59 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
-using CellPosition = org.allbinary.graphics.CellPosition;
-using AllBinaryLayer = org.allbinary.layer.AllBinaryLayer;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/graphics/CellPosition.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayer.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class WaypointCellPositionHistory {
+    static final WaypointCellPositionHistory SINGLETON = WaypointCellPositionHistory();
+    late BasicArrayList positionList;
+    late BasicArrayList layerList;
 
-public class WaypointCellPositionHistory
-{
-    private static readonly WaypointCellPositionHistory SINGLETON = new WaypointCellPositionHistory();
-    public static WaypointCellPositionHistory getInstance()
-    {
-        return WaypointCellPositionHistory.SINGLETON;
+    // Java field initializers run after the base constructor
+    void initFieldsWaypointCellPositionHistory() {
+    this.positionList = BasicArrayListD();
+    this.layerList = BasicArrayListD();
     }
 
-    private BasicArrayList positionList = new BasicArrayListD();
-    private BasicArrayList layerList = new BasicArrayListD();
-    public virtual void add(CellPosition cellPosition, AllBinaryLayer layerInterface)
-    {
+    WaypointCellPositionHistory() {
+        this.initFieldsWaypointCellPositionHistory();
+    }
+    
+
+    static WaypointCellPositionHistory getInstance() {
+        return WaypointCellPositionHistory.SINGLETON;
+    }
+    
+
+    void add(CellPosition cellPosition, AllBinaryLayer layerInterface) {
         this.positionList.add(cellPosition);
         this.layerList.add(layerInterface);
     }
+    
 
-    public virtual void addList(BasicArrayList list, AllBinaryLayer layerInterface)
-    {
+    void addList(BasicArrayList list, AllBinaryLayer layerInterface) {
         for (int index = list.size() - 1; index >= 0; index--) {
-            this.add(((CellPosition) list.get(index)), layerInterface);
+            this.add((list.get(index) as CellPosition), layerInterface);
         }
     }
+    
 
-    public virtual void remove(CellPosition cellPosition)
-    {
+    void remove(CellPosition cellPosition) {
         int index = this.positionList.indexOf(cellPosition);
         if (index >= 0) {
             this.positionList.removeAt(index);
             this.layerList.removeAt(index);
         }
     }
+    
 
-    public virtual void removeLayer(AllBinaryLayer layerInterface)
-    {
+    void removeLayer(AllBinaryLayer layerInterface) {
         int index = 0;
         while (index != -1) {
             index = this.layerList.indexOf(layerInterface);
@@ -66,37 +75,36 @@ public class WaypointCellPositionHistory
             }
         }
     }
+    
 
-    public virtual void clear()
-    {
+    void clear() {
         this.positionList.clear();
         this.layerList.clear();
     }
+    
 
-    public virtual bool isCellPositionWithDrop(CellPosition cellPosition)
-    {
+    bool isCellPositionWithDrop(CellPosition cellPosition) {
         return this.positionList.contains(cellPosition);
     }
+    
 
-    public virtual bool anyCellPositionWithDrop(BasicArrayList list)
-    {
+    bool anyCellPositionWithDrop(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
-            if (this.isCellPositionWithDrop(((CellPosition) list.get(index)))) {
+            if (this.isCellPositionWithDrop((list.get(index) as CellPosition))) {
                 return true;
             }
         }
         return false;
     }
+    
 
-    public virtual AllBinaryLayer getLayerInterface(CellPosition cellPosition)
-    {
+    AllBinaryLayer getLayerInterface(CellPosition cellPosition) {
         int index = this.positionList.indexOf(cellPosition);
         if (index >= 0) {
-            return ((AllBinaryLayer) this.layerList.get(index));
+            return (this.layerList.get(index) as AllBinaryLayer);
         } else {
             return AllBinaryLayer.NULL_ALLBINARY_LAYER;
         }
     }
-
 }
 

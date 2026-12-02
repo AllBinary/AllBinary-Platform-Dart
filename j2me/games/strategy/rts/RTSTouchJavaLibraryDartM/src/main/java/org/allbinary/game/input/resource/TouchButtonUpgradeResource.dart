@@ -13,25 +13,23 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input.resource
 
-using System;
-using System.Linq;
-using TouchButtonResource = org.allbinary.input.motion.button.TouchButtonResource;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/input/motion/button/TouchButtonResource.dart';
 
-namespace org.allbinary.game.input.resource;
+class TouchButtonUpgradeResource extends TouchButtonResource {
+    static final TouchButtonResource instance = TouchButtonUpgradeResource();
+    
 
-public class TouchButtonUpgradeResource : TouchButtonResource
-{
-    private static readonly TouchButtonResource instance = new TouchButtonUpgradeResource();
-    public static TouchButtonResource getInstance()
-    {
+    static TouchButtonResource getInstance() {
         return TouchButtonUpgradeResource.instance;
     }
+    
 
-    private TouchButtonUpgradeResource() : base("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
-    {
-        // base("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png") is called from the constructor declaration
+    TouchButtonUpgradeResource() : super("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png") {
+        
     }
-
 }
 

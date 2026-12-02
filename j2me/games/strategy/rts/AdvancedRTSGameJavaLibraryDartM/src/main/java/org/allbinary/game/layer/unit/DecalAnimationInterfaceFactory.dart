@@ -13,30 +13,28 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.unit
 
-using System;
-using System.Linq;
-using BasicGameResources = org.allbinary.game.layer.resources.BasicGameResources;
-using AnimationInterfaceFactoryInterface = org.allbinary.animation.AnimationInterfaceFactoryInterface;
-using FeaturedAnimationInterfaceFactoryInterfaceFactory = org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory;
-using NullRotationAnimationFactory = org.allbinary.animation.NullRotationAnimationFactory;
-using BasicColor = org.allbinary.graphics.color.BasicColor;
-using BasicColorFactory = org.allbinary.graphics.color.BasicColorFactory;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/resources/BasicGameResources.dart';
+import 'package:allbinary/org/allbinary/animation/AnimationInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.dart';
+import 'package:allbinary/org/allbinary/animation/NullRotationAnimationFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
 
-namespace org.allbinary.game.layer.unit;
+class DecalAnimationInterfaceFactory {
+    static final DecalAnimationInterfaceFactory instance = DecalAnimationInterfaceFactory();
+    
 
-public class DecalAnimationInterfaceFactory
-{
-    private static readonly DecalAnimationInterfaceFactory instance = new DecalAnimationInterfaceFactory();
-    public static DecalAnimationInterfaceFactory getInstance()
-    {
+    static DecalAnimationInterfaceFactory getInstance() {
         return DecalAnimationInterfaceFactory.instance;
     }
+    
 
-    // throws Exception
-    public virtual AnimationInterfaceFactoryInterface getAnimationFactory(BasicGameResources basicGameResources, BasicColor basicColor)
-    {
-        AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface = null;
+    AnimationInterfaceFactoryInterface getAnimationFactory(BasicGameResources basicGameResources, BasicColor basicColor) {
+        late AnimationInterfaceFactoryInterface animationInterfaceFactoryInterface;
         if (basicColor == BasicColorFactory.getInstance().RED) {
             animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(basicGameResources.RESOURCE);
         } else {
@@ -44,6 +42,5 @@ public class DecalAnimationInterfaceFactory
         }
         return animationInterfaceFactoryInterface;
     }
-
 }
 

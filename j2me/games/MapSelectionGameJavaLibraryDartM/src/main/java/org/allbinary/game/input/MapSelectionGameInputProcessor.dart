@@ -13,93 +13,77 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.input
 
-using System;
-using System.Linq;
-using Canvas = javax.microedition.lcdui.Canvas;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using LockedFeatureNotificationUtil = org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil;
-using LockedUtil = org.allbinary.logic.system.security.licensing.LockedUtil;
-using Processor = org.allbinary.canvas.Processor;
-using AllBinaryGameCanvas = org.allbinary.game.displayable.canvas.AllBinaryGameCanvas;
-using PreGameSelectorPaintable = org.allbinary.game.displayable.canvas.PreGameSelectorPaintable;
-using GameKeyEventHandler = org.allbinary.game.input.@event.GameKeyEventHandler;
-using GameKeyEventUtil = org.allbinary.game.input.@event.GameKeyEventUtil;
-using AllBinaryLayerManager = org.allbinary.layer.AllBinaryLayerManager;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using SecondaryPlayerQueueFactory = org.allbinary.media.audio.SecondaryPlayerQueueFactory;
-using SelectSound = org.allbinary.media.audio.SelectSound;
-using MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface;
-using ABRunnable = org.allbinary.thread.ABRunnable;
-using ThreadObjectUtil = org.allbinary.thread.ThreadObjectUtil;
-using TimeDelayHelper = org.allbinary.time.TimeDelayHelper;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/lcdui/Canvas.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/logic/system/security/licensing/LockedFeatureNotificationUtil.dart';
+import 'package:allbinary/org/allbinary/logic/system/security/licensing/LockedUtil.dart';
+import 'package:allbinary/org/allbinary/canvas/Processor.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.dart';
+import 'package:allbinary/org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEventHandler.dart';
+import 'package:allbinary/org/allbinary/game/input/event/GameKeyEventUtil.dart';
+import 'package:allbinary/org/allbinary/layer/AllBinaryLayerManager.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/media/audio/SecondaryPlayerQueueFactory.dart';
+import 'package:allbinary/org/allbinary/media/audio/SelectSound.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface.dart';
+import 'package:allbinary/org/allbinary/thread/ABRunnable.dart';
+import 'package:allbinary/org/allbinary/thread/ThreadObjectUtil.dart';
+import 'package:allbinary/org/allbinary/time/TimeDelayHelper.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessorInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInputCompositeInterface.dart';
+import 'package:allbinary/org/allbinary/game/input/PlayerGameInput.dart';
+import 'package:allbinary/org/allbinary/game/input/GameInputProcessorComposite.dart';
 
-namespace org.allbinary.game.input;
+class MapSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface, PlayerGameInputCompositeInterface {
+    late LogUtil logUtil;
+    late AllBinaryGameCanvas gameCanvas;
+    late MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface raceTrackGeographicMapInterfaceFactoryInterface;
+    late PreGameSelectorPaintable preGameSelectorPaintable;
+    late TimeDelayHelper inputTimeHelper;
+    late PlayerGameInput playerGameInput;
+    int lockedIndex = 0;
+    late ABRunnable abRunnable;
 
-public class MapSelectionGameInputProcessor : Processor, GameInputProcessorInterface, PlayerGameInputCompositeInterface
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly AllBinaryGameCanvas gameCanvas;
-    private readonly MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface raceTrackGeographicMapInterfaceFactoryInterface;
-    private readonly PreGameSelectorPaintable preGameSelectorPaintable;
-    private readonly TimeDelayHelper inputTimeHelper = new TimeDelayHelper(650);
-    private readonly PlayerGameInput playerGameInput;
-    private readonly int lockedIndex;
-    public class MapSelectionRunnable : ABRunnable
-    {
-        private readonly MapSelectionGameInputProcessor outer;
-
-        private readonly MapSelectionGameInputProcessor inputProcessor;
-        public MapSelectionRunnable(MapSelectionGameInputProcessor outer, MapSelectionGameInputProcessor inputProcessor)
-        {
-            this.outer = outer;
-            this.inputProcessor = inputProcessor;
-        }
-
-        public override void run()
-        {
-            try {
-                this.setRunning(true);
-                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
-                int track = this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex() + 1;
-                int wave = this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface.getFirstWaveWithTrack(track);
-                this.inputProcessor.gameCanvas.getLayerManager().getGameInfo().setCurrentLevel(wave);
-                this.inputProcessor.gameCanvas.buildGameInit(false);
-                GameKeyEventHandler.getInstance().removeListener(this.inputProcessor.getPlayerGameInput());
-                this.setRunning(false);
-            } catch (Exception e) {
-                this.setRunning(false);
-                LogUtil logUtil = LogUtil.getInstance();
-                CommonStrings commonStrings = CommonStrings.getInstance();
-                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-            }
-        }
-
+    // Java field initializers run after the base constructor
+    void initFieldsMapSelectionGameInputProcessor() {
+    this.logUtil = LogUtil.getInstance();
+    
+    
+    
+    this.inputTimeHelper = TimeDelayHelper(650);
+    
+    
+    this.abRunnable = MapSelectionRunnable(this);
     }
-    private readonly ABRunnable abRunnable;
-    public MapSelectionGameInputProcessor(AllBinaryGameCanvas gameCanvas, MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface raceTrackGeographicMapInterfaceFactoryInterface, PreGameSelectorPaintable mapSelectorPaintable, int lockedIndex)
-    {
-        this.abRunnable = new MapSelectionRunnable(this, this);
+    
+
+    MapSelectionGameInputProcessor(AllBinaryGameCanvas gameCanvas, MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface raceTrackGeographicMapInterfaceFactoryInterface, PreGameSelectorPaintable mapSelectorPaintable, int lockedIndex) {
+        this.initFieldsMapSelectionGameInputProcessor();
         this.gameCanvas = gameCanvas;
         this.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface;
         this.preGameSelectorPaintable = mapSelectorPaintable;
-        this.playerGameInput = new GameInputProcessorComposite("Map Selection", this);
+        this.playerGameInput = GameInputProcessorComposite("Map Selection", this);
         this.lockedIndex = lockedIndex;
     }
+    
 
-    // throws Exception
-    public override void process()
-    {
+    @override
+    void process() {
         this.getPlayerGameInput().update();
     }
+    
 
-    // throws Exception
-    public virtual void onInput(BasicArrayList list)
-    {
+    @override
+    void onInput(BasicArrayList list) {
         int size = list.size();
         for (int index = 0; index < size; index++) {
-            object anyType = list.get(index);
+            Object anyType = list.get(index);
             int key = GameKeyEventUtil.getKey(anyType);
             if (key == Canvas.LEFT || key == Canvas.RIGHT || key == Canvas.UP || key == Canvas.DOWN) {
                 if (this.inputTimeHelper.isTimeTNT()) {
@@ -110,9 +94,9 @@ public class MapSelectionGameInputProcessor : Processor, GameInputProcessorInter
             } else if (key == Canvas.KEY_NUM0) {
                 int selectedIndex = this.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex();
                 if (selectedIndex < this.lockedIndex || !LockedUtil.getInstance().isLocked()) {
-                    if (!abRunnable.isRunning()) {
-                        abRunnable.setRunning(true);
-                        ThreadObjectUtil.getInstance().processThread(abRunnable);
+                    if (!this.abRunnable.isRunning()) {
+                        this.abRunnable.setRunning(true);
+                        ThreadObjectUtil.getInstance().processThread(this.abRunnable);
                     }
                     break;
                 } else {
@@ -122,25 +106,65 @@ public class MapSelectionGameInputProcessor : Processor, GameInputProcessorInter
             list.clear();
         }
     }
+    
 
-    // throws Exception
-    public virtual void processInput(AllBinaryLayerManager layerManager)
-    {
+    @override
+    void processInput(AllBinaryLayerManager layerManager) {
     }
+    
 
-    public virtual void initInputProcessors()
-    {
+    @override
+    void initInputProcessors() {
     }
+    
 
-    public virtual string getName()
-    {
-        return this.ToString();
+    @override
+    String getName() {
+        return this.toString();
     }
+    
 
-    public virtual PlayerGameInput getPlayerGameInput()
-    {
+    @override
+    PlayerGameInput getPlayerGameInput() {
         return this.playerGameInput;
     }
+}
 
+class MapSelectionRunnable extends ABRunnable {
+    late MapSelectionGameInputProcessor inputProcessor;
+
+    // Java field initializers run after the base constructor
+    void initFieldsMapSelectionRunnable() {
+        
+    }
+        
+
+        MapSelectionRunnable(MapSelectionGameInputProcessor inputProcessor) {
+            this.initFieldsMapSelectionRunnable();
+            this.inputProcessor = inputProcessor;
+        }
+        
+
+        @override
+        void run() {
+            try {
+                this.setRunning(true);
+                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
+                final int track = this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex() + 1;
+                final int wave = this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface.getFirstWaveWithTrack(track);
+                this.inputProcessor.gameCanvas.getLayerManager().getGameInfo().setCurrentLevel(wave);
+                this.inputProcessor.gameCanvas.buildGameInit(false);
+                GameKeyEventHandler.getInstance().removeListener(this.inputProcessor.getPlayerGameInput());
+                this.setRunning(false);
+            } catch (jcaught) {
+                {
+                    final dynamic e = jcaught;
+                this.setRunning(false);
+                final LogUtil logUtil = LogUtil.getInstance();
+                final CommonStrings commonStrings = CommonStrings.getInstance();
+                logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
+                }
+            }
+        }
 }
 

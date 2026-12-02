@@ -13,36 +13,48 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer.waypoint
 
-using System;
-using System.Linq;
-using PathFindingLayerInterface = org.allbinary.game.layer.PathFindingLayerInterface;
-using WaypointBehaviorBase = org.allbinary.game.layer.WaypointBehaviorBase;
-using CollidableDestroyableDamageableLayer = org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using CommonLabels = org.allbinary.@string.CommonLabels;
-using CommonSeps = org.allbinary.@string.CommonSeps;
-using StringMaker = org.allbinary.logic.@string.StringMaker;
-using StringUtil = org.allbinary.logic.@string.StringUtil;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/PathFindingLayerInterface.dart';
+import 'package:allbinary/org/allbinary/game/layer/WaypointBehaviorBase.dart';
+import 'package:allbinary/org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
+import 'package:allbinary/org/allbinary/string/CommonSeps.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
+import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/game/layer/waypoint/WaypointLogHelper.dart';
 
-namespace org.allbinary.game.layer.waypoint;
+class WaypointSelectedLogHelper extends WaypointLogHelper {
+    static final WaypointSelectedLogHelper instanceC = WaypointSelectedLogHelper();
+    late LogUtil logUtil;
+    late CommonSeps commonSeps;
+    late StringUtil stringUtil;
 
-public class WaypointSelectedLogHelper : WaypointLogHelper
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly WaypointSelectedLogHelper instanceC = new WaypointSelectedLogHelper();
-    public static WaypointSelectedLogHelper getInstance()
-    {
-        return WaypointSelectedLogHelper.instanceC;
+    // Java field initializers run after the base constructor
+    void initFieldsWaypointSelectedLogHelper() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonSeps = CommonSeps.getInstance();
+    this.stringUtil = StringUtil.getInstance();
     }
 
-    private readonly CommonSeps commonSeps = CommonSeps.getInstance();
-    private readonly StringUtil stringUtil = StringUtil.getInstance();
-    public override void onWaypointEvent(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    WaypointSelectedLogHelper() {
+        this.initFieldsWaypointSelectedLogHelper();
+    }
+    
+
+    static WaypointSelectedLogHelper getInstance() {
+        return WaypointSelectedLogHelper.instanceC;
+    }
+    
+
+    @override
+    void onWaypointEvent(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer) {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" onWaypointEvent: ");
         stringBuffer.append(advancedRTSGameLayer.getName());
@@ -50,12 +62,13 @@ public class WaypointSelectedLogHelper : WaypointLogHelper
             stringBuffer.append(" With Parent: ");
             stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName());
         }
-        this.logUtil.putF(stringBuffer.ToString(), this, "onWaypointEvent");
+        this.logUtil.putF(stringBuffer.toString(), this, "onWaypointEvent");
     }
+    
 
-    public override void addWaypointFromBuilding(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    void addWaypointFromBuilding(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer) {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Adding Waypoint: ");
         stringBuffer.append(advancedRTSGameLayer.getName());
@@ -63,84 +76,92 @@ public class WaypointSelectedLogHelper : WaypointLogHelper
             stringBuffer.append(" With Parent: ");
             stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName());
         }
-        this.logUtil.putF(stringBuffer.ToString(), this, "selected: onWaypointEvent");
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent");
     }
+    
 
-    public override void addWaypointFromBuildingList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer, BasicArrayList list)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    void addWaypointFromBuildingList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer, BasicArrayList list) {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Waypoints: ");
-        stringBuffer.append(this.stringUtil.toString(list));
-        this.logUtil.putF(stringBuffer.ToString(), this, "selected: onWaypointEvent");
+        stringBuffer.append(this.stringUtil.toString1(list));
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent");
     }
+    
 
-    public override void insertWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int index, CollidableDestroyableDamageableLayer rtsLayer, string waypointName)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    void insertWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int index, CollidableDestroyableDamageableLayer rtsLayer, String waypointName) {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(waypointName);
         stringBuffer.append(" Insert: ");
         stringBuffer.append(rtsLayer.getName());
         stringBuffer.append(" for Waypoint: ");
-        this.logUtil.putF(stringBuffer.ToString(), this, "selected: insertWaypoint");
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint");
     }
+    
 
-    public override void insertWaypointList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int index, CollidableDestroyableDamageableLayer rtsLayer, string waypointName, BasicArrayList list)
-    {
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    void insertWaypointList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int index, CollidableDestroyableDamageableLayer rtsLayer, String waypointName, BasicArrayList list) {
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(waypointName);
         stringBuffer.append(" Insert: ");
         stringBuffer.append(rtsLayer.getName());
         stringBuffer.append(" Waypoints: ");
-        stringBuffer.append(this.stringUtil.toString(list));
-        this.logUtil.putF(stringBuffer.ToString(), this, "selected: insertWaypoint");
+        stringBuffer.append(this.stringUtil.toString1(list));
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint");
     }
+    
 
-    public override void setRandomGeographicMapCellHistoryList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, BasicArrayList pathsList)
-    {
-        int size = pathsList.size();
-        StringMaker stringBuffer = new StringMaker();
+    @override
+    void setRandomGeographicMapCellHistoryList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, BasicArrayList pathsList) {
+        final int size = pathsList.size();
+        final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
         stringBuffer.append(CommonLabels.getInstance().START);
         stringBuffer.appendint(size);
         stringBuffer.append(" -> ");
-        stringBuffer.append(this.stringUtil.toString(pathsList));
-        this.logUtil.putF(stringBuffer.ToString(), this, "selected: setRandomGeographicMapCellHistory");
+        stringBuffer.append(this.stringUtil.toString1(pathsList));
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: setRandomGeographicMapCellHistory");
     }
+    
 
-    public override void moveAwayFromBuilding(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building").ToString(), this, "selected: moveAwayFromBuilding");
+    @override
+    void moveAwayFromBuilding(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+        this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building").toString(), this, "selected: moveAwayFromBuilding");
     }
+    
 
-    public override void needToMove(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior)
-    {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString()).ToString(), this, "needToMove");
+    @override
+    void needToMove(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior) {
+        this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString()).toString(), this, "needToMove");
     }
+    
 
-    public override void setRandomGeographicMapCellHistory(PathFindingLayerInterface associatedAdvancedRTSGameLayer)
-    {
-        this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null").ToString(), this, "setRandomGeographicMapCellHistory");
+    @override
+    void setRandomGeographicMapCellHistory(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+        this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null").toString(), this, "setRandomGeographicMapCellHistory");
     }
+    
 
-    public override void setCurrentPathGeographicMapCellPosition(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition existingCurrentPathGeographicMapCellPosition, GeographicMapCellPosition currentPathGeographicMapCellPosition)
-    {
+    @override
+    void setCurrentPathGeographicMapCellPosition(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition existingCurrentPathGeographicMapCellPosition, GeographicMapCellPosition currentPathGeographicMapCellPosition) {
         if (existingCurrentPathGeographicMapCellPosition == null) {
-            this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(this.stringUtil.toString(currentPathGeographicMapCellPosition)).ToString(), this, "setCurrentPathGeographicMapCellPosition");
+            this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(this.stringUtil.toString1(currentPathGeographicMapCellPosition)).toString(), this, "setCurrentPathGeographicMapCellPosition");
         }
     }
+    
 
-    public override void setNextUnvisitedPathGeographicMapCellPosition(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition existingNextUnvisitedPathGeographicMapCellPosition, GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition)
-    {
-        if (existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition) {
-            this.logUtil.putF(new StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(this.stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition)).ToString(), this, "setNextUnvisitedPathGeographicMapCellPosition");
+    @override
+    void setNextUnvisitedPathGeographicMapCellPosition(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition existingNextUnvisitedPathGeographicMapCellPosition, GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition) {
+        if (!identical(existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition)) {
+            this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(this.stringUtil.toString1(nextUnvisitedPathGeographicMapCellPosition)).toString(), this, "setNextUnvisitedPathGeographicMapCellPosition");
         }
     }
-
 }
 

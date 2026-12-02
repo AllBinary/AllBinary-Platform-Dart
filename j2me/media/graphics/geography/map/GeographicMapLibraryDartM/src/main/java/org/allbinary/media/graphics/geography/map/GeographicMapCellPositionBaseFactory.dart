@@ -13,19 +13,18 @@
  *  
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.media.graphics.geography.map
 
-using System;
-using System.Linq;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
 
-namespace org.allbinary.media.graphics.geography.map;
+class GeographicMapCellPositionBaseFactory {
+    
 
-public class GeographicMapCellPositionBaseFactory
-{
-    // throws Exception
-    public virtual BasicGeographicMapCellPositionFactory getInstance(BasicGeographicMap geographicMapInterface)
-    {
-        return new BasicGeographicMapCellPositionFactory(geographicMapInterface);
+    BasicGeographicMapCellPositionFactory getInstance1(BasicGeographicMap geographicMapInterface) {
+        return BasicGeographicMapCellPositionFactory(geographicMapInterface);
     }
-
 }
 

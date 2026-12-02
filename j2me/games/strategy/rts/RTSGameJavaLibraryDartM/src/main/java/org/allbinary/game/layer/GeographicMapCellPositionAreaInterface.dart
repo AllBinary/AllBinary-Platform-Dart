@@ -13,25 +13,26 @@
  *   
  */
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.game.layer
 
-using System;
-using System.Linq;
-using BasicGeographicMap = org.allbinary.media.graphics.geography.map.BasicGeographicMap;
-using GeographicMapCellPosition = org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeographicMap.dart';
+import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
 
-namespace org.allbinary.game.layer;
+abstract interface class GeographicMapCellPositionAreaInterface {
+    
 
-public interface GeographicMapCellPositionAreaInterface
-{
     GeographicMapCellPosition getNextSurroundingGeographicMapCellPosition();
+    
 
     BasicArrayList getOccupyingGeographicMapCellPositionList();
+    
 
     BasicArrayList getSurroundingGeographicMapCellPositionList();
+    
 
-    // throws Exception
     void update(BasicGeographicMap geographicMapInterface);
-
 }
 

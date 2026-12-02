@@ -1,139 +1,175 @@
 // Generated Code Do Not Modify
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// package org.allbinary.graphics.opengles
 
-using System;
-using System.Linq;
-using GL10 = javax.microedition.khronos.opengles.GL10;
-using Image = javax.microedition.lcdui.Image;
-using LoadTextures = org.allbinary.device.LoadTextures;
-using OpenGLESGraphics = org.allbinary.device.OpenGLESGraphics;
-using ProgressCanvas = org.allbinary.graphics.canvas.transition.progress.ProgressCanvas;
-using ProgressCanvasFactory = org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
-using CanvasStrings = org.allbinary.graphics.displayable.CanvasStrings;
-using DisplayInfoSingleton = org.allbinary.graphics.displayable.DisplayInfoSingleton;
-using RendererStrings = org.allbinary.graphics.opengles.renderer.RendererStrings;
-using PreResourceImageUtil = org.allbinary.image.PreResourceImageUtil;
-using OpenGLESImage = org.allbinary.image.opengles.OpenGLESImage;
-using OpenGLImageCache = org.allbinary.image.opengles.OpenGLImageCache;
-using OpenGLImageCacheFactory = org.allbinary.image.opengles.OpenGLImageCacheFactory;
-using LogUtil = org.allbinary.logic.communication.log.LogUtil;
-using PreLogUtil = org.allbinary.logic.communication.log.PreLogUtil;
-using CommonLabels = org.allbinary.@string.CommonLabels;
-using CommonStrings = org.allbinary.@string.CommonStrings;
-using SynchObject = org.allbinary.thread.SynchObject;
-using BasicArrayList = org.allbinary.util.BasicArrayList;
-using BasicArrayListD = org.allbinary.util.BasicArrayListD;
+import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/microedition/khronos/opengles/GL10.dart';
+import 'package:allbinary/javax/microedition/lcdui/Image.dart';
+import 'package:allbinary/org/allbinary/device/LoadTextures.dart';
+import 'package:allbinary/org/allbinary/device/OpenGLESGraphics.dart';
+import 'package:allbinary/org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.dart';
+import 'package:allbinary/org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/CanvasStrings.dart';
+import 'package:allbinary/org/allbinary/graphics/displayable/DisplayInfoSingleton.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/renderer/RendererStrings.dart';
+import 'package:allbinary/org/allbinary/image/PreResourceImageUtil.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLESImage.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLImageCache.dart';
+import 'package:allbinary/org/allbinary/image/opengles/OpenGLImageCacheFactory.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
+import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
+import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
+import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
+import 'package:allbinary/org/allbinary/thread/SynchObject.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
+import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLCapabilities.dart';
+import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLLogUtil.dart';
 
-namespace org.allbinary.graphics.opengles;
+class OpenGLUtil {
+    static final OpenGLUtil instance = OpenGLUtil();
+    late LogUtil logUtil;
+    late CommonStrings commonStrings;
+    late RendererStrings renderStrings;
+    late CanvasStrings canvasStrings;
+    late DisplayInfoSingleton displayInfoSingleton;
+    late PreResourceImageUtil preResourceImageUtil;
+    late SynchObject lockObject;
+    late SynchObject anyType;
+    late BasicArrayList list;
+    late BasicArrayList runnableList;
+    bool created = false;
+    bool surfaceCreatedAndInitialized = false;
 
-public class OpenGLUtil
-{
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private static readonly OpenGLUtil instance = new OpenGLUtil();
-    public static OpenGLUtil getInstance()
-    {
-        return OpenGLUtil.instance;
+    // Java field initializers run after the base constructor
+    void initFieldsOpenGLUtil() {
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+    this.renderStrings = RendererStrings.getInstance();
+    this.canvasStrings = CanvasStrings.getInstance();
+    this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
+    this.preResourceImageUtil = PreResourceImageUtil.getInstance();
+    this.lockObject = SynchObject();
+    this.anyType = SynchObject();
+    this.list = BasicArrayListD();
+    this.runnableList = BasicArrayListD();
+    this.created = false;
+    this.surfaceCreatedAndInitialized = false;
     }
 
-    private readonly CommonStrings commonStrings = CommonStrings.getInstance();
-    private readonly RendererStrings renderStrings = RendererStrings.getInstance();
-    public readonly CanvasStrings canvasStrings = CanvasStrings.getInstance();
-    public readonly DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
-    private readonly PreResourceImageUtil preResourceImageUtil = PreResourceImageUtil.getInstance();
-    private readonly SynchObject lockObject = new SynchObject();
-    private readonly SynchObject anyType = new SynchObject();
-    private readonly BasicArrayList list = new BasicArrayListD();
-    public readonly BasicArrayList runnableList = new BasicArrayListD();
-    private bool created = false;
-    public virtual void onSurfaceCreated(GL10 gl)
-    {
+    OpenGLUtil() {
+        this.initFieldsOpenGLUtil();
+    }
+    
+
+    static OpenGLUtil getInstance() {
+        return OpenGLUtil.instance;
+    }
+    
+
+    void onSurfaceCreated([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p0, jnone) && identical(p1, jnone) && p0 is GL10) {
+            this.onSurfaceCreated$1(p0);
+            return;
+        }
+        if (!identical(p1, jnone) && p0 is GL10 && p1 is LoadTextures) {
+            this.onSurfaceCreated$2(p0, p1);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'onSurfaceCreated');
+    }
+
+    void onSurfaceCreated$1(GL10 gl) {
         try {
             if (!this.created) {
                 this.created = true;
-                PreLogUtil.put(CommonLabels.getInstance().START_LABEL + OpenGLCapabilities.getInstance().ToString(), this, this.renderStrings.ON_SURFACE_CREATED);
+                PreLogUtil.put(jstr(CommonLabels.getInstance().START_LABEL) + OpenGLCapabilities.getInstance().toString(), this, this.renderStrings.ON_SURFACE_CREATED);
             }
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e);
+            }
         }
     }
+    
 
-    public virtual void onSurfaceCreated(GL10 gl, LoadTextures loadTextures)
-    {
+    void onSurfaceCreated$2(GL10 gl, LoadTextures loadTextures) {
         try {
             loadTextures.load(gl);
             OpenGLLogUtil.getInstance().logError(gl);
-        } catch (Exception e) {
+        } catch (jcaught) {
+            {
+                final dynamic e = jcaught;
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e);
+            }
         }
     }
+    
 
-    private bool surfaceCreatedAndInitialized = false;
-    // throws Exception
-    public virtual void onSurfaceChanged(GL10 gl, OpenGLESGraphics graphics)
-    {
+    void onSurfaceChanged(GL10 gl, OpenGLESGraphics graphics) {
         if (!this.surfaceCreatedAndInitialized) {
             graphics.init();
             this.surfaceCreatedAndInitialized = true;
         }
         graphics.update();
-        ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
+        final ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
         progressCanvas.update(graphics);
-        (((OpenGLImageCache) OpenGLImageCacheFactory.getInstance())).update(gl);
+        ((OpenGLImageCacheFactory.getInstance() as OpenGLImageCache)).update(gl);
         this.processRunnables();
         this.set(gl);
     }
+    
 
-    public virtual Image addImage(Image image)
-    {
-        Image encapsulateImage = this.preResourceImageUtil.encapsulate(image);
-        if (encapsulateImage != image) {
-            lock (this.anyType) {
+    Image addImage(Image image) {
+        final Image encapsulateImage = this.preResourceImageUtil.encapsulate(image);
+        if (!identical(encapsulateImage, image)) {
+            {
                 this.list.add(encapsulateImage);
             }
             return encapsulateImage;
         }
         return image;
     }
+    
 
-    public virtual void clear()
-    {
-        lock (this.anyType) {
+    void clear() {
+        {
             this.list.clear();
         }
     }
+    
 
-    public virtual void addRunnable(global::java.lang.Runnable runnable)
-    {
-        lock (this.lockObject) {
+    void addRunnable(Runnable runnable) {
+        {
             if (!this.runnableList.contains(runnable)) {
                 this.runnableList.add(runnable);
                 this.displayInfoSingleton.add(this.canvasStrings.SCALED_IMAGES);
             }
         }
     }
+    
 
-    private void processRunnables()
-    {
-        lock (this.lockObject) {
-            global::java.lang.Runnable runnable = null;
-            int size = this.runnableList.size();
+    void processRunnables() {
+        {
+            late Runnable runnable;
+            final int size = this.runnableList.size();
             for (int index = 0; index < size; index++) {
-                runnable = ((global::java.lang.Runnable) this.runnableList.get(index));
+                runnable = (this.runnableList.get(index) as Runnable);
                 runnable.run();
             }
             this.runnableList.clear();
         }
     }
+    
 
-    // throws Exception
-    private void set(GL10 gl)
-    {
-        int size = this.list.size();
-        OpenGLESImage image = null;
+    void set(GL10 gl) {
+        final int size = this.list.size();
+        late OpenGLESImage image;
         for (int index2 = 0; index2 < size; index2++) {
-            image = ((OpenGLESImage) this.list.get(index2));
+            image = (this.list.get(index2) as OpenGLESImage);
             image.set(gl);
         }
     }
-
 }
 
