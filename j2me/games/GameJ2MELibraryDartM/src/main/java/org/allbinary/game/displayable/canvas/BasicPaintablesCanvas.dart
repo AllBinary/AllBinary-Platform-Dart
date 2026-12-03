@@ -48,7 +48,7 @@ class BasicPaintablesCanvas extends GameCommandCanvas {
     void paint(covariant Graphics graphics) {
         this.colorFillPaintable.paint(graphics);
         graphics.setColor(this.foregroundColor);
-        for (int index = this.paintableArray.length - 1; index >= 0; index--) {
+        for (int index = (this.paintableArray.length - 1).toInt(); index >= 0; index--) {
             this.paintableArray[index]!.paint(graphics);
         }
         super.paint(graphics);

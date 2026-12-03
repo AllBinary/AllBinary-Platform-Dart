@@ -56,7 +56,7 @@ class DownGameKeyEventHandler extends DownGameKeyEventHandlerBase {
     @override
     void removeAllListeners() {
         super.removeAllListeners();
-        for (int index = DownGameKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (DownGameKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             DownGameKeyEventHandler.instanceArray[index]!.removeAllListeners();
         }
     }
@@ -65,7 +65,7 @@ class DownGameKeyEventHandler extends DownGameKeyEventHandlerBase {
     @override
     void removeListenerSingleThreaded(covariant EventListenerInterface eventListenerInterface) {
         super.removeListenerSingleThreaded(eventListenerInterface);
-        for (int index = DownGameKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (DownGameKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             DownGameKeyEventHandler.instanceArray[index]!.removeListenerSingleThreaded(eventListenerInterface);
         }
     }
@@ -74,7 +74,7 @@ class DownGameKeyEventHandler extends DownGameKeyEventHandlerBase {
     @override
     void removeListener(covariant EventListenerInterface eventListenerInterface) {
         super.removeListener(eventListenerInterface);
-        for (int index = DownGameKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (DownGameKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             DownGameKeyEventHandler.instanceArray[index]!.removeListener(eventListenerInterface);
         }
     }

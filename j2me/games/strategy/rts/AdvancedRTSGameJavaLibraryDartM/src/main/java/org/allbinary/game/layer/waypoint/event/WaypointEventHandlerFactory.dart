@@ -31,7 +31,7 @@ class WaypointEventHandlerFactory {
     
 
     static void removeAll() {
-        for (int index = WaypointEventHandlerFactory.eventHandlerArray.length - 1; index >= 0; index--) {
+        for (int index = (WaypointEventHandlerFactory.eventHandlerArray.length - 1).toInt(); index >= 0; index--) {
             WaypointEventHandlerFactory.eventHandlerArray[index]!.removeAllListeners();
         }
     }

@@ -22,7 +22,7 @@ import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
 import 'package:allbinary/org/allbinary/logic/util/visitor/Visitor.dart';
 
 class SteeringVisitor extends Visitor {
-    late BasicArrayList list;
+    dynamic list;
 
     // Java field initializers run after the base constructor
     void initFieldsSteeringVisitor() {

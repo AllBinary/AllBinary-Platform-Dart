@@ -26,8 +26,8 @@ import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontInterface.dart
 import 'package:allbinary/org/allbinary/graphics/font/UpdateMyFontProcessor.dart';
 
 class RTSLayerTextAnimation extends Animation implements UpdateMyFontInterface {
-    late Image image;
-    late String text;
+    dynamic image;
+    dynamic text;
     late MyFontProcessor myFontProcessor;
     int fontHeight = 0;
 
@@ -59,7 +59,7 @@ class RTSLayerTextAnimation extends Animation implements UpdateMyFontInterface {
     void paintXY(covariant Graphics graphics, int x, int y) {
         this.myFontProcessor.process(graphics);
         super.paintXY(graphics, x, y);
-        final int adjustedCostY = this.image.getHeight() - this.fontHeight;
+        final int adjustedCostY = (this.image.getHeight() - this.fontHeight).toInt();
         graphics.drawString(this.text, x, y + adjustedCostY, 0);
     }
 }

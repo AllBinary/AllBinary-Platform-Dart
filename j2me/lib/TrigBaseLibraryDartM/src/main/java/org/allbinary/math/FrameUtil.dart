@@ -46,15 +46,15 @@ class FrameUtil {
     int adjustAngleToFrameAngle(int currentAngle) {
         final AngleFactory angleFactory = AngleFactory.getInstance();
         if (currentAngle > 359) {
-            currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE);
+            currentAngle = ((currentAngle - angleFactory.TOTAL_ANGLE).toInt());
             while (currentAngle > 359) {
-                currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE);
+                currentAngle = ((currentAngle - angleFactory.TOTAL_ANGLE).toInt());
             }
         }
         if (currentAngle < 0) {
-            currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE);
+            currentAngle = ((currentAngle + angleFactory.TOTAL_ANGLE).toInt());
             while (currentAngle < 0) {
-                currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE);
+                currentAngle = ((currentAngle + angleFactory.TOTAL_ANGLE).toInt());
             }
         }
         return currentAngle;

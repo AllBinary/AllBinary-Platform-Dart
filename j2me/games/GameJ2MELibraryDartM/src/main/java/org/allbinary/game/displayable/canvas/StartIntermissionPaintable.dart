@@ -103,7 +103,7 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
         final DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         this.basicSetColorUtil.setBasicColorP3(graphics, this.basicColor, this.color);
         int beginWidth = 0;
-        for (int index = this.lineYOffsetArray.length - 1; index >= 0; index--) {
+        for (int index = (this.lineYOffsetArray.length - 1).toInt(); index >= 0; index--) {
             if (this.hasChanged) {
                 this.lastWidth[index] = (graphics.getFont().stringWidth(this.stringArray[index]!) >> 1);
             }
@@ -119,7 +119,7 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
     void update() {
         int level = this.gameCanvas.getLayerManager().getGameInfo().getCurrentLevel();
         this.stringArray[0] = StringMaker().append(this.BEGIN_LEVEL).appendint(level).toString();
-        for (int index = this.stringArray.length - 1; index >= 1; index--) {
+        for (int index = (this.stringArray.length - 1).toInt(); index >= 1; index--) {
             this.stringArray[index] = this.EMPTY_STRING;
         }
     }

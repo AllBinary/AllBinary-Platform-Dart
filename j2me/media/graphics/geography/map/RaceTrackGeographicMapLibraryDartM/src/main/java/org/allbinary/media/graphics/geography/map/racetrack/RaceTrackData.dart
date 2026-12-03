@@ -33,7 +33,7 @@ class RaceTrackData {
     late List<int> cellTypeIdToGeographicMapCellTypeArray;
     late List<CellPosition?> NO_OVER_PASSES_ARRAY;
     late List<CellPosition?> overPassGeographicMapCellPositionArray;
-    late int id;
+    dynamic id;
 
     // Java field initializers run after the base constructor
     void initFieldsRaceTrackData() {

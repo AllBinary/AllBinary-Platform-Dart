@@ -95,7 +95,7 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
     
 
     void processTempHorizontalForm() {
-        this.dx = (this.x - 30 + (this.rectangle.getWidth() >> 1)) as int;
+        this.dx = ((this.x - 30 + (this.rectangle.getWidth() >> 1)).toInt()) as int;
         this.dy = this.y;
     }
     
@@ -108,8 +108,8 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
             item = this.get(index);
             totalWidth += (item.getMinimumWidth() + this.border) as int;
         }
-        this.dx = (this.x + (this.rectangle.getWidth() >> 1) - (totalWidth >> 1)) as int;
-        this.dy = (this.y + (this.rectangle.getHeight() >> 1)) as int;
+        this.dx = ((this.x + (this.rectangle.getWidth() >> 1) - (totalWidth >> 1)).toInt()) as int;
+        this.dy = ((this.y + (this.rectangle.getHeight() >> 1)).toInt()) as int;
         if (this.moveForSmallScreen) {
             int maxTitleHeight = 175;
             if (this.dy < maxTitleHeight) {
@@ -132,7 +132,7 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
         }
         this.dx = ((this.rectangle.getWidth() - this.maxWidth) ~/ 2);
         if (this.size() > 0) {
-            this.dy = (this.y + ((this.rectangle.getHeight() - totalHeight) ~/ 2)) as int;
+            this.dy = ((this.y + ((this.rectangle.getHeight() - totalHeight) ~/ 2)).toInt()) as int;
             if (this.moveForSmallScreen) {
                 int maxTitleHeight = 175;
                 if (this.dy < maxTitleHeight) {

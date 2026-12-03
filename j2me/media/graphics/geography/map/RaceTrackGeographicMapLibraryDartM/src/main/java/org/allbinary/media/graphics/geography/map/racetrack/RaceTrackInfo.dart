@@ -21,8 +21,8 @@ import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
 import 'package:allbinary/org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.dart';
 
 class RaceTrackInfo {
-    late int id;
-    late String name;
+    dynamic id;
+    dynamic name;
     late RaceTrackFrictionProperties raceTrackFrictionProperties;
     late BasicColor foregroundBasicColor;
     late BasicColor backgroundBasicColor;

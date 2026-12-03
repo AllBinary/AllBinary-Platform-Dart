@@ -28,7 +28,7 @@ import 'package:allbinary/org/allbinary/util/BasicArrayListS.dart';
 
 class BasicTopViewGeographicMapCellType {
     late LogUtil logUtil;
-    late String name;
+    dynamic name;
     int cost = 0;
     late List<int> types;
 

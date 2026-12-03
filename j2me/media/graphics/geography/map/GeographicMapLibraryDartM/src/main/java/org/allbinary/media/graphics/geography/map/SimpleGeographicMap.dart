@@ -27,8 +27,8 @@ import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicM
 
 class SimpleGeographicMap {
     late CommonStrings commonStrings;
-    late int id;
-    late String name;
+    dynamic id;
+    dynamic name;
     late List<int> cellTypeIdToGeographicMapCellType;
     late AllBinaryTiledLayer tiledLayer;
     late BasicColor foregroundBasicColor;

@@ -60,8 +60,8 @@ class WeaponProperties extends SimpleWeaponProperties {
         this.setDissipation(dissipation);
         this.setSpeed(BasicDecimal(speed));
         if (dissipation != this.ZERO) {
-            final int unscaledDamage = this.speed.getUnscaled() * damage;
-            final int scaledDissipation = dissipation * this.speed.getScaledFactorValue();
+            final int unscaledDamage = (this.speed.getUnscaled() * damage).toInt();
+            final int scaledDissipation = (dissipation * this.speed.getScaledFactorValue()).toInt();
             final int value = (unscaledDamage ~/ scaledDissipation);
             this.setRange(((value * 9)).toSigned(32) ~/ 10);
         }

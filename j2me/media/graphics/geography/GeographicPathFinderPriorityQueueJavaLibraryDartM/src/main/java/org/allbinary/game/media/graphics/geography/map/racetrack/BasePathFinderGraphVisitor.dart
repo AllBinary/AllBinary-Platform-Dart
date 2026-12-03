@@ -56,7 +56,7 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
     @override
     void fixPath(covariant BasicArrayList startPathFindingNodeList, covariant BasicArrayList endPathFindingNodeList, covariant BasicArrayList pathList) {
         late PathFindingNode startPathFindingNode;
-        for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
+        for (int index = (startPathFindingNodeList.size() - 1).toInt(); index >= 0; index--) {
             startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             pathList.remove(startPathFindingNode.geographicMapCellPosition);
             pathList.addAt(0, startPathFindingNode.geographicMapCellPosition);

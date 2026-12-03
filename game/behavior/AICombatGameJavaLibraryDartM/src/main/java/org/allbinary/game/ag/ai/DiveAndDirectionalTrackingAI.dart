@@ -140,8 +140,8 @@ class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEventListe
         }
         int x = this.lastTrackingLayerInterface.getXP();
         int y = this.lastTrackingLayerInterface.getYP();
-        int yDistance = ownerLayerInterface.getYP() - y - ownerLayerInterface.getHeight();
-        int xDistance = ownerLayerInterface.getXP() - x - ownerLayerInterface.getWidth();
+        int yDistance = (ownerLayerInterface.getYP() - y - ownerLayerInterface.getHeight()).toInt();
+        int xDistance = (ownerLayerInterface.getXP() - x - ownerLayerInterface.getWidth()).toInt();
         final DirectionFactory directionFactory = DirectionFactory.getInstance();
         if (this.mathUtil.abs(yDistance) > this.mathUtil.abs(xDistance)) {
             if (yDistance > this.MIN_DISTANCE) {

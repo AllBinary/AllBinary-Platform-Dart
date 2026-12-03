@@ -45,7 +45,7 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
     int color = 0;
     int width = 0;
     int height = 0;
-    late String name;
+    dynamic name;
     late Animation animationInterface;
     int backgroundColor = 0;
 
@@ -89,10 +89,10 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
         final CommonButtons commonButtons = CommonButtons.getInstance();
         final TouchButtonLocationHelper touchButtonLocationHelper = TouchButtonLocationHelper();
         final DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
-        this.x = (commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()) as int;
-        this.textX = (this.getX() + 4) as int;
-        this.width = (displayInfoSingleton.getLastWidth() - this.getX() * 2) as int;
-        this.imageX = (this.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf() - 10) as int;
+        this.x = ((commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()).toInt()) as int;
+        this.textX = ((this.getX() + 4).toInt()) as int;
+        this.width = ((displayInfoSingleton.getLastWidth() - this.getX() * 2).toInt()) as int;
+        this.imageX = ((this.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf() - 10).toInt()) as int;
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     

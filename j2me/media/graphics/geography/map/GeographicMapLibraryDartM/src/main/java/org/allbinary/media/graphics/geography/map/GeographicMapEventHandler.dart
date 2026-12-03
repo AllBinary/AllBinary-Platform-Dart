@@ -26,7 +26,7 @@ import 'package:allbinary/org/allbinary/util/BasicArrayListD.dart';
 
 class GeographicMapEventHandler extends BasicEventHandler {
     static GeographicMapEventHandler instance = GeographicMapEventHandler();
-    late BasicArrayList list;
+    dynamic list;
 
     // Java field initializers run after the base constructor
     void initFieldsGeographicMapEventHandler() {
@@ -78,7 +78,7 @@ class GeographicMapEventHandler extends BasicEventHandler {
         throw JException('NoSuchMethodError', 'fireEvent');
     }
 
-    dynamic fireEvent$1(dynamic p0) {
+    dynamic fireEvent$1(covariant dynamic p0) {
         return super.fireEvent(p0);
     }
 

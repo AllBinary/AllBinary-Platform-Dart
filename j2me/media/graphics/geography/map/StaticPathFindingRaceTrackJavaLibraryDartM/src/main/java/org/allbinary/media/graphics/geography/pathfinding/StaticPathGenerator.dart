@@ -82,7 +82,7 @@ class StaticPathGenerator implements PathGeneratorInterface {
                 list = BasicArrayListD();
                 final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
                 final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
-                final int id = PathData.getInstance().OFFSET + (mapIdInteger).toInt();
+                final int id = (PathData.getInstance().OFFSET + (mapIdInteger).toInt()).toInt();
                 final BasicArrayList basicList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id));
                 final int size = basicList.size();
                 late BasicArrayList pathList;

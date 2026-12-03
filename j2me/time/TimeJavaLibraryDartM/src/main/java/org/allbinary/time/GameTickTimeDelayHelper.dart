@@ -48,7 +48,7 @@ class GameTickTimeDelayHelper {
         if (this.lastStartTime == Long.MIN_VALUE) {
             this.timeDelta = 0;
         } else {
-            this.timeDelta = (JSystem.currentTimeMillis() - this.lastStartTime) as int;
+            this.timeDelta = ((JSystem.currentTimeMillis() - this.lastStartTime).toInt()) as int;
         }
     }
     

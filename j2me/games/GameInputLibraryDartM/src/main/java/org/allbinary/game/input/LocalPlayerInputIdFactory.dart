@@ -45,7 +45,7 @@ class LocalPlayerInputIdFactory {
 
     LocalPlayerInputIdFactory() {
         this.initFieldsLocalPlayerInputIdFactory();
-        for (int index = this.deviceIdToplayerId.length - 1; index >= 0; index--) {
+        for (int index = (this.deviceIdToplayerId.length - 1).toInt(); index >= 0; index--) {
             this.deviceIdToplayerId[index] = -1;
         }
     }

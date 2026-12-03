@@ -38,7 +38,7 @@ import 'package:allbinary/org/allbinary/time/GameTickTimeDelayHelperFactory.dart
 import 'package:allbinary/org/allbinary/time/TimeDelayHelper.dart';
 
 class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
-    late BasicArrayList list;
+    dynamic list;
     late TimeDelayHelper timeDelayHelper;
     int STRAIGHTAWAY = 0;
     late RaceTrackGeographicMapInterface raceTrackGeographicMap;
@@ -87,7 +87,7 @@ class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
         final GeographicMapCellHistory roadGeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance();
         final BasicArrayList trackedList = roadGeographicMapCellHistory.getTracked();
         late GeographicMapCellPosition geographicMapCellPosition;
-        final int lastIndex = trackedList.size() - 1;
+        final int lastIndex = (trackedList.size() - 1).toInt();
         int total = 0;
         int ahead = 0;
         for (int index = lastIndex; index > 0; index--) {

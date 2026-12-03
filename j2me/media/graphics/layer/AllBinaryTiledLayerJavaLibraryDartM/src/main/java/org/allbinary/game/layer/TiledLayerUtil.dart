@@ -30,7 +30,7 @@ class TiledLayerUtil {
 
     int keepOnBorderdMapX(AllBinaryTiledLayer terrainTiledLayer, int x, int width, int mapBorderBufferWidth) {
         int newX = x;
-        int maxRight = terrainTiledLayer.getWidth() - width - mapBorderBufferWidth;
+        int maxRight = (terrainTiledLayer.getWidth() - width - mapBorderBufferWidth).toInt();
         if (x + width > maxRight) {
             newX = maxRight;
         }
@@ -43,7 +43,7 @@ class TiledLayerUtil {
 
     int keepOnBorderdMapY(AllBinaryTiledLayer terrainTiledLayer, int y, int height, int mapBorderBufferHeight) {
         int newY = y;
-        int maxBottom = terrainTiledLayer.getHeight() - height - mapBorderBufferHeight;
+        int maxBottom = (terrainTiledLayer.getHeight() - height - mapBorderBufferHeight).toInt();
         if (y + height > maxBottom) {
             newY = maxBottom;
         }
@@ -56,7 +56,7 @@ class TiledLayerUtil {
 
     int keepOnMapX(AllBinaryTiledLayer terrainTiledLayer, int x, int width) {
         int newX = x;
-        int maxRight = terrainTiledLayer.getWidth() - width;
+        int maxRight = (terrainTiledLayer.getWidth() - width).toInt();
         if (x >= maxRight) {
             newX = maxRight;
         }
@@ -69,7 +69,7 @@ class TiledLayerUtil {
 
     int keepOnMapY(AllBinaryTiledLayer terrainTiledLayer, int y, int height) {
         int newY = y;
-        int maxBottom = terrainTiledLayer.getHeight() - height;
+        int maxBottom = (terrainTiledLayer.getHeight() - height).toInt();
         if (y >= maxBottom) {
             newY = maxBottom;
         }

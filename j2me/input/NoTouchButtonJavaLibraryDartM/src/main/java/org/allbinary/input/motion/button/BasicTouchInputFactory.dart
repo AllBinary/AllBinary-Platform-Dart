@@ -100,7 +100,7 @@ class BasicTouchInputFactory {
 
     void updateAllList(BasicArrayList list, InputToGameKeyMapping inputToGameKeyMapping) {
         this.logUtil.putF(StringMaker().append(CommonLabels.getInstance().START).appendint(list.size()).toString(), this, "updateAll");
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             TouchButtonInput touchButtonInput = (list.get(index) as TouchButtonInput);
             touchButtonInput.update(inputToGameKeyMapping);
         }

@@ -51,7 +51,7 @@ class WorkWaypoint extends Waypoint {
         throw JException('NoSuchMethodError', 'visit');
     }
 
-    dynamic visit$1$PathFindingLayerInterface(dynamic p0) {
+    dynamic visit$1$PathFindingLayerInterface(covariant dynamic p0) {
         return super.visit(p0);
     }
 

@@ -31,7 +31,7 @@ class AllAnalogControllerVisitor extends AnalogControllerVisitor {
     void process(covariant AllBinaryLayerManager allbinaryLayerManager, covariant AnalogLocationInputProcessor analogLocationInputProcessor) {
         final BasicArrayList analogLocationInputList = AnalogLocationInputFactory.getInstance().getList();
         late AnalogLocationInput analogLocationInput;
-        for (int index = analogLocationInputList.size() - 1; index >= 0; index--) {
+        for (int index = (analogLocationInputList.size() - 1).toInt(); index >= 0; index--) {
             analogLocationInput = (analogLocationInputList.get(index) as AnalogLocationInput);
             analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput);
         }

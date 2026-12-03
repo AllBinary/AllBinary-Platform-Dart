@@ -38,7 +38,7 @@ class HighScoreCommandsBaseFactory {
     
 
     bool isHighScoreCommand(Command command) {
-        for (int index = this.HIGH_SCORE_COMMANDS.length - 1; index >= 0; index--) {
+        for (int index = (this.HIGH_SCORE_COMMANDS.length - 1).toInt(); index >= 0; index--) {
             if (identical(command, this.HIGH_SCORE_COMMANDS[index]!)) {
                 return true;
             }
@@ -48,7 +48,7 @@ class HighScoreCommandsBaseFactory {
     
 
     int getIndex(Command command) {
-        for (int index = this.HIGH_SCORE_COMMANDS.length - 1; index >= 0; index--) {
+        for (int index = (this.HIGH_SCORE_COMMANDS.length - 1).toInt(); index >= 0; index--) {
             if (identical(command, this.HIGH_SCORE_COMMANDS[index]!)) {
                 return index;
             }

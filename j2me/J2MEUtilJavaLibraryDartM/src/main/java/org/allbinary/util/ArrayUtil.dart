@@ -96,7 +96,7 @@ class ArrayUtil {
     
 
     void reverse(List<int> intArray) {
-        final int length = intArray.length - 1;
+        final int length = (intArray.length - 1).toInt();
         int temp = 0;
         final int size = length ~/ 2;
         for (int index = 0; index <= size; index++) {

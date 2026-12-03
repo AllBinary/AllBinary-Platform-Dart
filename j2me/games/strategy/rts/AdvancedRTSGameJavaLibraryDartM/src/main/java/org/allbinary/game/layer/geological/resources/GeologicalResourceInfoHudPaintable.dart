@@ -47,7 +47,7 @@ class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
     void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
-        this.fontHeight = (2 * font.getHeight());
+        this.fontHeight = ((2 * font.getHeight()).toInt());
     }
     
 

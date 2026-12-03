@@ -212,7 +212,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         throw JException('NoSuchMethodError', 'setTarget');
     }
 
-    dynamic setTarget$1(dynamic p0) {
+    dynamic setTarget$1(covariant dynamic p0) {
         throw JException('AbstractMethodError', 'setTarget');
     }
 
@@ -351,7 +351,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 
     void processTargetList() {
         this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance();
-        for (int index = this.getPossibleTargetList().size() - 1; index >= 0; index--) {
+        for (int index = (this.getPossibleTargetList().size() - 1).toInt(); index >= 0; index--) {
             final AdvancedRTSGameLayer layerInterface = (this.getPossibleTargetList().get(index) as AdvancedRTSGameLayer);
             if (layerInterface.isDestroyed()) {
                 this.getPossibleTargetList().remove(layerInterface);
@@ -381,13 +381,13 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             if (this.isTrackingWaypoint()) {
                 this.updateCurrentPathGeographicMapCellPosition();
                 final GPoint point = this.nextUnvisitedPathGeographicMapCellPosition.getMidPoint();
-                dx = (this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth() - point.getX()) as int;
-                dy = (this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight() - point.getY()) as int;
+                dx = ((this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth() - point.getX()).toInt()) as int;
+                dy = ((this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight() - point.getY()).toInt()) as int;
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy);
             } else {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy);
-                dx = ((this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth())) as int;
-                dy = ((this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight())) as int;
+                dx = (((this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth())).toInt()) as int;
+                dy = (((this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight())).toInt()) as int;
             }
             this.associatedAdvancedRTSGameLayer.trackToDXY(dx, dy);
         } else {
@@ -468,7 +468,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         if (list.size() == 0) {
             return true;
         }
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             final AdvancedRTSGameLayer layerInterface = (list.get(index) as AdvancedRTSGameLayer);
             if (layerInterface.isWaypointListEmptyOrOnlyTargets()) {
                 return false;

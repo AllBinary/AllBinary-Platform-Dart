@@ -48,7 +48,7 @@ class WaypointInfoHudPaintable extends SelectionHudPaintable {
     void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
-        this.textLine2Y = (this.y + font.getHeight());
+        this.textLine2Y = ((this.y + font.getHeight()).toInt());
     }
     
 

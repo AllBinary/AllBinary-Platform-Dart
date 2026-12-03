@@ -59,7 +59,7 @@ class PtsDamageFloaters extends DamageFloaters {
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(100000);
         this.layerInterface = layerInterface;
         List<int> CHAR_ARRAY = CharArrayFactory.getInstance().getZeroCharArray();
-        for (int index = this.lastDamageString.length - 1; index >= 0; index--) {
+        for (int index = (this.lastDamageString.length - 1).toInt(); index >= 0; index--) {
             this.lastDamageString[index] = CHAR_ARRAY;
         }
     }
@@ -80,7 +80,7 @@ class PtsDamageFloaters extends DamageFloaters {
         final ViewPositionBase viewPosition = this.layerInterface.getViewPosition();
         final int x = viewPosition.getX();
         final int y = viewPosition.getY();
-        for (int index = this.lastDamage.length - 1; index >= 0; index--) {
+        for (int index = (this.lastDamage.length - 1).toInt(); index >= 0; index--) {
             if (this.lastDamage[index] != 0) {
                 int delta = 10 * (index + 2);
                 this.basicSetColorUtil.setBasicColorP(graphics, PtsDamageFloaters.basicColorArrayIndexer.get());

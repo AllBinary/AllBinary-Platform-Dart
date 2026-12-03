@@ -37,10 +37,10 @@ class VehicleFrictionProperties extends FrictionProperties {
 
     VehicleFrictionProperties(int tireFriction, int brakeFriction, int airFriction, int crashFriction) {
         this.initFieldsVehicleFrictionProperties();
-        this.TIRE_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - tireFriction) as int;
-        this.BRAKE_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - brakeFriction) as int;
-        this.AIR_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - airFriction) as int;
-        this.CRASH_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - crashFriction) as int;
+        this.TIRE_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - tireFriction).toInt()) as int;
+        this.BRAKE_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - brakeFriction).toInt()) as int;
+        this.AIR_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - airFriction).toInt()) as int;
+        this.CRASH_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - crashFriction).toInt()) as int;
     }
     
 

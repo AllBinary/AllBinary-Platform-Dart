@@ -57,7 +57,7 @@ class CompositeShaderUpdater extends ShaderUpdater {
         throw JException('NoSuchMethodError', 'onSurfaceCreated');
     }
 
-    dynamic onSurfaceCreated$2(dynamic p0, dynamic p1) {
+    dynamic onSurfaceCreated$2(covariant dynamic p0, covariant dynamic p1) {
         return super.onSurfaceCreated(p0, p1);
     }
 

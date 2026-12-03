@@ -64,7 +64,7 @@ class Tokenizer {
                 int end = JString.indexOf(string, this.endSep, index + this.sep.length);
                 if (end != -1) {
                     tokenList.add(string.substring(index + this.sep.length, end - (this.endSep.length - 1)));
-                    index = (end + this.endSep.length) as int;
+                    index = ((end + this.endSep.length).toInt()) as int;
                 } else {
                 }
             } else {
@@ -82,7 +82,7 @@ class Tokenizer {
             end = JString.indexOf(string, this.sep, index);
             if (end != -1) {
                 tokenVector.add(string.substring(index, end));
-                index = (end + this.sep.length) as int;
+                index = ((end + this.sep.length).toInt()) as int;
             } else {
                 tokenVector.add(string.substring(index, string.length));
                 break;

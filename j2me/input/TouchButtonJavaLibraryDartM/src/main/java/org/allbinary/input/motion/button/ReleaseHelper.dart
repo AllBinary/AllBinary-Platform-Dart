@@ -39,7 +39,7 @@ class ReleaseHelper {
     void release(TouchButtonInput touchButtonInput, int deviceId) {
         late TouchButtonInput nextTouchButtonInput;
         late GameKeyEvent gameKeyEvent;
-        for (int index = this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1; index >= 0; index--) {
+        for (int index = (this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1).toInt(); index >= 0; index--) {
             nextTouchButtonInput = this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get(index);
             gameKeyEvent = nextTouchButtonInput.getGameKeyEvent();
             this.touchButtonRecognizer.upGameKeyEventHandler.fireEvent(gameKeyEvent);

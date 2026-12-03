@@ -178,7 +178,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     @override
     int getDamage(int damageType) {
         if (!this.isExhausted()) {
-            int total = this.getInitDamage() - this.totalDamage;
+            int total = (this.getInitDamage() - this.totalDamage).toInt();
             this.givePoints(total);
             return total;
         }

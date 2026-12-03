@@ -19,7 +19,7 @@
 import 'package:allbinary/allbinary_java.dart';
 
 class ShapeType {
-    late String name;
+    dynamic name;
 
     // Java field initializers run after the base constructor
     void initFieldsShapeType() {

@@ -34,7 +34,7 @@ class CapitalEventHandlerFactory {
     }
 
     static void staticInitializer() {
-        for (int index = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1; index >= 0; index--) {
+        for (int index = (CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1).toInt(); index >= 0; index--) {
             CapitalEventHandlerFactory.capitalEventHandlerArray[index] = CapitalEventHandler();
         }
     }
@@ -49,7 +49,7 @@ class CapitalEventHandlerFactory {
 
     static void removeAll() {
         CapitalEventHandlerFactory.jclinit();
-        for (int index = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1; index >= 0; index--) {
+        for (int index = (CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1).toInt(); index >= 0; index--) {
             CapitalEventHandlerFactory.capitalEventHandlerArray[index]!.removeAllListeners();
         }
     }

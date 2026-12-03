@@ -49,7 +49,7 @@ class KeyValueDrawString implements UpdateMyFontInterface {
 
     @override
     void updateMeasurement(covariant Graphics graphics) {
-        final int labelWidth = graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length;
+        final int labelWidth = (graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length).toInt();
         this.valueX = (labelWidth + this.labelX) as int;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

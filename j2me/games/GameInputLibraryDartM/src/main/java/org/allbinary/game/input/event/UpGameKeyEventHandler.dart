@@ -56,7 +56,7 @@ class UpGameKeyEventHandler extends UpGameKeyEventHandlerBase {
     @override
     void removeAllListeners() {
         super.removeAllListeners();
-        for (int index = UpGameKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (UpGameKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             UpGameKeyEventHandler.instanceArray[index]!.removeAllListeners();
         }
     }
@@ -65,7 +65,7 @@ class UpGameKeyEventHandler extends UpGameKeyEventHandlerBase {
     @override
     void removeListenerSingleThreaded(covariant EventListenerInterface eventListenerInterface) {
         super.removeListenerSingleThreaded(eventListenerInterface);
-        for (int index = UpGameKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (UpGameKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             UpGameKeyEventHandler.instanceArray[index]!.removeListenerSingleThreaded(eventListenerInterface);
         }
     }
@@ -74,7 +74,7 @@ class UpGameKeyEventHandler extends UpGameKeyEventHandlerBase {
     @override
     void removeListener(covariant EventListenerInterface eventListenerInterface) {
         super.removeListener(eventListenerInterface);
-        for (int index = UpGameKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (UpGameKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             UpGameKeyEventHandler.instanceArray[index]!.removeListener(eventListenerInterface);
         }
     }

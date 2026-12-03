@@ -1183,7 +1183,7 @@ class NoDecimalTrigTable {
                 }
             }
         } else if ((dx < 0 && dy > 0)) {
-            for (int index = (this.noDecimalTan.length - 1); index > 270; index--) {
+            for (int index = ((this.noDecimalTan.length - 1).toInt()); index > 270; index--) {
                 if (ratio < this.noDecimalTan[index]) {
                     if (ratio >= this.noDecimalTan[index - 1]) {
                         return ((index).toSigned(16));

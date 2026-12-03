@@ -92,7 +92,7 @@ class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implemen
     
 
     int paintHorizontal(Graphics graphics, int index, ABCustomItem item, int dx, int dy) {
-        int dx2 = this.paintItem(graphics, index, item, dx, dy) + this.border;
+        int dx2 = (this.paintItem(graphics, index, item, dx, dy) + this.border).toInt();
         this.paintable.paint(graphics, index, dx, dy);
         dx = dx2;
         return dx;

@@ -54,7 +54,7 @@ class AssignWaypointsUtil {
         try {
             BasicArrayList list = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList();
             UnitWaypointBehavior unitWaypointBehavior = (unitLayer.getWaypointBehavior() as UnitWaypointBehavior);
-            for (int index = list.size() - 1; index >= 0; index--) {
+            for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
                 RTSLayer ownedWaypointLayer = (list.get(index) as RTSLayer);
                 this.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer);
                 unitWaypointBehavior.onWaypointEvent(this.WAYPOINT_EVENT);

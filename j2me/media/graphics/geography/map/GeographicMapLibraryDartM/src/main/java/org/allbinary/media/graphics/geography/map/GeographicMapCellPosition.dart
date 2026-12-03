@@ -35,8 +35,8 @@ class GeographicMapCellPosition extends CellPosition {
     GeographicMapCellPosition(int column, int row, int columns, int rows, int width, int height) : super(column, row, columns, rows) {
         this.initFieldsGeographicMapCellPosition();
         
-        int x = this.getColumn() * width;
-        int y = this.getRow() * height;
+        int x = (this.getColumn() * width).toInt();
+        int y = (this.getRow() * height).toInt();
         final PointFactory pointFactory = PointFactory.getInstance();
         this.point = pointFactory.createXY(x, y);
         this.midPoint = pointFactory.createXY(x + (width >> 1), y + (height >> 1));

@@ -84,9 +84,9 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     void update() {
         super.update();
         final CommonButtons commonButtons = CommonButtons.getInstance();
-        this.costY = (this.y + commonButtons.STANDARD_BUTTON_SIZE);
-        this.costY1 = (this.y + commonButtons.STANDARD_BUTTON_SIZE - this.charHeight);
-        this.percentCompleteX2 = (this.imageX + commonButtons.STANDARD_BUTTON_SIZE - this.charWidth) as int;
+        this.costY = ((this.y + commonButtons.STANDARD_BUTTON_SIZE).toInt());
+        this.costY1 = ((this.y + commonButtons.STANDARD_BUTTON_SIZE - this.charHeight).toInt());
+        this.percentCompleteX2 = ((this.imageX + commonButtons.STANDARD_BUTTON_SIZE - this.charWidth).toInt()) as int;
         final DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
         if (displayInfoSingleton.getLastWidth() > 320) {
             this.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable(this);

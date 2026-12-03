@@ -87,8 +87,8 @@ class XmlRpcAbeClient {
         this.remoteMethod = remoteMethod;
         this.clientInfo = clientInfo;
         if (clientInfo.getNumberOfLicenseServers() > 1) {
-            this.maxServers = (clientInfo.getNumberOfLicenseServers() - 2) as int;
-            this.start = (this.myRandomFactory.getAbsoluteNextInt(this.maxServers) + 1) as int;
+            this.maxServers = ((clientInfo.getNumberOfLicenseServers() - 2).toInt()) as int;
+            this.start = ((this.myRandomFactory.getAbsoluteNextInt(this.maxServers) + 1).toInt()) as int;
         } else if (clientInfo.getNumberOfLicenseServers() == 1) {
             this.maxServers = 0;
             this.start = 0;

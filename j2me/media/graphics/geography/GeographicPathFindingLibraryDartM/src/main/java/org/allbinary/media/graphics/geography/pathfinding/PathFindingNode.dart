@@ -25,7 +25,7 @@ import 'package:allbinary/org/allbinary/media/graphics/geography/map/SimpleGeogr
 import 'package:allbinary/org/allbinary/string/CommonLabels.dart';
 
 class PathFindingNode {
-    late Object parent;
+    dynamic parent;
     dynamic geographicMapCellPosition;
 
     // Java field initializers run after the base constructor

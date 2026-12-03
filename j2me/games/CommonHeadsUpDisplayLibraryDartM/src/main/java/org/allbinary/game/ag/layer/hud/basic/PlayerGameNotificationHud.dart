@@ -162,7 +162,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
         this.point.setX(this.getX());
         this.point.setY(this.getY());
         final int time = (this.gameNotification.timeList.removeAt(0) as int);
-        int iTime = (time).toInt() * 1000;
+        int iTime = ((time).toInt() * 1000).toInt();
         if (iTime == 0) {
             iTime = 500;
         }

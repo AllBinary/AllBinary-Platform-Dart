@@ -229,7 +229,7 @@ class InputMappingHelpPaintable extends HelpPaintable {
         late String sep;
         int beginWidth = 0;
         for (int index = 0; index < size; index++) {
-            y = ((index + 3) * this.updateMyFontProperties.charHeight) as int;
+            y = (((index + 3) * this.updateMyFontProperties.charHeight).toInt()) as int;
             deltaX = 0;
             list = this.keyMappingArray[index]!;
             size2 = list.size();

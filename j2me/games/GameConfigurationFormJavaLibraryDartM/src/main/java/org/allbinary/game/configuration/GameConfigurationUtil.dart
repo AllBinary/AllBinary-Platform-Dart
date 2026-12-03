@@ -130,7 +130,7 @@ class GameConfigurationUtil {
     void updateCompetitionValue() {
         this.logUtil.putF(this.commonStrings.START, this, "updateCompetitionValue");
         GameConfigurationCentral gameConfigurationCentral = GameConfigurationCentral.getInstance();
-        this.COMPETITION_VALUE = ((gameConfigurationCentral.COLLIDE_DAMAGE.getValue()).toInt() + (gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()).toInt()) as int;
+        this.COMPETITION_VALUE = (((gameConfigurationCentral.COLLIDE_DAMAGE.getValue()).toInt() + (gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()).toInt()).toInt()) as int;
         this.COMPETITION_VALUE = (this.COMPETITION_VALUE >> 2);
     }
     

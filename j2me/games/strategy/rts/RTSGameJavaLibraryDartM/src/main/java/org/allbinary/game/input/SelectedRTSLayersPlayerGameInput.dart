@@ -55,7 +55,7 @@ import 'package:allbinary/org/allbinary/game/input/GameInputProcessorUtil.dart';
 
 class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
     late List<GameInputProcessor?> inputProcessorArray;
-    late BasicArrayList list;
+    dynamic list;
     bool isSingleKeyProcessing = false;
     dynamic selectedRTSLayersList;
     late BasicArrayList preSelectedRTSLayersList;
@@ -117,7 +117,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
     void upgrade() {
         bool anyChanged = false;
-        for (int index = this.selectedRTSLayersList.size() - 1; index >= 0; index--) {
+        for (int index = (this.selectedRTSLayersList.size() - 1).toInt(); index >= 0; index--) {
             RTSLayer rtsLayer = (this.selectedRTSLayersList.get(index) as RTSLayer);
             if (rtsLayer.isUpgradeable()) {
                 Capital capital = this.rtsPlayerLayerInterface.getCapital();
@@ -262,7 +262,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         stringBuffer.append("Select all Preselected: ");
         stringBuffer.append(this.preSelectedRTSLayersList.toString());
         this.logUtil.putF(stringBuffer.toString(), this, "selectAllPreselected");
-        for (int index = this.preSelectedRTSLayersList.size() - 1; index >= 0; index--) {
+        for (int index = (this.preSelectedRTSLayersList.size() - 1).toInt(); index >= 0; index--) {
             RTSLayer rtsLayer = (this.preSelectedRTSLayersList.get(index) as RTSLayer);
             rtsLayer.select();
         }
@@ -274,7 +274,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         stringBuffer.append("Deselect all Preselected: ");
         stringBuffer.append(this.preSelectedRTSLayersList.toString());
         this.logUtil.putF(stringBuffer.toString(), this, "deselectAllPreselected");
-        for (int index = this.preSelectedRTSLayersList.size() - 1; index >= 0; index--) {
+        for (int index = (this.preSelectedRTSLayersList.size() - 1).toInt(); index >= 0; index--) {
             RTSLayer rtsLayer = (this.preSelectedRTSLayersList.get(index) as RTSLayer);
             rtsLayer.deselect();
         }
@@ -283,7 +283,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
     
 
     void deselectAll() {
-        for (int index = this.selectedRTSLayersList.size() - 1; index >= 0; index--) {
+        for (int index = (this.selectedRTSLayersList.size() - 1).toInt(); index >= 0; index--) {
             RTSLayer rtsLayer = (this.selectedRTSLayersList.get(index) as RTSLayer);
             rtsLayer.deselect();
         }

@@ -78,7 +78,7 @@ class BasicDecimal {
     
 
     void add(BasicDecimal bigDecimal) {
-        this.units = (this.units + bigDecimal.getUnscaled()) as int;
+        this.units = ((this.units + bigDecimal.getUnscaled()).toInt()) as int;
         this.updateScaled();
     }
     
@@ -96,7 +96,7 @@ class BasicDecimal {
     
 
     void subtract(BasicDecimal bigDecimal) {
-        this.units = (this.units - bigDecimal.getUnscaled()) as int;
+        this.units = ((this.units - bigDecimal.getUnscaled()).toInt()) as int;
         this.updateScaled();
     }
     
@@ -114,7 +114,7 @@ class BasicDecimal {
     
 
     void multiply(BasicDecimal bigDecimal) {
-        this.units = (this.units * bigDecimal.getUnscaled()) as int;
+        this.units = ((this.units * bigDecimal.getUnscaled()).toInt()) as int;
         this.updateScaled();
     }
     

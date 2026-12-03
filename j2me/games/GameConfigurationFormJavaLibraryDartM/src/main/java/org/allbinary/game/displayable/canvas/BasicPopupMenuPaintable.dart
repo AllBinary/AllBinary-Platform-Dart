@@ -94,10 +94,10 @@ class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface
         } else if (AndroidUtil.isAndroid() || J2MEUtil.isJ2SE() || SWTUtil.isSWT) {
             BORDER = MyFontProcessor.defaultCharWidth(font);
         } else {
-            BORDER = (MyFontProcessor.defaultCharWidth(font) * 2) as int;
+            BORDER = ((MyFontProcessor.defaultCharWidth(font) * 2).toInt()) as int;
         }
         this.BORDER = BORDER;
-        this.heightOffset = (this.rectangle.getHeight() - (font.getHeight() * BasicPopupMenuPaintable.NAME.length)) as int;
+        this.heightOffset = ((this.rectangle.getHeight() - (font.getHeight() * BasicPopupMenuPaintable.NAME.length)).toInt()) as int;
         if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
             this.heightOffset -= (font.getHeight() + 2) as int;
             if (AndroidUtil.isAndroid()) {
@@ -106,7 +106,7 @@ class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface
                 this.heightOffset -= (font.getHeight() + 2) as int;
             }
         }
-        this.offset = ((this.heightOffset >> 1) + ((SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0))) as int;
+        this.offset = (((this.heightOffset >> 1) + ((SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0))).toInt()) as int;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     

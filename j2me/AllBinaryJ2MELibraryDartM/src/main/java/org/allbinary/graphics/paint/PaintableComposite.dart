@@ -38,7 +38,7 @@ class PaintableComposite extends Paintable {
 
     @override
     void paint(covariant Graphics graphics) {
-        for (int index = this.paintableArray.length - 1; index >= 0; index--) {
+        for (int index = (this.paintableArray.length - 1).toInt(); index >= 0; index--) {
             this.paintableArray[index]!.paint(graphics);
         }
     }
@@ -46,7 +46,7 @@ class PaintableComposite extends Paintable {
 
     @override
     void paintThreed(covariant Graphics graphics) {
-        for (int index = this.paintableArray.length - 1; index >= 0; index--) {
+        for (int index = (this.paintableArray.length - 1).toInt(); index >= 0; index--) {
             this.paintableArray[index]!.paintThreed(graphics);
         }
     }

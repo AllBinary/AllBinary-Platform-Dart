@@ -20,7 +20,7 @@ import 'package:allbinary/allbinary_java.dart';
 import 'package:allbinary/org/allbinary/media/graphics/geography/map/GeographicMapCellType.dart';
 
 class RaceTrackGeographicMapCellType extends GeographicMapCellType {
-    late String name;
+    dynamic name;
     int travelCost = 0;
 
     // Java field initializers run after the base constructor

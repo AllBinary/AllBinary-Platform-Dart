@@ -161,8 +161,8 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
         final AllBinaryTiledLayer allBinaryTiledLayer = this.getAllBinaryTiledLayer();
         final int i_columnMin = this.mathUtil.abs(x ~/ allBinaryTiledLayer.getCellHeight());
         final int i_rowMin = this.mathUtil.abs(y ~/ allBinaryTiledLayer.getCellWidth());
-        final int i_columnMax = this.mathUtil.abs(x2 ~/ allBinaryTiledLayer.getCellHeight()) + 1;
-        final int i_rowMax = this.mathUtil.abs(y2 ~/ allBinaryTiledLayer.getCellWidth()) + 1;
+        final int i_columnMax = (this.mathUtil.abs(x2 ~/ allBinaryTiledLayer.getCellHeight()) + 1).toInt();
+        final int i_rowMax = (this.mathUtil.abs(y2 ~/ allBinaryTiledLayer.getCellWidth()) + 1).toInt();
         for (int columnIndex = i_columnMin; columnIndex < i_columnMax; columnIndex++) {
             for (int rowIndex = i_rowMin; rowIndex < i_rowMax; rowIndex++) {
                 if (allBinaryTiledLayer.getColumns() > columnIndex && allBinaryTiledLayer.getRows() > rowIndex) {

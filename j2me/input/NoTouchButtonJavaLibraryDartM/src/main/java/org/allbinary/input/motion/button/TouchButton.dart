@@ -82,8 +82,8 @@ class TouchButton extends Paintable {
 
     void updateRectangle() {
         try {
-            final int x = this.rawRectangle.getWidth() * this.cellPosition.getColumn();
-            final int y = this.rawRectangle.getHeight() * this.cellPosition.getRow();
+            final int x = (this.rawRectangle.getWidth() * this.cellPosition.getColumn()).toInt();
+            final int y = (this.rawRectangle.getHeight() * this.cellPosition.getRow()).toInt();
             final PointFactory pointFactory = PointFactory.getInstance();
             this.rectangle = Rectangle(pointFactory.createXY(x + this.xBorder, y + this.yBorder), this.rawRectangle.getWidth(), this.rawRectangle.getHeight());
             final GPoint point = this.rectangle.getPoint();

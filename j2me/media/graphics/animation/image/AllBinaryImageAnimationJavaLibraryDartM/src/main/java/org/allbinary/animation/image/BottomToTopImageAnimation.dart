@@ -68,7 +68,7 @@ class BottomToTopImageAnimation extends ImageSegmentAnimation {
 
     void update() {
         this.startHeight = this.getDrawHeight() * this.getFrame() ~/ this.getSize();
-        this.currentHeight = (this.getDrawHeight() - this.startHeight) as int;
+        this.currentHeight = ((this.getDrawHeight() - this.startHeight).toInt()) as int;
     }
     
 

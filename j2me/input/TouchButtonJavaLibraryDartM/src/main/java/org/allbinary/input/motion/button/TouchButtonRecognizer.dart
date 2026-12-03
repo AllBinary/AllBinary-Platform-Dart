@@ -85,7 +85,7 @@ class TouchButtonRecognizer {
             late Rectangle rectangle;
             late GPoint point;
             late TouchButton touchButton;
-            for (int index = list.size() - 1; index >= 0; index--) {
+            for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
                 touchButton = (list.objectArray[index]! as TouchButton);
                 rectangle = touchButton.getRectangle();
                 point = rectangle.getPoint();
@@ -107,7 +107,7 @@ class TouchButtonRecognizer {
         late TouchButton touchButton;
         late TouchButtonInput touchButtonInput;
         late GameKeyEvent gameKeyEvent;
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             touchButton = (list.objectArray[index]! as TouchButton);
             rectangle = touchButton.getRectangle();
             point = rectangle.getPoint();

@@ -52,7 +52,7 @@ class GameKeyCompleteMotionGestureInputEventFactory {
 
     void updateAll() {
         this.logUtil.putF(StringMaker().append(CommonLabels.getInstance().START_LABEL).appendint(this.eventList.size()).toString(), this, "updateAll");
-        for (int index = this.eventList.size() - 1; index >= 0; index--) {
+        for (int index = (this.eventList.size() - 1).toInt(); index >= 0; index--) {
             GameKeyCompleteMotionGestureInputEvent gameKeyCompleteMotionGestureInputEvent = (this.eventList.objectArray[index]! as GameKeyCompleteMotionGestureInputEvent);
             gameKeyCompleteMotionGestureInputEvent.update();
         }

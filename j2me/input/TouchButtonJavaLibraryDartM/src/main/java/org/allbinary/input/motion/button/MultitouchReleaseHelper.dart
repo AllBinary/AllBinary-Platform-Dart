@@ -36,7 +36,7 @@ class MultitouchReleaseHelper extends ReleaseHelper {
         final TouchButtonInput cancelTouchButtonInput = CancelTouchButtonInputFactory.getInstance().getCancel(touchButtonInput);
         late TouchButtonInput nextTouchButtonInput;
         late GameKeyEvent gameKeyEvent;
-        for (int index = this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1; index >= 0; index--) {
+        for (int index = (this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1).toInt(); index >= 0; index--) {
             nextTouchButtonInput = this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get(index);
             if (identical(cancelTouchButtonInput, nextTouchButtonInput)) {
                 gameKeyEvent = nextTouchButtonInput.getGameKeyEvent();

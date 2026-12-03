@@ -94,7 +94,7 @@ class BuildingInfoHudPaintable extends SelectionHudPaintable {
     @override
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        final int totalLength = this.HEALTH.length + MathUtil.getInstance().getTotalDigits(this.currentHealth);
+        final int totalLength = (this.HEALTH.length + MathUtil.getInstance().getTotalDigits(this.currentHealth)).toInt();
         this.maxHealthHud.setX(this.textX + MyFontProcessor.defaultStringWidth(font, totalLength));
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

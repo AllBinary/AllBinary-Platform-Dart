@@ -70,7 +70,7 @@ class TopViewGameLayerBehavior extends GameLayerBehavior {
     void up(VelocityProperties velocityProperties, BasicAccelerationProperties acceleration, InitialJumpBehavior jumpBehavior, int accelerationMultiplier) {
         if (!this.isJumpOver) {
             if (this.gravityActionIndex < this.maxGravityActionIndex) {
-                final int acceleration2 = -acceleration.getForward() * accelerationMultiplier;
+                final int acceleration2 = (-acceleration.getForward() * accelerationMultiplier).toInt();
                 velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2);
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity();
                 this.gravityActionIndex++;

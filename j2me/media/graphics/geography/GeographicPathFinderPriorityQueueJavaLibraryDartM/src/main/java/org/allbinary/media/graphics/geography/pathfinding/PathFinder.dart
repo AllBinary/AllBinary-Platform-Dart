@@ -147,7 +147,7 @@ class PathFinder extends GeographicPathFinderBase {
         final int sizeY = this.costArray[0]!.length;
         for (int column = 0; column < sizeX; column++) {
             for (int row = 0; row < sizeY; row++) {
-                discoveryCalculation = (this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow)) as int;
+                discoveryCalculation = ((this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow)).toInt()) as int;
                 node = this.costArray[column]![row]!;
                 node.pathFindingNodeCostInfoP.totalCostP = 0;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
@@ -169,15 +169,15 @@ class PathFinder extends GeographicPathFinderBase {
             late PathFindingNodeCost neighbor;
             late PathFindingNodeCostInfo neighborInfo;
             int calculatedCost = 0;
-            for (int column = current.geographicMapCellPosition.getColumn() - 1; column < current.geographicMapCellPosition.getColumn() + 2; column++) {
-                for (int row = current.geographicMapCellPosition.getRow() - 1; row < current.geographicMapCellPosition.getRow() + 2; row++) {
+            for (int column = (current.geographicMapCellPosition.getColumn() - 1).toInt(); column < current.geographicMapCellPosition.getColumn() + 2; column++) {
+                for (int row = (current.geographicMapCellPosition.getRow() - 1).toInt(); row < current.geographicMapCellPosition.getRow() + 2; row++) {
                     if (column > 0 && row > 0 && column < allBinaryTiledLayer.getColumns() && row < allBinaryTiledLayer.getRows() && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))) {
                         neighbor = this.costArray[column]![row]!;
                         if (this.closedSet.contains(neighbor)) {
                             continue;
                         }
                         neighborInfo = neighbor.pathFindingNodeCostInfoP;
-                        calculatedCost = (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP) as int;
+                        calculatedCost = ((neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP).toInt()) as int;
                         if (calculatedCost < neighborInfo.totalCostP || !this.openPriorityQueue.contains(neighbor)) {
                             neighborInfo.totalCostP = calculatedCost;
                             neighbor.parent = current;
@@ -206,7 +206,7 @@ class PathFinder extends GeographicPathFinderBase {
         final int sizeY = this.costArray[0]!.length;
         for (int column = 0; column < sizeX; column++) {
             for (int row = 0; row < sizeY; row++) {
-                discoveryCalculation = (this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow)) as int;
+                discoveryCalculation = ((this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow)).toInt()) as int;
                 node = this.costArray[column]![row]!;
                 node.pathFindingNodeCostInfoP.totalCostP = 0;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
@@ -234,15 +234,15 @@ class PathFinder extends GeographicPathFinderBase {
             late PathFindingNodeCost neighbor;
             late PathFindingNodeCostInfo neighborInfo;
             int calculatedCost = 0;
-            for (int column = current.geographicMapCellPosition.getColumn() - 1; column < current.geographicMapCellPosition.getColumn() + 2; column++) {
-                for (int row = current.geographicMapCellPosition.getRow() - 1; row < current.geographicMapCellPosition.getRow() + 2; row++) {
+            for (int column = (current.geographicMapCellPosition.getColumn() - 1).toInt(); column < current.geographicMapCellPosition.getColumn() + 2; column++) {
+                for (int row = (current.geographicMapCellPosition.getRow() - 1).toInt(); row < current.geographicMapCellPosition.getRow() + 2; row++) {
                     if (column > 0 && row > 0 && column < allBinaryTiledLayer.getColumns() && row < allBinaryTiledLayer.getRows() && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))) {
                         neighbor = this.costArray[column]![row]!;
                         if (this.closedSet.contains(neighbor)) {
                             continue;
                         }
                         neighborInfo = neighbor.pathFindingNodeCostInfoP;
-                        calculatedCost = (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP) as int;
+                        calculatedCost = ((neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP).toInt()) as int;
                         if (calculatedCost < neighborInfo.totalCostP || !this.openPriorityQueue.contains(neighbor)) {
                             neighborInfo.totalCostP = calculatedCost;
                             neighbor.parent = current;

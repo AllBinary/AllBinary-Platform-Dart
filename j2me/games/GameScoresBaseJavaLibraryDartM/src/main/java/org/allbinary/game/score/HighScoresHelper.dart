@@ -64,7 +64,7 @@ class HighScoresHelper extends HighScoresHelperBase {
         }
         bool anyScores = false;
         late HighScores highScores;
-        for (int index = this.highScoresArrayP.length - 1; index >= 0; index--) {
+        for (int index = (this.highScoresArrayP.length - 1).toInt(); index >= 0; index--) {
             highScores = this.highScoresArrayP[index]!;
             if (highScores.getTotal() > 0) {
                 anyScores = true;

@@ -62,7 +62,7 @@ class TimeHudWidget extends BasicHud {
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.updateMaxWidth = font.getSize() * 5;
-        this.offset = (font.stringWidth(this.TIME_STRING) + MyFontProcessor.defaultStringWidth(font, 3)) as int;
+        this.offset = ((font.stringWidth(this.TIME_STRING) + MyFontProcessor.defaultStringWidth(font, 3)).toInt()) as int;
         super.updateMeasurement(graphics);
     }
     

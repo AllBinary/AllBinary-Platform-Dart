@@ -201,7 +201,7 @@ class GameCommandCanvas extends MyCanvas implements MenuListener, DisplayChangeE
 
     Rectangle createRectangle(int size) {
         final int height = size * this.fontHeight;
-        final int startY = (this.displayInfo.getLastHeight() * 2 ~/ 3) - height;
+        final int startY = ((this.displayInfo.getLastHeight() * 2 ~/ 3) - height).toInt();
         final PointFactory pointFactory = PointFactory.getInstance();
         final Rectangle rectangle = Rectangle(pointFactory.createXY(30, startY), this.displayInfo.getLastWidth() - 30, startY);
         return rectangle;

@@ -68,7 +68,7 @@ class LevelHudWidget extends BasicHud implements PaintableInterface {
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.updateMaxWidth = font.getSize() * 4;
-        this.offset = (font.charsWidth(this.levelString, 0, this.levelString.length) + font.getSize()) as int;
+        this.offset = ((font.charsWidth(this.levelString, 0, this.levelString.length) + font.getSize()).toInt()) as int;
         super.updateMeasurement(graphics);
     }
     

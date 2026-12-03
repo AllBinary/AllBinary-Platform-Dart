@@ -69,7 +69,7 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
         final UnitLayer unitLayer = ((collidableInterfaceCompositeInterface as dynamic) as UnitLayer);
         final AngleInfo angleInfo2 = unitLayer.getRotationAnimationInterface().getAngleInfoP();
         final AngleInfo angleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP();
-        final int angle = angleInfo.getAngle() - angleInfo2.getAngle();
+        final int angle = (angleInfo.getAngle() - angleInfo2.getAngle()).toInt();
         if (angle < 90 || angle > 270) {
             return true;
         } else if (angle >= 90 || angle <= 270) {
@@ -105,10 +105,10 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
         final TiledLayerUtil tiledLayerUtil = TiledLayerUtil.getInstance();
         final AllBinaryTiledLayer tiledLayer = basicGeographicMap.getAllBinaryTiledLayer();
         if (ownerLayer.getXP() < unitLayer.getXP() && ownerLayer.getX2() > unitLayer.getXP()) {
-            final int diff = ownerLayer.getWidth() + 1;
+            final int diff = (ownerLayer.getWidth() + 1).toInt();
             this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) {
-                int x = unitLayer.getXP() - diff;
+                int x = (unitLayer.getXP() - diff).toInt();
                 int y = ownerLayer.getYP();
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight());
@@ -116,7 +116,7 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
             }
             this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) {
-                int x = unitLayer.getXP() + diff;
+                int x = (unitLayer.getXP() + diff).toInt();
                 int y = unitLayer.getYP();
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight());
@@ -124,11 +124,11 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
             }
         }
         if (ownerLayer.getYP() < unitLayer.getYP() && ownerLayer.getY2() > unitLayer.getYP()) {
-            int diff = ownerLayer.getHeight() + 1;
+            int diff = (ownerLayer.getHeight() + 1).toInt();
             this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) {
                 int x = ownerLayer.getXP();
-                int y = unitLayer.getYP() - diff;
+                int y = (unitLayer.getYP() - diff).toInt();
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight());
                 ownerLayer.setPosition(x, y, ownerLayer.getZP());
@@ -136,7 +136,7 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
             this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList);
             if (!dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)) {
                 int x = unitLayer.getXP();
-                int y = unitLayer.getYP() + diff;
+                int y = (unitLayer.getYP() + diff).toInt();
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth());
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight());
                 unitLayer.setPosition(x, y, unitLayer.getZP());

@@ -58,7 +58,7 @@ class GameScrollMenuPaintable extends BasicGameDemoPaintable implements ColorCha
         scrollSelectionForm.setButtonBasicColor(basicColor);
         late ABTextItem item;
         late ABStringComponent stringComponent;
-        for (int index = scrollSelectionForm.size() - 1; index >= 0; index--) {
+        for (int index = (scrollSelectionForm.size() - 1).toInt(); index >= 0; index--) {
             item = (scrollSelectionForm.get(index) as ABTextItem);
             stringComponent = item.getLabelStringComponent();
             if (stringComponent != null) {

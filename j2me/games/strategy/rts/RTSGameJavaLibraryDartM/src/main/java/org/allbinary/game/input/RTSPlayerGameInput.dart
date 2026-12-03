@@ -195,8 +195,8 @@ class RTSPlayerGameInput extends PlayerGameInput {
         final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.gameCanvas.getLayerManager() as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        final int x = point.getX() + allBinaryTiledLayer.getXP();
-        final int y = point.getY() + allBinaryTiledLayer.getYP();
+        final int x = (point.getX() + allBinaryTiledLayer.getXP()).toInt();
+        final int y = (point.getY() + allBinaryTiledLayer.getYP()).toInt();
         GeographicMapCellPosition geographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(x, y);
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
@@ -230,7 +230,7 @@ class RTSPlayerGameInput extends PlayerGameInput {
         int width = 0;
         int height = 0;
         if (list.size() > 0) {
-            for (int index = list.size() - 1; index >= 0; index--) {
+            for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
                 RTSLayer rtsLayer = (list.get(index) as RTSLayer);
                 width = rtsLayer.getWidth();
                 height = rtsLayer.getHeight();

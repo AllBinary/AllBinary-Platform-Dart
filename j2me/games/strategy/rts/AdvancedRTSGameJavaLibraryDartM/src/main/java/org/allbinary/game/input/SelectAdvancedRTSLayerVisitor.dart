@@ -52,7 +52,7 @@ class SelectAdvancedRTSLayerVisitor extends Visitor {
             final BasicArrayList list = this.selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList();
             late RTSLayer currentRTSLayer;
             late UnitLayer unitLayer;
-            for (int index = list.size() - 1; index >= 0; index--) {
+            for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
                 currentRTSLayer = (list.get(index) as RTSLayer);
                 if (currentRTSLayer.getType() == UnitLayer.getStaticType()) {
                     unitLayer = (currentRTSLayer as UnitLayer);

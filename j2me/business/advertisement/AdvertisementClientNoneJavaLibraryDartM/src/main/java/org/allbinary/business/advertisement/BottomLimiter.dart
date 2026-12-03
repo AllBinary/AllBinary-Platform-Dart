@@ -61,7 +61,7 @@ class BottomLimiter {
         } else {
             this.deltaY = this.lower;
         }
-        this.bottom = (displayInfo.getLastHeight() - this.deltaY) as int;
+        this.bottom = ((displayInfo.getLastHeight() - this.deltaY).toInt()) as int;
     }
     
 

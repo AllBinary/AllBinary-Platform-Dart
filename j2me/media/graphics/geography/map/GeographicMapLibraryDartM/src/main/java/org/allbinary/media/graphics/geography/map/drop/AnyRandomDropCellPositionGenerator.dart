@@ -30,7 +30,7 @@ import 'package:allbinary/org/allbinary/media/graphics/geography/map/BasicGeogra
 import 'package:allbinary/org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.dart';
 
 class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
-    late BasicArrayList list;
+    dynamic list;
     late Object geographicMapInterface;
 
     // Java field initializers run after the base constructor
@@ -50,7 +50,7 @@ class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
         final BasicGeographicMapCellPositionFactory basicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         final MyRandomFactory randomFactory = MyRandomFactory.getInstance();
         final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        final int total = tiledLayer.getColumns() * tiledLayer.getRows();
+        final int total = (tiledLayer.getColumns() * tiledLayer.getRows()).toInt();
         int randomColumn = 0;
         int randomRow = 0;
         late GeographicMapCellPosition geographicMapCellPosition;

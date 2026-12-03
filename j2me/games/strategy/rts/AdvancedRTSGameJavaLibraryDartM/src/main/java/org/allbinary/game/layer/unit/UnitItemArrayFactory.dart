@@ -39,7 +39,7 @@ class UnitItemArrayFactory implements ItemArraySingletonFactoryInterface {
     static final List<ABCustomItem?> ITEMS = CustomItemUtil.getInstance().CUSTOM_ITEM_ARRAY;
     late CommonSeps commonSeps;
     late BasicColor basicColor;
-    late List<BasicGameResources?> resources;
+    dynamic resources;
 
     // Java field initializers run after the base constructor
     void initFieldsUnitItemArrayFactory() {
@@ -85,7 +85,7 @@ class UnitItemArrayFactory implements ItemArraySingletonFactoryInterface {
     
 
     int indexOf(BasicGameResources basicGameResources) {
-        for (int index = this.resources.length - 1; index >= 0; index--) {
+        for (int index = (this.resources.length - 1).toInt(); index >= 0; index--) {
             if (identical(this.resources[index]!, basicGameResources)) {
                 return index;
             }

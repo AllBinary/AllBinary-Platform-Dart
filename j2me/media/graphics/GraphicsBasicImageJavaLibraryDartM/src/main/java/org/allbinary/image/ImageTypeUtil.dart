@@ -46,7 +46,7 @@ class ImageTypeUtil {
 
     bool isSupported(String mediaFileType) {
         mediaFileType = mediaFileType.toLowerCase();
-        for (int index = this.list.size() - 1; index >= 0; index--) {
+        for (int index = (this.list.size() - 1).toInt(); index >= 0; index--) {
             String name = (this.list.get(index) as String);
             if (mediaFileType.compareTo(name) == 0) {
                 return true;

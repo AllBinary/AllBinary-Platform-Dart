@@ -88,10 +88,10 @@ class FlockingAI extends BasicAI {
 
     int getXYDistance(AllBinaryLayer allBinaryLayer) {
         final AllBinaryLayer ownerLayerInterface = this.getOwnerLayerInterface();
-        final int xTotalDistance = (allBinaryLayer.getXP() + allBinaryLayer.getHalfWidth()) - (ownerLayerInterface.getXP() + ownerLayerInterface.getHalfWidth());
-        final int yTotalDistance = (allBinaryLayer.getYP() + allBinaryLayer.getHalfHeight()) - (ownerLayerInterface.getYP() + ownerLayerInterface.getHalfHeight());
+        final int xTotalDistance = ((allBinaryLayer.getXP() + allBinaryLayer.getHalfWidth()) - (ownerLayerInterface.getXP() + ownerLayerInterface.getHalfWidth())).toInt();
+        final int yTotalDistance = ((allBinaryLayer.getYP() + allBinaryLayer.getHalfHeight()) - (ownerLayerInterface.getYP() + ownerLayerInterface.getHalfHeight())).toInt();
         final MathUtil mathUtil = MathUtil.getInstance();
-        final int totalDistance = mathUtil.abs(xTotalDistance) + mathUtil.abs(yTotalDistance);
+        final int totalDistance = (mathUtil.abs(xTotalDistance) + mathUtil.abs(yTotalDistance)).toInt();
         return totalDistance;
     }
 }

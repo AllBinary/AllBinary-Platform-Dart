@@ -921,7 +921,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
 
     void removeAllGameKeyInputListeners2() {
         this.logUtil.putF("Remove PlayerInput Listeners", this, "removeAllGameKeyInputListeners");
-        for (int index = this.localPlayerGameInputList.size() - 1; index >= 0; index--) {
+        for (int index = (this.localPlayerGameInputList.size() - 1).toInt(); index >= 0; index--) {
             PlayerGameInput playerGameInput = (this.localPlayerGameInputList.get(index) as PlayerGameInput);
             this.removeKeyInputListener(playerGameInput);
             playerGameInput.removeNonAIInputGameKeyEvents();
@@ -1026,7 +1026,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     void buildGame2() {
         PreLogUtil.put(StringMaker().append(this.gameInputStrings.ENABLE_PLAYER_GAME_INPUTS).appendint(this.localPlayerGameInputList.size()).toString(), this, this.BUILD_GAME);
         late PlayerGameInput playerGameInput;
-        for (int index = this.localPlayerGameInputList.size() - 1; index >= 0; index--) {
+        for (int index = (this.localPlayerGameInputList.size() - 1).toInt(); index >= 0; index--) {
             playerGameInput = (this.localPlayerGameInputList.get(index) as PlayerGameInput);
             PreLogUtil.put(StringMaker().append(this.gameInputStrings.ENABLE_PLAYER_GAME_INPUT).append(playerGameInput.toString()).toString(), this, this.BUILD_GAME);
             playerGameInput.removeNonAIInputGameKeyEvents();
@@ -1075,7 +1075,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     ABHashtable getCurrentStateHashtable() {
         final ABHashtable hashtable = this.stdUtil.createHashtable();
         final int level = this.gameLayerManager.getGameInfo().getCurrentLevel();
-        hashtable.put(GameInfo.LEVEL_NAME.toString(), jstr(level));
+        hashtable.put(GameInfo.LEVEL_NAME, jstr(level));
         this.logUtil.putF(StringMaker().append("End: ").append(this.stringUtil.toString1(hashtable)).toString(), this, "getCurrentStateHashtable");
         return hashtable;
     }
@@ -1460,7 +1460,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
 
     void clearPlayerGameInputList() {
         late PlayerGameInput playerGameInput;
-        for (int index = this.localPlayerGameInputList.size() - 1; index >= 0; index--) {
+        for (int index = (this.localPlayerGameInputList.size() - 1).toInt(); index >= 0; index--) {
             playerGameInput = (this.localPlayerGameInputList.get(index) as PlayerGameInput);
             this.gameKeyEventHandler.removeListener(playerGameInput);
         }

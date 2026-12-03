@@ -45,7 +45,7 @@ class PreGameScrollSelectionForm extends ScrollCurrentSelectionForm {
         throw JException('NoSuchMethodError', 'init');
     }
 
-    dynamic init$2(dynamic p0, dynamic p1) {
+    dynamic init$2(covariant dynamic p0, covariant dynamic p1) {
         return super.init(p0, p1);
     }
 

@@ -48,7 +48,7 @@ class NullWriter extends Writer {
         throw JException('NoSuchMethodError', 'write');
     }
 
-    dynamic write$1$L(dynamic p0) {
+    dynamic write$1$L(covariant dynamic p0) {
         return super.write(p0);
     }
 

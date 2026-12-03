@@ -41,7 +41,7 @@ abstract interface class PathFindingNodeCostInfoFactoryInterface implements Path
         throw JException('NoSuchMethodError', 'getTotalCost');
     }
 
-    dynamic getTotalCost$3(dynamic p0, dynamic p1, dynamic p2);
+    dynamic getTotalCost$3(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2);
 
     int getTotalCost$2(GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition);
 }

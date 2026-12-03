@@ -60,11 +60,11 @@ class RTSLayerHudPaintable extends SelectionHudPaintable implements UpdateMyFont
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
-        this.costY1 = (this.y + ((this.weaponProperties.length + 1) * this.fontHeight));
+        this.costY1 = ((this.y + ((this.weaponProperties.length + 1) * this.fontHeight)).toInt());
         if (!AndroidUtil.isAndroid()) {
             this.costY = this.costY1;
         } else {
-            this.costY = (this.y + ((this.weaponProperties.length + 2) * this.fontHeight));
+            this.costY = ((this.y + ((this.weaponProperties.length + 2) * this.fontHeight)).toInt());
         }
     }
     

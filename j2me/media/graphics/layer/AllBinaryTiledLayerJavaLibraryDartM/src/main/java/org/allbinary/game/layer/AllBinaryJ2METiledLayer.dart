@@ -107,7 +107,7 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
         throw JException('NoSuchMethodError', 'setPosition');
     }
 
-    dynamic setPosition$2(dynamic p0, dynamic p1) {
+    dynamic setPosition$2(covariant dynamic p0, covariant dynamic p1) {
         throw JException('AbstractMethodError', 'setPosition');
     }
 

@@ -47,7 +47,7 @@ class UpDownVectorAI extends BasicAI {
 
     @override
     void processAI(covariant AllBinaryLayerManager allBinaryLayerManager) {
-        final int y = this.getOwnerLayerInterface().getHeight() * 270;
+        final int y = (this.getOwnerLayerInterface().getHeight() * 270).toInt();
         if (this.index < 5) {
             final BasicDecimal basicDecimal = this.velocityInterface.getVelocityYBasicDecimalP();
             basicDecimal.setint(0);

@@ -44,7 +44,7 @@ import 'package:allbinary/org/allbinary/view/ViewPositionBase.dart';
 class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEventListenerInterface {
     late AllBinaryTiledLayer allBinaryTiledLayer;
     late BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
-    late BasicArrayList list;
+    dynamic list;
     late BasicArrayList basicColorList;
     late BasicArrayList positionList;
     late CircleFilledAnimation animationInterface;
@@ -117,7 +117,7 @@ class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEv
             BasicColor basicColor = colorCompositeInterface.getBasicColorP();
             this.basicColorList.add(basicColor);
             this.positionList.add(point);
-            layerIndex = (this.basicColorList.size() - 1) as int;
+            layerIndex = ((this.basicColorList.size() - 1).toInt()) as int;
         } else {
             this.positionList.set(layerIndex, point);
         }

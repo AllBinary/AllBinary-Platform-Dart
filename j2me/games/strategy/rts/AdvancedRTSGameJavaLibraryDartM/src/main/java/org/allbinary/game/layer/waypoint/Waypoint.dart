@@ -114,7 +114,7 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     GeographicMapCellPosition getEndGeographicMapCellPosition(GeographicMapCellPosition startGeographicMapCellPosition) {
         GeographicMapCellPosition endGeographicMapCellPosition = (this.basicArrayListUtil.getRandom(this.endList) as GeographicMapCellPosition);
         if (identical(startGeographicMapCellPosition, endGeographicMapCellPosition)) {
-            for (int index = this.endList.size() - 1; index >= 0; index--) {
+            for (int index = (this.endList.size() - 1).toInt(); index >= 0; index--) {
                 endGeographicMapCellPosition = (this.endList.get(index) as GeographicMapCellPosition);
                 if (!identical(startGeographicMapCellPosition, endGeographicMapCellPosition)) {
                     break;

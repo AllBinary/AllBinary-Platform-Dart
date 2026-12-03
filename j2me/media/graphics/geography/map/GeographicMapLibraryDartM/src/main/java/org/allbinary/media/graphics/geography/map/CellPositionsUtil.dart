@@ -48,8 +48,8 @@ class CellPositionsUtil {
     BasicArrayList getAll(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition topRightGeographicMapCellPosition, int columns, int rows, BasicArrayList reusableList) {
         reusableList.clear();
         final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
-        final int lastColumn = topRightGeographicMapCellPosition.getColumn() + columns;
-        final int lastRow = topRightGeographicMapCellPosition.getRow() + rows;
+        final int lastColumn = (topRightGeographicMapCellPosition.getColumn() + columns).toInt();
+        final int lastRow = (topRightGeographicMapCellPosition.getRow() + rows).toInt();
         if ((columns > 1 && lastColumn > geographicMapInterface.getAllBinaryTiledLayer().getColumns()) || (rows > 1 && lastRow > geographicMapInterface.getAllBinaryTiledLayer().getRows())) {
             return reusableList;
         }
@@ -65,10 +65,10 @@ class CellPositionsUtil {
 
     BasicArrayList getAllSurrounding(BasicGeographicMap geographicMapInterface, BasicArrayList occupyList, BasicArrayList reusableList) {
         reusableList.clear();
-        for (int index = occupyList.size() - 1; index >= 0; index--) {
+        for (int index = (occupyList.size() - 1).toInt(); index >= 0; index--) {
             final GeographicMapCellPosition layerGeographicMapCellPosition = (occupyList.get(index) as GeographicMapCellPosition);
             final BasicArrayList surroundingGeographicMapCellPositionList = this.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList);
-            for (int index2 = surroundingGeographicMapCellPositionList.size() - 1; index2 >= 0; index2--) {
+            for (int index2 = (surroundingGeographicMapCellPositionList.size() - 1).toInt(); index2 >= 0; index2--) {
                 final GeographicMapCellPosition geographicMapCellPosition = (surroundingGeographicMapCellPositionList.get(index2) as GeographicMapCellPosition);
                 if (!reusableList.contains(geographicMapCellPosition) && !occupyList.contains(geographicMapCellPosition)) {
                     reusableList.add(geographicMapCellPosition);
@@ -86,8 +86,8 @@ class CellPositionsUtil {
         int row = 0;
         int column = 0;
         for (int index = 0; index < 8; index++) {
-            column = (layerGeographicMapCellPosition.getColumn() + this.surroundArray[index]![0]) as int;
-            row = (layerGeographicMapCellPosition.getRow() + this.surroundArray[index]![1]) as int;
+            column = ((layerGeographicMapCellPosition.getColumn() + this.surroundArray[index]![0]).toInt()) as int;
+            row = ((layerGeographicMapCellPosition.getRow() + this.surroundArray[index]![1]).toInt()) as int;
             if (tiledLayer.isOnTileLayer(column, row)) {
                 final GeographicMapCellPosition geographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row);
                 reusableSurroundingList.add(geographicMapCellPosition);

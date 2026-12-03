@@ -58,8 +58,8 @@ class CustomMapGenerator extends CustomMapGeneratorBase {
     @override
     void copyMapIntoCustomMap() {
         List<List<int>?> mapArray = this.raceTrackGeographicMap.getRaceTrackData().getMapArray();
-        int startIndex2 = mapArray[0]!.length - 1;
-        for (int index = mapArray.length - 1; index >= 0; index--) {
+        int startIndex2 = (mapArray[0]!.length - 1).toInt();
+        for (int index = (mapArray.length - 1).toInt(); index >= 0; index--) {
             for (int index2 = startIndex2; index2 >= 0; index2--) {
                 this.customMapArray[index]![index2] = this.getCustomType(index2, index, mapArray[index]![index2]);
             }

@@ -59,7 +59,7 @@ class FullScreenPaintable extends Paintable implements UpdateMyFontInterface {
     @override
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        this.Y = (4 * font.getHeight()) as int;
+        this.Y = ((4 * font.getHeight()).toInt()) as int;
         this.beginWidth = (font.stringWidth(this.FULLSCREEN_TEXT) >> 1);
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

@@ -53,7 +53,7 @@ class DropCellPositionHistory {
     
 
     void addAll(BasicArrayList list, AllBinaryLayer layerInterface) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             this.add((list.get(index) as CellPosition), layerInterface);
         }
     }
@@ -92,7 +92,7 @@ class DropCellPositionHistory {
     
 
     bool anyCellPositionWithDrop(BasicArrayList list) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             if (this.isCellPositionWithDrop((list.get(index) as CellPosition))) {
                 return true;
             }
@@ -103,7 +103,7 @@ class DropCellPositionHistory {
 
     CellPosition getCellPositionWithDrop(BasicArrayList list) {
         late CellPosition cellPosition;
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             cellPosition = (list.get(index) as CellPosition);
             if (this.isCellPositionWithDrop(cellPosition)) {
                 return cellPosition;

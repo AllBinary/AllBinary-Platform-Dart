@@ -43,7 +43,7 @@ class GeologicalGeographicMapCellPositionFactory implements GeographicMapCellPos
     @override
     GeographicMapCellPosition getInstance7(covariant BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height) {
         AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        int resources = this.resourcePerMapCellType[tiledLayer.getCell(i_column, i_row)] + MyRandomFactory.getInstance().getAbsoluteNextInt(1000);
+        int resources = (this.resourcePerMapCellType[tiledLayer.getCell(i_column, i_row)] + MyRandomFactory.getInstance().getAbsoluteNextInt(1000)).toInt();
         return GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, GeologicalResource(resources));
     }
 }

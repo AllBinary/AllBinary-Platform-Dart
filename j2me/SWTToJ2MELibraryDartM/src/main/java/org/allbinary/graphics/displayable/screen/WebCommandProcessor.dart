@@ -32,7 +32,7 @@ class WebCommandProcessor {
     static final WebCommandProcessor instance = WebCommandProcessor();
     late LogUtil logUtil;
     late AboutCommandProcessor aboutCommandProcessor;
-    late BasicArrayList list;
+    dynamic list;
 
     // Java field initializers run after the base constructor
     void initFieldsWebCommandProcessor() {

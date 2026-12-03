@@ -283,7 +283,7 @@ class ScrollSelectionForm extends PaintableForm {
         } else {
             throw JException('Exception', formTypeFactory.UNK);
         }
-        final int max = this.size() - 1;
+        final int max = (this.size() - 1).toInt();
         if (index < 0) {
             this.setSelectedIndex(0);
         } else if (index > max) {

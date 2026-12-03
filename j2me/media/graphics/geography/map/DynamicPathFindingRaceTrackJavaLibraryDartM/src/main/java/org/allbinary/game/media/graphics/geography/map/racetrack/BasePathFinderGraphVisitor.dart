@@ -62,7 +62,7 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
         throw JException('NoSuchMethodError', 'visit');
     }
 
-    dynamic visit$3$O_BasicArrayList_BasicArrayList(dynamic p0, dynamic p1, dynamic p2) {
+    dynamic visit$3$O_BasicArrayList_BasicArrayList(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2) {
         return super.visit(p0, p1, p2);
     }
 
@@ -71,7 +71,7 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
     
 
     void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
-        for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
+        for (int index = (startPathFindingNodeList.size() - 1).toInt(); index >= 0; index--) {
             PathFindingNode startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             pathList.remove(startPathFindingNode.geographicMapCellPosition);
             pathList.addAt(0, startPathFindingNode.geographicMapCellPosition);
@@ -90,7 +90,7 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
         throw JException('NoSuchMethodError', 'isValid');
     }
 
-    dynamic isValid$1$O(dynamic p0) {
+    dynamic isValid$1$O(covariant dynamic p0) {
         return super.isValid(p0);
     }
 
@@ -114,7 +114,7 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
         throw JException('NoSuchMethodError', 'getInvalidReason');
     }
 
-    dynamic getInvalidReason$1$O(dynamic p0) {
+    dynamic getInvalidReason$1$O(covariant dynamic p0) {
         return super.getInvalidReason(p0);
     }
 

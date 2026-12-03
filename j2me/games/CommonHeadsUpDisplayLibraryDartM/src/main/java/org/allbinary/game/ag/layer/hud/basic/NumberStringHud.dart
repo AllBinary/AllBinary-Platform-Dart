@@ -68,7 +68,7 @@ class NumberStringHud extends BasicHud implements PaintableInterface {
     @override
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        this.offset = (font.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font)) as int;
+        this.offset = ((font.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font)).toInt()) as int;
         super.updateMeasurement(graphics);
     }
     

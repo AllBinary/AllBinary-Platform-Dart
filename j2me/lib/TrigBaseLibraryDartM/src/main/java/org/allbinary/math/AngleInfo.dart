@@ -50,7 +50,7 @@ class AngleInfo {
     
 
     void adjustAngle(int frame) {
-        final int newAngle = this.angleIncrementInfo.getAngleIncrement() * frame - 90;
+        final int newAngle = (this.angleIncrementInfo.getAngleIncrement() * frame - 90).toInt();
         this.setAngle((this.frameUtil.adjustAngleToFrameAngle(newAngle)).toSigned(16));
     }
     

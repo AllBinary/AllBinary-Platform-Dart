@@ -74,9 +74,9 @@ class LayerPlacer {
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
             point = (this.enumerationUtil.nextElement(enumeration) as GPoint);
             layerHashtable = (hashtable.get(point) as ABHashtable);
-            x = (point.getX() + relativePoint.getX()) as int;
-            y = (point.getY() + relativePoint.getY()) as int;
-            z = (point.getZ() + relativePoint.getZ()) as int;
+            x = ((point.getX() + relativePoint.getX()).toInt()) as int;
+            y = ((point.getY() + relativePoint.getY()).toInt()) as int;
+            z = ((point.getZ() + relativePoint.getZ()).toInt()) as int;
             layerInterface = layerInterfaceFactory.getNexInstance(layerHashtable, x, y, z);
             this.layerInterfaceVisitor.visit(layerInterface);
         }

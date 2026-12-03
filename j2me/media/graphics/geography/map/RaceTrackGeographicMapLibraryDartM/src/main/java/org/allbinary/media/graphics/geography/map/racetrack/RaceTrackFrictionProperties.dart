@@ -32,8 +32,8 @@ class RaceTrackFrictionProperties {
 
     RaceTrackFrictionProperties(int roadFriction, int groundFriction) {
         this.initFieldsRaceTrackFrictionProperties();
-        this.ROAD_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - roadFriction) as int;
-        this.GROUND_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - groundFriction) as int;
+        this.ROAD_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - roadFriction).toInt()) as int;
+        this.GROUND_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - groundFriction).toInt()) as int;
     }
     
 

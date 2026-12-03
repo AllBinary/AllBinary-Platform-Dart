@@ -60,7 +60,7 @@ class KeylessBasicArrayListCache extends IndexedBasicArrayListCache {
     void clear() {
         super.clear();
         late BasicArrayList basicArrayList;
-        for (int index = this.list.size() - 1; index >= 0; index--) {
+        for (int index = (this.list.size() - 1).toInt(); index >= 0; index--) {
             basicArrayList = ((this.list.objectArray[index]! as BasicArrayList));
             basicArrayList.clear();
         }
@@ -74,7 +74,7 @@ class KeylessBasicArrayListCache extends IndexedBasicArrayListCache {
         stringBuffer.appendint(this.list.size());
         final String S_LABEL = " s: ";
         late BasicArrayList basicArrayList;
-        for (int index = this.list.size() - 1; index >= 0; index--) {
+        for (int index = (this.list.size() - 1).toInt(); index >= 0; index--) {
             stringBuffer.append(S_LABEL);
             basicArrayList = ((this.list.objectArray[index]! as BasicArrayList));
             stringBuffer.appendint(basicArrayList.size());

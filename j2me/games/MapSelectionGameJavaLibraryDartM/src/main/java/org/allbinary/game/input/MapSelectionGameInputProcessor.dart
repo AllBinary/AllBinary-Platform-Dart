@@ -152,7 +152,7 @@ class MapSelectionRunnable extends ABRunnable {
             try {
                 this.setRunning(true);
                 SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance());
-                final int track = this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex() + 1;
+                final int track = (this.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex() + 1).toInt();
                 final int wave = this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface.getFirstWaveWithTrack(track);
                 this.inputProcessor.gameCanvas.getLayerManager().getGameInfo().setCurrentLevel(wave);
                 this.inputProcessor.gameCanvas.buildGameInit(false);

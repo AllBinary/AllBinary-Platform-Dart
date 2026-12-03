@@ -56,7 +56,7 @@ class UpKeyEventHandler extends UpKeyEventHandlerBase {
     @override
     void removeAllListeners() {
         super.removeAllListeners();
-        for (int index = UpKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (UpKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             UpKeyEventHandler.instanceArray[index]!.removeAllListeners();
         }
     }
@@ -65,7 +65,7 @@ class UpKeyEventHandler extends UpKeyEventHandlerBase {
     @override
     void removeListenerSingleThreaded(covariant EventListenerInterface eventListenerInterface) {
         super.removeListenerSingleThreaded(eventListenerInterface);
-        for (int index = UpKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (UpKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             UpKeyEventHandler.instanceArray[index]!.removeListenerSingleThreaded(eventListenerInterface);
         }
     }
@@ -74,7 +74,7 @@ class UpKeyEventHandler extends UpKeyEventHandlerBase {
     @override
     void removeListener(covariant EventListenerInterface eventListenerInterface) {
         super.removeListener(eventListenerInterface);
-        for (int index = UpKeyEventHandler.instanceArray.length - 1; index >= 0; index--) {
+        for (int index = (UpKeyEventHandler.instanceArray.length - 1).toInt(); index >= 0; index--) {
             UpKeyEventHandler.instanceArray[index]!.removeListener(eventListenerInterface);
         }
     }

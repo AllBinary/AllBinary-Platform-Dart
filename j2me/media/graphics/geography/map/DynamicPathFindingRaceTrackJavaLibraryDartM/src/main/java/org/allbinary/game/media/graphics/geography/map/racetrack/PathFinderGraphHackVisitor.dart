@@ -60,11 +60,10 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
         throw JException('NoSuchMethodError', 'visit');
     }
 
-    dynamic visit$3$O_BasicArrayList_BasicArrayList(dynamic p0, dynamic p1, dynamic p2) {
+    dynamic visit$3$O_BasicArrayList_BasicArrayList(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2) {
         throw JException('AbstractMethodError', 'visit');
     }
 
-    @override
     void visit$3$SimpleWeightedGraph_BasicArrayList_BasicArrayList(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
@@ -75,7 +74,7 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
     void fixStart(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList) {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         AllBinaryTiledLayer tiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
-        for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
+        for (int index = (startPathFindingNodeList.size() - 1).toInt(); index >= 0; index--) {
             PathFindingNode startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             GeographicMapCellPosition geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition;
             int column = geographicMapCellPosition.getColumn();
@@ -92,7 +91,7 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
     void fixEnd(SimpleWeightedGraph graph, BasicArrayList endPathFindingNodeList) {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         AllBinaryTiledLayer tiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
-        for (int index = endPathFindingNodeList.size() - 1; index >= 0; index--) {
+        for (int index = (endPathFindingNodeList.size() - 1).toInt(); index >= 0; index--) {
             PathFindingNode endPathFindingNode = (endPathFindingNodeList.get(index) as PathFindingNode);
             GeographicMapCellPosition geographicMapCellPosition = endPathFindingNode.geographicMapCellPosition;
             graph.addVertex(geographicMapCellPosition);
@@ -111,7 +110,7 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         RaceTrackGeographicMap raceTrackGeographicMap = (this.geographicMapInterface as RaceTrackGeographicMap);
         List<CellPosition?> CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
-        for (int index = CellPositionArray.length - 1; index >= 0; index--) {
+        for (int index = (CellPositionArray.length - 1).toInt(); index >= 0; index--) {
             CellPosition overPassGeographicMapCellPosition = CellPositionArray[index]!;
             this.logUtil.putF("Fixing Over Pass: " + jstr(overPassGeographicMapCellPosition.getColumn()) + ", " + jstr(overPassGeographicMapCellPosition.getRow()), this, "fixOverPassEdges");
             GeographicMapCellPosition underPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow());
@@ -127,7 +126,7 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
     
 
     void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
-        for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
+        for (int index = (startPathFindingNodeList.size() - 1).toInt(); index >= 0; index--) {
             PathFindingNode endPathFindingNode = (endPathFindingNodeList.get(index) as PathFindingNode);
             PathFindingNode startPathFindingNode = (startPathFindingNodeList.get(index) as PathFindingNode);
             if (BasicGeographicMapUtil.getInstance().isSameCellPosition(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)) {
@@ -145,7 +144,7 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
         BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
         RaceTrackGeographicMap raceTrackGeographicMap = (this.geographicMapInterface as RaceTrackGeographicMap);
         List<CellPosition?> CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
-        for (int index = CellPositionArray.length - 1; index >= 0; index--) {
+        for (int index = (CellPositionArray.length - 1).toInt(); index >= 0; index--) {
             CellPosition overPassGeographicMapCellPosition = CellPositionArray[index]!;
             GeographicMapCellPosition underPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow());
             int indexOf = pathList.indexOf(overPassGeographicMapCellPosition);
@@ -167,11 +166,10 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
         throw JException('NoSuchMethodError', 'isValid');
     }
 
-    dynamic isValid$1$O(dynamic p0) {
+    dynamic isValid$1$O(covariant dynamic p0) {
         throw JException('AbstractMethodError', 'isValid');
     }
 
-    @override
     bool isValid$1$GraphPath(GraphPath graphPath) {
         if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
             return true;

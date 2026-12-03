@@ -29,7 +29,7 @@ import 'package:allbinary/org/allbinary/media/graphics/geography/map/event/Geogr
 
 class GeographicMapCellPositionEventHandler extends BasicEventHandler {
     static GeographicMapCellPositionEventHandler instance = GeographicMapCellPositionEventHandler();
-    late BasicArrayList list;
+    dynamic list;
 
     // Java field initializers run after the base constructor
     void initFieldsGeographicMapCellPositionEventHandler() {

@@ -41,7 +41,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     static final List<GeographicMapCellHistory?> NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = List<GeographicMapCellHistory?>.filled(0, null);
     late LogUtil logUtil;
     late BooleanFactory booleanFactory;
-    late BasicArrayList list;
+    dynamic list;
     late BasicArrayList visitedList;
     late String MISSED_INFO;
     late Animation animation;
@@ -233,7 +233,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     bool isPortionVisited(BasicDecimal basicDecimal) {
         final int size = this.getSize();
         final int numberRequired = (size << basicDecimal.getScaledFactor()) ~/ (basicDecimal.getUnscaled()).toSigned(32);
-        final int numberNotVisited = this.getSize() - 1 - this.totalVisited;
+        final int numberNotVisited = (this.getSize() - 1 - this.totalVisited).toInt();
         if (size - numberNotVisited > numberRequired) {
             return true;
         } else {
@@ -254,8 +254,8 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     
 
     void paintNotVisitedRelativeToPoint(Graphics graphics, AllBinaryTiledLayer tiledLayer, GPoint point) {
-        final int x = point.getX() - tiledLayer.getXP();
-        final int y = point.getY() - tiledLayer.getYP();
+        final int x = (point.getX() - tiledLayer.getXP()).toInt();
+        final int y = (point.getY() - tiledLayer.getYP()).toInt();
         if (this.halfWidth == 0) {
             this.halfWidth = (graphics.getFont().stringWidth(this.MISSED_INFO) >> 1);
         }

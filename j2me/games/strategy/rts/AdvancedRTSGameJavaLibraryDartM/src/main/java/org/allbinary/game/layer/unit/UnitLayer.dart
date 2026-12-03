@@ -249,7 +249,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         hashtable.put(AllBinaryGameLayerManager.ID, this.allBinaryGameLayerManagerP);
         this.setWaypointBehavior(UnitWaypointBehavior2(this, (this.waypointLayerInterfaceFactoryInterface.getNextInstance(hashtable, this.x, this.y, this.z) as AdvancedRTSGameLayer)));
         final Features features = Features.getInstance();
-        final WaypointBase waypoint = (J2MEUtil.isHTML() ? MultipassNoCacheWaypoint(this, AttackSound.getInstance()) : NoCacheWaypoint(this, AttackSound.getInstance()));
+        final WaypointBase waypoint = (((J2MEUtil.isHTML() ? MultipassNoCacheWaypoint(this, AttackSound.getInstance()) : NoCacheWaypoint(this, AttackSound.getInstance())) as dynamic) as WaypointBase);
         this.getWaypointBehavior().setWaypoint(waypoint);
         super.updateWaypointBehavior(geographicMapInterface);
         this.initRangeHack();
@@ -273,7 +273,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
             final GeographicMapCellPosition currentGeographicMapCellPosition = this.getCurrentGeographicMapCellPosition();
             this.sensorGeographicMapCellPositionList.clear();
             this.sensorGeographicMapCellPositionList.add(currentGeographicMapCellPosition);
-            final int sensorRange = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
+            final int sensorRange = (this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER).toInt();
             final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
             final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
             final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
@@ -351,7 +351,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         int closestIndex = -1;
         int shortestDistance = Integer.MAX_VALUE;
         int currentDistance = Integer.MAX_VALUE;
-        for (int index = pathsList.size() - 1; index >= 0; index--) {
+        for (int index = (pathsList.size() - 1).toInt(); index >= 0; index--) {
             final BasicArrayList geographicMapCellPositionBasicArrayList = (pathsList.get(index) as BasicArrayList);
             final GeographicMapCellPosition geographicMapCellPosition = (geographicMapCellPositionBasicArrayList.get(geographicMapCellPositionBasicArrayList.size() - 1) as GeographicMapCellPosition);
             currentDistance = this.layerDistanceUtil_jfield.getDistanceAt(this, geographicMapCellPosition.getMidPoint());
@@ -405,7 +405,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         final WeaponProperties weaponProperties = basicWeaponPart.getWeaponProperties();
         this.weaponRange = weaponProperties.getRange();
         this.initRangeAnimation = AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory.GREEN);
-        final int sensorRange = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
+        final int sensorRange = (this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER).toInt();
         this.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory.RED);
         this.getUnitWaypointBehavior().initRange(this.weaponRange);
         this.fireTimeHelper.delay = ((weaponProperties.getReloadTime()).toSigned(32));
@@ -417,7 +417,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         if (!this.getHealthInterface().isAlive()) {
             if (this.isReadyForExplosion()) {
                 final int currentFrame = this.destroyAnimationInterface.getFrame();
-                final int size = this.destroyAnimationInterface.getSize() - 1;
+                final int size = (this.destroyAnimationInterface.getSize() - 1).toInt();
                 if (currentFrame == size) {
                     if (!this.getHealthInterface().isAlive()) {
                         this.setDestroyed(true);
@@ -571,8 +571,8 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         final WaypointBehaviorBase waypointBehaviorBase = (this.waypointBehaviorBase as WaypointBehaviorBase);
         final GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition();
         final GPoint point = nextUnvisitedPathGeographicMapCellPosition.getMidPoint();
-        final int dx = (this.getXP() + this.getHalfWidth()) - point.getX();
-        final int dy = (this.getYP() + this.getHalfHeight()) - point.getY();
+        final int dx = ((this.getXP() + this.getHalfWidth()) - point.getX()).toInt();
+        final int dy = ((this.getYP() + this.getHalfHeight()) - point.getY()).toInt();
         this.rtsLogHelper.trackTo(this, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason);
         this.trackToDXY(dx, dy);
     }
@@ -636,7 +636,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
                         this.handleDeltalY(dx, dy);
                     }
                 }
-                int deltaAngle2 = this.movementAngle.getValue() - angle;
+                int deltaAngle2 = (this.movementAngle.getValue() - angle).toInt();
                 if (deltaAngle2 > 0) {
                     this.rtsLogHelper.rotateRight(this);
                     this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT));
@@ -684,7 +684,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     void trackToDXYTargetAngle(int dx, int dy, int targetAngle) {
         final BasicArrayList list = this.getUnitWaypointBehavior().getSteeringVisitorList();
         if (list.size() > 0) {
-            for (int index = list.size() - 1; index >= 0; index--) {
+            for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
                 final SteeringVisitor steeringVisitor = (list.get(index) as SteeringVisitor);
                 final dynamic anyType = steeringVisitor.visit(this);
                 if (anyType == null) {
@@ -729,11 +729,10 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         throw JException('NoSuchMethodError', 'move');
     }
 
-    dynamic move$2(dynamic p0, dynamic p1) {
+    dynamic move$2(covariant dynamic p0, covariant dynamic p1) {
         throw JException('AbstractMethodError', 'move');
     }
 
-    @override
     void move$0() {
         try {
             final VelocityProperties velocityProperties = this.getVehicleProperties().getVelocityProperties();

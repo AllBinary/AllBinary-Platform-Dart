@@ -108,7 +108,7 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
             this.logUtil.putF("Top", this, "scrollY");
         } else if (anchor == Graphics.BOTTOM) {
             this.logUtil.putF("Bottom", this, "scrollY");
-            int diffY = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight());
+            int diffY = ((terrainTiledLayer.getHeight() - displayInfo.getLastHeight()).toInt());
             this.move(0, diffY);
         } else if (anchor == Graphics.VCENTER) {
             this.logUtil.putF("Center", this, "scrollY");
@@ -121,7 +121,7 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
     
 
     void up() {
-        int y = this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10;
+        int y = (this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10).toInt();
         if (this.keepOnMapMinY(y)) {
             this.move(0, -10);
         }
@@ -129,7 +129,7 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
     
 
     void down() {
-        int y = -this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10;
+        int y = (-this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10).toInt();
         if (this.keepOnMapMaxY(y)) {
             this.move(0, 10);
         }
@@ -137,7 +137,7 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
     
 
     void right() {
-        int x = this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10;
+        int x = (this.geographicMapInterface.getAllBinaryTiledLayer().getYP() + 10).toInt();
         if (this.keepOnMapMinX(x)) {
             this.move(10, 0);
         }
@@ -145,7 +145,7 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
     
 
     void left() {
-        int x = -this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10;
+        int x = (-this.geographicMapInterface.getAllBinaryTiledLayer().getYP() - 10).toInt();
         if (this.keepOnMapMaxX(x)) {
             this.move(-10, 0);
         }

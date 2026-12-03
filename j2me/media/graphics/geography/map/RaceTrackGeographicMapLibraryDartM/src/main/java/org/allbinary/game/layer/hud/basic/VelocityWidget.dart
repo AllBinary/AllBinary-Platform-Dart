@@ -70,8 +70,8 @@ class VelocityWidget extends BasicHud {
         final Font font = graphics.getFont();
         this.updateMaxWidth = font.getSize() * (5 + MathUtil.getInstance().getTotalDigits(this.powerOfTenVelocity) + 1);
         super.updateMeasurement(graphics);
-        this.offset = (MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2)) as int;
-        this.offset2 = (this.offset - MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2)) as int;
+        this.offset = ((MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2)).toInt()) as int;
+        this.offset2 = ((this.offset - MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2)).toInt()) as int;
     }
     
 
@@ -94,7 +94,7 @@ class VelocityWidget extends BasicHud {
         if (lastVelocity != this.velocity) {
             this.string = this.primitiveLongUtil.getCharArray(this.velocity * 18);
             if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
-                this.totalDigits = (this.primitiveLongUtil.getCurrentTotalDigits() + 1) as int;
+                this.totalDigits = ((this.primitiveLongUtil.getCurrentTotalDigits() + 1).toInt()) as int;
             } else {
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits();
             }

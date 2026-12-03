@@ -102,7 +102,7 @@ class RTSLayerUtil {
     
 
     int getWeaponPropertiesCost(WeaponProperties weaponProperties) {
-        int cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((this.MAX_RELOAD_TIME ~/ weaponProperties.getReloadTime()) >> 1));
+        int cost = ((weaponProperties.getDamage() + weaponProperties.getRange() + ((this.MAX_RELOAD_TIME ~/ weaponProperties.getReloadTime()) >> 1)).toInt());
         cost = this.getCostExponential(cost);
         return (cost).toSigned(32);
     }
@@ -166,7 +166,7 @@ class RTSLayerUtil {
 
     void destroyAndClear(BasicArrayList list) {
         late RTSLayer rtsLayer;
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             rtsLayer = (list.get(index) as RTSLayer);
             rtsLayer.setDestroyed(true);
         }

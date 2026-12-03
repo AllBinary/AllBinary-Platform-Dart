@@ -88,9 +88,9 @@ class BasicGraphicsPipeline {
             if (secondPoint.getX() != 1000) {
                 sin = this.noDecimalTrigTable.sin(angle);
                 cos = this.noDecimalTrigTable.cos(angle);
-                y = (secondPoint.getY() * sin) as int;
-                secondX = ((secondPoint.getX() * cos) - y) as int;
-                secondY = ((secondPoint.getX() * sin) + (secondPoint.getY() * cos)) as int;
+                y = ((secondPoint.getY() * sin).toInt()) as int;
+                secondX = (((secondPoint.getX() * cos) - y).toInt()) as int;
+                secondY = (((secondPoint.getX() * sin) + (secondPoint.getY() * cos)).toInt()) as int;
                 point = pointFactory.createXY((secondX).toSigned(32) ~/ 10000, (secondY).toSigned(32) ~/ 10000);
                 newBasicArrayList.add(point);
             } else {
@@ -114,9 +114,9 @@ class BasicGraphicsPipeline {
             if (secondPoint.getX() != 1000) {
                 newX = 0;
                 if (secondPoint.getX() > halfWidth) {
-                    newX = (halfWidth - (secondPoint.getX() - halfWidth)) as int;
+                    newX = ((halfWidth - (secondPoint.getX() - halfWidth)).toInt()) as int;
                 } else {
-                    newX = (halfWidth + (halfWidth - secondPoint.getX())) as int;
+                    newX = ((halfWidth + (halfWidth - secondPoint.getX())).toInt()) as int;
                 }
                 point = pointFactory.createXY(newX, secondPoint.getY());
                 newBasicArrayList.add(point);

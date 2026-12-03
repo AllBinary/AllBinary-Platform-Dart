@@ -61,7 +61,7 @@ class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
         throw JException('NoSuchMethodError', 'terrainEvent');
     }
 
-    dynamic terrainEvent$6(dynamic p0, dynamic p1, dynamic p2, dynamic p3, dynamic p4, dynamic p5) {
+    dynamic terrainEvent$6(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2, covariant dynamic p3, covariant dynamic p4, covariant dynamic p5) {
         return super.terrainEvent(p0, p1, p2, p3, p4, p5);
     }
 

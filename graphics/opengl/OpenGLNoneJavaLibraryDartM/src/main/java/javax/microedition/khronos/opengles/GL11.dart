@@ -176,7 +176,7 @@ abstract interface class GL11 implements GL10 {
         throw JException('NoSuchMethodError', 'glColorPointer');
     }
 
-    dynamic glColorPointer$4$I_I_I_Buffer(dynamic p0, dynamic p1, dynamic p2, dynamic p3);
+    dynamic glColorPointer$4$I_I_I_Buffer(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2, covariant dynamic p3);
 
     void glColorPointer$4$I_I_I_I(int size, int type, int stride, int offset);
     
@@ -212,7 +212,7 @@ abstract interface class GL11 implements GL10 {
         throw JException('NoSuchMethodError', 'glDrawElements');
     }
 
-    dynamic glDrawElements$4$I_I_I_Buffer(dynamic p0, dynamic p1, dynamic p2, dynamic p3);
+    dynamic glDrawElements$4$I_I_I_Buffer(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2, covariant dynamic p3);
 
     void glDrawElements$4$I_I_I_I(int mode, int count, int type, int offset);
     
@@ -401,7 +401,7 @@ abstract interface class GL11 implements GL10 {
         throw JException('NoSuchMethodError', 'glNormalPointer');
     }
 
-    dynamic glNormalPointer$3$I_I_Buffer(dynamic p0, dynamic p1, dynamic p2);
+    dynamic glNormalPointer$3$I_I_Buffer(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2);
 
     void glNormalPointer$3$I_I_I(int type, int stride, int offset);
     
@@ -440,7 +440,7 @@ abstract interface class GL11 implements GL10 {
         throw JException('NoSuchMethodError', 'glTexCoordPointer');
     }
 
-    dynamic glTexCoordPointer$4$I_I_I_Buffer(dynamic p0, dynamic p1, dynamic p2, dynamic p3);
+    dynamic glTexCoordPointer$4$I_I_I_Buffer(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2, covariant dynamic p3);
 
     void glTexCoordPointer$4$I_I_I_I(int size, int type, int stride, int offset);
     
@@ -515,7 +515,7 @@ abstract interface class GL11 implements GL10 {
         throw JException('NoSuchMethodError', 'glVertexPointer');
     }
 
-    dynamic glVertexPointer$4$I_I_I_Buffer(dynamic p0, dynamic p1, dynamic p2, dynamic p3);
+    dynamic glVertexPointer$4$I_I_I_Buffer(covariant dynamic p0, covariant dynamic p1, covariant dynamic p2, covariant dynamic p3);
 
     void glVertexPointer$4$I_I_I_I(int size, int type, int stride, int offset);
 }

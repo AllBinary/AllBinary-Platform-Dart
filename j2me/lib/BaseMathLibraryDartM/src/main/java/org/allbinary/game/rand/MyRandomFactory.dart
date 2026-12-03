@@ -52,7 +52,7 @@ class MyRandomFactory {
     
 
     int getNextInt(int range) {
-        int div = (Integer.MAX_VALUE ~/ range) + 1;
+        int div = ((Integer.MAX_VALUE ~/ range) + 1).toInt();
         return (this.rand.nextInt() ~/ div);
     }
     

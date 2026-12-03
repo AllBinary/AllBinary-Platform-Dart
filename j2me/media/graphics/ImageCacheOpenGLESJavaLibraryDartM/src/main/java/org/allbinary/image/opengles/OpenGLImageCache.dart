@@ -37,8 +37,8 @@ class OpenGLImageCache extends ImageCache {
     late PreResourceImageUtil preResourceImageUtil;
     late GL10 gl;
     late SynchObject lock;
-    late BasicArrayList list;
-    late AllBinaryRendererBase3 renderer;
+    dynamic list;
+    dynamic renderer;
 
     // Java field initializers run after the base constructor
     void initFieldsOpenGLImageCache() {
@@ -65,7 +65,7 @@ class OpenGLImageCache extends ImageCache {
     void update(GL10 gl) {
         this.gl = gl;
         {
-            for (int index = this.list.size() - 1; index >= 0; index--) {
+            for (int index = (this.list.size() - 1).toInt(); index >= 0; index--) {
                 OpenGLESImage openGLESImage = ((this.list.objectArray[index]! as OpenGLESImage));
                 if (openGLESImage != OpenGLESImage.NULL_OPENGL_IMAGE) {
                     openGLESImage.set(gl);

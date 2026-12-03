@@ -73,8 +73,8 @@ class CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior 
         final VehiclePropertiesCompositeInterface ownerVehicleLayerInterface = (((ownerLayer as dynamic) as VehiclePropertiesCompositeInterface));
         final VehicleProperties ownerVehicleProperties = ownerVehicleLayerInterface.getVehicleProperties();
         final VehicleProperties vehicleProperties = vehiclePropertiesCompositeInterface.getVehicleProperties();
-        final int impactVelocityX = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
-        final int impactVelocityY = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled();
+        final int impactVelocityX = (ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()).toInt();
+        final int impactVelocityY = (ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled()).toInt();
         if (impactVelocityX != 0) {
             this.halfImpactVelocityX = (impactVelocityX >> 1);
             ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX);

@@ -167,7 +167,7 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
         if (!this.getHealthInterface().isAlive()) {
             if (this.isReadyForExplosion()) {
                 final int currentFrame = this.destroyAnimationInterface.getFrame();
-                final int size = this.destroyAnimationInterface.getSize() - 1;
+                final int size = (this.destroyAnimationInterface.getSize() - 1).toInt();
                 if (currentFrame == size && !this.timeDelayHelper.isTimeTNT()) {
                     if (!this.getHealthInterface().isAlive()) {
                         this.setDestroyed(true);
@@ -274,10 +274,10 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
         late GeographicMapCellPosition occupyGeographicMapCellPosition;
         late GeographicMapCellPosition surroundGeographicMapCellPosition;
         late BasicArrayList list;
-        for (int index2 = occupyList.size() - 1; index2 >= 0; index2--) {
+        for (int index2 = (occupyList.size() - 1).toInt(); index2 >= 0; index2--) {
             pathsList = BasicArrayListD();
             occupyGeographicMapCellPosition = (occupyList.get(index2) as GeographicMapCellPosition);
-            for (int index = surroundList.size() - 1; index >= 0; index--) {
+            for (int index = (surroundList.size() - 1).toInt(); index >= 0; index--) {
                 surroundGeographicMapCellPosition = (surroundList.get(index) as GeographicMapCellPosition);
                 if (geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) != NO_DIRECTION) {
                     list = BasicArrayListS(1);

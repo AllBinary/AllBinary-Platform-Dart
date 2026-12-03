@@ -49,7 +49,7 @@ class ImageJ2MEScaleUtil {
         final List<int> scaledData = List<int>.filled(width * height, 0);
         final int heightRatioFactor = (8 * sourceHeight) ~/ height;
         final int widthRatioFactor = (8 * sourceWidth) ~/ width;
-        int scaledIndex = scaledData.length - 1;
+        int scaledIndex = (scaledData.length - 1).toInt();
         int dx = 0;
         int dy = 0;
         for (int index = height; --index >= 0; ) {

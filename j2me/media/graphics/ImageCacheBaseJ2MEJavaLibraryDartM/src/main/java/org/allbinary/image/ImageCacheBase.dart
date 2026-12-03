@@ -59,10 +59,10 @@ class ImageCacheBase {
 
     ImageCacheBase() {
         this.initFieldsImageCacheBase();
-        for (int index = this.listOfList.length - 1; index >= 0; index--) {
+        for (int index = (this.listOfList.length - 1).toInt(); index >= 0; index--) {
             this.listOfList[index] = BasicArrayListD();
         }
-        for (int index = this.availableListOfList.length - 1; index >= 0; index--) {
+        for (int index = (this.availableListOfList.length - 1).toInt(); index >= 0; index--) {
             this.availableListOfList[index] = BasicArrayListD();
         }
     }
@@ -78,7 +78,7 @@ class ImageCacheBase {
     
 
     void releaseAll() {
-        for (int index = this.listOfList.length - 1; index >= 0; index--) {
+        for (int index = (this.listOfList.length - 1).toInt(); index >= 0; index--) {
             this.availableListOfList[index]!.clear();
             this.availableListOfList[index]!.addAllList(this.listOfList[index]!);
         }

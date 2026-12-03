@@ -198,7 +198,7 @@ class BuildingRTSFormInput extends RTSFormInput {
             return false;
         }
         late GeographicMapCellType geographicMapCellType;
-        for (int index = occupyList.size() - 1; index >= 0; index--) {
+        for (int index = (occupyList.size() - 1).toInt(); index >= 0; index--) {
             final GeographicMapCompositeInterface geographicMapCompositeInterface = ((layerManager as dynamic) as GeographicMapCompositeInterface);
             final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
             geographicMapCellType = geographicMapInterface.getCellTypeAt((occupyList.get(index) as GeographicMapCellPosition));

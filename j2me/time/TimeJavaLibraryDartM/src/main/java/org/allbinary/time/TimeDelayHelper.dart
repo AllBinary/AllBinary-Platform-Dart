@@ -138,7 +138,7 @@ class TimeDelayHelper {
 
     bool resume() {
         if (this.elapsedTimeAtPause != Long.MIN_VALUE) {
-            this.startTime = (JSystem.currentTimeMillis() + this.elapsedTimeAtPause) as int;
+            this.startTime = ((JSystem.currentTimeMillis() + this.elapsedTimeAtPause).toInt()) as int;
             this.elapsedTimeAtPause = Long.MIN_VALUE;
             this.setStartTimeTNT();
             return true;

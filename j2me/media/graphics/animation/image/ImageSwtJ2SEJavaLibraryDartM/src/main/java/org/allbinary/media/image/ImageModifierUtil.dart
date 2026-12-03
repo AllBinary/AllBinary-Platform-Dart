@@ -81,7 +81,7 @@ class ImageModifierUtil {
             int index3 = 0;
             for (int index = 0; index < width; index++) {
                 for (int index2 = 0; index2 < height; index2++) {
-                    index3 = ((index2 * imageData.bytesPerLine) + (index * 4)) as int;
+                    index3 = (((index2 * imageData.bytesPerLine) + (index * 4)).toInt()) as int;
                     rx = (imageData.data[index3] & 0xFF) << 16;
                     gx = (imageData.data[index3 + 1] & 0xFF) << 8;
                     bx = (imageData.data[index3 + 2] & 0xFF);

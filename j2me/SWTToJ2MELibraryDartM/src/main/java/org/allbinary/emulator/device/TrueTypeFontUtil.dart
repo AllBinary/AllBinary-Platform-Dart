@@ -147,7 +147,7 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
             this.characterArray[0] = this.pattern.charAt(index);
             this.u_characterWidth[index] = bounds.getMaxX();
             if (bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight) {
-                biggestHeight = (bounds.getMaxY() - bounds.getPoint().getX()) as int;
+                biggestHeight = ((bounds.getMaxY() - bounds.getPoint().getX()).toInt()) as int;
             }
             x = ((index % this.CELLS_PER_ROW) * cellSize) as int;
             x += ((cellSize >> 1)) as int;

@@ -55,7 +55,7 @@ class OpenGLESGL11ExtImage extends OpenGLESImage {
     void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent) {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onResize");
-            this.a = (DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight()) as int;
+            this.a = ((DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight()).toInt()) as int;
         } catch (jcaught) {
             {
                 final dynamic e = jcaught;

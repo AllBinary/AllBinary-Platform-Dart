@@ -40,8 +40,8 @@ class TopUBoundBounceAIFactory implements ArtificialIntelligenceInterfaceFactory
         final VelocityInterfaceCompositeInterface velocityInterfaceCompositeInterface = ((ownerLayerInterface as dynamic) as VelocityInterfaceCompositeInterface);
         final VelocityInterface velocityInterface = (velocityInterfaceCompositeInterface.getVelocityProperties() as VelocityInterface);
         final int maxDistancePerTick = (velocityInterface.getMaxForwardVelocity() >> velocityInterface.getVelocityXBasicDecimalP().getScaledFactor());
-        final int halfWidth = ownerLayerInterface.getWidth() * 2 + maxDistancePerTick + 1;
-        final int halfHeight = ownerLayerInterface.getHeight() * 2 + maxDistancePerTick + 1;
+        final int halfWidth = (ownerLayerInterface.getWidth() * 2 + maxDistancePerTick + 1).toInt();
+        final int halfHeight = (ownerLayerInterface.getHeight() * 2 + maxDistancePerTick + 1).toInt();
         final GPoint point = PointFactory.getInstance().createXY(halfWidth, halfHeight + 60);
         final DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         final Rectangle rectangle = Rectangle(point, (displayInfo.getLastWidth() - halfWidth - point.getX()), (displayInfo.getLastHeight() - halfHeight - point.getY()));

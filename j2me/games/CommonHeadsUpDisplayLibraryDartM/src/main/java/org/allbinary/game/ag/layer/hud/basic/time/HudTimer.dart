@@ -67,7 +67,7 @@ class HudTimer {
 
     void update() {
         int lastLowerTime = this.hundredthTime;
-        int currentTime = ((this.modifier + this.gameTickTimeDelayHelper.startTime) - this.startTime);
+        int currentTime = (((this.modifier + this.gameTickTimeDelayHelper.startTime) - this.startTime).toInt());
         if (currentTime < 0) {
             currentTime = 0;
         }

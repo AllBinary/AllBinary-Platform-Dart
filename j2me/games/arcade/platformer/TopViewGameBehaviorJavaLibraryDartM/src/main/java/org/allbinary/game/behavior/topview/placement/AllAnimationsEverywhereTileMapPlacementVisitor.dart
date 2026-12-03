@@ -26,7 +26,7 @@ class AllAnimationsEverywhereTileMapPlacementVisitor extends TileMapPlacementVis
     @override
     void visit(covariant TiledMap lastMap, covariant List<List<int>?> mapData) {
         final int size = mapData.length;
-        final int size2 = mapData[0]!.length - 7;
+        final int size2 = (mapData[0]!.length - 7).toInt();
         for (int index = 0; index < size; index++) {
             for (int index2 = 0; index2 < size2; index2 += (7) as int) {
                 mapData[index]![index2] = 1;

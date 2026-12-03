@@ -181,7 +181,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
         stringBuffer.appendint(rectY2);
         this.logUtil.putF(stringBuffer.toString(), this, this.METHOD);
         late RTSLayer rtsLayer;
-        for (int index = rtsLayerList.size() - 1; index >= 0; index--) {
+        for (int index = (rtsLayerList.size() - 1).toInt(); index >= 0; index--) {
             rtsLayer = (rtsLayerList.get(index) as RTSLayer);
             stringBuffer.delete(0, stringBuffer.length());
             final ViewPositionBase viewPosition = rtsLayer.getViewPosition();
@@ -212,7 +212,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     void processSelectionBoxMotionInput(AllBinaryLayerManager layerManager) {
-        for (int index = this.getMotionGestureInputList().size() - 1; index >= 0; index--) {
+        for (int index = (this.getMotionGestureInputList().size() - 1).toInt(); index >= 0; index--) {
             final MotionGestureEvent motionGestureEvent = (this.getMotionGestureInputList().get(index) as MotionGestureEvent);
             final MotionGestureInput motionGestureInput = motionGestureEvent.getMotionGesture();
             final GPoint point = motionGestureEvent.getCurrentPoint();

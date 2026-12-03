@@ -41,23 +41,23 @@ class LayerDistanceUtil {
     
 
     int getDistance(AllBinaryLayer layerInterface, AllBinaryLayer layerInterface2) {
-        final int dx = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth());
-        final int dy = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight());
+        final int dx = ((layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())).toInt();
+        final int dy = ((layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())).toInt();
         return this.mathUtil.sqrt((dx * dx) + (dy * dy));
     }
     
 
     int getDistance3D(AllBinaryLayer layerInterface, AllBinaryLayer layerInterface2) {
-        final int dx = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth());
-        final int dy = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight());
-        final int dz = (layerInterface.getZP() + layerInterface.getHalfDepth()) - (layerInterface2.getZP() + layerInterface2.getHalfDepth());
+        final int dx = ((layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())).toInt();
+        final int dy = ((layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())).toInt();
+        final int dz = ((layerInterface.getZP() + layerInterface.getHalfDepth()) - (layerInterface2.getZP() + layerInterface2.getHalfDepth())).toInt();
         return this.mathUtil.sqrt((dx * dx) + (dy * dy) + (dz * dz));
     }
     
 
     int getDistanceAt(AllBinaryLayer layerInterface, GPoint point) {
-        final int dx = layerInterface.getXP() - point.getX();
-        final int dy = layerInterface.getYP() - point.getY();
+        final int dx = (layerInterface.getXP() - point.getX()).toInt();
+        final int dy = (layerInterface.getYP() - point.getY()).toInt();
         return this.mathUtil.sqrt((dx * dx) + (dy * dy));
     }
 }

@@ -36,7 +36,7 @@ class OpenGLUtil {
     late PreResourceImageUtil preResourceImageUtil;
     late SynchObject lockObject;
     late SynchObject anyType;
-    late BasicArrayList list;
+    dynamic list;
     late BasicArrayList runnableList;
     bool created = false;
     bool surfaceCreatedAndInitialized = false;

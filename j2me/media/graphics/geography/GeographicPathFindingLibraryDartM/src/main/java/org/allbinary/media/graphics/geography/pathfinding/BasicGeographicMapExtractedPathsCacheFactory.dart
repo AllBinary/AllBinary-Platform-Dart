@@ -51,7 +51,7 @@ class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArrayListCac
     
 
     void release(BasicArrayList list) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             BasicGeographicMapExtractedPathCacheFactory.getInstance().release((list.get(index) as BasicArrayList));
         }
         list.clear();

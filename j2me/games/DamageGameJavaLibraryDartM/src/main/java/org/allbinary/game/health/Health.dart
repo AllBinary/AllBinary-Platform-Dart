@@ -50,7 +50,7 @@ class Health implements HealthInterface {
 
     @override
     void heal(int ahealth) {
-        int newHealth = this.getHealth() + ahealth;
+        int newHealth = (this.getHealth() + ahealth).toInt();
         if (newHealth > this.getMaxHealth()) {
             this.setHealth(this.getMaxHealth());
         } else {
@@ -85,7 +85,7 @@ class Health implements HealthInterface {
             ForcedLogUtil.log(stringBuffer.toString(), this);
             return;
         }
-        int health = this.getHealth() - ahealth;
+        int health = (this.getHealth() - ahealth).toInt();
         this.setHealth(health);
     }
     

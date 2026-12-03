@@ -35,9 +35,9 @@ class CharacterFrictionProperties extends FrictionProperties {
 
     CharacterFrictionProperties(int airFriction, int waterFriction, int collisionFriction) {
         this.initFieldsCharacterFrictionProperties();
-        this.AIR_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - airFriction) as int;
-        this.COLLISION_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - collisionFriction) as int;
-        this.WATER_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - waterFriction) as int;
+        this.AIR_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - airFriction).toInt()) as int;
+        this.COLLISION_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - collisionFriction).toInt()) as int;
+        this.WATER_FRICTION_NOMINATOR = ((FrictionData.getFrictionDenominator() - waterFriction).toInt()) as int;
     }
     
 

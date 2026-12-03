@@ -285,7 +285,7 @@ class BasicHud implements UpdateMyFontInterface {
     void paintString(Graphics graphics, String string) {
         this.myFontProcessor.process(graphics);
         this.basicSetColorUtil.setBasicColorP(graphics, this.getBasicColorP());
-        final int y = this.getY() + this.offsetY;
+        final int y = (this.getY() + this.offsetY).toInt();
         graphics.drawString(string, this.x, y, this.hudGraphicsPosition.getAnchor());
     }
 }

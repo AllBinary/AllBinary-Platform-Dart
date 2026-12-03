@@ -82,7 +82,7 @@ class NoCacheWaypoint extends WaypointBase implements BuildingEventListenerInter
         final BasicArrayList endList = this.ownerLayer.getEndGeographicMapCellPositionList();
         GeographicMapCellPosition endGeographicMapCellPosition = (BasicArrayListUtil.getInstance().getRandom(endList) as GeographicMapCellPosition);
         if (identical(startGeographicMapCellPosition, endGeographicMapCellPosition)) {
-            for (int index = endList.size() - 1; index >= 0; index--) {
+            for (int index = (endList.size() - 1).toInt(); index >= 0; index--) {
                 endGeographicMapCellPosition = (endList.get(index) as GeographicMapCellPosition);
                 if (!identical(startGeographicMapCellPosition, endGeographicMapCellPosition)) {
                     break;

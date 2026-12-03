@@ -97,8 +97,8 @@ class PacePatrolAI extends BasePatrolAI implements TrackingEventListenerInterfac
             lastTrackingLayerInterface = lastTrackingEvent.getLayerInterface();
             int x = lastTrackingLayerInterface.getXP();
             int y = lastTrackingLayerInterface.getYP();
-            int yDistance = ownerLayerInterface.getYP() - y - ownerLayerInterface.getHeight();
-            int xDistance = ownerLayerInterface.getXP() - x - ownerLayerInterface.getWidth();
+            int yDistance = (ownerLayerInterface.getYP() - y - ownerLayerInterface.getHeight()).toInt();
+            int xDistance = (ownerLayerInterface.getXP() - x - ownerLayerInterface.getWidth()).toInt();
             int absXDistance = (xDistance).abs();
             int absYDistance = (yDistance).abs();
             if (absYDistance <= 100) {

@@ -64,7 +64,7 @@ class InputToGameKeyMapping extends InputMapping {
     
 
     void clear() {
-        for (int index = this.platformToGameKeyMapping.length - 1; index >= 0; index--) {
+        for (int index = (this.platformToGameKeyMapping.length - 1).toInt(); index >= 0; index--) {
             this.platformToGameKeyMapping[index] = this.gameKeyFactory.NONE;
         }
     }
@@ -79,7 +79,7 @@ class InputToGameKeyMapping extends InputMapping {
 
     @override
     void addMapping(covariant InputToGameKeyMapping inputToGameKeyMapping) {
-        for (int index = inputToGameKeyMapping.getMaxMappable() - 1; index >= 0; index--) {
+        for (int index = (inputToGameKeyMapping.getMaxMappable() - 1).toInt(); index >= 0; index--) {
             final Input input = inputToGameKeyMapping.getInstance1(index);
             if (input != this.gameKeyFactory.NONE) {
                 this.addAll(input, inputToGameKeyMapping.getMappedInput(input));
@@ -89,7 +89,7 @@ class InputToGameKeyMapping extends InputMapping {
     
 
     void addAll(Input input, BasicArrayList list) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             Input mappedToInput = (list.objectArray[index]! as Input);
             this.add(input, mappedToInput);
         }

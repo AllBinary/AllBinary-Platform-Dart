@@ -43,7 +43,7 @@ class CancelTouchButtonInputFactory {
     CancelTouchButtonInputFactory() {
         this.initFieldsCancelTouchButtonInputFactory();
         final BasicTouchInputFactory basicTouchInputFactory = BasicTouchInputFactory.getInstance();
-        for (int index = this.cancelInputArray.length - 1; index >= 0; index--) {
+        for (int index = (this.cancelInputArray.length - 1).toInt(); index >= 0; index--) {
             this.cancelInputArray[index] = basicTouchInputFactory.NONE;
         }
         this.cancelInputArray[basicTouchInputFactory.UP.getId()] = basicTouchInputFactory.DOWN;

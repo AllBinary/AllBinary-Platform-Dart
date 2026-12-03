@@ -120,8 +120,8 @@ class WaypointRTSFormInput extends RTSFormInput {
                 final GeographicMapCompositeInterface geographicMapCompositeInterface = ((layerManager as dynamic) as GeographicMapCompositeInterface);
                 final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
                 final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-                int x = point.getX() + allBinaryTiledLayer.getXP();
-                int y = point.getY() + allBinaryTiledLayer.getYP();
+                int x = (point.getX() + allBinaryTiledLayer.getXP()).toInt();
+                int y = (point.getY() + allBinaryTiledLayer.getYP()).toInt();
                 final GeographicMapCellPosition geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y);
                 this.processCellPosition(rtsPlayerLayerInterface, layerManager, geographicMapCellPosition);
             } else {

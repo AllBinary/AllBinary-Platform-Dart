@@ -49,7 +49,7 @@ class AnimationDamageFloaters extends DamageFloaters {
     AnimationDamageFloaters(AllBinaryLayer layerInterface, List<IndexedAnimation?> animationInterfaceArray, int dx, int dy) {
         this.initFieldsAnimationDamageFloaters();
         this.animationInterfaceArray = animationInterfaceArray;
-        for (int index = this.animationInterfaceArray.length - 1; index >= 0; index--) {
+        for (int index = (this.animationInterfaceArray.length - 1).toInt(); index >= 0; index--) {
             this.animationInterfaceArray[index]!.setFrame(this.animationInterfaceArray[index]!.getSize() - 1);
         }
         this.layerInterface = layerInterface;
@@ -76,7 +76,7 @@ class AnimationDamageFloaters extends DamageFloaters {
             for (int index = 0; index < this.animationInterfaceArray.length; index++) {
                 IndexedAnimation animationInterface = this.animationInterfaceArray[index]!;
                 if (animationInterface.getFrame() < animationInterface.getAnimationSize() - 1) {
-                    int delta = animationInterface.getFrame() * 20;
+                    int delta = (animationInterface.getFrame() * 20).toInt();
                     animationInterface.paintXY(graphics, x + this.dx, y - delta + this.dy);
                     animationInterface.nextFrame();
                 }

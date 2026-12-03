@@ -51,7 +51,7 @@ class KeyValueDrawCharArray implements UpdateMyFontInterface {
 
     @override
     void updateMeasurement(covariant Graphics graphics) {
-        int labelWidth = graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length;
+        int labelWidth = (graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length).toInt();
         this.valueX = (labelWidth + this.labelX) as int;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

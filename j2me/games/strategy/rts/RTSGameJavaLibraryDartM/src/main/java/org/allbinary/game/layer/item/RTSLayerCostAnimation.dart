@@ -38,7 +38,7 @@ class RTSLayerCostAnimation extends Animation implements TechEventListenerInterf
     late LogUtil logUtil;
     late PrimitiveLongUtil primitiveLongUtil;
     late String DOLLAR;
-    late Image image;
+    dynamic image;
     late CostLayerInterfaceFactoryInterface layerInterfaceFactoryInterface;
     late MyFontProcessor myFontProcessor;
     late List<int> costString;
@@ -109,7 +109,7 @@ class RTSLayerCostAnimation extends Animation implements TechEventListenerInterf
     void paintXY(covariant Graphics graphics, int x, int y) {
         this.myFontProcessor.process(graphics);
         super.paintXY(graphics, x, y);
-        final int adjustedCostY = this.image.getHeight() - this.fontHeight;
+        final int adjustedCostY = (this.image.getHeight() - this.fontHeight).toInt();
         int xa = x + 2;
         graphics.drawString(this.DOLLAR, xa, y + adjustedCostY, 0);
         graphics.drawChars(this.costString, 0, this.len, x + this.adjustedCostX, y + adjustedCostY, 0);

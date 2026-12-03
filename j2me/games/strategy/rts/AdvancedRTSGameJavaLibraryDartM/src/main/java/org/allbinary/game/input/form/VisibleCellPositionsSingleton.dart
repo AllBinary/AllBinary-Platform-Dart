@@ -97,7 +97,7 @@ class VisibleCellPositionsSingleton implements BuildingEventListenerInterface, S
     
 
     void addStationaryCellPositions(BasicArrayList list) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             CellPosition cellPosition = (list.get(index) as CellPosition);
             this.stationaryVisibleCellPositions[cellPosition.getRow()]![cellPosition.getColumn()]++;
         }
@@ -105,7 +105,7 @@ class VisibleCellPositionsSingleton implements BuildingEventListenerInterface, S
     
 
     void removeStationaryCellPositions(BasicArrayList list) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             CellPosition cellPosition = (list.get(index) as CellPosition);
             this.stationaryVisibleCellPositions[cellPosition.getRow()]![cellPosition.getColumn()]--;
         }
@@ -117,8 +117,8 @@ class VisibleCellPositionsSingleton implements BuildingEventListenerInterface, S
             final List<List<int>?> temp = this.currentlyVisibleCellPositions;
             this.currentlyVisibleCellPositions = this.visibleCellPositions;
             this.visibleCellPositions = temp;
-            for (int index = this.visibleCellPositions.length - 1; index >= 0; index--) {
-                for (int index2 = this.visibleCellPositions[0]!.length - 1; index2 >= 0; index2--) {
+            for (int index = (this.visibleCellPositions.length - 1).toInt(); index >= 0; index--) {
+                for (int index2 = (this.visibleCellPositions[0]!.length - 1).toInt(); index2 >= 0; index2--) {
                     this.visibleCellPositions[index]![index2] = this.stationaryVisibleCellPositions[index]![index2];
                 }
             }
@@ -140,7 +140,7 @@ class VisibleCellPositionsSingleton implements BuildingEventListenerInterface, S
     
 
     void addCellPositions(BasicArrayList list) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             CellPosition cellPosition = (list.get(index) as CellPosition);
             this.visibleCellPositions[cellPosition.getRow()]![cellPosition.getColumn()]++;
         }

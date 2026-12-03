@@ -27,7 +27,7 @@ class FileWrapperUtil {
     static List<AbFile?> wrapFiles(List<Object?> files) {
         try {
             final List<AbFile?> abFileArray = List<AbFile?>.filled(files.length, null);
-            for (int index = files.length - 1; index >= 0; index--) {
+            for (int index = (files.length - 1).toInt(); index >= 0; index--) {
                 abFileArray[index] = AbFile((files[index]! as File));
             }
             return abFileArray;

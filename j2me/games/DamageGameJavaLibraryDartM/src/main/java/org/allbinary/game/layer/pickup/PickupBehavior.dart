@@ -109,7 +109,7 @@ class PickupBehavior implements PickupBehaviorInterface {
     
 
     void add(CountedPickedUpLayerInterfaceFactoryInterface countedPickedUpLayerInterfaceFactoryInterface) {
-        final int partIndex = countedPickedUpLayerInterfaceFactoryInterface.getId() + this.countedIndex;
+        final int partIndex = (countedPickedUpLayerInterfaceFactoryInterface.getId() + this.countedIndex).toInt();
         this.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex);
     }
     

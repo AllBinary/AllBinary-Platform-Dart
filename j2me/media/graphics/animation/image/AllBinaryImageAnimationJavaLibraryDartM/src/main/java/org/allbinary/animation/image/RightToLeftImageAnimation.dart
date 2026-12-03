@@ -68,7 +68,7 @@ class RightToLeftImageAnimation extends ImageSegmentAnimation {
 
     void update() {
         this.startWidth = this.getDrawWidth() * this.getFrame() ~/ this.getSize();
-        this.currentWidth = (this.getDrawWidth() - this.startWidth) as int;
+        this.currentWidth = ((this.getDrawWidth() - this.startWidth).toInt()) as int;
     }
     
 

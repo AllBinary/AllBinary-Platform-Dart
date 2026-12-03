@@ -34,7 +34,7 @@ class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
     late BasicArrayListUtil basicArrayListUtil;
     late MultipassState multipassState;
     bool done = false;
-    late BasicArrayList list;
+    dynamic list;
     late Object pathFindingInfo;
     late Runnable FIRST_RUNNABLE;
     late Runnable SECOND_RUNNABLE;

@@ -77,7 +77,7 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements 
         late List<int> charArray2;
         int size2 = 0;
         int size3 = 0;
-        final int size = this.baseRefreshHelperCharArray.length - 2;
+        final int size = (this.baseRefreshHelperCharArray.length - 2).toInt();
         for (int index = size; index >= 0; index -= (2) as int) {
             charArray = this.baseRefreshHelperCharArray[index]!;
             charArray2 = this.baseRefreshHelperCharArray[index + 1]!;

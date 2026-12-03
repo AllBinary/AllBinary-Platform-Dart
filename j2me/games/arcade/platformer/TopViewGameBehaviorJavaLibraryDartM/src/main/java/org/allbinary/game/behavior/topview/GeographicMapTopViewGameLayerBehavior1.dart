@@ -74,7 +74,6 @@ class GeographicMapTopViewGameLayerBehavior1 extends GeographicMapTopViewLayerBe
         throw JException('AbstractMethodError', 'gravity');
     }
 
-    @override
     void gravity$4(covariant VelocityProperties velocityProperties, covariant List<BasicGeographicMap?> geographicMapInterfaceArray, covariant List<GeographicMapCellType?> geographicMapCellTypeArray, covariant GeographicMapCellPosition geographicMapCellPosition) {
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition);
@@ -90,22 +89,22 @@ class GeographicMapTopViewGameLayerBehavior1 extends GeographicMapTopViewLayerBe
     
 
     GeographicMapCellPosition getPosition(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer, int x, int y) {
-        final int xCellPosition = layer.getXP() + -x + layer.getWidth();
-        final int yCellPosition = layer.getYP() + -y + layer.getHeight();
+        final int xCellPosition = (layer.getXP() + -x + layer.getWidth()).toInt();
+        final int yCellPosition = (layer.getYP() + -y + layer.getHeight()).toInt();
         return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     
 
     GeographicMapCellPosition getLeftPosition(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer) {
         final int xCellPosition = layer.getXP();
-        final int yCellPosition = layer.getYP() + layer.getHeight();
+        final int yCellPosition = (layer.getYP() + layer.getHeight()).toInt();
         return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     
 
     GeographicMapCellPosition getRightPosition(List<BasicGeographicMap?> geographicMapInterfaceArray, AllBinaryLayer layer) {
-        final int xCellPosition = layer.getXP() + layer.getWidth();
-        final int yCellPosition = layer.getYP() + layer.getHeight();
+        final int xCellPosition = (layer.getXP() + layer.getWidth()).toInt();
+        final int yCellPosition = (layer.getYP() + layer.getHeight()).toInt();
         return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     

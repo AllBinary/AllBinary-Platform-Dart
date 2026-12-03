@@ -44,8 +44,8 @@ class FullTouchButton extends TouchButton {
     void updateRectangle() {
         try {
             final PointFactory pointFactory = PointFactory.getInstance();
-            final int x = this.rawRectangle.getWidth() * this.cellPositionP.getColumn();
-            final int y = this.rawRectangle.getHeight() * this.cellPositionP.getRow();
+            final int x = (this.rawRectangle.getWidth() * this.cellPositionP.getColumn()).toInt();
+            final int y = (this.rawRectangle.getHeight() * this.cellPositionP.getRow()).toInt();
             this.rectangleP = Rectangle(pointFactory.createXY(x, y), this.rawRectangle.getWidth() + (2 * this.xBorder), this.rawRectangle.getHeight() + (2 * this.yBorder));
             final GPoint point = this.rectangleP.getPoint();
             this.animationX = point.getX() + this.xBorder;

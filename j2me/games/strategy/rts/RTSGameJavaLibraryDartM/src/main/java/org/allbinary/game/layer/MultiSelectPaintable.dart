@@ -60,7 +60,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.totalWidth = font.stringWidth(this.TOTAL);
-        this.textLine2Y = (this.y + font.getHeight());
+        this.textLine2Y = ((this.y + font.getHeight()).toInt());
     }
     
 
@@ -85,7 +85,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
         this.clear();
         int size = list.size();
         this.totalCharArray = this.getPrimitiveLongUtil().getCharArray(size);
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             RTSLayer rtsLayer = (list.get(index) as RTSLayer);
             if (!this.rootNameList.contains(rtsLayer.getRootName())) {
                 this.rootNameList.add(rtsLayer.getRootName());
@@ -93,7 +93,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
         }
         final String COMMA_SEP = CommonSeps.getInstance().COMMA_SEP;
         final StringMaker stringBuffer = StringMaker();
-        for (int index = this.rootNameList.size() - 1; index >= 0; index--) {
+        for (int index = (this.rootNameList.size() - 1).toInt(); index >= 0; index--) {
             String rootName = (this.rootNameList.get(index) as String);
             stringBuffer.append(rootName);
             if (index != 0) {

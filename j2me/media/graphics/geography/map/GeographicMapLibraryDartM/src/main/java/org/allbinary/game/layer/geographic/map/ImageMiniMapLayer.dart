@@ -27,7 +27,7 @@ import 'package:allbinary/org/allbinary/view/ViewPositionBase.dart';
 import 'package:allbinary/org/allbinary/game/layer/geographic/map/MiniMapLayer.dart';
 
 class ImageMiniMapLayer extends MiniMapLayer {
-    late Image image_jfield;
+    dynamic image_jfield;
     int anchor = 0;
 
     // Java field initializers run after the base constructor

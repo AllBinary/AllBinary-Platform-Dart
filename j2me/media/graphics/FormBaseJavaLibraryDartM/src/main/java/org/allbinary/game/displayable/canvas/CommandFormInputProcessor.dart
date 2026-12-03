@@ -143,7 +143,7 @@ class CommandFormInputProcessor extends BasicMenuInputProcessor {
     
 
     int processMotionInputs() {
-        final int lastIndex = this.motionGestureEventList.size() - 1;
+        final int lastIndex = (this.motionGestureEventList.size() - 1).toInt();
         if (lastIndex >= 0) {
             final MotionGestureEvent motionGestureEvent = (this.motionGestureEventList.objectArray[lastIndex]! as MotionGestureEvent);
             this.processMotionInput(motionGestureEvent);

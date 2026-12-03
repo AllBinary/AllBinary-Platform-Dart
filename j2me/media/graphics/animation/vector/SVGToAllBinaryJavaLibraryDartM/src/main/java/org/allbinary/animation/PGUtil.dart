@@ -19,13 +19,13 @@ class PGUtil {
         int steps = 10;
         for (int i = 1; i <= steps; i++) {
             int t = fixedPoint.div(fixedPoint.toFixed((i).toDouble()), fixedPoint.toFixed((steps).toDouble()));
-            int mt = fixedPoint.ONE - t;
+            int mt = (fixedPoint.ONE - t).toInt();
             int mt3 = fixedPoint.mul(fixedPoint.mul(mt, mt), mt);
-            int mt2t3 = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t);
-            int mtt23 = 3 * fixedPoint.mul(fixedPoint.mul(mt, t), t);
+            int mt2t3 = (3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t)).toInt();
+            int mtt23 = (3 * fixedPoint.mul(fixedPoint.mul(mt, t), t)).toInt();
             int t3 = fixedPoint.mul(fixedPoint.mul(t, t), t);
-            int x = fixedPoint.mul(mt3, x0) + fixedPoint.mul(mt2t3, x1) + fixedPoint.mul(mtt23, x2) + fixedPoint.mul(t3, x3);
-            int y = fixedPoint.mul(mt3, y0) + fixedPoint.mul(mt2t3, y1) + fixedPoint.mul(mtt23, y2) + fixedPoint.mul(t3, y3);
+            int x = (fixedPoint.mul(mt3, x0) + fixedPoint.mul(mt2t3, x1) + fixedPoint.mul(mtt23, x2) + fixedPoint.mul(t3, x3)).toInt();
+            int y = (fixedPoint.mul(mt3, y0) + fixedPoint.mul(mt2t3, y1) + fixedPoint.mul(mtt23, y2) + fixedPoint.mul(t3, y3)).toInt();
             if (count[0] < maxPoints) {
                 outX[count[0]] = x;
                 outY[count[0]] = y;

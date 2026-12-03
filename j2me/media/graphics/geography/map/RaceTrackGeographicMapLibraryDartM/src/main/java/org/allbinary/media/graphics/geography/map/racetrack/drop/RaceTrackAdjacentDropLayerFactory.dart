@@ -24,7 +24,7 @@ import 'package:allbinary/org/allbinary/layer/LayerInterfaceFactoryInterface.dar
 
 class RaceTrackAdjacentDropLayerFactory {
     static RaceTrackAdjacentDropLayerFactory DROP_LAYER_FACTORY = RaceTrackAdjacentDropLayerFactory();
-    late BasicArrayList list;
+    dynamic list;
     late BasicArrayListUtil basicArrayListUtil;
 
     // Java field initializers run after the base constructor

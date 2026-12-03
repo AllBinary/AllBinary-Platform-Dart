@@ -50,12 +50,12 @@ class TimeUtil {
     
 
     void setExpirationCalendar(Calendar calendar, String yearsString, String monthsString, String daysString, String hoursString, String minutesString, String secondsString) {
-        int year = calendar.get(Calendar.YEAR) + (int.parse(yearsString)).toInt();
-        int month = calendar.get(Calendar.MONTH) + (int.parse(monthsString)).toInt();
-        int day = calendar.get(Calendar.DAY_OF_MONTH) + (int.parse(daysString)).toInt();
-        int hour = calendar.get(Calendar.HOUR) + (int.parse(hoursString)).toInt();
-        int minute = calendar.get(Calendar.MINUTE) + (int.parse(minutesString)).toInt();
-        int second = calendar.get(Calendar.SECOND) + (int.parse(secondsString)).toInt();
+        int year = (calendar.get(Calendar.YEAR) + (int.parse(yearsString)).toInt()).toInt();
+        int month = (calendar.get(Calendar.MONTH) + (int.parse(monthsString)).toInt()).toInt();
+        int day = (calendar.get(Calendar.DAY_OF_MONTH) + (int.parse(daysString)).toInt()).toInt();
+        int hour = (calendar.get(Calendar.HOUR) + (int.parse(hoursString)).toInt()).toInt();
+        int minute = (calendar.get(Calendar.MINUTE) + (int.parse(minutesString)).toInt()).toInt();
+        int second = (calendar.get(Calendar.SECOND) + (int.parse(secondsString)).toInt()).toInt();
         calendar.set(year, month, day, hour, minute, second);
     }
     

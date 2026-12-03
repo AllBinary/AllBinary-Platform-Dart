@@ -89,7 +89,7 @@ class ImageArraySpecialAnimation extends ImageArrayAnimation implements SpecialA
 
     @override
     void paintXY(covariant Graphics graphics, int x, int y) {
-        x = (DisplayInfoSingleton.getInstance().getLastHalfWidth() - (this.getImage(this.circularIndexUtil.getIndex()).getWidth() >> 1)) as int;
+        x = ((DisplayInfoSingleton.getInstance().getLastHalfWidth() - (this.getImage(this.circularIndexUtil.getIndex()).getWidth() >> 1)).toInt()) as int;
         y = 5;
         super.paintXY(graphics, x, y);
     }

@@ -68,7 +68,7 @@ class OwnershipPaintable extends Paintable implements UpdateMyFontInterface {
     @override
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        this.COPYRIGHT_Y = (2 * font.getHeight()) as int;
+        this.COPYRIGHT_Y = ((2 * font.getHeight()).toInt()) as int;
         this.beginWidth = (font.stringWidth(this.COPYRIGHT) >> 1);
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

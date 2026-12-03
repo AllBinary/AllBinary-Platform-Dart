@@ -50,7 +50,7 @@ class WaypointCellPositionHistory {
     
 
     void addList(BasicArrayList list, AllBinaryLayer layerInterface) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             this.add((list.get(index) as CellPosition), layerInterface);
         }
     }
@@ -89,7 +89,7 @@ class WaypointCellPositionHistory {
     
 
     bool anyCellPositionWithDrop(BasicArrayList list) {
-        for (int index = list.size() - 1; index >= 0; index--) {
+        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
             if (this.isCellPositionWithDrop((list.get(index) as CellPosition))) {
                 return true;
             }

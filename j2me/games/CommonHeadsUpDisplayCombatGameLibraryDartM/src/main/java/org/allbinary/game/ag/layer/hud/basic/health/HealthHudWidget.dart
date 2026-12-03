@@ -62,7 +62,7 @@ class HealthHudWidget extends BasicHud implements PaintableInterface, HealthList
         this.animationInterface = animationInterface;
         this.healthInterface = healthInterface;
         this.healthInterface.addListener(this);
-        this.healthScale = ((this.healthInterface.getMaxHealth() ~/ 6) + 1) as int;
+        this.healthScale = (((this.healthInterface.getMaxHealth() ~/ 6) + 1).toInt()) as int;
         this.onHealthChange();
         this.updateMaxWidth = healthInterface.getMaxHealth() * 16;
         this.updateMaxHeight = 16;

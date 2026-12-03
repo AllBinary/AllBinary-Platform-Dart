@@ -86,9 +86,9 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
         }
         this.adjustedCostLabelY = (-this.yOffset + imageHeight - (3 * fontHeight)) as int;
         this.adjustedCostY = (-this.yOffset + imageHeight - (2 * fontHeight)) as int;
-        this.adjustedCostX = (2 + (this.DOLLAR.length * (fontHeight - 1))) as int;
+        this.adjustedCostX = ((2 + (this.DOLLAR.length * (fontHeight - 1))).toInt()) as int;
         this.adjustedLevelY = (-this.yOffset + imageHeight - fontHeight) as int;
-        this.adjustedLevelX = (2 + (this.LEVEL.length * (fontHeight - 1))) as int;
+        this.adjustedLevelX = ((2 + (this.LEVEL.length * (fontHeight - 1))).toInt()) as int;
         this.myFontProcessor_jfield = MyFontProcessor.getInstance();
     }
     

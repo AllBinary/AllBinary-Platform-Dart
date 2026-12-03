@@ -153,8 +153,8 @@ class ClientInformation implements AbeClientInformationInterface {
 
     @override
     bool isLargerOrDifferentServerList(covariant BasicArrayList list) {
-        final int size = list.size() - 1;
-        final int currentSize = this.licenseServers.size() - 1;
+        final int size = (list.size() - 1).toInt();
+        final int currentSize = (this.licenseServers.size() - 1).toInt();
         if (size > currentSize) {
             return true;
         }
