@@ -84,7 +84,7 @@ class PtsDamageFloaters extends DamageFloaters {
             if (this.lastDamage[index] != 0) {
                 int delta = 10 * (index + 2);
                 this.basicSetColorUtil.setBasicColorP(graphics, PtsDamageFloaters.basicColorArrayIndexer.get());
-                graphics.drawChars(this.lastDamageString[index]!, 0, this.lastDamageStringSizeArray[index], x - this.myRandomFactory.getNextInt(delta), y - delta, 0);
+                graphics.drawChars(this.lastDamageString[index]!, 0, this.lastDamageStringSizeArray[index], (x - this.myRandomFactory.getNextInt(delta)).toInt(), y - delta, 0);
                 PtsDamageFloaters.basicColorArrayIndexer.next();
             }
             this.lastDamage[index] = 0;

@@ -65,7 +65,7 @@ class CountedLayerInterfaceFactoryPart implements PartInterface, UpdateMyFontInt
     @override
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        this.setXOffset(font.charsWidth(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits()) + (font.getSize() >> 1));
+        this.setXOffset((font.charsWidth(this.totalString, 0, this.primitiveLongUtil.getCurrentTotalDigits()) + (font.getSize() >> 1)).toInt());
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     

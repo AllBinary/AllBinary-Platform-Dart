@@ -220,18 +220,18 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     @override
     void downgrade() {
         super.downgrade();
-        this.setProductivity(this.getProductivity() - 1);
-        this.setEfficiency(this.getEfficiency() - this.calculateEfficiency());
-        this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() - ((this.getLevel() + 1) * 100));
+        this.setProductivity((this.getProductivity() - 1).toInt());
+        this.setEfficiency((this.getEfficiency() - this.calculateEfficiency()).toInt());
+        this.getHealthInterface().setMaxHealth((this.getHealthInterface().getMaxHealth() - ((this.getLevel() + 1) * 100)).toInt());
     }
     
 
     @override
     void upgrade() {
         super.upgrade();
-        this.setProductivity(this.getProductivity() + 1);
-        this.setEfficiency(this.getEfficiency() + this.calculateEfficiency());
-        this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() + (this.getLevel() * 100));
+        this.setProductivity((this.getProductivity() + 1).toInt());
+        this.setEfficiency((this.getEfficiency() + this.calculateEfficiency()).toInt());
+        this.getHealthInterface().setMaxHealth((this.getHealthInterface().getMaxHealth() + (this.getLevel() * 100)).toInt());
     }
     
 

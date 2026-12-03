@@ -250,7 +250,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
 
     CollidableDestroyableDamageableLayer getLastSelectedRtsLayer() {
         if (this.isAnyRTSLayerSelected()) {
-            return (this.selectedRTSLayersList.get(this.selectedRTSLayersList.size() - 1) as CollidableDestroyableDamageableLayer);
+            return (this.selectedRTSLayersList.get((this.selectedRTSLayersList.size() - 1).toInt()) as CollidableDestroyableDamageableLayer);
         } else {
             return CollidableDestroyableDamageableLayer.getNullInstance();
         }

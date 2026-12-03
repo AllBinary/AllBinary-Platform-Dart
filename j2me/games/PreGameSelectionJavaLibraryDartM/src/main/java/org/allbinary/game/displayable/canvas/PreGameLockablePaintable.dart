@@ -46,7 +46,7 @@ class PreGameLockablePaintable extends LockablePaintable {
     @override
     void paint(covariant Graphics graphics, int currentIndex, int x, int y) {
         if (LockedUtil.getInstance().isLocked() && this.getPaintableForm().getSelectedIndex() >= this.getLockedIndex()) {
-            this.getAnimation().paintXY(graphics, this.getPaintableForm().getDx() - this.halfWidth, this.getPaintableForm().getDy() + 34);
+            this.getAnimation().paintXY(graphics, (this.getPaintableForm().getDx() - this.halfWidth).toInt(), (this.getPaintableForm().getDy() + 34).toInt());
         }
     }
     

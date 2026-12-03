@@ -65,32 +65,32 @@ class RTSLayerUtil {
         } else if (lastLevel < currentLevel) {
             reloadTime = (reloadTime - 50) as int;
         }
-        final WeaponProperties newWeaponProperties = WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() ~/ lastLevel * currentLevel, weaponProperties.getDissipation());
+        final WeaponProperties newWeaponProperties = WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), (weaponProperties.getDamage() ~/ lastLevel * currentLevel).toInt(), weaponProperties.getDissipation());
         return newWeaponProperties;
     }
     
 
     void downgrade(RTSLayer rtsLayer) {
-        rtsLayer.setLevel(rtsLayer.getLevel() - 1);
+        rtsLayer.setLevel((rtsLayer.getLevel() - 1).toInt());
         final List<PartInterface?> partInterfaceArray = rtsLayer.getPartInterfaceArray();
         final int size = partInterfaceArray.length;
         late BasicWeaponPart partInterface;
         for (int index = size; --index >= 0; ) {
             partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
-            partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1));
+            partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), (rtsLayer.getLevel() + 1).toInt()));
         }
         rtsLayer.select();
     }
     
 
     void upgrade(RTSLayer rtsLayer) {
-        rtsLayer.setLevel(rtsLayer.getLevel() + 1);
+        rtsLayer.setLevel((rtsLayer.getLevel() + 1).toInt());
         final List<PartInterface?> partInterfaceArray = rtsLayer.getPartInterfaceArray();
         final int size = partInterfaceArray.length;
         late BasicWeaponPart partInterface;
         for (int index = size; --index >= 0; ) {
             partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
-            partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1));
+            partInterface.setWeaponProperties(this.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), (rtsLayer.getLevel() - 1).toInt()));
         }
         rtsLayer.select();
     }
@@ -134,7 +134,7 @@ class RTSLayerUtil {
         for (int index = size - 1; index >= 0; index--) {
             partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             weaponProperties = partInterface.getWeaponProperties();
-            downgradeWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()));
+            downgradeWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, (rtsLayer.getLevel() - 1).toInt(), rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);
             downgradeCost += ((currentWeaponCost - downgradeWeaponCost)) as int;
         }
@@ -155,7 +155,7 @@ class RTSLayerUtil {
         for (int index = size - 1; index >= 0; index--) {
             partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             weaponProperties = partInterface.getWeaponProperties();
-            upgradedWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()));
+            upgradedWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, (rtsLayer.getLevel() + 1).toInt(), rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);
             upgradeCost += ((upgradedWeaponCost - currentWeaponCost)) as int;
         }

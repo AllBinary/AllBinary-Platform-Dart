@@ -142,7 +142,7 @@ class TitleAnimation extends SpecialAnimation {
 
     @override
     void setLastFrame() {
-        this.setFrame(this.getSize() - 1);
+        this.setFrame((this.getSize() - 1).toInt());
     }
     
 

@@ -61,7 +61,7 @@ class BasicArrayListUtil {
 
     void reverse(BasicArrayList list) {
         final int lastMinusOneIndex = (list.size() - 2).toInt();
-        late Object temp;
+        dynamic temp;
         final int size = lastMinusOneIndex ~/ 2;
         int secondSwapIndex = 0;
         for (int index = 0; index <= size; index++) {

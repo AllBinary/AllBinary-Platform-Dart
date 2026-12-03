@@ -46,10 +46,10 @@ class ScrollOverAllowOutsideAtEndAI extends BasicAI {
             ownerLayerInterface.setPosition(x, -height, ownerLayerInterface.getZP());
         }
         if (x < -width) {
-            ownerLayerInterface.setPosition(displayInfo.getLastWidth() + width, y, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition((displayInfo.getLastWidth() + width).toInt(), y, ownerLayerInterface.getZP());
         }
         if (y < -height) {
-            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() + height, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(x, (displayInfo.getLastHeight() + height).toInt(), ownerLayerInterface.getZP());
         }
     }
 }

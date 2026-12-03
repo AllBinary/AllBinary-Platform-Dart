@@ -103,7 +103,7 @@ class ImageCacheBase {
         if (foundIndex != -1) {
             if (this.availableListOfList[foundIndex]!.size() > 0) {
                 BasicArrayList list = this.availableListOfList[foundIndex]!;
-                return (list.removeAt(list.size() - 1) as Image);
+                return (list.removeAt((list.size() - 1).toInt()) as Image);
             }
         }
         return NullImage.NULL_IMAGE;

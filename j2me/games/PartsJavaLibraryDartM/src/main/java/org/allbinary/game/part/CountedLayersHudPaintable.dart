@@ -101,13 +101,13 @@ class CountedLayersHudPaintable implements PaintableInterface, UpdateMyFontInter
                 graphics.setColor(this.countedTotalStringColor);
                 countedLayerInterfaceFactory.paint(graphics);
                 charArray = countedLayerInterfaceFactory.getTotalString();
-                graphics.drawChars(charArray, 0, charArray.length, widthEdge - countedLayerInterfaceFactory.getXOffset(), y, 0);
+                graphics.drawChars(charArray, 0, charArray.length, (widthEdge - countedLayerInterfaceFactory.getXOffset()).toInt(), y, 0);
                 count++;
             }
         }
         if (count > 0) {
             graphics.setColor(this.countedPartsBorder);
-            graphics.drawRect(lastWidth - (CountedLayersHudPaintable.XXStringWidth + this.dropSize), 40, CountedLayersHudPaintable.XXStringWidth + this.dropSize, (count * this.height) + 3);
+            graphics.drawRect((lastWidth - (CountedLayersHudPaintable.XXStringWidth + this.dropSize)).toInt(), 40, (CountedLayersHudPaintable.XXStringWidth + this.dropSize).toInt(), (count * this.height) + 3);
         }
     }
     

@@ -91,7 +91,7 @@ class HelpPaintable extends Paintable implements UpdateMyFontInterface {
         graphics.drawString(this.title, halfWidth - this.titleBeginWidth, this.charHeight, this.anchor);
         final int size = this.inputInfo.length;
         for (int index = 0; index < size; index++) {
-            graphics.drawString(this.inputInfo[index]!, halfWidth - this.beginWidthArray[index], (index + 3) * this.charHeight, this.anchor);
+            graphics.drawString(this.inputInfo[index]!, (halfWidth - this.beginWidthArray[index]).toInt(), (index + 3) * this.charHeight, this.anchor);
         }
     }
 }

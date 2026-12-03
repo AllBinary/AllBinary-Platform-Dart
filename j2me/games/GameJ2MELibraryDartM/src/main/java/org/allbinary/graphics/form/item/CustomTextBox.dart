@@ -117,7 +117,7 @@ class CustomTextBox extends GameCommandCanvas implements RawKeyEventListener {
         if (!J2MEUtil.isJ2ME()) {
             graphics.drawString(this.getTitle(), 8, 1, 0);
         }
-        this.paintXY(graphics, 8, graphics.getFont().getHeight() + 2);
+        this.paintXY(graphics, 8, (graphics.getFont().getHeight() + 2).toInt());
         super.paint(graphics);
     }
     

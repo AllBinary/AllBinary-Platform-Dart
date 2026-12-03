@@ -104,7 +104,7 @@ class RepairTechnology implements RTSInterface {
     void upgrade() {
         this.level++;
         UnitTechnologySingletonFactory unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance();
-        unitTechnologySingletonFactory.setRepair(unitTechnologySingletonFactory.getRepair() + (this.getLevel() * 10));
+        unitTechnologySingletonFactory.setRepair((unitTechnologySingletonFactory.getRepair() + (this.getLevel() * 10)).toInt());
     }
     
 

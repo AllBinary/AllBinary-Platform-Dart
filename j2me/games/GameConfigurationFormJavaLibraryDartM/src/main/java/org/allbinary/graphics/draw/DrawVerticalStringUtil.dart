@@ -87,7 +87,7 @@ class DrawVerticalStringUtil {
         int aChar = 0;
         for (int index = size - 1; index >= 0; index--) {
             aChar = string.codeUnitAt(index);
-            graphics.drawChar(aChar, x + this.offsetXArray[index], y + (this.charHeight * index) + this.offsetY, anchor);
+            graphics.drawChar(aChar, (x + this.offsetXArray[index]).toInt(), y + (this.charHeight * index) + this.offsetY, anchor);
         }
     }
     

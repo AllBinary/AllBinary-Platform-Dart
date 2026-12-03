@@ -33,7 +33,7 @@ class HealthBarTwodAnimation extends HealthBarAnimation {
     void paintXY(covariant Graphics graphics, int x, int y) {
         final int ax = this.allbinaryLayer.getViewPosition().getX();
         this.basicSetColorUtil.setBasicColorP3(graphics, this.basicColor, this.colorP);
-        graphics.fillRect(ax, this.getY() - 1, this.x2, this.thickness);
+        graphics.fillRect(ax, (this.getY() - 1).toInt(), this.x2, this.thickness);
     }
 }
 

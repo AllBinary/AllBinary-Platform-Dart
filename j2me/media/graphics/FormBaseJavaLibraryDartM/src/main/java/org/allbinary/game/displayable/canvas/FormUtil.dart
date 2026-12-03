@@ -33,7 +33,7 @@ class FormUtil {
     Rectangle createFormRectangle() {
         final DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         final PointFactory pointFactory = PointFactory.getInstance();
-        final Rectangle rectangle = Rectangle(pointFactory.createXY(30, 10), displayInfo.getLastWidth() - 30, displayInfo.getLastHeight() - 35);
+        final Rectangle rectangle = Rectangle(pointFactory.createXY(30, 10), (displayInfo.getLastWidth() - 30).toInt(), (displayInfo.getLastHeight() - 35).toInt());
         return rectangle;
     }
 }

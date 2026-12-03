@@ -71,9 +71,9 @@ class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
             GeographicMapCellPosition nextTerrainGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
             final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory();
             if (direction == DirectionFactory.getInstance().LEFT) {
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() - 1, geographicMapCellPosition.getRow());
+                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt((geographicMapCellPosition.getColumn() - 1).toInt(), geographicMapCellPosition.getRow());
             } else if (direction == DirectionFactory.getInstance().RIGHT) {
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() + 1, geographicMapCellPosition.getRow());
+                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt((geographicMapCellPosition.getColumn() + 1).toInt(), geographicMapCellPosition.getRow());
             }
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition);
             final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);

@@ -47,17 +47,17 @@ class BasicTouchInputFactory {
     // Java field initializers run after the base constructor
     void initFieldsBasicTouchInputFactory() {
     this.logUtil = LogUtil.getInstance();
-    this.SPECIAL_BUTTON_SIX = TouchButtonInput(InputFactory.getInstance().MAX - 30, "Button 6");
-    this.SPECIAL_BUTTON_FIVE = TouchButtonInput(InputFactory.getInstance().MAX - 31, "Button 5");
-    this.SPECIAL_BUTTON_FOUR = TouchButtonInput(InputFactory.getInstance().MAX - 32, "Button 4");
-    this.SPECIAL_BUTTON_THREE = TouchButtonInput(InputFactory.getInstance().MAX - 33, "Button 3");
-    this.SPECIAL_BUTTON_TWO = TouchButtonInput(InputFactory.getInstance().MAX - 34, "Button 2");
-    this.SPECIAL_BUTTON_ONE = TouchButtonInput(InputFactory.getInstance().MAX - 35, "Button 1");
-    this.UP = TouchButtonInput(InputFactory.getInstance().MAX - 36, "Up Button");
-    this.LEFT = TouchButtonInput(InputFactory.getInstance().MAX - 37, "Left Button");
-    this.RIGHT = TouchButtonInput(InputFactory.getInstance().MAX - 38, "Right Button");
-    this.DOWN = TouchButtonInput(InputFactory.getInstance().MAX - 39, "Down Button");
-    this.NONE = TouchButtonInput(InputFactory.getInstance().MAX - 40, "No Button");
+    this.SPECIAL_BUTTON_SIX = TouchButtonInput((InputFactory.getInstance().MAX - 30).toInt(), "Button 6");
+    this.SPECIAL_BUTTON_FIVE = TouchButtonInput((InputFactory.getInstance().MAX - 31).toInt(), "Button 5");
+    this.SPECIAL_BUTTON_FOUR = TouchButtonInput((InputFactory.getInstance().MAX - 32).toInt(), "Button 4");
+    this.SPECIAL_BUTTON_THREE = TouchButtonInput((InputFactory.getInstance().MAX - 33).toInt(), "Button 3");
+    this.SPECIAL_BUTTON_TWO = TouchButtonInput((InputFactory.getInstance().MAX - 34).toInt(), "Button 2");
+    this.SPECIAL_BUTTON_ONE = TouchButtonInput((InputFactory.getInstance().MAX - 35).toInt(), "Button 1");
+    this.UP = TouchButtonInput((InputFactory.getInstance().MAX - 36).toInt(), "Up Button");
+    this.LEFT = TouchButtonInput((InputFactory.getInstance().MAX - 37).toInt(), "Left Button");
+    this.RIGHT = TouchButtonInput((InputFactory.getInstance().MAX - 38).toInt(), "Right Button");
+    this.DOWN = TouchButtonInput((InputFactory.getInstance().MAX - 39).toInt(), "Down Button");
+    this.NONE = TouchButtonInput((InputFactory.getInstance().MAX - 40).toInt(), "No Button");
     this.initialized = false;
     this.list = BasicArrayListD();
     }

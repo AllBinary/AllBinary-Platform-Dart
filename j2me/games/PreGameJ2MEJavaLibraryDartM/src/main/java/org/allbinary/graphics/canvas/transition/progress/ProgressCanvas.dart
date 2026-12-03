@@ -109,7 +109,7 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
     @override
     void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        this.gauge.setHeight(font.getHeight() + 2);
+        this.gauge.setHeight((font.getHeight() + 2).toInt());
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     

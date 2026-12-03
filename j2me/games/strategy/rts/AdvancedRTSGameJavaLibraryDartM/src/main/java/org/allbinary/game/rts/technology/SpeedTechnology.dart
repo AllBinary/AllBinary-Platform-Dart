@@ -104,7 +104,7 @@ class SpeedTechnology implements RTSInterface {
     void upgrade() {
         this.level++;
         UnitTechnologySingletonFactory unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance();
-        unitTechnologySingletonFactory.setSpeed(unitTechnologySingletonFactory.getSpeed() + (this.getLevel() * 100));
+        unitTechnologySingletonFactory.setSpeed((unitTechnologySingletonFactory.getSpeed() + (this.getLevel() * 100)).toInt());
     }
     
 

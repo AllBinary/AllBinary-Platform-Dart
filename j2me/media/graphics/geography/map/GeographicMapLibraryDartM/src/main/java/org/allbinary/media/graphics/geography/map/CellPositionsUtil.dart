@@ -55,7 +55,7 @@ class CellPositionsUtil {
         }
         for (int rowIndex = 0; rowIndex < rows; rowIndex++) {
             for (int columnIndex = 0; columnIndex < columns; columnIndex++) {
-                GeographicMapCellPosition geographicMapCellPosition = geographicMapCellPositionFactory.getAt(topRightGeographicMapCellPosition.getColumn() + columnIndex, topRightGeographicMapCellPosition.getRow() + rowIndex);
+                GeographicMapCellPosition geographicMapCellPosition = geographicMapCellPositionFactory.getAt((topRightGeographicMapCellPosition.getColumn() + columnIndex).toInt(), (topRightGeographicMapCellPosition.getRow() + rowIndex).toInt());
                 reusableList.add(geographicMapCellPosition);
             }
         }

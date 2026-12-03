@@ -72,7 +72,7 @@ class MyRandomFactory {
     
 
     void shuffle(List<int> intArray) {
-        this.shuffleTotal(intArray, intArray.length * 7);
+        this.shuffleTotal(intArray, (intArray.length * 7).toInt());
     }
     
 
@@ -92,7 +92,7 @@ class MyRandomFactory {
     
 
     void shuffle2(List<int> intArray, List<int> intArray2) {
-        this.shuffle2Total(intArray, intArray2, intArray.length * 7);
+        this.shuffle2Total(intArray, intArray2, (intArray.length * 7).toInt());
     }
     
 

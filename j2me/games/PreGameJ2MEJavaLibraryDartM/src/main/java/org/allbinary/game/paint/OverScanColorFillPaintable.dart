@@ -32,7 +32,7 @@ class OverScanColorFillPaintable extends ColorFillPaintable {
     @override
     void paint(covariant Graphics graphics) {
         graphics.setColor(this.colorP);
-        graphics.fillRect(-graphics.getClipX(), -graphics.getClipY(), this.displayInfoSingleton.getLastWidth() + (graphics.getClipX() * 2), this.displayInfoSingleton.getLastHeight() + (graphics.getClipY() * 2));
+        graphics.fillRect(-graphics.getClipX(), -graphics.getClipY(), (this.displayInfoSingleton.getLastWidth() + (graphics.getClipX() * 2)).toInt(), (this.displayInfoSingleton.getLastHeight() + (graphics.getClipY() * 2)).toInt());
     }
 }
 

@@ -46,10 +46,10 @@ class ScrollOverAtHalfAI extends BasicAI {
             ownerLayerInterface.setPosition(x, halfHeight + 1, ownerLayerInterface.getZP());
         }
         if (x < -halfWidth) {
-            ownerLayerInterface.setPosition(displayInfo.getLastWidth() - halfWidth, y, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition((displayInfo.getLastWidth() - halfWidth).toInt(), y, ownerLayerInterface.getZP());
         }
         if (y < -halfHeight) {
-            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - halfHeight, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(x, (displayInfo.getLastHeight() - halfHeight).toInt(), ownerLayerInterface.getZP());
         }
     }
 }

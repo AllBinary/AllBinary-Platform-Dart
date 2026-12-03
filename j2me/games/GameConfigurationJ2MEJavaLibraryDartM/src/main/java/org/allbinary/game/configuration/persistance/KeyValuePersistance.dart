@@ -113,7 +113,7 @@ class KeyValuePersistance extends BasicPersitance {
             late String value;
             final CommonSeps commonSeps = CommonSeps.getInstance();
             final List<Object?> objectArray = HashtableUtil.getInstance().getKeysAsArray(hashtable);
-            late Object anyType;
+            dynamic anyType;
             final int size = objectArray.length;
             for (int index = 0; index < size; index++) {
                 outputStream.writeUTF((objectArray[index]! as String));

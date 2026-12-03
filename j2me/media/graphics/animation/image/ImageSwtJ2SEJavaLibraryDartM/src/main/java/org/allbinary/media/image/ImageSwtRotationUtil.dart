@@ -110,7 +110,7 @@ class ImageSwtRotationUtil {
         }
         final Image firstBufferedImage = bufferedImageArray[0]!;
         ImageData imageData = firstBufferedImage.getImageData();
-        final Image bufferedImage = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
+        final Image bufferedImage = this.imageUtil.create((imageData.width * columns).toInt(), (imageData.height * rows).toInt());
         final GC gc = GC.with1(bufferedImage);
         gc.setAntialias(SWT.ON);
         gc.setInterpolation(SWT.HIGH);
@@ -124,7 +124,7 @@ class ImageSwtRotationUtil {
             }
             nextBufferedImage = bufferedImageArray[index]!;
             imageData = nextBufferedImage.getImageData();
-            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height);
+            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, (imageData.width * columnIndex).toInt(), (imageData.height * rowIndex).toInt(), imageData.width, imageData.height);
             columnIndex++;
         }
         gc.dispose();

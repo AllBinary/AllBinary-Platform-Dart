@@ -41,7 +41,7 @@ class RightToLeftImageAnimation extends ImageSegmentAnimation {
     RightToLeftImageAnimation(Image image, AnimationBehavior animationBehavior) : super(image, PrimitiveIntUtil.getArrayInstance(), animationBehavior) {
         this.initFieldsRightToLeftImageAnimation();
         
-        this.setFrame(this.getSize() - 1);
+        this.setFrame((this.getSize() - 1).toInt());
     }
     
 

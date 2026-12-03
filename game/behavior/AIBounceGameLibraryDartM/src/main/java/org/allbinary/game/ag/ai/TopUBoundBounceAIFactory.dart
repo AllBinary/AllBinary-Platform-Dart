@@ -44,7 +44,7 @@ class TopUBoundBounceAIFactory implements ArtificialIntelligenceInterfaceFactory
         final int halfHeight = (ownerLayerInterface.getHeight() * 2 + maxDistancePerTick + 1).toInt();
         final GPoint point = PointFactory.getInstance().createXY(halfWidth, halfHeight + 60);
         final DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
-        final Rectangle rectangle = Rectangle(point, (displayInfo.getLastWidth() - halfWidth - point.getX()), (displayInfo.getLastHeight() - halfHeight - point.getY()));
+        final Rectangle rectangle = Rectangle(point, ((displayInfo.getLastWidth() - halfWidth - point.getX()).toInt()), ((displayInfo.getLastHeight() - halfHeight - point.getY()).toInt()));
         return BoundBounceAI(ownerLayerInterface, gameInput, TopULayerBounds(rectangle), ReverseVelocityBoundsVisitor(ownerLayerInterface));
     }
 }

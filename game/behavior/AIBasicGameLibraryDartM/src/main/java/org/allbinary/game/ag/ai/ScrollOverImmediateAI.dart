@@ -48,10 +48,10 @@ class ScrollOverImmediateAI extends BasicAI {
             ownerLayerInterface.setPosition(x, 0, ownerLayerInterface.getZP());
         }
         if (x < 0) {
-            ownerLayerInterface.setPosition(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition((displayInfo.getLastWidth() - width).toInt(), y, ownerLayerInterface.getZP());
         }
         if (y < 0) {
-            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(x, (displayInfo.getLastHeight() - height).toInt(), ownerLayerInterface.getZP());
         }
     }
 }

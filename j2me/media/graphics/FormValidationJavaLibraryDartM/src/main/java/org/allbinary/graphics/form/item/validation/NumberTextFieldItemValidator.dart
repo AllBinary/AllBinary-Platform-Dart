@@ -92,7 +92,7 @@ class NumberTextFieldItemValidator extends ValidatorBase {
         final String string = this.textFieldItem.getString();
         int textLength = string.length;
         final String label = this.textFieldItem.getLabel();
-        final String name = label.substring(0, label.length - 2);
+        final String name = label.substring(0, (label.length - 2).toInt());
         final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
         final StringMaker stringMaker = StringMaker();
         if (textLength > 0 && textLength < this.maxChars) {

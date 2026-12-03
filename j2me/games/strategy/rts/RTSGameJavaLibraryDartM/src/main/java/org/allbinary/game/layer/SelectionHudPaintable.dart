@@ -79,7 +79,7 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
     void updateMeasurement(covariant Graphics graphics) {
         final CommonButtons commonButtons = CommonButtons.getInstance();
         final Font font = graphics.getFont();
-        this.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight());
+        this.setHeight((commonButtons.STANDARD_BUTTON_SIZE + font.getHeight()).toInt());
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     

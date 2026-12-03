@@ -82,7 +82,7 @@ class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPosition
         int y = (point.getY() + (column * this.cellHeight)).toInt();
         PickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactory = DropLayerFactory.getInstance().getRandomInstance();
         AllBinaryTiledLayer tiledLayer = this.raceTrackGeographicMap.getAllBinaryTiledLayer();
-        RaceTrackPickupLayer pickupLayer = (PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3) as RaceTrackPickupLayer);
+        RaceTrackPickupLayer pickupLayer = (PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, (tiledLayer.getZP() + 3).toInt()) as RaceTrackPickupLayer);
         pickupLayer.setTiledLayer(tiledLayer);
         allBinaryLayerManager.append(pickupLayer);
     }

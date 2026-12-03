@@ -101,7 +101,7 @@ class PathUtil {
         if (stringValidationUtil.isEmpty(path)) {
             return false;
         }
-        if (path.codeUnitAt(path.length - 1) == this.abPathData.SEPARATORCHAR) {
+        if (path.codeUnitAt((path.length - 1).toInt()) == this.abPathData.SEPARATORCHAR) {
             return true;
         } else {
             return false;

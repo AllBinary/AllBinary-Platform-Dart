@@ -234,13 +234,13 @@ class RTSPlayerGameInput extends PlayerGameInput {
                 RTSLayer rtsLayer = (list.get(index) as RTSLayer);
                 width = rtsLayer.getWidth();
                 height = rtsLayer.getHeight();
-                graphics.drawRect(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height);
+                graphics.drawRect((rtsLayer.getXP() - allBinaryTiledLayer.getXP()).toInt(), (rtsLayer.getYP() - allBinaryTiledLayer.getYP()).toInt(), width, height);
             }
         } else if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             GPoint point = geographicMapCellPosition.getPoint();
             width = allBinaryTiledLayer.getCellWidth();
             height = allBinaryTiledLayer.getCellHeight();
-            graphics.drawRect(point.getX() - allBinaryTiledLayer.getXP(), point.getY() - allBinaryTiledLayer.getYP(), width, height);
+            graphics.drawRect((point.getX() - allBinaryTiledLayer.getXP()).toInt(), (point.getY() - allBinaryTiledLayer.getYP()).toInt(), width, height);
         }
     }
     

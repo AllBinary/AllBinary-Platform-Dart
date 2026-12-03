@@ -123,7 +123,7 @@ class PopupMenuInputProcessor extends BasicMenuInputProcessor {
         if (motionGestureInput == touchMotionGestureFactory.RELEASED) {
             GPoint point = motionGestureEvent.getCurrentPoint();
             GPoint rectPoint = this.rectangle.getPoint();
-            if (this.rectangleCollisionUtil.isInside(rectPoint.getX(), rectPoint.getY(), this.rectangle.getMaxX() + 20, this.rectangle.getMaxY(), point.getX(), point.getY())) {
+            if (this.rectangleCollisionUtil.isInside(rectPoint.getX(), rectPoint.getY(), (this.rectangle.getMaxX() + 20).toInt(), this.rectangle.getMaxY(), point.getX(), point.getY())) {
                 if (this.clickTimeHelper.isTimeTNT()) {
                     final AllBinaryGameCanvas gameCanvas = (this.getCanvas() as AllBinaryGameCanvas);
                     gameCanvas.toggleMenu();

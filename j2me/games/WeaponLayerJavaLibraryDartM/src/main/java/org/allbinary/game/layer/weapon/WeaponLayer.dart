@@ -162,7 +162,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     
 
     void givePoints(int total) {
-        this.scoreableInterface.addPoints(GameConfigurationUtil.getInstance().getCompetitionValue() * total);
+        this.scoreableInterface.addPoints((GameConfigurationUtil.getInstance().getCompetitionValue() * total).toInt());
     }
     
 
@@ -238,14 +238,14 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     @override
     void paint(covariant Graphics graphics) {
         final ViewPositionBase viewPosition = this.getViewPosition();
-        this.animationInterface.paintXY(graphics, viewPosition.getX() - this.getHalfWidth(), viewPosition.getY() - this.getHalfHeight());
+        this.animationInterface.paintXY(graphics, (viewPosition.getX() - this.getHalfWidth()).toInt(), (viewPosition.getY() - this.getHalfHeight()).toInt());
     }
     
 
     @override
     void paintThreed(covariant Graphics graphics) {
         final ViewPositionBase viewPosition = this.getViewPosition();
-        this.animationInterface.paintThreedXYZ(graphics, viewPosition.getX() - this.getHalfWidth(), viewPosition.getY() - this.getHalfHeight(), viewPosition.getZ() - this.getHalfDepth());
+        this.animationInterface.paintThreedXYZ(graphics, (viewPosition.getX() - this.getHalfWidth()).toInt(), (viewPosition.getY() - this.getHalfHeight()).toInt(), (viewPosition.getZ() - this.getHalfDepth()).toInt());
     }
     
 

@@ -117,7 +117,7 @@ class PickupBehavior implements PickupBehaviorInterface {
     void addAt(CountedPickedUpLayerInterfaceFactoryInterface countedPickedUpLayerInterfaceFactoryInterface, int partIndex) {
         final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = (this.ownerLayerInterface as CollidableDestroyableDamageableLayer);
         final CountedLayerInterfaceFactoryPart countedLayerInterfaceFactory = (collidableDestroyableDamageableLayer.getPartInterfaceArray()[partIndex]! as CountedLayerInterfaceFactoryPart);
-        countedLayerInterfaceFactory.setTotal(countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface.getTotal());
+        countedLayerInterfaceFactory.setTotal((countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface.getTotal()).toInt());
     }
     
 

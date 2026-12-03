@@ -100,11 +100,11 @@ class AboutPaintable extends Paintable implements UpdateMyFontInterface {
         graphics.drawString(this.ABOUT, halfWidth - this.aboutBeginWidth, 2 * this.charHeight, this.anchor);
         final int infoSize = this.info.length;
         for (int index = 0; index < infoSize; index++) {
-            graphics.drawString(this.info[index]!, halfWidth - this.infoBeginWidth[index], (4 + index) * this.charHeight, this.anchor);
+            graphics.drawString(this.info[index]!, (halfWidth - this.infoBeginWidth[index]).toInt(), (4 + index) * this.charHeight, this.anchor);
         }
         final int size = this.developers.length;
         for (int index = 0; index < size; index++) {
-            graphics.drawString(this.developers[index]!, halfWidth - this.developersBeginWidth[index], (5 + infoSize + index) * this.charHeight, this.anchor);
+            graphics.drawString(this.developers[index]!, (halfWidth - this.developersBeginWidth[index]).toInt(), (5 + infoSize + index) * this.charHeight, this.anchor);
         }
     }
 }

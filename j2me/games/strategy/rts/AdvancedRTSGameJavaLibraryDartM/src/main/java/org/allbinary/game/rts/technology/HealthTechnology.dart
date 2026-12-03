@@ -104,7 +104,7 @@ class HealthTechnology implements RTSInterface {
     void upgrade() {
         this.level++;
         UnitTechnologySingletonFactory unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance();
-        unitTechnologySingletonFactory.setHealth(unitTechnologySingletonFactory.getHealth() + (this.getLevel() * 100));
+        unitTechnologySingletonFactory.setHealth((unitTechnologySingletonFactory.getHealth() + (this.getLevel() * 100)).toInt());
     }
     
 

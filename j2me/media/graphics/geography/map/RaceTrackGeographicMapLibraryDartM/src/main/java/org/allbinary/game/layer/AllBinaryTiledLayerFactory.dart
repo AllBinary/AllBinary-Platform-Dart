@@ -44,7 +44,7 @@ class AllBinaryTiledLayerFactory implements AllBinaryTiledLayerFactoryInterface 
     AllBinaryTiledLayer getMiniInstance(covariant RaceTrackData raceTrackData) {
         final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
         final TiledLayer tiledLayer = TiledLayerFactory().getMiniInstance(raceTrackData);
-        final AllBinaryTiledLayer allbinaryTiledLayer = AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt((raceTrackData.getId()).toInt() + 100 + 1), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue());
+        final AllBinaryTiledLayer allbinaryTiledLayer = AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt(((raceTrackData.getId()).toInt() + 100 + 1).toInt()), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue());
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
         return allbinaryTiledLayer;
     }

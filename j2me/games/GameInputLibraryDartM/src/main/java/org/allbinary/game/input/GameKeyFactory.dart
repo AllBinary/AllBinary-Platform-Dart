@@ -52,7 +52,7 @@ class GameKeyFactory {
 
     // Java field initializers run after the base constructor
     void initFieldsGameKeyFactory() {
-    this.NONE = GameKey(InputFactory.getInstance().MAX - 1, "None");
+    this.NONE = GameKey((InputFactory.getInstance().MAX - 1).toInt(), "None");
     this.UP = GameKey(Canvas.UP, CommonPhoneStrings.getInstance().UP);
     this.DOWN = GameKey(Canvas.DOWN, CommonPhoneStrings.getInstance().DOWN);
     this.LEFT = GameKey(Canvas.LEFT, CommonPhoneStrings.getInstance().LEFT);

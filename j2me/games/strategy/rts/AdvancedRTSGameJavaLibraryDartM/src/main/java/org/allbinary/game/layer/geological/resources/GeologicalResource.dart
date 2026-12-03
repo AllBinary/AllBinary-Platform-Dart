@@ -46,7 +46,7 @@ class GeologicalResource {
         if (this.getTotal() + value > max) {
             this.setTotal(max);
         } else {
-            this.setTotal(this.getTotal() + value);
+            this.setTotal((this.getTotal() + value).toInt());
         }
     }
     
@@ -55,7 +55,7 @@ class GeologicalResource {
         if (this.getTotal() - value < 0) {
             this.setTotal(0);
         } else {
-            this.setTotal(this.getTotal() - value);
+            this.setTotal((this.getTotal() - value).toInt());
         }
     }
     

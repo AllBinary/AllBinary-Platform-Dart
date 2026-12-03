@@ -261,8 +261,8 @@ class ImageCopyUtil {
             final SwtMutableImage mutableImage2 = (image as SwtMutableImage);
             final int halfWidthDelta = (newWidth - originalImage.getWidth()) ~/ 2;
             final int halfHeightDelta = (newHeight - originalImage.getHeight()) ~/ 2;
-            final List<int> originalPixelArray = List<int>.filled(originalImage.getWidth() * originalImage.getHeight(), 0);
-            final List<int> newPixelArray = List<int>.filled(image.getWidth() * image.getHeight(), 0);
+            final List<int> originalPixelArray = List<int>.filled((originalImage.getWidth() * originalImage.getHeight()).toInt(), 0);
+            final List<int> newPixelArray = List<int>.filled((image.getWidth() * image.getHeight()).toInt(), 0);
             final int width = originalImage.getWidth();
             final int height = originalImage.getHeight();
             for (int i = 0; i < height; i++) {
@@ -280,8 +280,8 @@ class ImageCopyUtil {
             ImageData originalImageData = ((originalImage.getImage() as Image)).getImageData();
             final int halfWidthDelta = (newWidth - originalImage.getWidth()) ~/ 2;
             final int halfHeightDelta = (newHeight - originalImage.getHeight()) ~/ 2;
-            final List<int> originalPixelArray = List<int>.filled(originalImage.getWidth() * originalImage.getHeight(), 0);
-            final List<int> newPixelArray = List<int>.filled(image.getWidth() * image.getHeight(), 0);
+            final List<int> originalPixelArray = List<int>.filled((originalImage.getWidth() * originalImage.getHeight()).toInt(), 0);
+            final List<int> newPixelArray = List<int>.filled((image.getWidth() * image.getHeight()).toInt(), 0);
             final int width = originalImage.getWidth();
             final int height = originalImage.getHeight();
             for (int i = 0; i < height; i++) {

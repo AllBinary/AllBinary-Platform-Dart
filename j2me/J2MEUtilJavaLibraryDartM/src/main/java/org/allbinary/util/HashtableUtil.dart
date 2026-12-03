@@ -44,8 +44,8 @@ class HashtableUtil {
 
     void putAll(ABHashtable fromHashtable, ABHashtable hashtable) {
         final Enumeration enumeration = fromHashtable.keys();
-        late Object keyCanBeNull;
-        late Object valueCanBeNull;
+        dynamic keyCanBeNull;
+        dynamic valueCanBeNull;
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
             keyCanBeNull = this.enumerationUtil.nextElement(enumeration);
             valueCanBeNull = hashtable.get(keyCanBeNull);

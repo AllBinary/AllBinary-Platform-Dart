@@ -103,7 +103,7 @@ class GameDifficultyOptions extends CommandForm {
         final String NAME = "Adding Choice: ";
         final ChoiceGroup choiceGroup = ChoiceGroup.with4(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
         final int size = list.size();
-        late Object anyType;
+        dynamic anyType;
         for (int index = 0; index < size; index++) {
             anyType = list.objectArray[index]!;
             this.logUtil.putF(StringMaker().append(NAME).append(anyType.toString()).toString(), this, METHOD_NAME);

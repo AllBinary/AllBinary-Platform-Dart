@@ -61,7 +61,7 @@ class TsUtil {
         late List<int> data;
         {
             data = List<int>.filled(recordStore.getRecordSize(recordId), 0);
-            recordStore.getRecord(recordId, data, 0);
+            recordStore.getRecord$3(recordId, data, 0);
         }
         return (data.length < 1 ? NullUtil.getInstance().NULL_BYTE_ARRAY : data);
     }

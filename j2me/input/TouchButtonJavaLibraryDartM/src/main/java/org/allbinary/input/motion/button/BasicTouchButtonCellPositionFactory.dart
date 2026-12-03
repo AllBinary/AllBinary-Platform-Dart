@@ -83,38 +83,38 @@ class BasicTouchButtonCellPositionFactory {
         final CellPositionFactory cellPositionFactory = CellPositionFactory.getInstance();
         cellPositionFactory.init(touchButtonLocationHelper.getTotalColumns(), touchButtonLocationHelper.getTotalRows());
         this.TOP_LEFT = cellPositionFactory.getInstanceColRow(0, 0);
-        this.TOP_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 1, 0);
-        this.BOTTOM_LEFT = cellPositionFactory.getInstanceColRow(0, touchButtonLocationHelper.getTotalRows() - 1);
-        this.BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 1, touchButtonLocationHelper.getTotalRows() - 1);
-        this.BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 2, touchButtonLocationHelper.getTotalRows() - 1);
-        this.SECOND_FROM_BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 1, touchButtonLocationHelper.getTotalRows() - 2);
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 2, touchButtonLocationHelper.getTotalRows() - 2);
-        this.BOTTOM_SECOND_FROM_LEFT = cellPositionFactory.getInstanceColRow(1, touchButtonLocationHelper.getTotalRows() - 1);
-        this.SECOND_FROM_BOTTOM_LEFT = cellPositionFactory.getInstanceColRow(0, touchButtonLocationHelper.getTotalRows() - 2);
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = cellPositionFactory.getInstanceColRow(1, touchButtonLocationHelper.getTotalRows() - 2);
+        this.TOP_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 1).toInt(), 0);
+        this.BOTTOM_LEFT = cellPositionFactory.getInstanceColRow(0, (touchButtonLocationHelper.getTotalRows() - 1).toInt());
+        this.BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 1).toInt(), (touchButtonLocationHelper.getTotalRows() - 1).toInt());
+        this.BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 2).toInt(), (touchButtonLocationHelper.getTotalRows() - 1).toInt());
+        this.SECOND_FROM_BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 1).toInt(), (touchButtonLocationHelper.getTotalRows() - 2).toInt());
+        this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 2).toInt(), (touchButtonLocationHelper.getTotalRows() - 2).toInt());
+        this.BOTTOM_SECOND_FROM_LEFT = cellPositionFactory.getInstanceColRow(1, (touchButtonLocationHelper.getTotalRows() - 1).toInt());
+        this.SECOND_FROM_BOTTOM_LEFT = cellPositionFactory.getInstanceColRow(0, (touchButtonLocationHelper.getTotalRows() - 2).toInt());
+        this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = cellPositionFactory.getInstanceColRow(1, (touchButtonLocationHelper.getTotalRows() - 2).toInt());
         if (touchButtonLocationHelper.getTotalRows() > 2) {
             this.SECOND_FROM_TOP_LEFT = cellPositionFactory.getInstanceColRow(0, 1);
-            this.SECOND_FROM_TOP_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 1, 1);
+            this.SECOND_FROM_TOP_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 1).toInt(), 1);
         } else {
             this.SECOND_FROM_TOP_LEFT = cellPositionFactory.NONE;
             this.SECOND_FROM_TOP_RIGHT = cellPositionFactory.NONE;
         }
         if (touchButtonLocationHelper.getTotalRows() >= 4) {
-            this.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 1, touchButtonLocationHelper.getTotalRows() - 3);
-            this.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 1, touchButtonLocationHelper.getTotalRows() - 4);
-            this.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory.getInstanceColRow(0, touchButtonLocationHelper.getTotalRows() - 3);
+            this.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 1).toInt(), (touchButtonLocationHelper.getTotalRows() - 3).toInt());
+            this.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 1).toInt(), (touchButtonLocationHelper.getTotalRows() - 4).toInt());
+            this.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory.getInstanceColRow(0, (touchButtonLocationHelper.getTotalRows() - 3).toInt());
         } else {
             this.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory.NONE;
             this.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory.NONE;
             this.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory.NONE;
         }
         if (touchButtonLocationHelper.getTotalColumns() >= 4) {
-            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 3, touchButtonLocationHelper.getTotalRows() - 2);
-            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 4, touchButtonLocationHelper.getTotalRows() - 2);
-            this.BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 3, touchButtonLocationHelper.getTotalRows() - 1);
-            this.BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 4, touchButtonLocationHelper.getTotalRows() - 1);
+            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 3).toInt(), (touchButtonLocationHelper.getTotalRows() - 2).toInt());
+            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 4).toInt(), (touchButtonLocationHelper.getTotalRows() - 2).toInt());
+            this.BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 3).toInt(), (touchButtonLocationHelper.getTotalRows() - 1).toInt());
+            this.BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 4).toInt(), (touchButtonLocationHelper.getTotalRows() - 1).toInt());
             this.TOP_SECOND_FROM_LEFT = cellPositionFactory.getInstanceColRow(1, 0);
-            this.TOP_SECOND_FROM_RIGHT = cellPositionFactory.getInstanceColRow(touchButtonLocationHelper.getTotalColumns() - 2, 0);
+            this.TOP_SECOND_FROM_RIGHT = cellPositionFactory.getInstanceColRow((touchButtonLocationHelper.getTotalColumns() - 2).toInt(), 0);
         } else {
             this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory.NONE;
             this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory.NONE;

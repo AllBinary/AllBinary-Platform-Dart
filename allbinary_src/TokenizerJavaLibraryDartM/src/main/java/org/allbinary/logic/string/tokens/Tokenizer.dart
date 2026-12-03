@@ -61,9 +61,9 @@ class Tokenizer {
         while (index < size) {
             index = JString.indexOf(string, this.sep, index);
             if (index != -1) {
-                int end = JString.indexOf(string, this.endSep, index + this.sep.length);
+                int end = JString.indexOf(string, this.endSep, (index + this.sep.length).toInt());
                 if (end != -1) {
-                    tokenList.add(string.substring(index + this.sep.length, end - (this.endSep.length - 1)));
+                    tokenList.add(string.substring((index + this.sep.length).toInt(), (end - (this.endSep.length - 1)).toInt()));
                     index = ((end + this.endSep.length).toInt()) as int;
                 } else {
                 }

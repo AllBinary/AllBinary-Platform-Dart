@@ -46,11 +46,11 @@ class StopAtEdgeAI extends BasicAI {
         final int height = ownerLayerInterface.getHeight();
         final DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         if (x2 + velocityProperties.getVelocityXBasicDecimalP().getScaled() > displayInfo.getLastWidth()) {
-            ownerLayerInterface.setPosition(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition((displayInfo.getLastWidth() - width).toInt(), y, ownerLayerInterface.getZP());
             velocityProperties.getVelocityYBasicDecimalP().setint(0);
         }
         if (y2 + velocityProperties.getVelocityYBasicDecimalP().getScaled() > displayInfo.getLastHeight()) {
-            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP());
+            ownerLayerInterface.setPosition(x, (displayInfo.getLastHeight() - height).toInt(), ownerLayerInterface.getZP());
             velocityProperties.getVelocityXBasicDecimalP().setint(0);
         }
         if (x + velocityProperties.getVelocityXBasicDecimalP().getScaled() < 0) {

@@ -108,7 +108,7 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
                 this.lastWidth[index] = (graphics.getFont().stringWidth(this.stringArray[index]!) >> 1);
             }
             beginWidth = this.lastWidth[index];
-            graphics.drawString(this.stringArray[index]!, displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - this.lineYOffsetArray[index], this.anchor);
+            graphics.drawString(this.stringArray[index]!, (displayInfo.getLastHalfWidth() - beginWidth).toInt(), (displayInfo.getLastHalfHeight() - this.lineYOffsetArray[index]).toInt(), this.anchor);
         }
         this.hasChanged = false;
         this.fontDebugFactory.setFont(existingFont, graphics);

@@ -60,13 +60,13 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     GeographicMapCellPosition getCellPosition(int direction, GeographicMapCellPosition oldGeographicMapCellPosition) {
         switch (direction) {
             case 0:
-                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow());
+                return this.geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() - 1).toInt(), oldGeographicMapCellPosition.getRow());
             case 1:
-                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow());
+                return this.geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() + 1).toInt(), oldGeographicMapCellPosition.getRow());
             case 2:
-                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1);
+                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() - 1).toInt());
             case 3:
-                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1);
+                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() + 1).toInt());
             default:
                 throw JException('Exception', "Only Four Directions");
         }
@@ -77,25 +77,25 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
         switch (direction) {
             case 0:
                 if (oldGeographicMapCellPosition.getColumn() - 1 >= 0) {
-                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow());
+                    return this.geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() - 1).toInt(), oldGeographicMapCellPosition.getRow());
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }
             case 1:
                 if (oldGeographicMapCellPosition.getColumn() + 1 < this.getAllBinaryTiledLayer().getColumns()) {
-                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow());
+                    return this.geographicMapCellPositionFactory.getAt((oldGeographicMapCellPosition.getColumn() + 1).toInt(), oldGeographicMapCellPosition.getRow());
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }
             case 2:
                 if (oldGeographicMapCellPosition.getRow() - 1 >= 0) {
-                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1);
+                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() - 1).toInt());
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }
             case 3:
                 if (oldGeographicMapCellPosition.getRow() + 1 < this.getAllBinaryTiledLayer().getRows()) {
-                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1);
+                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), (oldGeographicMapCellPosition.getRow() + 1).toInt());
                 } else {
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 }

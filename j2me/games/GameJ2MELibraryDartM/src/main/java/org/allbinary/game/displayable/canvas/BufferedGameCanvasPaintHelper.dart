@@ -43,7 +43,7 @@ class BufferedGameCanvasPaintHelper extends ProcessPaintable {
     this.offScreenImage = List<Image?>.filled(BufferedGameCanvasPaintHelper.MAX_IMAGES, null);
     this.previousImage = NullImage.NULL_IMAGE;
     this.circularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGES);
-    this.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1, BufferedGameCanvasPaintHelper.MAX_IMAGES);
+    this.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt((BufferedGameCanvasPaintHelper.MAX_IMAGES - 1).toInt(), BufferedGameCanvasPaintHelper.MAX_IMAGES);
     this.anchor = Anchor.TOP_LEFT;
     }
     

@@ -114,8 +114,8 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
             CellPosition overPassGeographicMapCellPosition = CellPositionArray[index]!;
             this.logUtil.putF("Fixing Over Pass: " + jstr(overPassGeographicMapCellPosition.getColumn()) + ", " + jstr(overPassGeographicMapCellPosition.getRow()), this, "fixOverPassEdges");
             GeographicMapCellPosition underPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow());
-            GeographicMapCellPosition rightUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() + 1, overPassGeographicMapCellPosition.getRow());
-            GeographicMapCellPosition leftUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() - 1, overPassGeographicMapCellPosition.getRow());
+            GeographicMapCellPosition rightUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt((overPassGeographicMapCellPosition.getColumn() + 1).toInt(), overPassGeographicMapCellPosition.getRow());
+            GeographicMapCellPosition leftUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt((overPassGeographicMapCellPosition.getColumn() - 1).toInt(), overPassGeographicMapCellPosition.getRow());
             graph.removeEdge(underPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition);
             graph.removeEdge(underPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition);
             graph.addVertex(overPassGeographicMapCellPosition);

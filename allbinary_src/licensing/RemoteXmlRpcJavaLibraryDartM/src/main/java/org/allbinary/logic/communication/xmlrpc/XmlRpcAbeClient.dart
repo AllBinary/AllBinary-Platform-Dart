@@ -112,7 +112,7 @@ class XmlRpcAbeClient {
 
     Object tryAnother(dynamic anyType) {
         if (this.getServer() < this.getMaxServers()) {
-            this.setServer(this.getServer() + 1);
+            this.setServer((this.getServer() + 1).toInt());
         } else {
             this.setServer(0);
         }

@@ -41,7 +41,7 @@ class BottomToTopImageAnimation extends ImageSegmentAnimation {
     BottomToTopImageAnimation(Image image, AnimationBehavior animationBehavior) : super(image, PrimitiveIntUtil.getArrayInstance(), animationBehavior) {
         this.initFieldsBottomToTopImageAnimation();
         
-        this.setFrame(this.getSize() - 1);
+        this.setFrame((this.getSize() - 1).toInt());
     }
     
 

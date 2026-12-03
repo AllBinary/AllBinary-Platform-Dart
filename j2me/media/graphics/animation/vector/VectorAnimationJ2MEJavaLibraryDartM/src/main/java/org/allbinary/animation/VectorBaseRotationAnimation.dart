@@ -108,7 +108,7 @@ class VectorBaseRotationAnimation extends RotationAnimation implements VectorAni
                 nextPointX = nextPoint[0];
                 nextPointY = nextPoint[1];
                 if (nextPointX != 1000) {
-                    graphics.drawLine(point[0] + x, point[1] + y, nextPointX + x, nextPointY + y);
+                    graphics.drawLine((point[0] + x).toInt(), (point[1] + y).toInt(), nextPointX + x, nextPointY + y);
                 } else {
                     index--;
                 }

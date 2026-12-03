@@ -50,7 +50,7 @@ class AnimationDamageFloaters extends DamageFloaters {
         this.initFieldsAnimationDamageFloaters();
         this.animationInterfaceArray = animationInterfaceArray;
         for (int index = (this.animationInterfaceArray.length - 1).toInt(); index >= 0; index--) {
-            this.animationInterfaceArray[index]!.setFrame(this.animationInterfaceArray[index]!.getSize() - 1);
+            this.animationInterfaceArray[index]!.setFrame((this.animationInterfaceArray[index]!.getSize() - 1).toInt());
         }
         this.layerInterface = layerInterface;
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.animationInterfaceArray.length);

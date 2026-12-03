@@ -74,7 +74,7 @@ class HorizontalScreenPatrolAI extends BasicAI {
             int currentOwnerLayerX = layerInterface.getXP();
             if (currentOwnerLayerX < -layerInterface.getWidth()) {
                 int y = MyRandomFactory.getInstance().getAbsoluteNextIntAllowZero(50);
-                layerInterface.setPosition(this.displayInfoSingleton.getLastWidth() + layerInterface.getWidth() + 50, y, layerInterface.getZP());
+                layerInterface.setPosition((this.displayInfoSingleton.getLastWidth() + layerInterface.getWidth() + 50).toInt(), y, layerInterface.getZP());
                 this.firedIndex = 0;
                 this.firingX = ((this.displayInfoSingleton.getLastHalfWidth() + MyRandomFactory.getInstance().getNextInt(this.displayInfoSingleton.getLastHalfWidth())).toInt()) as int;
                 this.secondaryPlayerQueue.add(this.sound);

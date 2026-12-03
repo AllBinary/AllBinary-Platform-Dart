@@ -192,7 +192,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
                 this.associatedAdvancedRTSGameLayer.teleportTo(this.nextUnvisitedPathGeographicMapCellPosition);
             }
             if (this.getCompleteTimeDelayHelper().isTimeTNT()) {
-                final GeographicMapCellPosition geographicMapCellPosition = (this.currentGeographicMapCellHistoryP.getTracked().get(this.currentGeographicMapCellHistoryP.getSize() - 1) as GeographicMapCellPosition);
+                final GeographicMapCellPosition geographicMapCellPosition = (this.currentGeographicMapCellHistoryP.getTracked().get((this.currentGeographicMapCellHistoryP.getSize() - 1).toInt()) as GeographicMapCellPosition);
                 this.associatedAdvancedRTSGameLayer.teleportTo(geographicMapCellPosition);
             }
         }

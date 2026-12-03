@@ -104,7 +104,7 @@ class ReloadTechnology implements RTSInterface {
     void upgrade() {
         this.level++;
         UnitTechnologySingletonFactory unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance();
-        unitTechnologySingletonFactory.setReload(unitTechnologySingletonFactory.getReload() + (this.getLevel() * 10));
+        unitTechnologySingletonFactory.setReload((unitTechnologySingletonFactory.getReload() + (this.getLevel() * 10)).toInt());
     }
     
 

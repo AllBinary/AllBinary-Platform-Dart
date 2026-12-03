@@ -32,10 +32,10 @@ class ResourceLoadingLevelFactory {
     // Java field initializers run after the base constructor
     void initFieldsResourceLoadingLevelFactory() {
     this.LOAD_EARLY = ResourceLoadingLevel("Load Early", Integer.MAX_VALUE);
-    this.LOAD_TOUCH = ResourceLoadingLevel("Load Touch", Integer.MAX_VALUE - 1);
-    this.LOAD_GAME = ResourceLoadingLevel("Load Game", Integer.MAX_VALUE - 2);
-    this.LEVEL = ResourceLoadingLevel("Level", Integer.MAX_VALUE - 99);
-    this.MAX_LEVEL = ResourceLoadingLevel("Max Level", Integer.MAX_VALUE - 100);
+    this.LOAD_TOUCH = ResourceLoadingLevel("Load Touch", (Integer.MAX_VALUE - 1).toInt());
+    this.LOAD_GAME = ResourceLoadingLevel("Load Game", (Integer.MAX_VALUE - 2).toInt());
+    this.LEVEL = ResourceLoadingLevel("Level", (Integer.MAX_VALUE - 99).toInt());
+    this.MAX_LEVEL = ResourceLoadingLevel("Max Level", (Integer.MAX_VALUE - 100).toInt());
     this.LOAD_ALL = ResourceLoadingLevel("Load All", -1);
     this.RESOURCE_LOADING_LEVEL_ARRAY = <ResourceLoadingLevel?>[this.LOAD_ALL, this.MAX_LEVEL, this.LEVEL, this.LOAD_GAME, this.LOAD_TOUCH, this.LOAD_EARLY];
     }

@@ -74,7 +74,7 @@ class TextFieldItemValidator extends ValidatorBase {
         if (textLength > this.min && textLength < this.max) {
         } else {
             final String label = this.textFieldItem.getLabel();
-            final String name = label.substring(0, label.length - 2);
+            final String name = label.substring(0, (label.length - 2).toInt());
             if (textLength < this.min) {
                 list.add(StringMaker().append(name).append(" is to short").toString());
             } else if (textLength > this.max) {

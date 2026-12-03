@@ -265,7 +265,7 @@ class BasicArrayList {
     Object clone() {
         final int size = this.size();
         final BasicArrayList list = BasicArrayListS(size);
-        late Object anyType;
+        dynamic anyType;
         for (int index = 0; index < size; index++) {
             anyType = this.objectArray[index]!;
             list.add(anyType);

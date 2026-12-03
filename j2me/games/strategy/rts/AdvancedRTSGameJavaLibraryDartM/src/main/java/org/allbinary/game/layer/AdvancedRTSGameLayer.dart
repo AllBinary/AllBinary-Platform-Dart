@@ -208,7 +208,7 @@ class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInt
         final GeographicMapCellPosition geographicMapCellPosition = this.getCurrentGeographicMapCellPosition();
         final Direction buildingDirection = GeographicMapDirectionUtil.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition);
         final AngleInfo angleInfo = this.getRotationAnimationInterface().getAngleInfoP();
-        final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() + 90);
+        final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle((angleInfo.getAngle() + 90).toInt());
         final GameKeyEventFactory gameKeyEventFactory = GameKeyEventFactory.getInstance();
         if (buildingDirection == DirectionFactory.getInstance().UP) {
             this.rtsLayer2LogHelper.buildingAbove(this);

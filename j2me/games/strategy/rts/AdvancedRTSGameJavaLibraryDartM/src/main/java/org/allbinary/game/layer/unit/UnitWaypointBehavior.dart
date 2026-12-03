@@ -250,7 +250,7 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
             stringBuffer.append(" Target Range: ");
             stringBuffer.appendint(this.getCurrentTargetDistance());
             stringBuffer.append(" >= ");
-            stringBuffer.appendint(this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight());
+            stringBuffer.appendint((this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight()).toInt());
         }
         return stringBuffer.toString();
     }

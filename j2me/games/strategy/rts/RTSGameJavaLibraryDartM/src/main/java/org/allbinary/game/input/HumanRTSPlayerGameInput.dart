@@ -126,7 +126,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     bool processDraggingMotionInput(AllBinaryLayerManager layerManager) {
-        final MotionGestureEvent motionGestureEvent = (this.getMotionGestureInputList().get(this.getMotionGestureInputList().size() - 1) as MotionGestureEvent);
+        final MotionGestureEvent motionGestureEvent = (this.getMotionGestureInputList().get((this.getMotionGestureInputList().size() - 1).toInt()) as MotionGestureEvent);
         final MotionGestureInput motionGestureInput = motionGestureEvent.getMotionGesture();
         final RTSFormInput rtsFormInput = this.getSelectedRtsFormInput();
         if (identical(motionGestureInput, this.PRESSED)) {
@@ -189,11 +189,11 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
             stringBuffer.append(rtsLayer.getName());
             stringBuffer.append(this.SPACE);
             stringBuffer.append(this.AT);
-            stringBuffer.appendint((viewPosition.getX() + rtsLayer.getHalfWidth()));
+            stringBuffer.appendint(((viewPosition.getX() + rtsLayer.getHalfWidth()).toInt()));
             stringBuffer.append(this.SPACE);
-            stringBuffer.appendint((viewPosition.getY() + rtsLayer.getHalfHeight()));
+            stringBuffer.appendint(((viewPosition.getY() + rtsLayer.getHalfHeight()).toInt()));
             this.logUtil.putF(stringBuffer.toString(), this, this.METHOD);
-            if (this.rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer.getHalfWidth(), viewPosition.getY() + rtsLayer.getHalfHeight())) {
+            if (this.rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, (viewPosition.getX() + rtsLayer.getHalfWidth()).toInt(), (viewPosition.getY() + rtsLayer.getHalfHeight()).toInt())) {
                 this.logUtil.putF(StringMaker().append(this.ADDING).append(rtsLayer.getName()).toString(), this, this.METHOD);
                 rtsLayer.select();
                 this.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer);

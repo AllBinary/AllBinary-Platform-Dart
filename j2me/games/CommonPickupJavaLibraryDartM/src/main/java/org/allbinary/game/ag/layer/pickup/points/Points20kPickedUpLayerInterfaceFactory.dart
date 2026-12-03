@@ -36,7 +36,7 @@ class Points20kPickedUpLayerInterfaceFactory extends PickedUpLayerInterfaceFacto
 
     // Java field initializers run after the base constructor
     void initFieldsPoints20kPickedUpLayerInterfaceFactory() {
-    this.pool = PointsLayerCircularStaticPool(PointsLayerFactory(GameConfigurationUtil.getInstance().getCompetitionValue() * 20000), 1);
+    this.pool = PointsLayerCircularStaticPool(PointsLayerFactory((GameConfigurationUtil.getInstance().getCompetitionValue() * 20000).toInt()), 1);
     }
     
 

@@ -353,7 +353,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         int currentDistance = Integer.MAX_VALUE;
         for (int index = (pathsList.size() - 1).toInt(); index >= 0; index--) {
             final BasicArrayList geographicMapCellPositionBasicArrayList = (pathsList.get(index) as BasicArrayList);
-            final GeographicMapCellPosition geographicMapCellPosition = (geographicMapCellPositionBasicArrayList.get(geographicMapCellPositionBasicArrayList.size() - 1) as GeographicMapCellPosition);
+            final GeographicMapCellPosition geographicMapCellPosition = (geographicMapCellPositionBasicArrayList.get((geographicMapCellPositionBasicArrayList.size() - 1).toInt()) as GeographicMapCellPosition);
             currentDistance = this.layerDistanceUtil_jfield.getDistanceAt(this, geographicMapCellPosition.getMidPoint());
             if (currentDistance < shortestDistance) {
                 shortestDistance = currentDistance;
@@ -443,7 +443,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     @override
     void teleportTo(covariant GeographicMapCellPosition geographicMapCellPosition) {
         final GPoint point = geographicMapCellPosition.getMidPoint();
-        this.setPosition(point.getX() - this.getHalfWidth(), point.getY() - this.getHalfHeight(), this.z);
+        this.setPosition((point.getX() - this.getHalfWidth()).toInt(), (point.getY() - this.getHalfHeight()).toInt(), this.z);
     }
     
 
@@ -595,7 +595,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
             targetAngle += (180) as int;
         }
         final AngleInfo angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();
-        final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() - 270);
+        final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle((angleInfo.getAngle() - 270).toInt());
         this.rtsLogHelper.turnTo(this, dx, dy, angleInfo, angle, this.movementAngle, evading, targetAngle);
         final GameKeyEventFactory gameKeyEventFactory = GameKeyEventFactory.getInstance();
         if (dx == 0 && dy == 0) {

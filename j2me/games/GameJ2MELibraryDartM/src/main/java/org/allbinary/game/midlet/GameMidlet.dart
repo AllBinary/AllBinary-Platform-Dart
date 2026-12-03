@@ -665,7 +665,7 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
         if (this.allbinaryGameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
             final ABHashtable currentHashtable = this.allbinaryGameCanvasRunnableInterface.getCurrentStateHashtable();
             final Enumeration enumeration = currentHashtable.keys();
-            late Object key;
+            dynamic key;
             while (this.enumerationUtil.hasMoreElements(enumeration)) {
                 key = this.enumerationUtil.nextElement(enumeration);
                 hashtable.put(key, currentHashtable.get(key));

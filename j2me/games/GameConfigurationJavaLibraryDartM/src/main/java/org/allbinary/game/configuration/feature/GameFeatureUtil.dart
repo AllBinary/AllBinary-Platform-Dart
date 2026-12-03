@@ -165,7 +165,7 @@ class GameFeatureUtil {
         final ABHashtable hashtable = GameFeatureChoiceGroups.getExclusiveInstance().get();
         final List<Object?> objectArray = HashtableUtil.getInstance().getKeysAsArray(hashtable);
         late BasicArrayList basicArrayList;
-        late Object anyType;
+        dynamic anyType;
         int size = objectArray.length;
         for (int index = 0; index < size; index++) {
             anyType = objectArray[index]!;

@@ -91,7 +91,7 @@ class PressStartMenuPaintable extends Paintable implements UpdateMyFontInterface
         }
         if (this.isFlash()) {
             this.myFontProcessor.process(graphics);
-            graphics.drawString(this.startString, this.displayInfo.getLastHalfWidth() - this.beginWidth, this.displayInfo.getLastHeight() - this.line, this.anchor);
+            graphics.drawString(this.startString, (this.displayInfo.getLastHalfWidth() - this.beginWidth).toInt(), (this.displayInfo.getLastHeight() - this.line).toInt(), this.anchor);
         }
     }
     

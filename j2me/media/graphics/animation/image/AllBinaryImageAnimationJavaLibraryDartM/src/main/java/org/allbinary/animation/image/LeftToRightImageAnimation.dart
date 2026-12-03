@@ -40,7 +40,7 @@ class LeftToRightImageAnimation extends ImageSegmentAnimation {
         
         this.currentWidth = 0;
         if (this.getSequence()[0] == -1) {
-            this.setFrame(this.getSize() - 1);
+            this.setFrame((this.getSize() - 1).toInt());
         }
     }
     

@@ -101,7 +101,7 @@ class UnitRTSFormInput extends RTSFormInput {
         }
         final GPoint cellPoint = geographicMapCellPosition.getMidPoint();
         final RTSLayer rtsLayer = (this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer);
-        rtsLayer.setPosition(cellPoint.getX() - rtsLayer.getHalfWidth(), cellPoint.getY() - rtsLayer.getHalfHeight(), rtsLayer.getZP());
+        rtsLayer.setPosition((cellPoint.getX() - rtsLayer.getHalfWidth()).toInt(), (cellPoint.getY() - rtsLayer.getHalfHeight()).toInt(), rtsLayer.getZP());
         this.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, (rtsLayer as RTSLayer), itemIndex);
     }
     

@@ -31,7 +31,7 @@ class MotionEventCircularPool {
     // Java field initializers run after the base constructor
     void initFieldsMotionEventCircularPool() {
     this.MIN = TouchMotionGestureFactory.getInstance().LAST_MOTION.getId();
-    this.eventPool = AllBinaryEventCircularPool((InputFactory.getInstance().MAX - 1) - this.MIN);
+    this.eventPool = AllBinaryEventCircularPool(((InputFactory.getInstance().MAX - 1) - this.MIN).toInt());
     }
     
 
@@ -47,7 +47,7 @@ class MotionEventCircularPool {
     
 
     MotionGestureEvent getInstance1(MotionGestureInput motionGestureInput) {
-        return (this.eventPool.getInstance1(motionGestureInput.getId() - this.MIN) as MotionGestureEvent);
+        return (this.eventPool.getInstance1((motionGestureInput.getId() - this.MIN).toInt()) as MotionGestureEvent);
     }
 }
 

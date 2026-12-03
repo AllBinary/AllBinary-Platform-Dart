@@ -33,7 +33,7 @@ class RaceTrackStartPointUtil {
         final PathFindingNode startPathFindingNode = (list.get(index) as PathFindingNode);
         final GeographicMapCellPosition geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition;
         final GPoint point = geographicMapCellPosition.getPoint();
-        return PointFactory.getInstance().createXY(point.getX(), point.getY() + geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight());
+        return PointFactory.getInstance().createXY(point.getX(), (point.getY() + geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight()).toInt());
     }
 }
 

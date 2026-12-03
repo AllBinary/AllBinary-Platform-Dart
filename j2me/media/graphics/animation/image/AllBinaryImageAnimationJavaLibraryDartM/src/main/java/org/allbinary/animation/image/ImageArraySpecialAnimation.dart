@@ -53,13 +53,13 @@ class ImageArraySpecialAnimation extends ImageArrayAnimation implements SpecialA
 
     @override
     void setLastFrame() {
-        this.circularIndexUtil.setIndex(this.circularIndexUtil.getSize() - 1);
+        this.circularIndexUtil.setIndex((this.circularIndexUtil.getSize() - 1).toInt());
     }
     
 
     @override
     void reset() {
-        this.setFrame(this.getSize() - 1);
+        this.setFrame((this.getSize() - 1).toInt());
         this.loopCount = 0;
     }
     

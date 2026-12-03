@@ -58,7 +58,7 @@ class BasicGraphicsPipeline {
         for (int index = 0; index < size; index++) {
             secondPoint = (this.pointBasicArrayList.objectArray[index]! as GPoint);
             if (secondPoint.getX() != 1000) {
-                newBasicArrayList.add(pointFactory.createXY(secondPoint.getX() + x, secondPoint.getY() + y));
+                newBasicArrayList.add(pointFactory.createXY((secondPoint.getX() + x).toInt(), (secondPoint.getY() + y).toInt()));
             } else {
                 newBasicArrayList.add(secondPoint);
             }

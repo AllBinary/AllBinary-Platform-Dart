@@ -104,7 +104,7 @@ class DamageTechnology implements RTSInterface {
     void upgrade() {
         this.level++;
         UnitTechnologySingletonFactory unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance();
-        unitTechnologySingletonFactory.setDamage(unitTechnologySingletonFactory.getDamage() + (this.getLevel() * 100));
+        unitTechnologySingletonFactory.setDamage((unitTechnologySingletonFactory.getDamage() + (this.getLevel() * 100)).toInt());
     }
     
 

@@ -184,7 +184,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
         this.point.setX(this.getX());
         this.point.setY(this.getY());
         int time = (this.permanentGameNotification.timeList.objectArray[index]! as int);
-        this.timeDelayHelper.delay = ((time).toInt() * 1000) as int;
+        this.timeDelayHelper.delay = (((time).toInt() * 1000).toInt()) as int;
         this.setBasicColorP((this.permanentGameNotification.colorList.objectArray[index]! as BasicColor));
         this.circularIndexUtil.next();
     }

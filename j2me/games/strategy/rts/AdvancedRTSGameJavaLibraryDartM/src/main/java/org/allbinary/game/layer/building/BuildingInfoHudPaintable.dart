@@ -76,7 +76,7 @@ class BuildingInfoHudPaintable extends SelectionHudPaintable {
             productivityHud = BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
             efficiencyHud = BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
             healthHud = BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
-            maxHealthHud = BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length + 1, false);
+            maxHealthHud = BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (this.HEALTH.length + 1).toInt(), false);
         } catch (jcaught) {
             {
                 final dynamic e = jcaught;
