@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.communication.log
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,7 +32,7 @@ class LogFormatUtil {
     }
     
 
-    String get(String className, String functionName, String specialMessage, Object exception) {
+    String get(String className, String functionName, String specialMessage, dynamic exception) {
         throw JException('RuntimeException', '');
     }
     
@@ -42,7 +42,7 @@ class LogFormatUtil {
     }
     
 
-    String getO(Object exception) {
+    String getO(dynamic exception) {
         throw JException('RuntimeException', '');
     }
 }

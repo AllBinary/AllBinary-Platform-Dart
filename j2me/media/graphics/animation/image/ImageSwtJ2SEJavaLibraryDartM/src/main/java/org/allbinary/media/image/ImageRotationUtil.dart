@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -64,7 +64,7 @@ class ImageRotationUtil {
         late GC gc;
         late Image copySwtImage;
         if (image.isMutable()) {
-            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            final SwtMutableImage swtImage = ((image as dynamic) as SwtMutableImage);
             copySwtImage = (swtImage.getImage() as Image);
             gc = swtImage.getGc();
             this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle);

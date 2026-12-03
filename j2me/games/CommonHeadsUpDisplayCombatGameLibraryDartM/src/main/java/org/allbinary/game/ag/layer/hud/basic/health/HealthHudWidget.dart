@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic.health
 
 import 'package:allbinary/allbinary_java.dart';
@@ -34,7 +34,7 @@ class HealthHudWidget extends BasicHud implements PaintableInterface, HealthList
     late Animation animationInterface;
     late Health healthInterface;
     int max = 0;
-    late List<int> xArray;
+    dynamic xArray;
     late GameTickTimeDelayHelper gameTickTimeDelayHelper;
     late TimeDelayHelper timeDelayHelper;
     late TimeDelayHelper slowBeatTimeDelayHelper;
@@ -62,7 +62,7 @@ class HealthHudWidget extends BasicHud implements PaintableInterface, HealthList
         this.animationInterface = animationInterface;
         this.healthInterface = healthInterface;
         this.healthInterface.addListener(this);
-        this.healthScale = (this.healthInterface.getMaxHealth() ~/ 6) + 1;
+        this.healthScale = ((this.healthInterface.getMaxHealth() ~/ 6) + 1) as int;
         this.onHealthChange();
         this.updateMaxWidth = healthInterface.getMaxHealth() * 16;
         this.updateMaxHeight = 16;
@@ -74,7 +74,7 @@ class HealthHudWidget extends BasicHud implements PaintableInterface, HealthList
     void update() {
         if (this.xArray != null) {
             for (int index = 0; index < this.xArray.length; index++) {
-                this.xArray[index] = this.getX() + (index * 16);
+                this.xArray[index] = (this.getX() + (index * 16)) as int;
             }
         }
     }
@@ -105,7 +105,7 @@ class HealthHudWidget extends BasicHud implements PaintableInterface, HealthList
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         for (int index = 0; index < this.max; index++) {
             if (this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime)) {
@@ -116,7 +116,7 @@ class HealthHudWidget extends BasicHud implements PaintableInterface, HealthList
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
 }
 

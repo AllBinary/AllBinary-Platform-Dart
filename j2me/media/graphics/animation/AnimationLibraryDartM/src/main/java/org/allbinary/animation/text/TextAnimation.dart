@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.text
 
 import 'package:allbinary/allbinary_java.dart';
@@ -60,7 +60,7 @@ class TextAnimation extends IndexedAnimation implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         final int adjustedFontHeight = JMath.toInt32(-((this.fontHeight).toDouble() * 2.00));
@@ -77,7 +77,7 @@ class TextAnimation extends IndexedAnimation implements UpdateMyFontInterface {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.myFontProcessor.process(graphics);
         this.paintXYNoUpdate(graphics, x, y);
     }
@@ -106,7 +106,7 @@ class TextAnimation extends IndexedAnimation implements UpdateMyFontInterface {
             int endIndex = 0;
             while (index >= 0) {
                 startIndex = index;
-                index = JString.indexOf(text, "\n".codeUnitAt(0), startIndex);
+                index = JString.indexOf(text, 10, startIndex);
                 endIndex = index;
                 if (index < 0) {
                     endIndex = text.length;

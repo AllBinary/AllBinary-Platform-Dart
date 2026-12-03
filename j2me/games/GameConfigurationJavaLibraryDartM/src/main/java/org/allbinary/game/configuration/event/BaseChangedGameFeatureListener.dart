@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -51,13 +51,13 @@ class BaseChangedGameFeatureListener implements GameFeatureListenerInterface {
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(CommonStrings.getInstance().NOT_IMPLEMENTED, this);
     }
     
 
     @override
-    void onGameFeatureChange(GameFeatureEvent gameFeatureEvent) {
+    void onGameFeatureChange(covariant GameFeatureEvent gameFeatureEvent) {
         this.logUtil.putF(StringMaker().append(this.gameFeatureUtil.GAME_FEATURE_CHANGED).append(gameFeatureEvent.getWhatChanged()).toString(), this, this.gameFeatureUtil.ON_GAME_FEATURE_CHANGE);
         this.list.add(gameFeatureEvent.getGameOption());
         this.setChanged(true);

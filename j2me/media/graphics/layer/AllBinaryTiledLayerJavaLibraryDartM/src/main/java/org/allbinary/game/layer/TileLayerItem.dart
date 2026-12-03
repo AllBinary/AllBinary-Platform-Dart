@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,7 +41,7 @@ class TileLayerItem extends ABCustomItem implements ABCustomItemInterface {
     
 
     @override
-    void setOwner(Screen owner) {
+    void setOwner(dynamic owner) {
     }
     
 
@@ -78,14 +78,14 @@ class TileLayerItem extends ABCustomItem implements ABCustomItemInterface {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.tiledLayer.setPosition(x, y, this.tiledLayer.getZP());
         this.tiledLayer.paint(graphics);
     }
     
 
     @override
-    void paintUnselected(Graphics graphics, int x, int y) {
+    void paintUnselected(covariant Graphics graphics, int x, int y) {
     }
     
 

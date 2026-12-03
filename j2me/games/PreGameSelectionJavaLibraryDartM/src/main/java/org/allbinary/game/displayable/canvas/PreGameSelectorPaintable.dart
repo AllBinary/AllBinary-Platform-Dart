@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -54,8 +54,8 @@ class PreGameSelectorPaintable extends InitUpdatePaintable {
     
 
     @override
-    void paint(Graphics graphics) {
-        graphics.setColor((BasicColorFactory.getInstance().WHITE).toInt());
+    void paint(covariant Graphics graphics) {
+        graphics.setColor(BasicColorFactory.getInstance().WHITE.intValue());
         this.canvasDrawLineString.paint(graphics, this.title, 0);
         this.getPreGameSelectionForm().paint(graphics);
     }

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.io.file
 
 import 'package:allbinary/allbinary_java.dart';
@@ -85,7 +85,7 @@ class AbFileSystem {
     
 
     String readAsString$2(String fileName, List<int> bytes) {
-        Object closeable = NullUtil.getInstance().NULL_OBJECT;
+        dynamic closeable = NullUtil.getInstance().NULL_OBJECT;
         try {
             final InputStream idFile = FileInputStream(fileName);
             closeable = idFile;
@@ -105,10 +105,10 @@ class AbFileSystem {
     }
     
 
-    bool close(Object closeable) {
+    bool close(dynamic closeable) {
         try {
             if (closeable != null) {
-                final InputStream inputStream = ((closeable as InputStream));
+                final InputStream inputStream = (((closeable as dynamic) as InputStream));
                 inputStream.close();
             }
             return true;

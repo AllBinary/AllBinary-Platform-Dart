@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.paint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,7 +48,7 @@ class OwnershipPaintable extends Paintable implements UpdateMyFontInterface {
     this.myFontProcessor = UpdateMyFontProcessor(this);
     this.COPYRIGHT = "AllBinary Copyright (c) 2011";
     this.basicColor = BasicColorFactory.getInstance().WHITE;
-    this.color = (this.basicColor).toInt();
+    this.color = this.basicColor.intValue();
     this.anchor = Anchor.TOP_LEFT;
     this.COPYRIGHT_Y = 0;
     this.beginWidth = 0;
@@ -66,18 +66,18 @@ class OwnershipPaintable extends Paintable implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        this.COPYRIGHT_Y = 2 * font.getHeight();
+        this.COPYRIGHT_Y = (2 * font.getHeight()) as int;
         this.beginWidth = (font.stringWidth(this.COPYRIGHT) >> 1);
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         this.basicColor = basicColor;
-        this.color = (basicColor).toInt();
+        this.color = basicColor.intValue();
     }
     
 
@@ -87,7 +87,7 @@ class OwnershipPaintable extends Paintable implements UpdateMyFontInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         graphics.setColor(this.color);
         final int halfWidth = this.displayInfo.getLastHalfWidth();

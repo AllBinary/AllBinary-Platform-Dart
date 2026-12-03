@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic
 
 import 'package:allbinary/allbinary_java.dart';
@@ -66,9 +66,9 @@ class NumberStringHud extends BasicHud implements PaintableInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
-        this.offset = font.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font);
+        this.offset = (font.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font)) as int;
         super.updateMeasurement(graphics);
     }
     
@@ -99,7 +99,7 @@ class NumberStringHud extends BasicHud implements PaintableInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paintDX(graphics, this.PREPEND_STRING, 0, this.PREPEND_STRING.length, this.valueString, 0, this.valueTotalDigits, this.offset);
     }
     
@@ -117,7 +117,7 @@ class NumberStringHud extends BasicHud implements PaintableInterface {
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
 }
 

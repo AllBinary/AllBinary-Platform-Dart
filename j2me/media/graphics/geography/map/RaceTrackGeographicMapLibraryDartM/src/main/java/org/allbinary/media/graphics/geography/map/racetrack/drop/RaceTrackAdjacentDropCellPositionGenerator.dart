@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 import 'package:allbinary/allbinary_java.dart';
@@ -96,14 +96,14 @@ class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCellPositi
     
 
     @override
-    void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface) {
+    void update(covariant AllBinaryGameLayerManager allBinaryGameLayerManager, covariant BasicGeographicMap geographicMapInterface) {
         this.hashtable.put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManager);
         super.update(allBinaryGameLayerManager, geographicMapInterface);
     }
     
 
     @override
-    void drop(AllBinaryLayerManager allBinaryLayerManager, int index) {
+    void drop(covariant AllBinaryLayerManager allBinaryLayerManager, int index) {
         final GeographicMapCellPosition geographicMapCellPosition = (this.list.get(index) as GeographicMapCellPosition);
         final GeographicMapCellPosition randomGeographicMapCellPosition = this.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow());
         if (randomGeographicMapCellPosition == null) {
@@ -112,7 +112,7 @@ class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCellPositi
         final DropCellPositionHistory dropCellPositionHistory = DropCellPositionHistory.getInstance();
         if (!dropCellPositionHistory.isCellPositionWithDrop(geographicMapCellPosition)) {
             final Direction direction = this.geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition);
-            final Object objectCanBeNull = this.hashtable.get(this.groupCommonFactory.ID);
+            final dynamic objectCanBeNull = this.hashtable.get(this.groupCommonFactory.ID);
             if (objectCanBeNull != null) {
             } else {
                 this.hashtable.put(this.groupCommonFactory.ID, BasicGroupFactory.getInstance().NONE_ARRAY);

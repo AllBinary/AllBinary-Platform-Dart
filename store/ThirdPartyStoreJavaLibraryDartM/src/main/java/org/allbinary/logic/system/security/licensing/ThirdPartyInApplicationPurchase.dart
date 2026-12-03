@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.system.security.licensing
 
 import 'package:allbinary/allbinary_java.dart';
@@ -25,13 +25,13 @@ class ThirdPartyInApplicationPurchase implements ThirdPartyInApplicationPurchase
     
 
     @override
-    bool isPurchased(LockableFeature lockableFeature) {
+    bool isPurchased(covariant LockableFeature lockableFeature) {
         return false;
     }
     
 
     @override
-    void onCreate(Object anyType, Object stateObject) {
+    void onCreate(dynamic anyType, dynamic stateObject) {
     }
     
 
@@ -46,12 +46,12 @@ class ThirdPartyInApplicationPurchase implements ThirdPartyInApplicationPurchase
     
 
     @override
-    void onActivityResult(int requestCode, int resultCode, Object dataObject) {
+    void onActivityResult(int requestCode, int resultCode, dynamic dataObject) {
     }
     
 
     @override
-    void onSaveInstanceState(Object anyType) {
+    void onSaveInstanceState(dynamic anyType) {
     }
     
 
@@ -61,7 +61,7 @@ class ThirdPartyInApplicationPurchase implements ThirdPartyInApplicationPurchase
     
 
     @override
-    void requestPurchase(LockableFeature lockableFeature) {
+    void requestPurchase(covariant LockableFeature lockableFeature) {
     }
     
 
@@ -71,7 +71,7 @@ class ThirdPartyInApplicationPurchase implements ThirdPartyInApplicationPurchase
     
 
     @override
-    void add(LockableFeature lockableFeature) {
+    void add(covariant LockableFeature lockableFeature) {
     }
     
 

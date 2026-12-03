@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.pathfinding
 
 import 'package:allbinary/allbinary_java.dart';
@@ -36,7 +36,7 @@ class PathFindingNodeCost extends PathFindingNode implements Comparable {
     }
     
 
-    PathFindingNodeCost(Object parent, GeographicMapCellPosition geographicMapCellPosition, PathFindingNodeCostInfo pathFindingNodeCostInfo) : super(parent, geographicMapCellPosition) {
+    PathFindingNodeCost(dynamic parent, dynamic geographicMapCellPosition, PathFindingNodeCostInfo pathFindingNodeCostInfo) : super(parent, geographicMapCellPosition) {
         this.initFieldsPathFindingNodeCost();
         
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
@@ -60,7 +60,7 @@ class PathFindingNodeCost extends PathFindingNode implements Comparable {
     
 
     @override
-    int compareTo(PathFindingNodeCost pathFindingNodeCost) {
+    int compareTo(covariant PathFindingNodeCost pathFindingNodeCost) {
         return this.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP);
     }
     

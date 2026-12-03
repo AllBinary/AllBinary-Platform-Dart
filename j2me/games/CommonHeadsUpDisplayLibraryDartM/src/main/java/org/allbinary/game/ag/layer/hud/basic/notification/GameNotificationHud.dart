@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic.notification
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,13 +48,13 @@ class GameNotificationHud extends BasicHud implements GameNotificationListenerIn
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onGameNotificationEvent(GameNotificationEvent gameNotificationEvent) {
+    void onGameNotificationEvent(covariant GameNotificationEvent gameNotificationEvent) {
         if (!identical(this.lastGameNotificationEvent, gameNotificationEvent)) {
             this.lastGameNotificationEvent = gameNotificationEvent;
             this.logUtil.putF(gameNotificationEvent.getString(), this, this.METHOD_NAME);

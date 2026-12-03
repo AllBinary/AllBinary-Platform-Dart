@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.collision.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,10 +47,10 @@ class AllBinaryCollisionManager {
     void collide(LayerManager layerManager, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface2) {
         CollidableBaseBehavior collidableBase2 = collidableInterfaceCompositeInterface2.getCollidableInferface();
         CollidableBaseBehavior collidableBase = collidableInterfaceCompositeInterface.getCollidableInferface();
-        if (collidableBase2.isCollidable((collidableInterfaceCompositeInterface as CollidableCompositeLayer))) {
-            if (collidableBase.isCollisionInterface((collidableInterfaceCompositeInterface as CollidableCompositeLayer), collidableInterfaceCompositeInterface2)) {
-                collidableBase.collideInterface((collidableInterfaceCompositeInterface as CollidableCompositeLayer), collidableInterfaceCompositeInterface2);
-                collidableBase2.collideInterface((collidableInterfaceCompositeInterface as CollidableCompositeLayer), collidableInterfaceCompositeInterface);
+        if (collidableBase2.isCollidable(((collidableInterfaceCompositeInterface as dynamic) as CollidableCompositeLayer))) {
+            if (collidableBase.isCollisionInterface(((collidableInterfaceCompositeInterface as dynamic) as CollidableCompositeLayer), collidableInterfaceCompositeInterface2)) {
+                collidableBase.collideInterface(((collidableInterfaceCompositeInterface as dynamic) as CollidableCompositeLayer), collidableInterfaceCompositeInterface2);
+                collidableBase2.collideInterface(((collidableInterfaceCompositeInterface as dynamic) as CollidableCompositeLayer), collidableInterfaceCompositeInterface);
             }
         }
     }

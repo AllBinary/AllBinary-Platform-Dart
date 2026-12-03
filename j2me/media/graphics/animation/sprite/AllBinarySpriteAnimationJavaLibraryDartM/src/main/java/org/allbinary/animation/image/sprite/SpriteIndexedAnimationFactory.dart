@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image.sprite
 
 import 'package:allbinary/allbinary_java.dart';
@@ -70,7 +70,7 @@ class SpriteIndexedAnimationFactory extends BaseImageAnimationFactory implements
         this.animationFactoryInitializationVisitor.dx = -(this.animationFactoryInitializationVisitor.width >> 2);
         this.animationFactoryInitializationVisitor.dy = -(this.animationFactoryInitializationVisitor.height >> 2);
         if (AndroidUtil.isAndroid()) {
-            this.animationFactoryInitializationVisitor.dx += 3;
+            this.animationFactoryInitializationVisitor.dx += (3) as int;
         }
     }
     
@@ -87,7 +87,7 @@ class SpriteIndexedAnimationFactory extends BaseImageAnimationFactory implements
     
 
     @override
-    Animation getInstanceAnimation(Animation animationInterface) {
+    Animation getInstanceAnimation(covariant Animation animationInterface) {
         return this.getInstance1(0);
     }
 }

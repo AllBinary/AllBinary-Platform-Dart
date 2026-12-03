@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -68,7 +68,7 @@ class NullPathFindingLayer implements PathFindingLayerInterface {
     
 
     @override
-    void handleCost(PathFindingLayerInterface ownerLayer) {
+    void handleCost(covariant PathFindingLayerInterface ownerLayer) {
         throw JException('RuntimeException', '');
     }
     
@@ -86,31 +86,31 @@ class NullPathFindingLayer implements PathFindingLayerInterface {
     
 
     @override
-    void setTarget(PathFindingLayerInterface targetGameLayer) {
+    void setTarget(covariant PathFindingLayerInterface targetGameLayer) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void init(GeographicMapCellHistory geographicMapCellHistory, BasicArrayList geographicMapCellPositionBasicArrayList) {
+    void init(covariant GeographicMapCellHistory geographicMapCellHistory, covariant BasicArrayList geographicMapCellPositionBasicArrayList) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition) {
+    BasicArrayList getMoveOutOfBuildAreaPath(covariant GeographicMapCellPosition geographicMapCellPosition) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void setClosestGeographicMapCellHistory(BasicArrayList pathsList) {
+    void setClosestGeographicMapCellHistory(covariant BasicArrayList pathsList) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void teleportTo(GeographicMapCellPosition geographicMapCellPosition) {
+    void teleportTo(covariant GeographicMapCellPosition geographicMapCellPosition) {
         throw JException('RuntimeException', '');
     }
     
@@ -146,7 +146,7 @@ class NullPathFindingLayer implements PathFindingLayerInterface {
     
 
     @override
-    void trackTo(String reason) {
+    void trackTo(covariant String reason) {
         throw JException('RuntimeException', '');
     }
     
@@ -158,7 +158,7 @@ class NullPathFindingLayer implements PathFindingLayerInterface {
     
 
     @override
-    bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition) {
+    bool buildingChase(covariant AllBinaryLayer allbinaryLayer, covariant GeographicMapCellPosition cellPosition) {
         throw JException('RuntimeException', '');
     }
     

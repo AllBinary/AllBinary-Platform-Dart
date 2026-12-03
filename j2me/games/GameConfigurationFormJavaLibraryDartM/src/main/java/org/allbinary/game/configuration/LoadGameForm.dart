@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration
 
 import 'package:allbinary/allbinary_java.dart';
@@ -53,7 +53,7 @@ class LoadGameForm extends CommandForm {
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
         final GameCommandsFactory gameCommandsFactory = GameCommandsFactory.getInstance();
         this.removeAllCommands();
         this.addCommand(gameCommandsFactory.LOAD_FILE);
@@ -93,7 +93,7 @@ class LoadGameForm extends CommandForm {
         final ChoiceGroup choiceGroup = ChoiceGroup.with4(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
         final int size = list.size();
         for (int index = 0; index < size; index++) {
-            Object anyType = list.objectArray[index]!;
+            dynamic anyType = list.objectArray[index]!;
             this.logUtil.putF(StringMaker().append(ADDING_CHOICE).append(anyType.toString()).toString(), this, METHOD_NAME);
             choiceGroup.append(anyType.toString(), NullImage.NULL_IMAGE);
         }

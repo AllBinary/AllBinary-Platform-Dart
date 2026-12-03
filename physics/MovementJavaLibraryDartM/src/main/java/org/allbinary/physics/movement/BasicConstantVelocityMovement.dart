@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.physics.movement
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,7 +47,7 @@ class BasicConstantVelocityMovement extends Movement implements VelocityInterfac
     
 
     @override
-    void init(BasicDecimal speedBasicDecimal, int angle, int otherAngle) {
+    void init(covariant BasicDecimal speedBasicDecimal, int angle, int otherAngle) {
         this.speedBasicDecimal = speedBasicDecimal;
         AngleFactory angleFactory = AngleFactory.getInstance();
         this.velocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle));
@@ -64,7 +64,7 @@ class BasicConstantVelocityMovement extends Movement implements VelocityInterfac
     
 
     @override
-    void process(AllBinaryGameLayer layer) {
+    void process(covariant AllBinaryGameLayer layer) {
         layer.moveDXYZ(this.velocityProperties.getVelocityXBasicDecimalP().getScaled(), this.velocityProperties.getVelocityYBasicDecimalP().getScaled(), this.velocityProperties.getVelocityZBasicDecimalP().getScaled());
     }
     

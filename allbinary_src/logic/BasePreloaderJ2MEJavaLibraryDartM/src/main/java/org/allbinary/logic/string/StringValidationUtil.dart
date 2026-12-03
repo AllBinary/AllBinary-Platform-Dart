@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.string
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,7 +43,7 @@ class StringValidationUtil {
     
 
     bool containsSpaces(String value) {
-        if (JString.indexOf(value, " ".codeUnitAt(0)) >= 0) {
+        if (JString.indexOf(value, 32) >= 0) {
             return true;
         }
         return false;
@@ -54,10 +54,10 @@ class StringValidationUtil {
         int numberOfDecimalPoints = 0;
         for (int index = 0; index < value.length; index++) {
             int digit = value.codeUnitAt(index);
-            if (!this.isNumberFromChar(digit) && digit != ".".codeUnitAt(0)) {
+            if (!this.isNumberFromChar(digit) && digit != 46) {
                 return false;
             }
-            if (digit == ".".codeUnitAt(0)) {
+            if (digit == 46) {
                 numberOfDecimalPoints++;
                 if (numberOfDecimalPoints > 1) {
                     return false;
@@ -69,7 +69,7 @@ class StringValidationUtil {
     
 
     bool isNumberFromChar(int digit) {
-        if (digit != "0".codeUnitAt(0) && digit != "1".codeUnitAt(0) && digit != "2".codeUnitAt(0) && digit != "3".codeUnitAt(0) && digit != "4".codeUnitAt(0) && digit != "5".codeUnitAt(0) && digit != "6".codeUnitAt(0) && digit != "7".codeUnitAt(0) && digit != "8".codeUnitAt(0) && digit != "9".codeUnitAt(0)) {
+        if (digit != 48 && digit != 49 && digit != 50 && digit != 51 && digit != 52 && digit != 53 && digit != 54 && digit != 55 && digit != 56 && digit != 57) {
             return false;
         }
         return true;

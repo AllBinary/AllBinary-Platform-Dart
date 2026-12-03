@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.io.path
 
 import 'package:allbinary/allbinary_java.dart';
@@ -30,7 +30,7 @@ class AbPathData {
     // Java field initializers run after the base constructor
     void initFieldsAbPathData() {
     this.EXTENSION_SEP = CommonSeps.getInstance().PERIOD;
-    this.SEPARATORCHAR = "/".codeUnitAt(0);
+    this.SEPARATORCHAR = 47;
     this.SEPARATOR = CommonSeps.getInstance().FORWARD_SLASH;
     }
     

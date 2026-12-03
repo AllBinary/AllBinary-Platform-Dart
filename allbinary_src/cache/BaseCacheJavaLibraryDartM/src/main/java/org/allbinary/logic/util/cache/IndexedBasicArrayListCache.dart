@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.util.cache
 
 import 'package:allbinary/allbinary_java.dart';
@@ -67,19 +67,19 @@ class IndexedBasicArrayListCache extends BaseBasicArrayListCache implements Cach
     }
     
 
-    void addObject(Object anyType) {
+    void addObject(dynamic anyType) {
         this.list.add(anyType);
     }
     
 
     @override
-    void add(CacheableInterface cacheableInterface) {
+    void add(covariant CacheableInterface cacheableInterface) {
         this.list.add(cacheableInterface);
     }
     
 
     @override
-    void addArray(List<CacheableInterface?> cacheableInterfaces) {
+    void addArray(covariant List<CacheableInterface?> cacheableInterfaces) {
         throw JException('Exception', "No Imple");
     }
     

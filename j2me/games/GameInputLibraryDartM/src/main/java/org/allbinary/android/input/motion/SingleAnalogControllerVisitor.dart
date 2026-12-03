@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.android.input.motion
 
 import 'package:allbinary/allbinary_java.dart';
@@ -39,7 +39,7 @@ class SingleAnalogControllerVisitor extends AnalogControllerVisitor {
     
 
     @override
-    void process(AllBinaryLayerManager allbinaryLayerManager, AnalogLocationInputProcessor analogLocationInputProcessor) {
+    void process(covariant AllBinaryLayerManager allbinaryLayerManager, covariant AnalogLocationInputProcessor analogLocationInputProcessor) {
         final AnalogLocationInput analogLocationInput = AnalogLocationInputFactory.getInstance().getInstanceForPlayer(this.playerInputId);
         analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput);
     }

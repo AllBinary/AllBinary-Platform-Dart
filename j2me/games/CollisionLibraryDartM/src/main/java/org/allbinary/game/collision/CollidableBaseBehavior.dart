@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.collision
 
 import 'package:allbinary/allbinary_java.dart';
@@ -67,25 +67,25 @@ class CollidableBaseBehavior implements CollidableInterface {
     
 
     @override
-    bool isCollidable(CollidableCompositeLayer ownerLayer) {
+    bool isCollidable(covariant CollidableCompositeLayer ownerLayer) {
         return this.collidable;
     }
     
 
     @override
-    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer allbinaryCollidableLayer) {
+    void collide(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer allbinaryCollidableLayer) {
         throw JException('Exception', StringMaker().append(this.commonStrings.NOT_IMPLEMENTED).append(CommonLabels.getInstance().COLON_SEP).append(jClassName(this)).toString());
     }
     
 
     @override
-    bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collisionLayer) {
+    bool isCollision(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collisionLayer) {
         return this.layerCollisionUtil.isCollision(ownerLayer, collisionLayer);
     }
     
 
     bool isCollisionInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
-        return this.layerCollisionUtil.isCollision(ownerLayer, (collidableInterfaceCompositeInterface as AllBinaryLayer));
+        return this.layerCollisionUtil.isCollision(ownerLayer, ((collidableInterfaceCompositeInterface as dynamic) as AllBinaryLayer));
     }
     
 
@@ -99,7 +99,7 @@ class CollidableBaseBehavior implements CollidableInterface {
     
 
     @override
-    CollisionType getCollisionTypeWith(AllBinaryLayer layerInterface) {
+    CollisionType getCollisionTypeWith(covariant AllBinaryLayer layerInterface) {
         return CollisionTypeFactory.getInstance().NONE;
     }
 }

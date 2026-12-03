@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.io
 
 import 'package:allbinary/allbinary_java.dart';
@@ -23,9 +23,14 @@ class NullOutputStream extends OutputStream {
     static final NullOutputStream NULL_OUTPUT_STREAM = NullOutputStream();
     
 
+    @override
     void write([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
         if (!identical(p0, jnone) && identical(p1, jnone) && p0 is int) {
-            this.write$1(p0);
+            this.write$1$I(p0);
+            return;
+        }
+        if (!identical(p0, jnone) && identical(p1, jnone) && jIsList(p0)) {
+            this.write$1$L(p0);
             return;
         }
         if (!identical(p2, jnone) && jIsList(p0) && p1 is int && p2 is int) {
@@ -35,11 +40,15 @@ class NullOutputStream extends OutputStream {
         throw JException('NoSuchMethodError', 'write');
     }
 
-    void write$1(int b) {
+    dynamic write$1$L(dynamic p0) {
+        return super.write(p0);
+    }
+
+    void write$1$I(int b) {
     }
     
 
-    void write$3(List<int> b, int off, int len) {
+    void write$3(covariant List<int> b, int off, int len) {
     }
     
 

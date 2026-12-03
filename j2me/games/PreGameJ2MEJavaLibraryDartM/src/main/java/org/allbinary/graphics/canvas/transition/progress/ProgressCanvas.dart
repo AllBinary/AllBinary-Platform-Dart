@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.canvas.transition.progress
 
 import 'package:allbinary/allbinary_java.dart';
@@ -59,8 +59,8 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
     bool background = false;
     late PaintableInterface paintable;
     bool inProgress = false;
-    late Processor IN_GAME_PROCESSOR;
-    late Processor inGameProcessor;
+    dynamic IN_GAME_PROCESSOR;
+    dynamic inGameProcessor;
     late ProgressEndListener progressEndListener;
     late String backgroundLabel;
     late String START_BACKGROUND;
@@ -83,13 +83,12 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
     this.background = true;
     this.paintable = this.GAUGE_PAINTABLE;
     this.inProgress = false;
-    this.IN_GAME_PROCESSOR = Processor() /* Java anonymous class body: implement it as a named subclass
-        this.pathFindingThreadPool = PathFindingThreadPool.getInstance();
-        
-
-        void process() {
-            this.pathFindingThreadPool.runAPriorityTask();
-        } */;
+    this.IN_GAME_PROCESSOR = (() {
+            final ThreadPool pathFindingThreadPool = PathFindingThreadPool.getInstance();
+        return JProgressCanvasAnon1((JProgressCanvasAnon1 jthis) {
+            pathFindingThreadPool.runAPriorityTask();
+        });
+    })();
     this.inGameProcessor = Processor.getInstance();
     this.progressEndListener = ProgressEndListener.instance;
     this.backgroundLabel = "Background AI Game Loading...";
@@ -108,7 +107,7 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.gauge.setHeight(font.getHeight() + 2);
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -125,7 +124,7 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
     }
     
 
@@ -228,7 +227,7 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.paintable.paint(graphics);
     }
     
@@ -243,7 +242,7 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
     
 
@@ -269,6 +268,17 @@ class ProgressCanvas extends RunnableCanvas implements PaintableInterface, Updat
 
     bool isBackground() {
         return this.background;
+    }
+}
+
+// The Java anonymous class of Processor: its methods call the closures of the creation site
+class JProgressCanvasAnon1 extends Processor {
+    final Function jf_process_1;
+
+    JProgressCanvasAnon1(this.jf_process_1) : super();
+
+    void process() {
+        this.jf_process_1(this);
     }
 }
 

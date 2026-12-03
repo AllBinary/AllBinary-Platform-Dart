@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,7 +26,7 @@ class SimpleGeographicMapCellPositionFactory implements GeographicMapCellPositio
     
 
     @override
-    GeographicMapCellPosition getInstance7(BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height) {
+    GeographicMapCellPosition getInstance7(covariant BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height) {
         return GeographicMapCellPosition(i_column, i_row, columns, rows, width, height);
     }
 }

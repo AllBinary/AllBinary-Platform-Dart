@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,11 +26,11 @@ import 'package:allbinary/org/allbinary/game/displayable/RepaintRunnable.dart';
 
 class AlwaysRepaintBehavior extends RepaintBehavior {
     static final AlwaysRepaintBehavior instanceC = AlwaysRepaintBehavior();
-    late String NAME;
+    late String NAME_jfield;
 
     // Java field initializers run after the base constructor
     void initFieldsAlwaysRepaintBehavior() {
-    this.NAME = "AlwaysRepaintBehavior";
+    this.NAME_jfield = "AlwaysRepaintBehavior";
     }
 
     AlwaysRepaintBehavior() {
@@ -44,20 +44,20 @@ class AlwaysRepaintBehavior extends RepaintBehavior {
     
 
     @override
-    void repaint(Canvas canvas) {
+    void repaint(covariant Canvas canvas) {
         final Features features = Features.getInstance();
         final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
         if (features.isFeature(openGLFeatureFactory.OPENGL)) {
             DisplayInfoSingleton.getInstance().process();
         } else {
-            final Thread thread = Thread(RepaintRunnable(canvas), this.NAME);
+            final Thread thread = Thread(RepaintRunnable(canvas), this.NAME_jfield);
             thread.start();
         }
     }
     
 
     @override
-    void onChangeRepaint(Canvas canvas) {
+    void onChangeRepaint(covariant Canvas canvas) {
     }
 }
 

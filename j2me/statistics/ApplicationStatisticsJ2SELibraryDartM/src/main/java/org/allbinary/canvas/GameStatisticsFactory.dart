@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,7 +41,7 @@ class GameStatisticsFactory extends BaseGameStatistics {
     
 
     @override
-    void add(String string) {
+    void add(covariant String string) {
         if (this.stringBuffer.length() > 12000) {
             this.stringBuffer.delete(0, this.stringBuffer.length());
             this.stringBuffer.append("Old Stats Cleared");

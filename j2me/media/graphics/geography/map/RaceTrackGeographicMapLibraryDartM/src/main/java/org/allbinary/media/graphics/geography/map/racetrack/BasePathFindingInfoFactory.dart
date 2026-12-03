@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.racetrack
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,8 +43,28 @@ class BasePathFindingInfoFactory {
     }
     
 
-    void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, List<List<int>?> mapArray) {
-        /* Java local class: move it to the top level
+    void init(dynamic geographicMapInterface, dynamic pathFindingInfo, dynamic mapArray) {
+        // Java local class RaceTrackGeographicMapCellPositionFactoryInitVisitor: at the top level of the file
+
+        geographicMapInterface.getGeographicMapCellPositionFactory().visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray));
+    }
+    
+
+    void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition) {
+        pathFindingInfo.addStartPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, startGeographicMapCellPosition));
+    }
+    
+
+    void addEndPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition endGeographicMapCellPosition) {
+        pathFindingInfo.addEndPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, endGeographicMapCellPosition));
+    }
+    
+
+    PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, List<List<int>?> graphArray) {
+        throw JException('RuntimeException', '');
+    }
+}
+
 class RaceTrackGeographicMapCellPositionFactoryInitVisitor implements GeographicMapCellPositionFactoryInitVisitorInterface {
     int startLineId = 0;
     int finishLineId = 0;
@@ -77,7 +97,7 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor implements Geographic
             
 
             @override
-            void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition) {
+            void visit(covariant AllBinaryTiledLayer tiledLayer, covariant GeographicMapCellPosition cellPosition) {
                 final int row = cellPosition.getRow();
                 final int column = cellPosition.getColumn();
                 try {
@@ -108,24 +128,5 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor implements Geographic
                     }
                 }
             }
-}
-*/
-        geographicMapInterface.getGeographicMapCellPositionFactory().visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray));
-    }
-    
-
-    void addStartPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition startGeographicMapCellPosition) {
-        pathFindingInfo.addStartPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, startGeographicMapCellPosition));
-    }
-    
-
-    void addEndPathFindingNode(PathFindingInfo pathFindingInfo, GeographicMapCellPosition endGeographicMapCellPosition) {
-        pathFindingInfo.addEndPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, endGeographicMapCellPosition));
-    }
-    
-
-    PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, List<List<int>?> graphArray) {
-        throw JException('RuntimeException', '');
-    }
 }
 

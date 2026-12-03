@@ -12,7 +12,7 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -72,9 +72,9 @@ class UnitRTSFormInput extends RTSFormInput {
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
         this.newUnitGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
@@ -82,13 +82,13 @@ class UnitRTSFormInput extends RTSFormInput {
     
 
     @override
-    void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int itemIndex) {
+    void processGameSpecific(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant ABCustomItem item, int itemIndex) {
         super.process(layerManager);
-        final RTSLayer associatedRtsLayer2 = (associatedRtsLayer as RTSLayer);
+        final RTSLayer associatedRtsLayer2 = ((associatedRtsLayer as dynamic) as RTSLayer);
         final GeographicMapCellPositionAreaBase geographicMapCellPositionArea = associatedRtsLayer2.geographicMapCellPositionAreaBase;
         final GeographicMapCellPosition geographicMapCellPosition = geographicMapCellPositionArea.getNextSurroundingGeographicMapCellPosition();
         this.getHashtable().put(Layer.ID, associatedRtsLayer);
-        this.getHashtable().put(UnitRTSFormInput.DECAL_ID, ((rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface)).getDecalBasicColor());
+        this.getHashtable().put(UnitRTSFormInput.DECAL_ID, (((rtsPlayerLayerInterface as dynamic) as AdvancedRTSPlayerLayerInterface)).getDecalBasicColor());
         if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! == CollidableDestroyableDamageableLayer.getNullInstance()) {
             this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance3(layerManager, item, geographicMapCellPosition);
         } else {
@@ -122,9 +122,9 @@ class UnitRTSFormInput extends RTSFormInput {
             this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance();
             rtsPlayerLayerInterface.add(BuildingSound.getInstance());
             capital.removeMoney(cost);
-            AssignWaypointsUtil.getInstance().set((layerInterface as UnitLayer), (associatedRtsLayer as AdvancedRTSGameLayer));
+            AssignWaypointsUtil.getInstance().set(((layerInterface as dynamic) as UnitLayer), ((associatedRtsLayer as dynamic) as AdvancedRTSGameLayer));
             layerManager.appendAt(layerInterface, PlayersSingletonFactory.total);
-            final AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = (rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface);
+            final AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = ((rtsPlayerLayerInterface as dynamic) as AdvancedRTSPlayerLayerInterface);
             final AdvancedPlayerOwnedRTSLayers advancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers();
             advancedPlayerOwnedRTSLayers.addUnit(layerInterface);
             if (!rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()) {

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.unit
 
 import 'package:allbinary/allbinary_java.dart';
@@ -55,7 +55,7 @@ class UnitWaypointStrings {
     this.ALL_VISITED = "All Visited";
     this.ALREADY_THERE_SHORT = "Again?";
     this.ALREADY_THERE = "Already There";
-    this.NEXT_PATH_NODE = jstr(CommonLabels.getInstance().NEXT) + " Path Node";
+    this.NEXT_PATH_NODE = CommonLabels.getInstance().NEXT + " Path Node";
     this.u_ALL_VISITED_SHORT = " Arrived";
     this.u_ALREADY_THERE_SHORT = " Again?";
     this.VISITED_MOST_OF_THE_PATH = " visited most of the path";

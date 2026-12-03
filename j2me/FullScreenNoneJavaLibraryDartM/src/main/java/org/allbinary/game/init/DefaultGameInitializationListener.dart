@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.init
 
 import 'package:allbinary/allbinary_java.dart';
@@ -50,13 +50,13 @@ class DefaultGameInitializationListener implements GameInitializedListenerInterf
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onGameInitialized(GameInitializedEvent gameInitializedEvent) {
+    void onGameInitialized(covariant GameInitializedEvent gameInitializedEvent) {
         final String ON_GAME_INITIALIZED = "onGameInitialized";
         final CommonStrings commonStrings = CommonStrings.getInstance();
         try {

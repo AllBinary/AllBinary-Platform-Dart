@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -88,7 +88,7 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.fontHeightP = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -96,7 +96,7 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final Font existingFont = graphics.getFont();
         this.fontDebugFactory.setFont(this.font, graphics);
@@ -126,7 +126,7 @@ class StartIntermissionPaintable extends InitUpdatePaintable implements UpdateMy
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         this.basicColor = basicColor;
     }
     

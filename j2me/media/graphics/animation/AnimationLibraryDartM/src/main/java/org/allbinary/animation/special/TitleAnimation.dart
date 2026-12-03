@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.special
 
 import 'package:allbinary/allbinary_java.dart';
@@ -110,7 +110,7 @@ class TitleAnimation extends SpecialAnimation {
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 
@@ -169,7 +169,7 @@ class TitleAnimation extends SpecialAnimation {
     
 
     @override
-    void paintXY(Graphics graphics, int ax, int ay) {
+    void paintXY(covariant Graphics graphics, int ax, int ay) {
         int x = 0;
         if (this.widthP != Integer.MIN_VALUE) {
             x = ((this.displayInfoSingleton.getLastWidth() - this.widthP) ~/ 2);
@@ -177,8 +177,8 @@ class TitleAnimation extends SpecialAnimation {
         int deltaX = 0;
         int deltaY = 0;
         for (int index = 0; index < this.sizeP; index++) {
-            deltaX = this.dxArray[index] + x;
-            deltaY = this.dyArray[index] + this.y;
+            deltaX = (this.dxArray[index] + x) as int;
+            deltaY = (this.dyArray[index] + this.y) as int;
             if (!identical(this.basicColorArray[index]!, this.CLEAR_COLOR)) {
                 this.basicSetColorUtil.setBasicColorP(graphics, this.basicColorArray[index]!);
             }

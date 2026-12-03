@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration.persistance
 
 import 'package:allbinary/allbinary_java.dart';
@@ -24,7 +24,7 @@ class NullRecordComparator implements RecordComparator {
     
 
     @override
-    int compare(List<int> rec1, List<int> rec2) {
+    int compare(covariant List<int> rec1, covariant List<int> rec2) {
         return 0;
     }
 }

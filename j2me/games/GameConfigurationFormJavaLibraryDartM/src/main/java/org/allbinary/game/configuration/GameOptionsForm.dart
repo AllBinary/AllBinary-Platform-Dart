@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration
 
 import 'package:allbinary/allbinary_java.dart';
@@ -81,7 +81,7 @@ class GameOptionsForm extends CommandForm {
         String key = OrientationData.getInstance().ORIENTATION_SENSOR_INPUT;
         final ABHashtable hashtable = GameFeatureChoiceGroups.getExclusiveInstance().get();
         if (hashtable != null) {
-            Object listCanBeNull = hashtable.get(key);
+            dynamic listCanBeNull = hashtable.get(key);
             if (listCanBeNull != null) {
                 final BasicArrayList list = (listCanBeNull as BasicArrayList);
                 if (list.contains(SensorFeatureFactory.getInstance().SIMULATED_ORIENTATION_SENSORS)) {
@@ -128,7 +128,7 @@ class GameOptionsForm extends CommandForm {
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
         final GameCommandsFactory gameCommandsFactory = GameCommandsFactory.getInstance();
         this.removeAllCommands();
         this.addCommand(gameCommandsFactory.CLOSE_OPTIONS);

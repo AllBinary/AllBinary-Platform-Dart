@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.input.motion.gesture.observer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -58,61 +58,61 @@ class ReleaseControlledMotionGestureListener implements MotionGestureEventListen
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this);
     }
     
 
     @override
-    void onUpMotionGestureEvent(MotionGestureEvent ev) {
+    void onUpMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onDownMotionGestureEvent(MotionGestureEvent ev) {
+    void onDownMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onLeftMotionGestureEvent(MotionGestureEvent ev) {
+    void onLeftMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onRightMotionGestureEvent(MotionGestureEvent ev) {
+    void onRightMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onDiagonalDownRightMotionGestureEvent(MotionGestureEvent ev) {
+    void onDiagonalDownRightMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onDiagonalDownLeftMotionGestureEvent(MotionGestureEvent ev) {
+    void onDiagonalDownLeftMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onDiagonalUpRightMotionGestureEvent(MotionGestureEvent ev) {
+    void onDiagonalUpRightMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onDiagonalUpLeftMotionGestureEvent(MotionGestureEvent ev) {
+    void onDiagonalUpLeftMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.onMotionGestureEvent(ev);
     }
     
 
     @override
-    void onPressedMotionGestureEvent(MotionGestureEvent ev) {
+    void onPressedMotionGestureEvent(covariant MotionGestureEvent ev) {
         this.isMouseGestureOccurring = true;
         this.currentMotionGesture = TouchMotionGestureFactory.getInstance().NO_MOTION;
         this.onMotionGestureEvent(ev);
@@ -120,12 +120,12 @@ class ReleaseControlledMotionGestureListener implements MotionGestureEventListen
     
 
     @override
-    void onScrolledMotionGestureEvent(MotionGestureEvent motionGestureEvent) {
+    void onScrolledMotionGestureEvent(covariant MotionGestureEvent motionGestureEvent) {
     }
     
 
     @override
-    void released(MotionGestureEvent ev) {
+    void released(covariant MotionGestureEvent ev) {
         try {
             if (this.isMouseGestureOccurring == false) {
                 return;
@@ -143,7 +143,7 @@ class ReleaseControlledMotionGestureListener implements MotionGestureEventListen
     
 
     @override
-    void onMotionGestureEvent(MotionGestureEvent ev) {
+    void onMotionGestureEvent(covariant MotionGestureEvent ev) {
         if (this.isMouseGestureOccurring == false) {
             return;
         }

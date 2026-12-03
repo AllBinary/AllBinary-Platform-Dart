@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.input.motion.button
 
 import 'package:allbinary/allbinary_java.dart';
@@ -64,7 +64,7 @@ class TouchButton extends Paintable {
     TouchButton(TouchButtonInput touchButtonInput, AnimationInterface animationInterface, Rectangle rawRectangle, CellPosition cellPosition, int xBorder, int yBorder) {
         this.initFieldsTouchButton();
         this.touchButtonInput = touchButtonInput;
-        this.animationInterface = (animationInterface as Animation);
+        this.animationInterface = ((animationInterface as dynamic) as Animation);
         this.rawRectangle = rawRectangle;
         this.cellPosition = cellPosition;
         this.xBorder = xBorder;
@@ -75,7 +75,7 @@ class TouchButton extends Paintable {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.animationInterface.paintXY(graphics, this.animationX, this.animationY);
     }
     

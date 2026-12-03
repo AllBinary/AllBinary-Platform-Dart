@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.opengles
 
 import 'package:allbinary/allbinary_java.dart';
@@ -93,7 +93,7 @@ class GLUtil {
         final double angleRad = JMath.toRadians(angleDegrees);
         final double cosA = JMath.cos(angleRad);
         final double sinA = JMath.sin(angleRad);
-        for (int i = 0; i < uvs.length; i += 2) {
+        for (int i = 0; i < uvs.length; i += (2) as int) {
             double u = uvs[i];
             double v = uvs[i + 1];
             double du = u - pivotU;

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.android.input.motion.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -61,18 +61,18 @@ class AnalogControllerConfigurationEventHandler extends BasicEventHandler {
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
     }
     
 
     @override
-    void fireEvent(AllBinaryEventObject eventObject) {
+    void fireEvent(covariant AllBinaryEventObject eventObject) {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 AnalogControllerConfigurationEventListenerInterface playerGameInput = (this.list.objectArray[index]! as AnalogControllerConfigurationEventListenerInterface);
-                playerGameInput.onAnalogControllerConfigurationEvent((eventObject as AnalogControllerConfigurationEvent));
+                playerGameInput.onAnalogControllerConfigurationEvent(((eventObject as dynamic) as AnalogControllerConfigurationEvent));
             } catch (jcaught) {
                 {
                     final dynamic e = jcaught;
@@ -85,9 +85,9 @@ class AnalogControllerConfigurationEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final AnalogControllerConfigurationEventListenerInterface analogControllerConfigurationEventListenerInterface = ((eventListenerInterface as AnalogControllerConfigurationEventListenerInterface));
-        analogControllerConfigurationEventListenerInterface.onAnalogControllerConfigurationEvent((eventObject as AnalogControllerConfigurationEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final AnalogControllerConfigurationEventListenerInterface analogControllerConfigurationEventListenerInterface = (((eventListenerInterface as dynamic) as AnalogControllerConfigurationEventListenerInterface));
+        analogControllerConfigurationEventListenerInterface.onAnalogControllerConfigurationEvent(((eventObject as dynamic) as AnalogControllerConfigurationEvent));
     }
 }
 

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.special
 
 import 'package:allbinary/allbinary_java.dart';
@@ -35,19 +35,19 @@ class CollidableCharacterNoDamageBehavior extends CollidableDestroyableDamageabl
     
 
     @override
-    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+    void collide(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collidableInterfaceCompositeInterface) {
         final CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
         final CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
-            final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = (ownerLayer as CollidableDestroyableDamageableLayer);
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer((collidableInterfaceCompositeInterface as PickedUpLayerInterface));
+            final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = ((ownerLayer as dynamic) as CollidableDestroyableDamageableLayer);
+            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(((collidableInterfaceCompositeInterface as dynamic) as PickedUpLayerInterface));
         } else {
         }
     }
     
 
     @override
-    void collideInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+    void collideInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this);
     }
 }

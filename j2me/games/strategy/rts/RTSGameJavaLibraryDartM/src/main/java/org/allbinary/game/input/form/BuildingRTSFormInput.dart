@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -101,9 +101,9 @@ class BuildingRTSFormInput extends RTSFormInput {
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.buildOnPathGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
         this.spotTakenGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
@@ -118,7 +118,7 @@ class BuildingRTSFormInput extends RTSFormInput {
     
 
     @override
-    void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int itemIndex) {
+    void processGameSpecific(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant ABCustomItem item, int itemIndex) {
         super.process(layerManager);
         this.buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex);
     }
@@ -130,7 +130,7 @@ class BuildingRTSFormInput extends RTSFormInput {
     
 
     bool isDemoLocked(ABCustomItem item) {
-        final LayerInterfaceFactoryImageItem factoryItem = (item as LayerInterfaceFactoryImageItem);
+        final LayerInterfaceFactoryImageItem factoryItem = ((item as dynamic) as LayerInterfaceFactoryImageItem);
         final DemoLockedWithCostLayerInterfaceFactoryInterface layerInterfaceFactoryInterface = (factoryItem.getLayerInterfaceFactoryInterface() as DemoLockedWithCostLayerInterfaceFactoryInterface);
         if (LockedUtil.getInstance().isLocked() && layerInterfaceFactoryInterface.isDemoLocked()) {
             return true;
@@ -140,13 +140,13 @@ class BuildingRTSFormInput extends RTSFormInput {
     }
     
 
-    void buildFromMotionInput(RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int itemIndex) {
+    void buildFromMotionInput(RTSPlayerLayerInterface rtsPlayerLayerInterface, dynamic layerManager, ABCustomItem item, int itemIndex) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
         this.logUtil.putF(commonStrings.START, this, "buildFromMotionInput");
         if (layerManager == null) {
             throw JException('RuntimeException', '');
         }
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (layerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((layerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         if (this.isDemoLocked(item)) {
             rtsPlayerLayerInterface.add(ErrorSound.getInstance());
@@ -199,7 +199,7 @@ class BuildingRTSFormInput extends RTSFormInput {
         }
         late GeographicMapCellType geographicMapCellType;
         for (int index = occupyList.size() - 1; index >= 0; index--) {
-            final GeographicMapCompositeInterface geographicMapCompositeInterface = (layerManager as GeographicMapCompositeInterface);
+            final GeographicMapCompositeInterface geographicMapCompositeInterface = ((layerManager as dynamic) as GeographicMapCompositeInterface);
             final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
             geographicMapCellType = geographicMapInterface.getCellTypeAt((occupyList.get(index) as GeographicMapCellPosition));
             final RaceTrackGeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = (geographicMapInterface.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory);

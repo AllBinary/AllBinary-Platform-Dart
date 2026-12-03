@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.form.item
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,8 +41,8 @@ class LimitCommandsVisitor extends Visitor {
     
 
     @override
-    Object visit(Object anyType) {
-        Command command = (anyType as Command);
+    Object visit(dynamic anyType) {
+        Command command = ((anyType as dynamic) as Command);
         BooleanFactory booleanFactory = BooleanFactory.getInstance();
         if (this.isNotSmallDisplay || command.getPriority() == 1 || command == GameCommandsFactory.getInstance().EXIT_COMMAND || command == GameCommandsFactory.getInstance().EXIT_WITHOUT_PROGRESS_COMMAND) {
             return booleanFactory.TRUE;

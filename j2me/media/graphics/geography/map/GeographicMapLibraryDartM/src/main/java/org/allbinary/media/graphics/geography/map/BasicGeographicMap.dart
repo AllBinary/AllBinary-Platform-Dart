@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,7 +37,7 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     late MathUtil mathUtil;
     late BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory;
     late GeographicMapCellPositionFactoryInterface geographicMapCellPositionFactoryInterface;
-    late GeographicMapCellTypeFactory geographicMapCellTypeFactory;
+    late GeographicMapCellTypeFactory geographicMapCellTypeFactory_jfield;
 
     // Java field initializers run after the base constructor
     void initFieldsBasicGeographicMap() {
@@ -53,7 +53,7 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
         
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
         this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance1(this);
-        this.geographicMapCellTypeFactory = geographicMapCellTypeFactory;
+        this.geographicMapCellTypeFactory_jfield = geographicMapCellTypeFactory;
     }
     
 
@@ -175,12 +175,12 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     
 
     @override
-    bool getCellPositionsAt(Layer layer, List<List<GeographicMapCellPosition?>?> currentCellPositionArray, List<List<GeographicMapCellPosition?>?> cellPositionArray) {
+    bool getCellPositionsAt(covariant Layer layer, covariant List<List<GeographicMapCellPosition?>?> currentCellPositionArray, covariant List<List<GeographicMapCellPosition?>?> cellPositionArray) {
         bool hasChanged = false;
         final int size = cellPositionArray.length;
         final int size2 = cellPositionArray[0]!.length;
-        final int xPortion = layer.getXP() / (size - 1);
-        final int yPortion = layer.getYP() / (size - 1);
+        final int xPortion = layer.getXP() ~/ (size - 1);
+        final int yPortion = layer.getYP() ~/ (size - 1);
         for (int index = 0; index < size; index++) {
             for (int index2 = 0; index2 < size2; index2++) {
                 final int x = xPortion * index;
@@ -215,7 +215,7 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     
 
     GeographicMapCellTypeFactory getGeographicMapCellTypeFactory() {
-        return this.geographicMapCellTypeFactory;
+        return this.geographicMapCellTypeFactory_jfield;
     }
     
 
@@ -250,7 +250,7 @@ class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInt
     
 
     @override
-    GeographicMapCellType getCellTypeAt(GeographicMapCellPosition cellPosition) {
+    GeographicMapCellType getCellTypeAt(covariant GeographicMapCellPosition cellPosition) {
         return super.getCellTypeAt(cellPosition);
     }
     

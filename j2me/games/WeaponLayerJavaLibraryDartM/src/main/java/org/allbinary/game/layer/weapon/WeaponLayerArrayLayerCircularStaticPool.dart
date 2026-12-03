@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,9 +32,9 @@ class WeaponLayerArrayLayerCircularStaticPool {
     void initFieldsWeaponLayerArrayLayerCircularStaticPool() {
     this.MAX = 5;
     this.circularIndexUtil = CircularIndexUtil.createInstance(this.MAX);
-    
-    
-    
+    this.WEAPONLAYER_ARRAY = List<List<WeaponLayer?>?>.filled(this.MAX * 2, null);
+    this.TWO_WEAPONLAYER_ARRAY = List<List<WeaponLayer?>?>.filled(this.MAX, null);
+    this.THREE_WEAPONLAYER_ARRAY = List<List<WeaponLayer?>?>.filled(this.MAX, null);
     }
 
     WeaponLayerArrayLayerCircularStaticPool() {
@@ -48,17 +48,14 @@ class WeaponLayerArrayLayerCircularStaticPool {
     
 
     void init() {
-        final List<List<WeaponLayer?>?> WEAPONLAYER_ARRAY = List<List<WeaponLayer?>?>.filled(this.MAX * 2, null);
-        final List<List<WeaponLayer?>?> TWO_WEAPONLAYER_ARRAY = List<List<WeaponLayer?>?>.filled(this.MAX, null);
-        final List<List<WeaponLayer?>?> THREE_WEAPONLAYER_ARRAY = List<List<WeaponLayer?>?>.filled(this.MAX, null);
         for (int index = 0; index < this.MAX; index++) {
-            WEAPONLAYER_ARRAY[index] = List<WeaponLayer?>.filled(1, null);
-            TWO_WEAPONLAYER_ARRAY[index] = List<WeaponLayer?>.filled(2, null);
-            THREE_WEAPONLAYER_ARRAY[index] = List<WeaponLayer?>.filled(3, null);
+            this.WEAPONLAYER_ARRAY[index] = List<WeaponLayer?>.filled(1, null);
+            this.TWO_WEAPONLAYER_ARRAY[index] = List<WeaponLayer?>.filled(2, null);
+            this.THREE_WEAPONLAYER_ARRAY[index] = List<WeaponLayer?>.filled(3, null);
         }
-        this.WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY;
-        this.TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY;
-        this.THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY;
+        this.WEAPONLAYER_ARRAY = this.WEAPONLAYER_ARRAY;
+        this.TWO_WEAPONLAYER_ARRAY = this.TWO_WEAPONLAYER_ARRAY;
+        this.THREE_WEAPONLAYER_ARRAY = this.THREE_WEAPONLAYER_ARRAY;
     }
     
 

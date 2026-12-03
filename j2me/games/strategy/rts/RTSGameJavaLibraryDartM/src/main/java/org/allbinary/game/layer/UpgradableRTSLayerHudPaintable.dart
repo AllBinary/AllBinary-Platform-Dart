@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -72,7 +72,7 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.charHeight = font.getHeight();
@@ -86,7 +86,7 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
         final CommonButtons commonButtons = CommonButtons.getInstance();
         this.costY = (this.y + commonButtons.STANDARD_BUTTON_SIZE);
         this.costY1 = (this.y + commonButtons.STANDARD_BUTTON_SIZE - this.charHeight);
-        this.percentCompleteX2 = this.imageX + commonButtons.STANDARD_BUTTON_SIZE - this.charWidth;
+        this.percentCompleteX2 = (this.imageX + commonButtons.STANDARD_BUTTON_SIZE - this.charWidth) as int;
         final DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
         if (displayInfoSingleton.getLastWidth() > 320) {
             this.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable(this);
@@ -122,7 +122,7 @@ class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paint(graphics);
         this.rtsLayerCompositePaintableLateInit.paint(graphics);
         graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);

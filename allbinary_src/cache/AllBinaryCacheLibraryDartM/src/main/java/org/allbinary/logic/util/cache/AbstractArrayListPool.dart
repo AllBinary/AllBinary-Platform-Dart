@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.util.cache
 
 import 'package:allbinary/allbinary_java.dart';
@@ -50,19 +50,19 @@ class AbstractArrayListPool implements PoolInterface {
     
 
     @override
-    CacheableInterface remove(Object key) {
+    CacheableInterface remove(dynamic key) {
         throw JException('Exception', this.commonStrings.NOT_IMPLEMENTED);
     }
     
 
     @override
-    void add(CacheableInterface cacheableInterface) {
+    void add(covariant CacheableInterface cacheableInterface) {
         this.buffers.add(cacheableInterface);
     }
     
 
     @override
-    void addArray(List<CacheableInterface?> cacheableInterfaces) {
+    void addArray(covariant List<CacheableInterface?> cacheableInterfaces) {
         for (int index = 0; index < cacheableInterfaces.length; index++) {
             this.buffers.add(cacheableInterfaces[index]!);
         }

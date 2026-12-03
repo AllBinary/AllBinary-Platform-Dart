@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -39,12 +39,12 @@ class GameKeyEvent extends AllBinaryEventObject {
     }
     
 
-    static GameKeyEvent createEvent(Object anyType, int sourceId, int key) {
+    static GameKeyEvent createEvent(dynamic anyType, int sourceId, int key) {
         return GameKeyEvent(anyType, sourceId, 0, 0, key, false);
     }
     
 
-    GameKeyEvent(Object anyType, int sourceId, int originalKey, int gameActionKey, int key, bool repeated) : super(anyType) {
+    GameKeyEvent(dynamic anyType, int sourceId, int originalKey, int gameActionKey, int key, bool repeated) : super(anyType) {
         this.initFieldsGameKeyEvent();
         
         this.sourceId = sourceId;
@@ -55,7 +55,7 @@ class GameKeyEvent extends AllBinaryEventObject {
     }
     
 
-    void init(Object anyType) {
+    void init(dynamic anyType) {
         this.setSource(anyType);
     }
     

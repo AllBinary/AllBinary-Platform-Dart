@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic.life
 
 import 'package:allbinary/allbinary_java.dart';
@@ -51,17 +51,17 @@ class LivesHudWidget extends BasicHud implements PaintableInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         int maxLives = this.getLifeInterface().getMaxlives();
         for (int index = 0; index < maxLives; index++) {
-            this.xArray[index] = this.getX() + (index * 16);
+            this.xArray[index] = (this.getX() + (index * 16)) as int;
         }
     }
     
 
     @override
-    void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent) {
+    void onDisplayChangeEvent(covariant DisplayChangeEvent displayChangeEvent) {
         super.onDisplayChangeEvent(displayChangeEvent);
         this.myFontProcessor = this.updateMyFontProcessor;
     }
@@ -75,7 +75,7 @@ class LivesHudWidget extends BasicHud implements PaintableInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         for (int index = this.getLifeInterface().get(); --index >= 0; ) {
             this.animationInterface.paintXY(graphics, this.xArray[index], this.getY());
@@ -84,7 +84,7 @@ class LivesHudWidget extends BasicHud implements PaintableInterface {
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
     
 

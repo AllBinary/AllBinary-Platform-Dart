@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -46,49 +46,49 @@ class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
     
 
     @override
-    void steeringUp(PathFindingLayerInterface pathFindingLayerInterface) {
+    void steeringUp(covariant PathFindingLayerInterface pathFindingLayerInterface) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Up").toString(), this, this.TRACK_TO_FIRE_OR_MOVE);
     }
     
 
     @override
-    void steeringFireOrStop(PathFindingLayerInterface pathFindingLayerInterface) {
+    void steeringFireOrStop(covariant PathFindingLayerInterface pathFindingLayerInterface) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Fire/All Stop").toString(), this, this.TRACK_TO_FIRE_OR_MOVE);
     }
     
 
     @override
-    void buildingAbove(PathFindingLayerInterface pathFindingLayerInterface) {
+    void buildingAbove(covariant PathFindingLayerInterface pathFindingLayerInterface) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Above").toString(), this, this.BUILDING_CHASE);
     }
     
 
     @override
-    void buildingChaseLeft(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+    void buildingChaseLeft(covariant PathFindingLayerInterface pathFindingLayerInterface, int angle) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Left: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
     }
     
 
     @override
-    void buildingChaseRight(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+    void buildingChaseRight(covariant PathFindingLayerInterface pathFindingLayerInterface, int angle) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Right: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
     }
     
 
     @override
-    void buildingDown(PathFindingLayerInterface pathFindingLayerInterface) {
+    void buildingDown(covariant PathFindingLayerInterface pathFindingLayerInterface) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Below").toString(), this, this.BUILDING_CHASE);
     }
     
 
     @override
-    void buildingChaseDown(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+    void buildingChaseDown(covariant PathFindingLayerInterface pathFindingLayerInterface, int angle) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Down: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
     }
     
 
     @override
-    void buildingChaseUp(PathFindingLayerInterface pathFindingLayerInterface, int angle) {
+    void buildingChaseUp(covariant PathFindingLayerInterface pathFindingLayerInterface, int angle) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Up: ").appendint(angle).toString(), this, this.BUILDING_CHASE);
     }
     

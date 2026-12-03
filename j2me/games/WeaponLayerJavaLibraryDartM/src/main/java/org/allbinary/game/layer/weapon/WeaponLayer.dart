@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -82,7 +82,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     
 
     @override
-    void setCollidableInferface(CollidableBaseBehavior collidableInferface) {
+    void setCollidableInferface(covariant CollidableBaseBehavior collidableInferface) {
         super.setCollidableInferface(collidableInferface);
         this.collidableWeaponBehavior = (this.getCollidableInferface() as CollidableWeaponBehavior);
     }
@@ -95,7 +95,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     }
     
 
-    void init(AllBinaryLayer sourceLayerInterface, int angle, int otherAngle, WeaponProperties weaponProperties, ScoreableInterface scoreable) {
+    void init(AllBinaryLayer sourceLayerInterface, int angle, int otherAngle, WeaponProperties weaponProperties, dynamic scoreable) {
         this.setWeaponPropertiesP(weaponProperties);
         this.setReadyForExplosion(false);
         this.setAnimationInterface(this.getInitAnimationInterfaceP());
@@ -123,7 +123,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     
 
     @override
-    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         if (this.isExhausted() && !this.isDestroyed()) {
             if (this.isReadyForExplosion()) {
                 IndexedAnimation indexedAnimationInterface = (this.getAnimationInterface() as IndexedAnimation);
@@ -145,7 +145,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
             }
         }
         this.movement.process(this);
-        this.totalDamage += this.weaponProperties.getDissipation();
+        this.totalDamage += (this.weaponProperties.getDissipation()) as int;
     }
     
 
@@ -157,7 +157,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
 
     @override
     void damage(int damage, int damageType) {
-        this.totalDamage += damage * damage;
+        this.totalDamage += (damage * damage) as int;
     }
     
 
@@ -236,14 +236,14 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         final ViewPositionBase viewPosition = this.getViewPosition();
         this.animationInterface.paintXY(graphics, viewPosition.getX() - this.getHalfWidth(), viewPosition.getY() - this.getHalfHeight());
     }
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
         final ViewPositionBase viewPosition = this.getViewPosition();
         this.animationInterface.paintThreedXYZ(graphics, viewPosition.getX() - this.getHalfWidth(), viewPosition.getY() - this.getHalfHeight(), viewPosition.getZ() - this.getHalfDepth());
     }
@@ -293,7 +293,7 @@ class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
     
 
     @override
-    void set(GL gl) {
+    void set(covariant GL gl) {
         this.initAnimationInterface.set(gl);
     }
 }

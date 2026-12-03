@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.system.security.licensing
 
 import 'package:allbinary/allbinary_java.dart';
@@ -33,11 +33,11 @@ class InApplicationPurchaseFactory {
     }
     
 
-    void init(Object anyType, Object stateObject) {
+    void init(dynamic anyType, dynamic stateObject) {
     }
     
 
-    void onCreate(Object anyType, Object stateObject) {
+    void onCreate(dynamic anyType, dynamic stateObject) {
     }
     
 
@@ -45,11 +45,11 @@ class InApplicationPurchaseFactory {
     }
     
 
-    void onResult(int requestCode, int resultCode, Object data) {
+    void onResult(int requestCode, int resultCode, dynamic data) {
     }
     
 
-    void onSaveState(Object anyType) {
+    void onSaveState(dynamic anyType) {
     }
     
 

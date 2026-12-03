@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,10 +37,10 @@ class VehicleFrictionProperties extends FrictionProperties {
 
     VehicleFrictionProperties(int tireFriction, int brakeFriction, int airFriction, int crashFriction) {
         this.initFieldsVehicleFrictionProperties();
-        this.TIRE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - tireFriction;
-        this.BRAKE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - brakeFriction;
-        this.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction;
-        this.CRASH_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - crashFriction;
+        this.TIRE_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - tireFriction) as int;
+        this.BRAKE_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - brakeFriction) as int;
+        this.AIR_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - airFriction) as int;
+        this.CRASH_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - crashFriction) as int;
     }
     
 

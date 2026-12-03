@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.caption
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,8 +32,8 @@ import 'package:allbinary/org/allbinary/animation/caption/CaptionAnimation.dart'
 class CaptionAnimationHelper extends CaptionAnimationHelperBase {
     late TimeDelayHelper timeHelper;
     late TextAnimation textAnimation;
-    late Animation captionAnimation;
-    late Animation animation;
+    dynamic captionAnimation;
+    dynamic animation;
 
     // Java field initializers run after the base constructor
     void initFieldsCaptionAnimationHelper() {
@@ -69,7 +69,7 @@ class CaptionAnimationHelper extends CaptionAnimationHelperBase {
     
 
     @override
-    void update(String message, BasicColor basicColor) {
+    void update(covariant String message, covariant BasicColor basicColor) {
         this.textAnimation.setBasicColorP(basicColor);
         this.textAnimation.setText(message);
         this.animation = this.captionAnimation;
@@ -78,7 +78,7 @@ class CaptionAnimationHelper extends CaptionAnimationHelperBase {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.animation.paintXY(graphics, x, y);
     }
 }

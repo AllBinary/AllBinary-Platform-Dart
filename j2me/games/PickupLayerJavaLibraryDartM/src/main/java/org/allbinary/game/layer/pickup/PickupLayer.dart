@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.pickup
 
 import 'package:allbinary/allbinary_java.dart';
@@ -70,7 +70,7 @@ class PickupLayer extends MultiPlayerGameLayer implements PickedUpLayerInterface
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         final ViewPositionBase viewPosition = this.getViewPosition();
         final int viewX = viewPosition.getX();
         final int viewY = viewPosition.getY();
@@ -79,7 +79,7 @@ class PickupLayer extends MultiPlayerGameLayer implements PickedUpLayerInterface
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
         final ViewPositionBase viewPosition = this.getViewPosition();
         final int viewX = viewPosition.getX();
         final int viewY = viewPosition.getY();
@@ -125,7 +125,7 @@ class PickupLayer extends MultiPlayerGameLayer implements PickedUpLayerInterface
     
 
     @override
-    void set(GL gl) {
+    void set(covariant GL gl) {
         OpenGLSurfaceChangedInterface openGLSurfaceChangedInterface = (this.animationInterface as OpenGLSurfaceChangedInterface);
         openGLSurfaceChangedInterface.set(gl);
     }

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -62,18 +62,18 @@ class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
     }
     
 
     @override
-    void fireEvent(AllBinaryEventObject eventObject) {
+    void fireEvent(covariant AllBinaryEventObject eventObject) {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 CompleteMotionGestureInputEventListener completeMotionGestureInputEventListener = (this.list.objectArray[index]! as CompleteMotionGestureInputEventListener);
-                completeMotionGestureInputEventListener.onCompleteMotionGestureInputEvent((eventObject as CompleteMotionGestureInputEvent));
+                completeMotionGestureInputEventListener.onCompleteMotionGestureInputEvent(((eventObject as dynamic) as CompleteMotionGestureInputEvent));
             } catch (jcaught) {
                 {
                     final dynamic e = jcaught;
@@ -86,9 +86,9 @@ class CompleteMotionGestureInputEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final CompleteMotionGestureInputEventListenerInterface completeMotionGestureInputEventListenerInterface = (eventListenerInterface as CompleteMotionGestureInputEventListenerInterface);
-        completeMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent((eventObject as CompleteMotionGestureInputEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final CompleteMotionGestureInputEventListenerInterface completeMotionGestureInputEventListenerInterface = ((eventListenerInterface as dynamic) as CompleteMotionGestureInputEventListenerInterface);
+        completeMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent(((eventObject as dynamic) as CompleteMotionGestureInputEvent));
     }
 }
 

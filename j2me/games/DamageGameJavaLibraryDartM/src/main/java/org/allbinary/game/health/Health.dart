@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.health
 
 import 'package:allbinary/allbinary_java.dart';
@@ -31,7 +31,7 @@ class Health implements HealthInterface {
     static const String MAX_HEALTH_LABEL = " Max: ";
     int health = 0;
     int maxHealth = 0;
-    late HealthListenerInterface healthListenerInterface;
+    dynamic healthListenerInterface;
 
     // Java field initializers run after the base constructor
     void initFieldsHealth() {
@@ -133,7 +133,7 @@ class Health implements HealthInterface {
     
 
     @override
-    void addListener(HealthListenerInterface healthGraphic) {
+    void addListener(covariant HealthListenerInterface healthGraphic) {
         this.healthListenerInterface = healthGraphic;
     }
     

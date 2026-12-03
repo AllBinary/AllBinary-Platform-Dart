@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.part.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -70,13 +70,13 @@ class BasicWeaponPart implements PartInterface, SalvoInterface {
     
 
     @override
-    void process(AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle) {
+    void process(covariant AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle) {
         this.processScore(allbinaryLayerManager, angle, otherAngle, this.getWeaponProperties(), this.scoreableInterface);
     }
     
 
     @override
-    void processScore(AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface) {
+    void processScore(covariant AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, covariant WeaponProperties weaponProperties, covariant ScoreableInterface scoreableInterface) {
         throw JException('Exception', CommonStrings.getInstance().NOT_IMPLEMENTED);
     }
     
@@ -103,7 +103,7 @@ class BasicWeaponPart implements PartInterface, SalvoInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         final ViewPositionBase viewPosition = this.getOwnerLayerInterface().getViewPosition();
         final int viewX = viewPosition.getX();
         final int viewY = viewPosition.getY();
@@ -112,7 +112,7 @@ class BasicWeaponPart implements PartInterface, SalvoInterface {
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
     
 

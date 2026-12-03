@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.math
 
 import 'package:allbinary/allbinary_java.dart';
@@ -55,11 +55,11 @@ class PrimitiveLongUtil {
     }
     
 
-    PrimitiveLongUtil(int powerOfTen, Object unused) {
+    PrimitiveLongUtil(int powerOfTen, dynamic unused) {
         this.initFieldsPrimitiveLongUtil();
         this.maxDigits = MathUtil.getInstance().getTotalDigits(powerOfTen);
         this.powerOfTen = powerOfTen;
-        this.maxValue = (powerOfTen * 10) - 1;
+        this.maxValue = ((powerOfTen * 10) - 1) as int;
         this.charArray = List<int>.filled(this.maxDigits, 0);
     }
     
@@ -83,7 +83,7 @@ class PrimitiveLongUtil {
                 } else {
                     this.charArray[index++] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit];
                 }
-                lastValue += digit * div;
+                lastValue += (digit * div) as int;
             }
             div = div ~/ 10;
         }

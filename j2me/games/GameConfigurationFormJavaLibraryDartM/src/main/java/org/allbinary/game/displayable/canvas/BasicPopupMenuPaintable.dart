@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -83,7 +83,7 @@ class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         final Features features = Features.getInstance();
         final bool isOpenGL = features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL);
@@ -94,19 +94,19 @@ class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface
         } else if (AndroidUtil.isAndroid() || J2MEUtil.isJ2SE() || SWTUtil.isSWT) {
             BORDER = MyFontProcessor.defaultCharWidth(font);
         } else {
-            BORDER = MyFontProcessor.defaultCharWidth(font) * 2;
+            BORDER = (MyFontProcessor.defaultCharWidth(font) * 2) as int;
         }
         this.BORDER = BORDER;
-        this.heightOffset = this.rectangle.getHeight() - (font.getHeight() * BasicPopupMenuPaintable.NAME.length);
+        this.heightOffset = (this.rectangle.getHeight() - (font.getHeight() * BasicPopupMenuPaintable.NAME.length)) as int;
         if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
-            this.heightOffset -= font.getHeight() + 2;
+            this.heightOffset -= (font.getHeight() + 2) as int;
             if (AndroidUtil.isAndroid()) {
                 this.heightOffset = font.getHeight();
             } else {
-                this.heightOffset -= font.getHeight() + 2;
+                this.heightOffset -= (font.getHeight() + 2) as int;
             }
         }
-        this.offset = (this.heightOffset >> 1) + ((SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0));
+        this.offset = ((this.heightOffset >> 1) + ((SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0))) as int;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     
@@ -125,7 +125,7 @@ class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final GPoint point = this.rectangle.getPoint();
         final int x = point.getX();

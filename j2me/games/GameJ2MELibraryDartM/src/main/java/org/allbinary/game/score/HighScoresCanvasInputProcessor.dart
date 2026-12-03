@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,21 +48,21 @@ class HighScoresCanvasInputProcessor extends PlayerGameInput {
     
 
     @override
-    void onPressGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onPressGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
         super.onPressGameKeyEvent(gameKeyEvent);
         this.update();
     }
     
 
     @override
-    void onDownGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onDownGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
         super.onDownGameKeyEvent(gameKeyEvent);
         this.update();
     }
     
 
     @override
-    void onUpGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onUpGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
         super.onUpGameKeyEvent(gameKeyEvent);
         this.update();
     }

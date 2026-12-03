@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -81,7 +81,7 @@ class RecordStoreHighScores extends HighScores {
     
 
     static HighScores getInstance6(AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, String highScoreName, String heading, String columnTwoHeading, RecordComparator recordComparatorInterface) {
-        final Object highScoresCanBeNull = RecordStoreHighScores.hashTable.get((highScoreName as Object));
+        final dynamic highScoresCanBeNull = RecordStoreHighScores.hashTable.get(((highScoreName as dynamic) as Object));
         if (highScoresCanBeNull == null) {
             final HighScores highScores = RecordStoreHighScores(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface);
             RecordStoreHighScores.hashTable.put(highScores.getName(), highScores);
@@ -97,7 +97,7 @@ class RecordStoreHighScores extends HighScores {
     
 
     @override
-    void addHighScore(HighScore newHighScore) {
+    void addHighScore(covariant HighScore newHighScore) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
         try {
             this.logUtil.putF(StringMaker().append("Adding HighScore: ").appendlong(newHighScore.getScore()).toString(), this, this.commonStrings.ADD);
@@ -276,7 +276,7 @@ class RecordStoreHighScores extends HighScores {
     
 
     @override
-    bool isBestScore(HighScore newHighScore) {
+    bool isBestScore(covariant HighScore newHighScore) {
         try {
             if (!this.isTooManyHighScores()) {
                 this.logUtil.putF("Slot Available for a High Score", this, "isBestScore");

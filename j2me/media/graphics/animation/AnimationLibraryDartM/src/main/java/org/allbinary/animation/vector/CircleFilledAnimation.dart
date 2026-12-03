@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.vector
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,7 +48,7 @@ class CircleFilledAnimation extends Animation implements ColorCompositeInterface
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
         graphics.fillRect(x, y, this.width, this.height);
     }
@@ -61,7 +61,7 @@ class CircleFilledAnimation extends Animation implements ColorCompositeInterface
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         super.setBasicColorP(basicColor);
     }
 }

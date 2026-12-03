@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.text
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,7 +65,7 @@ class CustomTextAnimationFactory implements AnimationInterfaceFactoryInterface {
         this.initFieldsCustomTextAnimationFactory();
         this.scaleProperties = ScaleProperties();
         this.text = text;
-        this.scaleProperties.scaleHeight = fontSize - (fontSize ~/ 4);
+        this.scaleProperties.scaleHeight = (fontSize - (fontSize ~/ 4)) as int;
         this.initScaleHeight = this.scaleProperties.scaleHeight;
         this.animationBehaviorFactory = animationBehaviorFactory;
         this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, this.initScaleHeight);
@@ -86,7 +86,7 @@ class CustomTextAnimationFactory implements AnimationInterfaceFactoryInterface {
     
 
     @override
-    void setInitialScale(ScaleProperties scaleProperties) {
+    void setInitialScale(covariant ScaleProperties scaleProperties) {
     }
     
 

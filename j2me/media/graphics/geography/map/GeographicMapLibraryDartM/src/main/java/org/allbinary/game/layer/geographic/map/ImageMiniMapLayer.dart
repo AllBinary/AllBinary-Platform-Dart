@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.geographic.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -27,12 +27,12 @@ import 'package:allbinary/org/allbinary/view/ViewPositionBase.dart';
 import 'package:allbinary/org/allbinary/game/layer/geographic/map/MiniMapLayer.dart';
 
 class ImageMiniMapLayer extends MiniMapLayer {
-    late Image image;
+    late Image image_jfield;
     int anchor = 0;
 
     // Java field initializers run after the base constructor
     void initFieldsImageMiniMapLayer() {
-    this.image = NullImage.NULL_IMAGE;
+    this.image_jfield = NullImage.NULL_IMAGE;
     this.anchor = Anchor.TOP_LEFT;
     }
     
@@ -47,13 +47,13 @@ class ImageMiniMapLayer extends MiniMapLayer {
     void init() {
         int aWidth = this.allBinaryTiledLayer.getWidth();
         int aHeight = this.allBinaryTiledLayer.getHeight();
-        this.image = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight);
+        this.image_jfield = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight);
     }
     
 
     @override
-    void paint(Graphics graphics) {
-        graphics.drawImage(this.image, this.x, this.y, this.anchor);
+    void paint(covariant Graphics graphics) {
+        graphics.drawImage(this.image_jfield, this.x, this.y, this.anchor);
         this.paintDots(graphics);
     }
 }

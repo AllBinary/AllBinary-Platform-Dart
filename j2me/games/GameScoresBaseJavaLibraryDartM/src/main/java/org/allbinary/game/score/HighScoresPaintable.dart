@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -60,7 +60,7 @@ class HighScoresPaintable extends Paintable implements ColorChangeListener, Upda
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.charHeight = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -68,14 +68,14 @@ class HighScoresPaintable extends Paintable implements ColorChangeListener, Upda
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
-        final ColorChangeEvent colorChangeEvent = (eventObject as ColorChangeEvent);
+    void onEvent(covariant AllBinaryEventObject eventObject) {
+        final ColorChangeEvent colorChangeEvent = ((eventObject as dynamic) as ColorChangeEvent);
         this.basicColor = colorChangeEvent.getBasicColorP();
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final int width = this.displayInfoSingleton.getLastWidth();
         final int height = this.displayInfoSingleton.getLastHeight();
@@ -114,7 +114,7 @@ class HighScoresPaintable extends Paintable implements ColorChangeListener, Upda
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         this.basicColor = basicColor;
     }
     

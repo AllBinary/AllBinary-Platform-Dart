@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.geological.resources
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,8 +26,8 @@ class GeologicalGeographicMapCellPositionFactoryInitVisitor implements Geographi
     
 
     @override
-    void visit(AllBinaryTiledLayer tiledLayer, GeographicMapCellPosition cellPosition) {
-        final GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition = ((cellPosition as GeologicalGeographicMapCellPosition));
+    void visit(covariant AllBinaryTiledLayer tiledLayer, covariant GeographicMapCellPosition cellPosition) {
+        final GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition = (((cellPosition as dynamic) as GeologicalGeographicMapCellPosition));
         geologicalGeographicMapCellPosition.getGeologicalResource().init();
     }
 }

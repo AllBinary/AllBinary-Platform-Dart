@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.string
 
 import 'package:allbinary/allbinary_java.dart';
@@ -25,7 +25,7 @@ class StringMaker {
         final int stringLength = string.length;
         this.ensureCapacity(this.currentLength + stringLength);
         JString.getChars(string, 0, stringLength, this.charArray, this.currentLength);
-        this.currentLength += stringLength;
+        this.currentLength += (stringLength) as int;
         return this;
     }
     
@@ -79,17 +79,17 @@ class StringMaker {
     StringMaker appendboolean(bool bool) {
         if (bool) {
             this.ensureCapacity(this.currentLength + 4);
-            this.charArray[this.currentLength++] = "t".codeUnitAt(0);
-            this.charArray[this.currentLength++] = "r".codeUnitAt(0);
-            this.charArray[this.currentLength++] = "u".codeUnitAt(0);
-            this.charArray[this.currentLength++] = "e".codeUnitAt(0);
+            this.charArray[this.currentLength++] = 116;
+            this.charArray[this.currentLength++] = 114;
+            this.charArray[this.currentLength++] = 117;
+            this.charArray[this.currentLength++] = 101;
         } else {
             this.ensureCapacity(this.currentLength + 5);
-            this.charArray[this.currentLength++] = "f".codeUnitAt(0);
-            this.charArray[this.currentLength++] = "a".codeUnitAt(0);
-            this.charArray[this.currentLength++] = "l".codeUnitAt(0);
-            this.charArray[this.currentLength++] = "s".codeUnitAt(0);
-            this.charArray[this.currentLength++] = "e".codeUnitAt(0);
+            this.charArray[this.currentLength++] = 102;
+            this.charArray[this.currentLength++] = 97;
+            this.charArray[this.currentLength++] = 108;
+            this.charArray[this.currentLength++] = 115;
+            this.charArray[this.currentLength++] = 101;
         }
         return this;
     }
@@ -116,7 +116,7 @@ class StringMaker {
     
 
     StringMaker delete(int start, int end) {
-        this.currentLength -= (end - start);
+        this.currentLength -= ((end - start)) as int;
         return this;
     }
     

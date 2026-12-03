@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.terrain
 
 import 'package:allbinary/allbinary_java.dart';
@@ -44,8 +44,8 @@ class TerrainEventHandler extends BasicEventHandler {
     }
     
 
-    static TerrainEventHandler getInstance1(Object anyType) {
-        Object eventHandlerCanBeNull = TerrainEventHandler.hashtable.get(anyType);
+    static TerrainEventHandler getInstance1(dynamic anyType) {
+        dynamic eventHandlerCanBeNull = TerrainEventHandler.hashtable.get(anyType);
         if (eventHandlerCanBeNull == null) {
             eventHandlerCanBeNull = TerrainEventHandler();
             TerrainEventHandler.hashtable.put(anyType, eventHandlerCanBeNull);
@@ -74,18 +74,18 @@ class TerrainEventHandler extends BasicEventHandler {
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
     }
     
 
     @override
-    void fireEvent(AllBinaryEventObject eventObject) {
+    void fireEvent(covariant AllBinaryEventObject eventObject) {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 final TerrainEventListener terrainEventListener = (this.list.get(index) as TerrainEventListener);
-                terrainEventListener.onTerrainEvent((eventObject as TerrainEvent));
+                terrainEventListener.onTerrainEvent(((eventObject as dynamic) as TerrainEvent));
             } catch (jcaught) {
                 {
                     final dynamic e = jcaught;
@@ -98,9 +98,9 @@ class TerrainEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final TerrainEventListenerInterface terrainEventListenerInterface = (eventListenerInterface as TerrainEventListenerInterface);
-        terrainEventListenerInterface.onTerrainEvent((eventObject as TerrainEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final TerrainEventListenerInterface terrainEventListenerInterface = ((eventListenerInterface as dynamic) as TerrainEventListenerInterface);
+        terrainEventListenerInterface.onTerrainEvent(((eventObject as dynamic) as TerrainEvent));
     }
 }
 

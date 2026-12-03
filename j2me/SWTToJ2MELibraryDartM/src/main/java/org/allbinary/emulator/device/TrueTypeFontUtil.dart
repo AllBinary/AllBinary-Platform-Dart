@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.emulator.device
 
 import 'package:allbinary/allbinary_java.dart';
@@ -116,7 +116,7 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
         final int height = image.getHeight();
         final List<int> pixels = List<int>.filled(width * height, 0);
         image.getRGB(pixels, 0, width, 0, 0, width, height);
-        final ImageData imageData = ImageData(width, height, 32, PaletteData(0xFF0000, 0xFF00, 0xFF));
+        final ImageData imageData = ImageData(width, height, 32, PaletteData.with3(0xFF0000, 0xFF00, 0xFF));
         for (int index = 0; index < pixels.length; index++) {
             pixels[index] &= 0xFFFFFF;
         }
@@ -129,7 +129,7 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
     }
     
 
-    Image getFontBitmap(String filename, int cellSize, BasicColor basicColor) {
+    Image getFontBitmap(dynamic filename, int cellSize, BasicColor basicColor) {
         final int cellsPerRow2 = this.CELLS_PER_ROW * 2;
         final int cellsPerRow3 = this.CELLS_PER_ROW * 3;
         final int cellsPerRow4 = this.CELLS_PER_ROW * 4;
@@ -138,7 +138,7 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
         final int cellsPerRow7 = this.CELLS_PER_ROW * 7;
         final Image image = Image.createImageWH(this.textureSize, this.textureSize);
         final Graphics graphics = image.getGraphics();
-        graphics.setColor((basicColor).toInt());
+        graphics.setColor(basicColor.intValue());
         int biggestHeight = 0;
         final Rectangle bounds = Rectangle(PointFactory.getInstance().createXY(0, 0), cellSize, cellSize);
         int x = 0;
@@ -147,35 +147,35 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
             this.characterArray[0] = this.pattern.charAt(index);
             this.u_characterWidth[index] = bounds.getMaxX();
             if (bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight) {
-                biggestHeight = bounds.getMaxY() - bounds.getPoint().getX();
+                biggestHeight = (bounds.getMaxY() - bounds.getPoint().getX()) as int;
             }
-            x = (index % this.CELLS_PER_ROW) * cellSize;
-            x += (cellSize >> 1);
-            x -= (this.u_characterWidth[index] >> 1);
+            x = ((index % this.CELLS_PER_ROW) * cellSize) as int;
+            x += ((cellSize >> 1)) as int;
+            x -= ((this.u_characterWidth[index] >> 1)) as int;
             y = -(cellSize >> 1);
             if (index >= this.CELLS_PER_ROW) {
-                y += cellSize;
+                y += (cellSize) as int;
             }
             if (index >= cellsPerRow2) {
-                y += cellSize;
+                y += (cellSize) as int;
             }
             if (index >= cellsPerRow3) {
-                y += cellSize;
+                y += (cellSize) as int;
             }
             if (index >= cellsPerRow4) {
-                y += cellSize;
+                y += (cellSize) as int;
             }
             if (index >= cellsPerRow5) {
-                y += cellSize;
+                y += (cellSize) as int;
             }
             if (index >= cellsPerRow6) {
-                y += cellSize;
+                y += (cellSize) as int;
             }
             if (index >= cellsPerRow7) {
-                y += cellSize;
+                y += (cellSize) as int;
             }
-            y += cellSize;
-            y -= (cellSize >> 2);
+            y += (cellSize) as int;
+            y -= ((cellSize >> 2)) as int;
             graphics.drawChar(this.characterArray[0], x, y, 0);
         }
         return image;
@@ -211,7 +211,7 @@ class TrueTypeFontUtil extends TrueTypeFontUtilBase {
                     this.u_characterWidth[index] -= 2;
                 }
             }
-            this.u_characterWidth[index] = (this.u_characterWidth[index] * this.widthScale);
+            this.u_characterWidth[index] = JMath.toInt32((this.u_characterWidth[index] * this.widthScale));
         }
         return this.u_characterWidth;
     }

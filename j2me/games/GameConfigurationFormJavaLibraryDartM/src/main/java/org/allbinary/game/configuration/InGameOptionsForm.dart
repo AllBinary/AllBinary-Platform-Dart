@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration
 
 import 'package:allbinary/allbinary_java.dart';
@@ -44,7 +44,7 @@ class InGameOptionsForm extends CommandForm {
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
         this.removeAllCommands();
         this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS);
         this.addCommand(InGameOptionsForm.DEFAULT);

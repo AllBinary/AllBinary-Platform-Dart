@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.platform
 
 import 'package:allbinary/allbinary_java.dart';
@@ -84,13 +84,13 @@ class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellTypeFact
 
     @override
     int getStartType() {
-        return this.maxTileId - 1;
+        return (this.maxTileId - 1) as int;
     }
     
 
     @override
     int getEndType() {
-        return this.maxTileId - 2;
+        return (this.maxTileId - 2) as int;
     }
     
 
@@ -101,7 +101,7 @@ class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellTypeFact
     
 
     @override
-    bool isPath(GeographicMapCellType cellType) {
+    bool isPath(covariant GeographicMapCellType cellType) {
         if (cellType.getType() == 0) {
             return true;
         }

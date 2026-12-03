@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.audio
 
 import 'package:allbinary/allbinary_java.dart';
@@ -59,7 +59,7 @@ class BasicPlayer implements Player, Controllable2 {
     
 
     @override
-    Control getControl(String controlType) {
+    Control getControl(covariant String controlType) {
         return NullControl();
     }
     
@@ -76,7 +76,7 @@ class BasicPlayer implements Player, Controllable2 {
     
 
     @override
-    void addPlayerListener(PlayerListener playerListener) {
+    void addPlayerListener(covariant PlayerListener playerListener) {
         if (!this.listenersList.contains(playerListener)) {
             this.listenersList.add(playerListener);
         }
@@ -84,7 +84,7 @@ class BasicPlayer implements Player, Controllable2 {
     
 
     @override
-    void removePlayerListener(PlayerListener playerListener) {
+    void removePlayerListener(covariant PlayerListener playerListener) {
         this.listenersList.remove(playerListener);
     }
     

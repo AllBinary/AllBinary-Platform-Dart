@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score.displayable
 
 import 'package:allbinary/allbinary_java.dart';
@@ -97,7 +97,7 @@ class HighScoresCanvas extends GameCommandCanvas implements HighScoresResultsLis
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
         this.removeAllCommands();
         this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS);
         this.setCommandListener(cmdListener);
@@ -119,7 +119,7 @@ class HighScoresCanvas extends GameCommandCanvas implements HighScoresResultsLis
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.colorFillPaintable.paint(graphics);
         this.paintable.paint(graphics);
         if (!identical(this.waitPaintable, this.paintable)) {
@@ -148,7 +148,7 @@ class HighScoresCanvas extends GameCommandCanvas implements HighScoresResultsLis
     
 
     @override
-    void setHighScoresArray(List<HighScores?> highScoresArray) {
+    void setHighScoresArray(dynamic highScoresArray) {
         try {
             if (highScoresArray != null) {
                 this.logUtil.putF(StringMaker().append(this.commonStrings.START).appendint(highScoresArray.length).toString(), this, "setHighScoresArray");

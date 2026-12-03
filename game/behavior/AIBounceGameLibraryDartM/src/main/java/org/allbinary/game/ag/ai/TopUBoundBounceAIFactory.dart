@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai
 
 import 'package:allbinary/allbinary_java.dart';
@@ -36,8 +36,8 @@ class TopUBoundBounceAIFactory implements ArtificialIntelligenceInterfaceFactory
     
 
     @override
-    ArtificialIntelligenceInterface getInstance3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
-        final VelocityInterfaceCompositeInterface velocityInterfaceCompositeInterface = (ownerLayerInterface as VelocityInterfaceCompositeInterface);
+    ArtificialIntelligenceInterface getInstance3(covariant ABHashtable hashtable, covariant AllBinaryLayer ownerLayerInterface, covariant GameInput gameInput) {
+        final VelocityInterfaceCompositeInterface velocityInterfaceCompositeInterface = ((ownerLayerInterface as dynamic) as VelocityInterfaceCompositeInterface);
         final VelocityInterface velocityInterface = (velocityInterfaceCompositeInterface.getVelocityProperties() as VelocityInterface);
         final int maxDistancePerTick = (velocityInterface.getMaxForwardVelocity() >> velocityInterface.getVelocityXBasicDecimalP().getScaledFactor());
         final int halfWidth = ownerLayerInterface.getWidth() * 2 + maxDistancePerTick + 1;

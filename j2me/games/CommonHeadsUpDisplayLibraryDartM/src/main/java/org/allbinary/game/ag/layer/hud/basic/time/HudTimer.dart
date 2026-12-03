@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic.time
 
 import 'package:allbinary/allbinary_java.dart';
@@ -42,7 +42,7 @@ class HudTimer {
     this.hundrethsString = PrimitiveLongSingleton.getInstance().ZERO;
     this.totalDigits = 1;
     
-    this.MAX = <int>["L".codeUnitAt(0), "O".codeUnitAt(0), "L".codeUnitAt(0)];
+    this.MAX = <int>[76, 79, 76];
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
     }
     
@@ -84,12 +84,12 @@ class HudTimer {
     
 
     void reduce(int value) {
-        this.modifier -= value;
+        this.modifier -= (value) as int;
     }
     
 
     void add(int value) {
-        this.modifier += value;
+        this.modifier += (value) as int;
     }
     
 

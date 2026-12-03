@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -44,8 +44,8 @@ class SelectAdvancedRTSLayerVisitor extends Visitor {
     
 
     @override
-    Object visit(Object anyType) {
-        final CollidableDestroyableDamageableLayer selectedLayer = (anyType as CollidableDestroyableDamageableLayer);
+    Object visit(dynamic anyType) {
+        final CollidableDestroyableDamageableLayer selectedLayer = ((anyType as dynamic) as CollidableDestroyableDamageableLayer);
         if (selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance() && selectedLayer.getType() == BuildingLayer.getStaticType()) {
             final AdvancedRTSGameLayer rtsGameLayer = (selectedLayer as AdvancedRTSGameLayer);
             final AssignWaypointsUtil assignWaypointsUtil = AssignWaypointsUtil.getInstance();

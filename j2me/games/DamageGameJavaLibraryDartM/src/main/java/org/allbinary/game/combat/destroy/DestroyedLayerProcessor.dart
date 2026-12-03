@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.combat.destroy
 
 import 'package:allbinary/allbinary_java.dart';
@@ -45,7 +45,7 @@ class DestroyedLayerProcessor extends BasicLayerProcessor {
     
 
     @override
-    void process(AllBinaryLayerManager allBinaryLayerManager) {
+    void process(covariant AllBinaryLayerManager allBinaryLayerManager) {
         BasicArrayList list = this.getList();
         int size = list.size();
         final DestroyedEventHandler destroyedEventHandler = DestroyedEventHandler.getInstance();
@@ -53,7 +53,7 @@ class DestroyedLayerProcessor extends BasicLayerProcessor {
         late DestroyedEvent destroyedEvent;
         late AllBinaryLayer layerInterface;
         for (int index = 0; index < size; index++) {
-            Object layerInterfaceCanBeNull = list.objectArray[index]!;
+            dynamic layerInterfaceCanBeNull = list.objectArray[index]!;
             if (layerInterfaceCanBeNull != null) {
                 layerInterface = (layerInterfaceCanBeNull as AllBinaryLayer);
                 allBinaryLayerManager.remove(layerInterface);

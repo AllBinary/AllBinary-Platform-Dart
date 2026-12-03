@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai
 
 import 'package:allbinary/allbinary_java.dart';
@@ -77,7 +77,7 @@ class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIntellige
     
 
     @override
-    void processAI(AllBinaryLayerManager allBinaryLayerManager) {
+    void processAI(covariant AllBinaryLayerManager allBinaryLayerManager) {
         final RotationAnimationInterface rotationAnimationInterface = ((this.rotationAnimationInterface as RotationAnimationInterface));
         final AngleIncrementInfo angleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo();
         final int frame = this.rotationAnimationInterface.getFrame();
@@ -136,7 +136,7 @@ class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIntellige
         if (ownerLayerInterface.getY2() + ownerLayerInterface.getHeight() > displayInfo.getLastHeight()) {
             y = 0;
         } else {
-            y += ownerLayerInterface.getHeight() + 1;
+            y += (ownerLayerInterface.getHeight() + 1) as int;
         }
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP());
     }

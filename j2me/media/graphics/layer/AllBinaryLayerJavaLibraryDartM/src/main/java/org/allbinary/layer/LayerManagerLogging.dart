@@ -13,7 +13,7 @@
  * 
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,21 +65,21 @@ class LayerManagerLogging extends LayerManagerLoggingBase {
     
 
     @override
-    void append(AllBinaryLayer layerInterface) {
+    void append(covariant AllBinaryLayer layerInterface) {
         this.stringBuilder.delete(0, this.stringBuilder.length());
         this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode1(this)).append(this.APPEND_).append(layerInterface.getName()).toString(), this, this.APPEND);
     }
     
 
     @override
-    void appendAt(AllBinaryLayer layerInterface, int index) {
+    void appendAt(covariant AllBinaryLayer layerInterface, int index) {
         this.stringBuilder.delete(0, this.stringBuilder.length());
         this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode1(this)).append(this.APPEND_).append(layerInterface.getName()).append(this.u_AT_).appendint(index).toString(), this, this.APPEND);
     }
     
 
     @override
-    void remove(AllBinaryLayer layerInterface) {
+    void remove(dynamic layerInterface) {
         if (layerInterface == null) {
             this.stringBuilder.delete(0, this.stringBuilder.length());
             this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode1(this)).append(this.ATTEMPT_REMOVE_).append(StringUtil.getInstance().toString1(layerInterface)).toString(), this, this.REMOVE);
@@ -91,7 +91,7 @@ class LayerManagerLogging extends LayerManagerLoggingBase {
     
 
     @override
-    void removeResult(LayerManager layerManager, AllBinaryLayer layerInterface, bool result) {
+    void removeResult(covariant LayerManager layerManager, dynamic layerInterface, bool result) {
         if (layerInterface == null) {
             this.stringBuilder.delete(0, this.stringBuilder.length());
             this.logUtil.putF(this.stringBuilder.appendint(TsUtil.getInstance().hashCode1(this)).append(this.REMOVE_).append(StringUtil.getInstance().toString1(layerInterface)).toString(), this, this.REMOVE);

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.part.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -50,7 +50,7 @@ class ArcedMultiBeamWeaponPart extends BasicWeaponPart {
     
 
     @override
-    void processScore(AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface) {
+    void processScore(covariant AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, covariant WeaponProperties weaponProperties, covariant ScoreableInterface scoreableInterface) {
         final int increment = (((this.total - 1) ~/ this.TOTAL_ANGLE)).toSigned(16);
         final int minAngle = ((angle - ((increment * this.total) >> 1))).toSigned(16);
         int next = 0;
@@ -58,7 +58,7 @@ class ArcedMultiBeamWeaponPart extends BasicWeaponPart {
         for (int index = 0; index < this.total; index++) {
             weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship.getX(), this.relativeRelationship.getY(), 0, (minAngle + increment), otherAngle, weaponProperties, scoreableInterface);
             allbinaryLayerManager.append(weaponLayer);
-            next += increment;
+            next += (increment) as int;
         }
     }
 }

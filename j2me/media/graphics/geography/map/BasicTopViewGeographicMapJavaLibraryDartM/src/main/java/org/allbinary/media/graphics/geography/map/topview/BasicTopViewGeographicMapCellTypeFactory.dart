@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.topview
 
 import 'package:allbinary/allbinary_java.dart';
@@ -109,12 +109,12 @@ class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellTypeFact
         this.STAIRS_UP_CELL_TYPE = STAIRS_UP_CELL_TYPE;
         this.STAIRS_DOWN_CELL_TYPE = STAIRS_DOWN_CELL_TYPE;
         this.OTHER_CELL_TYPE = OTHER_CELL_TYPE;
-        type = this.maxTileId - 1;
+        type = (this.maxTileId - 1) as int;
         if (geographicMapCellTypeArray[type] == null) {
             RaceTrackGeographicMapCellType(commonStrings.START, type, 1, 0);
         } else {
         }
-        type = this.maxTileId - 2;
+        type = (this.maxTileId - 2) as int;
         if (geographicMapCellTypeArray[type] == null) {
             RaceTrackGeographicMapCellType(commonStrings.START, type, 1, 0);
         } else {
@@ -124,13 +124,13 @@ class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellTypeFact
 
     @override
     int getStartType() {
-        return this.maxTileId - 1;
+        return (this.maxTileId - 1) as int;
     }
     
 
     @override
     int getEndType() {
-        return this.maxTileId - 2;
+        return (this.maxTileId - 2) as int;
     }
     
 
@@ -141,7 +141,7 @@ class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellTypeFact
     
 
     @override
-    bool isPath(GeographicMapCellType cellType) {
+    bool isPath(covariant GeographicMapCellType cellType) {
         if (this.FLOOR_CELL_TYPE.isType(cellType)) {
             return true;
         }

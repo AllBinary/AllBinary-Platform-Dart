@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -92,7 +92,7 @@ class NullGameCanvasRunnable implements GameCanvasRunnableInterface {
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
     }
     
 
@@ -109,7 +109,7 @@ class NullGameCanvasRunnable implements GameCanvasRunnableInterface {
     
 
     @override
-    void setLoadStateHashtable(ABHashtable hashtable) {
+    void setLoadStateHashtable(covariant ABHashtable hashtable) {
     }
     
 
@@ -120,7 +120,7 @@ class NullGameCanvasRunnable implements GameCanvasRunnableInterface {
     
 
     @override
-    void setGameState(GameState gameState) {
+    void setGameState(covariant GameState gameState) {
     }
     
 
@@ -131,17 +131,17 @@ class NullGameCanvasRunnable implements GameCanvasRunnableInterface {
     
 
     @override
-    void itemStateChanged(Item item) {
+    void itemStateChanged(covariant Item item) {
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
     }
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
     
 
@@ -157,7 +157,7 @@ class NullGameCanvasRunnable implements GameCanvasRunnableInterface {
     
 
     @override
-    void setThread(Thread thread) {
+    void setThread(covariant Thread thread) {
     }
     
 

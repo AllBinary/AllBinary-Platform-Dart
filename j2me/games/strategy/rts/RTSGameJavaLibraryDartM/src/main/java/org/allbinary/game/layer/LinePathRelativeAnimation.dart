@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,7 +32,7 @@ class LinePathRelativeAnimation extends LinePathAnimation {
     
 
     @override
-    void paint(Graphics graphics, GPoint point, GPoint nextPoint, Layer tiledLayer) {
+    void paint(covariant Graphics graphics, covariant GPoint point, covariant GPoint nextPoint, covariant Layer tiledLayer) {
         graphics.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP());
     }
 }

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -57,14 +57,14 @@ class UpKeyEventHandlerBase extends BasicEventHandler {
     
 
     @override
-    void removeListenerSingleThreaded(EventListenerInterface eventListenerInterface) {
+    void removeListenerSingleThreaded(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListenerSingleThreaded(eventListenerInterface);
     }
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
     }
@@ -100,7 +100,7 @@ class UpKeyEventHandlerBase extends BasicEventHandler {
     
 
     void processForInteger(int eventObject, EventListenerInterface eventListenerInterface) {
-        final UpKeyEventListenerInterface upKeyEventListenerInterface = (eventListenerInterface as UpKeyEventListenerInterface);
+        final UpKeyEventListenerInterface upKeyEventListenerInterface = ((eventListenerInterface as dynamic) as UpKeyEventListenerInterface);
         upKeyEventListenerInterface.onUpKeyEvent(eventObject);
     }
     

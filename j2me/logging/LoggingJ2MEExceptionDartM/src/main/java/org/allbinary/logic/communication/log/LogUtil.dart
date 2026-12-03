@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.communication.log
 
 import 'package:allbinary/allbinary_java.dart';
@@ -49,18 +49,18 @@ class LogUtil {
         if (log == LogFactory.LOG) {
             return;
         }
-        final Object exception = log.getThrowable();
+        final dynamic exception = log.getThrowable();
         if (exception == null) {
             return;
         }
         final String specialMessage = log.getSpecialMessage();
-        final Object anyType = log.getObject();
+        final dynamic anyType = log.getObject();
         final String functionName = log.getFunctionName();
         this.put(specialMessage, anyType, functionName, exception);
     }
     
 
-    void putF(String specialMessage, Object anyType, String functionName) {
+    void putF(String specialMessage, dynamic anyType, String functionName) {
     }
     
 
@@ -68,7 +68,7 @@ class LogUtil {
     }
     
 
-    void put(String specialMessage, Object anyType, String functionName, Object exception) {
+    void put(String specialMessage, dynamic anyType, String functionName, dynamic exception) {
         String className = CommonStrings.getInstance().EMPTY;
         if (jClassName(anyType) != null) {
             className = jNewString(jClassName(anyType));

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -61,11 +61,11 @@ class RTSLayerUtil {
     WeaponProperties createWeaponProperties(WeaponProperties weaponProperties, int currentLevel, int lastLevel) {
         int reloadTime = weaponProperties.getReloadTime();
         if (lastLevel > currentLevel) {
-            reloadTime = reloadTime + 50;
+            reloadTime = (reloadTime + 50) as int;
         } else if (lastLevel < currentLevel) {
-            reloadTime = reloadTime - 50;
+            reloadTime = (reloadTime - 50) as int;
         }
-        final WeaponProperties newWeaponProperties = WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation());
+        final WeaponProperties newWeaponProperties = WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() ~/ lastLevel * currentLevel, weaponProperties.getDissipation());
         return newWeaponProperties;
     }
     
@@ -102,7 +102,7 @@ class RTSLayerUtil {
     
 
     int getWeaponPropertiesCost(WeaponProperties weaponProperties) {
-        int cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((this.MAX_RELOAD_TIME / weaponProperties.getReloadTime()) >> 1));
+        int cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((this.MAX_RELOAD_TIME ~/ weaponProperties.getReloadTime()) >> 1));
         cost = this.getCostExponential(cost);
         return (cost).toSigned(32);
     }
@@ -117,7 +117,7 @@ class RTSLayerUtil {
         for (int index = size - 1; index >= 0; index--) {
             partInterface = (partInterfaceArray[index]! as BasicWeaponPart);
             weaponProperties = partInterface.getWeaponProperties();
-            total += this.getWeaponPropertiesCost(weaponProperties);
+            total += (this.getWeaponPropertiesCost(weaponProperties)) as int;
         }
         return total;
     }
@@ -136,7 +136,7 @@ class RTSLayerUtil {
             weaponProperties = partInterface.getWeaponProperties();
             downgradeWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);
-            downgradeCost += (currentWeaponCost - downgradeWeaponCost);
+            downgradeCost += ((currentWeaponCost - downgradeWeaponCost)) as int;
         }
         downgradeCost = downgradeCost * 9 ~/ 10;
         this.logUtil.putF(StringMaker().append("Total Cost: ").appendint(downgradeCost).toString(), this, "getDowngradeCost");
@@ -157,7 +157,7 @@ class RTSLayerUtil {
             weaponProperties = partInterface.getWeaponProperties();
             upgradedWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()));
             currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties);
-            upgradeCost += (upgradedWeaponCost - currentWeaponCost);
+            upgradeCost += ((upgradedWeaponCost - currentWeaponCost)) as int;
         }
         this.logUtil.putF(StringMaker().append("Total Cost: ").appendint(upgradeCost).toString(), this, "getUpgradeCost");
         return upgradeCost;

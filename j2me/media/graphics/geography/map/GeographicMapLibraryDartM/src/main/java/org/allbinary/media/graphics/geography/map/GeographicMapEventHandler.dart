@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -59,13 +59,30 @@ class GeographicMapEventHandler extends BasicEventHandler {
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
     }
     
 
-    void fireEvent() {
+    @override
+    void fireEvent([dynamic p0 = jnone]) {
+        if (identical(p0, jnone)) {
+            this.fireEvent$0();
+            return;
+        }
+        if (!identical(p0, jnone)) {
+            this.fireEvent$1(p0);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'fireEvent');
+    }
+
+    dynamic fireEvent$1(dynamic p0) {
+        return super.fireEvent(p0);
+    }
+
+    void fireEvent$0() {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 AllBinaryGameLayer gameLayer = (this.list.get(index) as AllBinaryGameLayer);

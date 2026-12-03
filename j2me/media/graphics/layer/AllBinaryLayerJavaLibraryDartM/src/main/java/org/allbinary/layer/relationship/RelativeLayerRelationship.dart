@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.layer.relationship
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,19 +40,19 @@ class RelativeLayerRelationship extends RelativeRelationship {
 
     @override
     int getX() {
-        return this.layer.getXP() + super.getX();
+        return (this.layer.getXP() + super.getX()) as int;
     }
     
 
     @override
     int getY() {
-        return this.layer.getYP() + super.getY();
+        return (this.layer.getYP() + super.getY()) as int;
     }
     
 
     @override
     int getZ() {
-        return this.layer.getZP() + super.getZ();
+        return (this.layer.getZP() + super.getZ()) as int;
     }
 }
 

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -31,7 +31,7 @@ class ColorFromEventUtil {
     // Java field initializers run after the base constructor
     void initFieldsColorFromEventUtil() {
     this.YELLOW = BasicColorFactory.getInstance().YELLOW;
-    this.COLOR_INT = (this.YELLOW).toInt();
+    this.COLOR_INT = this.YELLOW.intValue();
     }
 
     ColorFromEventUtil() {

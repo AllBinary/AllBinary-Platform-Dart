@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -124,7 +124,7 @@ class ScrollSelectionForm extends PaintableForm {
     
 
     @override
-    void init(Rectangle rectangle, FormType formType) {
+    void init(covariant Rectangle rectangle, covariant FormType formType) {
         super.init(rectangle, formType);
         final FormTypeFactory formTypeFactory = FormTypeFactory.getInstance();
         if (formType == formTypeFactory.HORIZONTAL_FORM) {
@@ -145,13 +145,13 @@ class ScrollSelectionForm extends PaintableForm {
 
     int paintItemHorizontal(Graphics graphics, int index, ABCustomItem item, int x, int y) {
         final int width = item.getMinimumWidth();
-        return x + width + this.border;
+        return (x + width + this.border) as int;
     }
     
 
     int paintItemVertical(Graphics graphics, int index, ABCustomItem item, int x, int y) {
         final int height = item.getMinimumHeight();
-        return y + height + this.border;
+        return (y + height + this.border) as int;
     }
     
 
@@ -161,22 +161,22 @@ class ScrollSelectionForm extends PaintableForm {
     
 
     int getSelectedIndexForPointHorizontalDx(int index, ABCustomItem item, int dx, int dy) {
-        return dx - this.halfBorder;
+        return (dx - this.halfBorder) as int;
     }
     
 
     int getSelectedIndexForPointVerticalDx(int index, ABCustomItem item, int dx, int dy) {
-        return dx + this.getDiffX(item);
+        return (dx + this.getDiffX(item)) as int;
     }
     
 
     int getSelectedIndexForPointTempHorizontalDx(int index, ABCustomItem item, int dx, int dy) {
-        return dx + this.getDiffX(item);
+        return (dx + this.getDiffX(item)) as int;
     }
     
 
     @override
-    int append(ABCustomItem item) {
+    int append(covariant ABCustomItem item) {
         return super.append(item);
     }
     
@@ -243,12 +243,12 @@ class ScrollSelectionForm extends PaintableForm {
                 return index;
             }
             if (this.formType == formTypeFactory.HORIZONTAL_FORM) {
-                dx = dx + width + this.border;
+                dx = (dx + width + this.border) as int;
                 if (dx > this.rectangle.getMaxX()) {
                     break;
                 }
             } else if (this.formType == formTypeFactory.VERTICAL_CENTER_FORM) {
-                dy = dy + height + this.border;
+                dy = (dy + height + this.border) as int;
                 if (dy > this.rectangle.getMaxY()) {
                     break;
                 }

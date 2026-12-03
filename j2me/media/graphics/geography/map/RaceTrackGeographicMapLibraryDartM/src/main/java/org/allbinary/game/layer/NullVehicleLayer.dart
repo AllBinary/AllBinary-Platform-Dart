@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -188,7 +188,7 @@ class NullVehicleLayer implements VehicleLayerInterface {
     
 
     @override
-    void setRotationAnimationInterface(RotationAnimation animationInterface) {
+    void setRotationAnimationInterface(covariant RotationAnimation animationInterface) {
         throw JException('RuntimeException', '');
     }
     
@@ -230,18 +230,18 @@ class NullVehicleLayer implements VehicleLayerInterface {
     
 
     @override
-    void setGeographicMapCellHistoryArray(List<GeographicMapCellHistory?> geographicMapCellHistory) {
+    void setGeographicMapCellHistoryArray(covariant List<GeographicMapCellHistory?> geographicMapCellHistory) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
     }
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
 }
 

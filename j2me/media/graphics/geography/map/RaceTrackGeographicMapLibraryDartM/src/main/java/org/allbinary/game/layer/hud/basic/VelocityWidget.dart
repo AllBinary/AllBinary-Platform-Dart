@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.hud.basic
 
 import 'package:allbinary/allbinary_java.dart';
@@ -66,12 +66,12 @@ class VelocityWidget extends BasicHud {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.updateMaxWidth = font.getSize() * (5 + MathUtil.getInstance().getTotalDigits(this.powerOfTenVelocity) + 1);
         super.updateMeasurement(graphics);
-        this.offset = MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2);
-        this.offset2 = this.offset - MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2);
+        this.offset = (MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2)) as int;
+        this.offset2 = (this.offset - MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2)) as int;
     }
     
 
@@ -94,7 +94,7 @@ class VelocityWidget extends BasicHud {
         if (lastVelocity != this.velocity) {
             this.string = this.primitiveLongUtil.getCharArray(this.velocity * 18);
             if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
-                this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits() + 1;
+                this.totalDigits = (this.primitiveLongUtil.getCurrentTotalDigits() + 1) as int;
             } else {
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits();
             }

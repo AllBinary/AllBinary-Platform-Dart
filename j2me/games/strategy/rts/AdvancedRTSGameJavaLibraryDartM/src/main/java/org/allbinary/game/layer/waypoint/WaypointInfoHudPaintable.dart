@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.waypoint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -45,7 +45,7 @@ class WaypointInfoHudPaintable extends SelectionHudPaintable {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.textLine2Y = (this.y + font.getHeight());
@@ -72,7 +72,7 @@ class WaypointInfoHudPaintable extends SelectionHudPaintable {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paint(graphics);
         this.keyvalueDrawString.paint(graphics, this.textLine2Y);
         this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);

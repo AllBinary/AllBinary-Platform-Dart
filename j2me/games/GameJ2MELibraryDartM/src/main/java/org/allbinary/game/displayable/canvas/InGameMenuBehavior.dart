@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,37 +32,37 @@ class InGameMenuBehavior extends BaseMenuBehavior {
     
 
     @override
-    void onDisplayChangeEvent(AllBinaryGameCanvas allBinaryGameCanvas, DisplayChangeEvent displayChangeEvent) {
+    void onDisplayChangeEvent(covariant AllBinaryGameCanvas allBinaryGameCanvas, covariant DisplayChangeEvent displayChangeEvent) {
         allBinaryGameCanvas.updateMenuFromEvent(displayChangeEvent);
     }
     
 
     @override
-    void initSpecialPaint(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void initSpecialPaint(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.setNonBotPaintableP(GameCanvasNonBotPaintable(allBinaryGameCanvas));
     }
     
 
     @override
-    void initMenu(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void initMenu(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.initMenu2();
     }
     
 
     @override
-    void updateMenu(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void updateMenu(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.initMenu2();
     }
     
 
     @override
-    void popupMenu(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void popupMenu(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.popupMenu2();
     }
     
 
     @override
-    void closeMenu(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void closeMenu(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.closeMenu2();
     }
 }

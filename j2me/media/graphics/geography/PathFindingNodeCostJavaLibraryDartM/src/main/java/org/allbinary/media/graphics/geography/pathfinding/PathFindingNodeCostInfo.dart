@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.pathfinding
 
 import 'package:allbinary/allbinary_java.dart';
@@ -55,7 +55,7 @@ class PathFindingNodeCostInfo implements Comparable {
     
 
     void setCalculatedTotalCost() {
-        this.totalCostP = this.costFromStartP + this.costToEndP;
+        this.totalCostP = (this.costFromStartP + this.costToEndP) as int;
         if (this.totalCostP > this.pathFindingNodeCostInfoData.MAX_NODE_COST) {
             throw JException('Exception', "Max Cost Exceeded");
         }
@@ -68,12 +68,12 @@ class PathFindingNodeCostInfo implements Comparable {
     
 
     void addCostFromStart(int cost) {
-        this.costFromStartP += cost;
+        this.costFromStartP += (cost) as int;
     }
     
 
     @override
-    int compareTo(PathFindingNodeCostInfo pathFindingNodeCostInfo) {
+    int compareTo(covariant PathFindingNodeCostInfo pathFindingNodeCostInfo) {
         if (this.totalCostP < pathFindingNodeCostInfo.totalCostP) {
             return -1;
         } else if (this.totalCostP > pathFindingNodeCostInfo.totalCostP) {

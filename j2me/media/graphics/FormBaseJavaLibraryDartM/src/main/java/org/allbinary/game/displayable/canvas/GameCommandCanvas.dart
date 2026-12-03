@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -143,7 +143,7 @@ class GameCommandCanvas extends MyCanvas implements MenuListener, DisplayChangeE
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         try {
             final Font font = graphics.getFont();
             this.logUtil.putF(StringMaker().append(this.commonStrings.START).append(this.canvasStrings.FD_WIDTH).appendint(MyFontProcessor.defaultCharWidth(font)).append(this.canvasStrings.FD_HEIGHT).appendint(font.getHeight()).toString(), this, this.canvasStrings.UPDATE_MEASUREMENT);
@@ -162,13 +162,13 @@ class GameCommandCanvas extends MyCanvas implements MenuListener, DisplayChangeE
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent) {
+    void onDisplayChangeEvent(covariant DisplayChangeEvent displayChangeEvent) {
         this.logUtil.putF(StringMaker().append(this.commonStrings.START).append(DisplayInfoSingleton.getInstance().toString()).toString(), this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT);
         this.myFontProcessor = this.updateMyFontProcessor;
     }
@@ -315,7 +315,7 @@ class GameCommandCanvas extends MyCanvas implements MenuListener, DisplayChangeE
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         this.menuPaintable.paint(graphics);
         this.repaintBehavior.repaint(this);

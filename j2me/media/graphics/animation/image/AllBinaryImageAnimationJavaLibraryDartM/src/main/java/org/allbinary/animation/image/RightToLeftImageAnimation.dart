@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -28,13 +28,13 @@ import 'package:allbinary/org/allbinary/animation/image/ImageSegmentAnimation.da
 class RightToLeftImageAnimation extends ImageSegmentAnimation {
     int startWidth = 0;
     int currentWidth = 0;
-    int anchor = 0;
+    int anchor_jfield = 0;
 
     // Java field initializers run after the base constructor
     void initFieldsRightToLeftImageAnimation() {
     this.startWidth = 0;
     this.currentWidth = 0;
-    this.anchor = Anchor.TOP_LEFT;
+    this.anchor_jfield = Anchor.TOP_LEFT;
     }
     
 
@@ -68,13 +68,13 @@ class RightToLeftImageAnimation extends ImageSegmentAnimation {
 
     void update() {
         this.startWidth = this.getDrawWidth() * this.getFrame() ~/ this.getSize();
-        this.currentWidth = this.getDrawWidth() - this.startWidth;
+        this.currentWidth = (this.getDrawWidth() - this.startWidth) as int;
     }
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
-        graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x + this.startWidth, y, this.anchor);
+    void paintXY(covariant Graphics graphics, int x, int y) {
+        graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x + this.startWidth, y, this.anchor_jfield);
     }
 }
 

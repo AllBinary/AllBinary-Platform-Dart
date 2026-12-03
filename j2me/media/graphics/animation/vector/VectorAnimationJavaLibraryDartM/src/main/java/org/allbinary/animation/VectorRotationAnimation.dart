@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -35,14 +35,14 @@ class VectorRotationAnimation extends VectorBaseRotationAnimation {
     
 
     @override
-    void setFrameByDirection(Direction direction) {
+    void setFrameByDirection(covariant Direction direction) {
         Angle angle = this.directionUtil.getFrameAngle(direction);
         this.adjustFrameToAngle(angle);
     }
     
 
     @override
-    void setFrameToAngle(Angle angle) {
+    void setFrameToAngle(covariant Angle angle) {
         this.adjustFrameToAngle(angle);
     }
     
@@ -61,7 +61,7 @@ class VectorRotationAnimation extends VectorBaseRotationAnimation {
     
 
     @override
-    void adjustFrameToAngle(Angle newAngle) {
+    void adjustFrameToAngle(covariant Angle newAngle) {
         this.adjustFrame(newAngle.getValue());
     }
 }

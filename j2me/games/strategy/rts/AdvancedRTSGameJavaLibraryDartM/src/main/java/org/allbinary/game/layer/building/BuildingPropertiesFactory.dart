@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.building
 
 import 'package:allbinary/allbinary_java.dart';
@@ -52,7 +52,7 @@ class BuildingPropertiesFactory {
     
 
     int getEfficiencyPerLevel(BuildingLayer buildingLayer) {
-        return 10000 ~/ buildingLayer.getMaxLevel() + (10000).remainder(buildingLayer.getMaxLevel());
+        return (10000 ~/ buildingLayer.getMaxLevel() + (10000).remainder(buildingLayer.getMaxLevel())) as int;
     }
     
 
@@ -71,7 +71,7 @@ class BuildingPropertiesFactory {
     Paintable getHealthBar(BuildingLayer buildingLayer) {
         Paintable healthBar = NullPaintable.getInstance();
         if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().HEALTH_BARS)) {
-            healthBar = HealthBar(buildingLayer, buildingLayer.getHealthInterface(), HealthBarTwodAnimation((buildingLayer as AllBinaryLayer), BasicHudFactory.getInstance().BOTTOMLEFT), -1);
+            healthBar = HealthBar(buildingLayer, buildingLayer.getHealthInterface(), HealthBarTwodAnimation(((buildingLayer as dynamic) as AllBinaryLayer), BasicHudFactory.getInstance().BOTTOMLEFT), -1);
         }
         return healthBar;
     }

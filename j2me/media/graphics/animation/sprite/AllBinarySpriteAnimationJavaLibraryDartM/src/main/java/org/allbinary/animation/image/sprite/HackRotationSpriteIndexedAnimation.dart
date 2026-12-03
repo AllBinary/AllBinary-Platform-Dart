@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image.sprite
 
 import 'package:allbinary/allbinary_java.dart';
@@ -58,7 +58,7 @@ class HackRotationSpriteIndexedAnimation extends RotationAnimation {
     
 
     @override
-    void paintXY(Graphics g, int x, int y) {
+    void paintXY(covariant Graphics g, int x, int y) {
         this.sprite.setPosition(x, y);
         this.paint(g);
     }
@@ -100,7 +100,7 @@ class HackRotationSpriteIndexedAnimation extends RotationAnimation {
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 

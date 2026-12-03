@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.building
 
 import 'package:allbinary/allbinary_java.dart';
@@ -124,8 +124,8 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     
 
     @override
-    void initVisibility(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
-        final AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = (rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface);
+    void initVisibility(covariant RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+        final AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = ((rtsPlayerLayerInterface as dynamic) as AdvancedRTSPlayerLayerInterface);
         if (advancedRTSPlayerLayerInterface.isLocalPlayer()) {
             this.local = true;
             this.addVisibility();
@@ -137,14 +137,14 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     
 
     @override
-    void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+    void construct(covariant RTSPlayerLayerInterface rtsPlayerLayerInterface) {
         super.construct(rtsPlayerLayerInterface);
         TrackingEventHandler.getInstance().addListenerInterface(this);
     }
     
 
     @override
-    void onMovement(TrackingEvent trackingEvent) {
+    void onMovement(covariant TrackingEvent trackingEvent) {
         try {
             final AdvancedRTSGameLayer layerInterface = (trackingEvent.getLayerInterface() as AdvancedRTSGameLayer);
             if (layerInterface.getGroupInterface()[0]! != this.getGroupInterface()[0]!) {
@@ -160,7 +160,7 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     
 
     @override
-    void processBuiltTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processBuiltTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         if (this.getHealthInterface().isDamaged()) {
             this.setAnimationInterface(this.destroyAnimationInterface);
         }
@@ -291,7 +291,7 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     
 
     @override
-    BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition) {
+    BasicArrayList getMoveOutOfBuildAreaPath(covariant GeographicMapCellPosition geographicMapCellPosition) {
         final BasicArrayList pathsList = (this.pathsHashtable.get(geographicMapCellPosition) as BasicArrayList);
         return pathsList;
     }
@@ -310,7 +310,7 @@ class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInt
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         if (this.isVisible()) {
             super.paint(graphics);
             this.damageFloatersPaintableInterface.paint(graphics);

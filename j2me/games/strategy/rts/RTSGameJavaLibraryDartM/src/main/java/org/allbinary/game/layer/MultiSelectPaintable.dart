@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -34,7 +34,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     late List<int> totalCharArray;
     late String rootNamesString;
     late String TOTAL;
-    int backgroundColor = 0;
+    int backgroundColor_jfield = 0;
     int totalWidth = 0;
     int textLine2Y = 0;
 
@@ -44,7 +44,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     this.totalCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY;
     this.rootNamesString = StringUtil.getInstance().EMPTY_STRING;
     this.TOTAL = "Total Selected: ";
-    this.backgroundColor = (BasicColorFactory.getInstance().GREY).toInt();
+    this.backgroundColor_jfield = BasicColorFactory.getInstance().GREY.intValue();
     this.totalWidth = 0;
     this.textLine2Y = 0;
     }
@@ -56,7 +56,7 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.totalWidth = font.stringWidth(this.TOTAL);
@@ -110,8 +110,8 @@ class MultiSelectPaintable extends SelectionHudPaintable {
     
 
     @override
-    void paint(Graphics graphics) {
-        graphics.setColor(this.backgroundColor);
+    void paint(covariant Graphics graphics) {
+        graphics.setColor(this.backgroundColor_jfield);
         graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
         graphics.setColor(this.getColor());
         graphics.drawString(this.TOTAL, this.textX, this.y, 0);

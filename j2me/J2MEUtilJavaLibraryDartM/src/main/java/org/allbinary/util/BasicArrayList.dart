@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.util
 
 import 'package:allbinary/allbinary_java.dart';
@@ -30,7 +30,7 @@ class BasicArrayList {
     }
     
 
-    void addAt(int index, Object element) {
+    void addAt(int index, dynamic element) {
         if (index > this.currentIndex || index < 0) {
             final StringMaker stringBuffer = StringMaker();
             stringBuffer.append(CommonLabels.getInstance().INDEX_LABEL);
@@ -46,7 +46,7 @@ class BasicArrayList {
     }
     
 
-    bool add(Object anyType) {
+    bool add(dynamic anyType) {
         this.ensureCapacity(this.currentIndex + 1);
         this.objectArray[this.currentIndex++] = anyType;
         return true;
@@ -62,7 +62,7 @@ class BasicArrayList {
             stringBuffer.appendint(this.currentIndex);
             throw JException('IndexOutOfBoundsException', stringBuffer.toString());
         }
-        Object oldValue = this.objectArray[index]!;
+        dynamic oldValue = this.objectArray[index]!;
         final int numMoved = this.currentIndex - index - 1;
         if (numMoved > 0) {
             JSystem.arraycopy(this.objectArray, index + 1, this.objectArray, index, numMoved);
@@ -72,7 +72,7 @@ class BasicArrayList {
     }
     
 
-    bool remove(Object anyType) {
+    bool remove(dynamic anyType) {
         if (anyType == null) {
             for (int index = 0; index < this.currentIndex; index++) {
                 if (this.objectArray[index] == null) {
@@ -133,7 +133,7 @@ class BasicArrayList {
         final int numSize = newObjectArray.length;
         this.ensureCapacity(this.currentIndex + numSize);
         JSystem.arraycopy(newObjectArray, 0, this.objectArray, this.currentIndex, numSize);
-        this.currentIndex += numSize;
+        this.currentIndex += (numSize) as int;
         return numSize != 0;
     }
     
@@ -158,7 +158,7 @@ class BasicArrayList {
     }
     
 
-    int indexOf(Object anyType) {
+    int indexOf(dynamic anyType) {
         if (anyType == null) {
             for (int i = 0; i < this.currentIndex; i++) {
                 if (this.objectArray[i] == null) {
@@ -176,7 +176,7 @@ class BasicArrayList {
     }
     
 
-    int lastIndexOf(Object anyType) {
+    int lastIndexOf(dynamic anyType) {
         if (anyType == null) {
             for (int i = this.currentIndex - 1; i >= 0; i--) {
                 if (this.objectArray[i] == null) {
@@ -207,7 +207,7 @@ class BasicArrayList {
     }
     
 
-    Object set(int index, Object element) {
+    Object set(int index, dynamic element) {
         if (index >= this.currentIndex) {
             final StringMaker stringBuffer = StringMaker();
             stringBuffer.append(CommonLabels.getInstance().INDEX_LABEL);
@@ -216,7 +216,7 @@ class BasicArrayList {
             stringBuffer.appendint(this.currentIndex);
             throw JException('IndexOutOfBoundsException', stringBuffer.toString());
         }
-        final Object oldValue = this.objectArray[index]!;
+        final dynamic oldValue = this.objectArray[index]!;
         this.objectArray[index] = element;
         return oldValue;
     }
@@ -240,7 +240,7 @@ class BasicArrayList {
     }
     
 
-    bool contains(Object anyType) {
+    bool contains(dynamic anyType) {
         return this.indexOf(anyType) >= 0;
     }
     

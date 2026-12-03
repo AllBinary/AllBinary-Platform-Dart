@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -73,7 +73,7 @@ class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEventList
     
 
     @override
-    void set(GL gl) {
+    void set(covariant GL gl) {
         throw JException('Exception', this.commonStrings.NOT_IMPLEMENTED);
     }
     
@@ -98,7 +98,7 @@ class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEventList
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
@@ -109,7 +109,7 @@ class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEventList
     
 
     @override
-    void onChangeEvent(ViewPositionEvent layerManagerEvent) {
+    void onChangeEvent(covariant ViewPositionEvent layerManagerEvent) {
         if (GameLayerUtil.isOnScreen(this)) {
             this.setVisible(true);
         } else {

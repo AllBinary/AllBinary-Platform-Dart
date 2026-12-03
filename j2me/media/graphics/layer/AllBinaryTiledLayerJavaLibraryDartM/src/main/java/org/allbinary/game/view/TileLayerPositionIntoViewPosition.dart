@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.view
 
 import 'package:allbinary/allbinary_java.dart';
@@ -39,19 +39,19 @@ class TileLayerPositionIntoViewPosition extends ViewPosition {
 
     @override
     int getX() {
-        return super.getX() - this.tiledLayer.getXP();
+        return (super.getX() - this.tiledLayer.getXP()) as int;
     }
     
 
     @override
     int getY() {
-        return super.getY() - this.tiledLayer.getYP();
+        return (super.getY() - this.tiledLayer.getYP()) as int;
     }
     
 
     @override
     int getZ() {
-        return super.getZ() - this.tiledLayer.getZP();
+        return (super.getZ() - this.tiledLayer.getZP()) as int;
     }
     
 

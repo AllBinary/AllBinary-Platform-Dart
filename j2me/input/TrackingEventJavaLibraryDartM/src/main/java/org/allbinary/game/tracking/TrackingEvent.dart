@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.tracking
 
 import 'package:allbinary/allbinary_java.dart';
@@ -31,16 +31,16 @@ class TrackingEvent extends AllBinaryEventObject {
     }
     
 
-    TrackingEvent(Object allBinaryLayerInterface) : super(allBinaryLayerInterface) {
+    TrackingEvent(dynamic allBinaryLayerInterface) : super(allBinaryLayerInterface) {
         this.initFieldsTrackingEvent();
         
         if (allBinaryLayerInterface != TrackingEventHandler.getInstance()) {
-            this.setLayerInterface((allBinaryLayerInterface as AllBinaryLayer));
+            this.setLayerInterface(((allBinaryLayerInterface as dynamic) as AllBinaryLayer));
         }
     }
     
 
-    void init(Object anyType) {
+    void init(dynamic anyType) {
         this.setSource(anyType);
     }
     

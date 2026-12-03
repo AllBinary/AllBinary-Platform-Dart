@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.math
 
 import 'package:allbinary/allbinary_java.dart';
@@ -66,55 +66,55 @@ class BasicDecimal {
     
 
     void addint(int value) {
-        this.units = this.units + value;
+        this.units = (this.units + value) as int;
         this.updateScaled();
     }
     
 
     void addlong(int value) {
-        this.units = this.units + value;
+        this.units = (this.units + value) as int;
         this.updateScaled();
     }
     
 
     void add(BasicDecimal bigDecimal) {
-        this.units = this.units + bigDecimal.getUnscaled();
+        this.units = (this.units + bigDecimal.getUnscaled()) as int;
         this.updateScaled();
     }
     
 
     void subtractint(int value) {
-        this.units = this.units - value;
+        this.units = (this.units - value) as int;
         this.updateScaled();
     }
     
 
     void subtractlong(int value) {
-        this.units = this.units - value;
+        this.units = (this.units - value) as int;
         this.updateScaled();
     }
     
 
     void subtract(BasicDecimal bigDecimal) {
-        this.units = this.units - bigDecimal.getUnscaled();
+        this.units = (this.units - bigDecimal.getUnscaled()) as int;
         this.updateScaled();
     }
     
 
     void multiplyint(int value) {
-        this.units = this.units * value;
+        this.units = (this.units * value) as int;
         this.updateScaled();
     }
     
 
     void multiplylong(int value) {
-        this.units = this.units * value;
+        this.units = (this.units * value) as int;
         this.updateScaled();
     }
     
 
     void multiply(BasicDecimal bigDecimal) {
-        this.units = this.units * bigDecimal.getUnscaled();
+        this.units = (this.units * bigDecimal.getUnscaled()) as int;
         this.updateScaled();
     }
     

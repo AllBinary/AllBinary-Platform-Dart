@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -151,7 +151,7 @@ class ImageUtil {
             this.logUtil.putF(StringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).toString(), this, this.CREATE_BUFFERED_IMAGE);
         }
         final Image newBufferedImage = Image(BareMain.shell.getDisplay(), newWidth, newHeight);
-        final GC gc = GC(newBufferedImage);
+        final GC gc = GC.with1(newBufferedImage);
         final Transform affineTransform = Transform(gc.getDevice());
         affineTransform.scale(ratioX, ratioY);
         affineTransform.translate(dx, dy);
@@ -166,17 +166,14 @@ class ImageUtil {
 
     Canvas drawTransformedImage(Image image, Composite parent, int dx, int dy, int width, int height) {
         final Canvas imageCanvas = Canvas(parent, SWT.NONE);
-        imageCanvas.addPaintListener(PaintListener() /* Java anonymous class body: implement it as a named subclass
-            
-
-            void paintControl(PaintEvent event) {
+        imageCanvas.addPaintListener(JImageUtilAnon1((JImageUtilAnon1 jthis, dynamic event) {
                 final GC gc = event.gc;
                 final Transform affineTransform = Transform(gc.getDevice());
                 affineTransform.translate(dx, dy);
                 gc.setAntialias(SWT.ON);
                 gc.setInterpolation(SWT.HIGH);
                 gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height);
-            } */);
+            }));
         return imageCanvas;
     }
     
@@ -193,6 +190,17 @@ class ImageUtil {
         stringBuffer.append(" Type: ");
         stringBuffer.appendint(imageData.type);
         return stringBuffer.toString();
+    }
+}
+
+// The Java anonymous class of PaintListener: its methods call the closures of the creation site
+class JImageUtilAnon1 implements PaintListener {
+    final Function jf_paintControl_1;
+
+    JImageUtilAnon1(this.jf_paintControl_1);
+
+    void paintControl(dynamic event) {
+        this.jf_paintControl_1(this, event);
     }
 }
 

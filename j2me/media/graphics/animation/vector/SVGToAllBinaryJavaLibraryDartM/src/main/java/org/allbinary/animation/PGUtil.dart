@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -18,7 +18,7 @@ class PGUtil {
         final FixedPoint fixedPoint = FixedPoint.getInstance();
         int steps = 10;
         for (int i = 1; i <= steps; i++) {
-            int t = fixedPoint.div(fixedPoint.toFixed((i).toDouble()), fixedPoint.toFixed(steps));
+            int t = fixedPoint.div(fixedPoint.toFixed((i).toDouble()), fixedPoint.toFixed((steps).toDouble()));
             int mt = fixedPoint.ONE - t;
             int mt3 = fixedPoint.mul(fixedPoint.mul(mt, mt), mt);
             int mt2t3 = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t);

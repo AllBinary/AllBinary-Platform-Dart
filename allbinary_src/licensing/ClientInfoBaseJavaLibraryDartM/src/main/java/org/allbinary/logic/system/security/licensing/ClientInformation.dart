@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.system.security.licensing
 
 import 'package:allbinary/allbinary_java.dart';
@@ -142,7 +142,7 @@ class ClientInformation implements AbeClientInformationInterface {
     
 
     @override
-    bool isSameId(String alicenseId) {
+    bool isSameId(covariant String alicenseId) {
         if (this.tsUtil.compareTo(this.getLicenseId(), alicenseId) == 0) {
             return true;
         } else {
@@ -152,7 +152,7 @@ class ClientInformation implements AbeClientInformationInterface {
     
 
     @override
-    bool isLargerOrDifferentServerList(BasicArrayList list) {
+    bool isLargerOrDifferentServerList(covariant BasicArrayList list) {
         final int size = list.size() - 1;
         final int currentSize = this.licenseServers.size() - 1;
         if (size > currentSize) {

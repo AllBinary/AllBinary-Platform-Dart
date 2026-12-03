@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.time
 
 import 'package:allbinary/allbinary_java.dart';
@@ -64,7 +64,7 @@ class TimeUtil {
         int time = TimeUtil.calendar.getTimeInMillis();
         this.setExpirationCalendar(TimeUtil.calendar, yearString, monthString, dayString, hourString, minuteString, secondString);
         int timeDelta = TimeUtil.calendar.getTimeInMillis();
-        return timeDelta - time;
+        return (timeDelta - time) as int;
     }
 }
 

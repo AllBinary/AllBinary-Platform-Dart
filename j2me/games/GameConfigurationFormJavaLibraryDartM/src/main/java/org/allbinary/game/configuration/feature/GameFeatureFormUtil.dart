@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration.feature
 
 import 'package:allbinary/allbinary_java.dart';
@@ -58,7 +58,7 @@ class GameFeatureFormUtil {
     ChoiceGroup getChoiceGroup(ABHashtable hashtable, String name, int option) {
         final StringMaker stringMaker = StringMaker();
         final ChoiceGroup choiceGroup = ChoiceGroup.with4(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
-        final BasicArrayList list = (hashtable.get((name as Object)) as BasicArrayList);
+        final BasicArrayList list = (hashtable.get(((name as dynamic) as Object)) as BasicArrayList);
         final Features features = Features.getInstance();
         final String ADD_CHOICE = ": Adding Choice: ";
         final String GET_CHOICE_GROUP = "getChoiceGroup";

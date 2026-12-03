@@ -13,7 +13,7 @@
  * 
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -230,7 +230,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     late HighScoresFactoryInterface highScoresFactoryInterface;
     int startLevel = 0;
     late BasicMenuInputProcessor mainMenuInputProcessor;
-    late BasicMenuInputProcessor popupMenuInputProcessor;
+    dynamic popupMenuInputProcessor;
     late BasicMenuInputProcessor menuInputProcessor;
     late ScrollSelectionForm menuForm;
     late Paintable formPaintable;
@@ -362,7 +362,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         try {
             final Font font = graphics.getFont();
             this.logUtil.putF(StringMaker().append(this.commonStrings.START).append(this.canvasStrings.FD_WIDTH).appendint(MyFontProcessor.defaultCharWidth(font)).append(this.canvasStrings.FD_HEIGHT).appendint(font.getHeight()).toString(), this, this.canvasStrings.UPDATE_MEASUREMENT);
@@ -401,13 +401,13 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent) {
+    void onDisplayChangeEvent(covariant DisplayChangeEvent displayChangeEvent) {
         try {
             this.logUtil.putF(StringMaker().append(this.commonStrings.START).append(DisplayInfoSingleton.getInstance().toString()).toString(), this, this.canvasStrings.UPDATE_MEASUREMENT);
             this.myFontProcessor = this.updateMyFontProcessor;
@@ -753,7 +753,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
         this.removeAllCommands();
         this.addCommands();
         this.setCommandListener(cmdListener);
@@ -783,14 +783,14 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void itemStateChanged(Item item) {
+    void itemStateChanged(covariant Item item) {
         try {
             final String itemLabel = item.getLabel();
             this.logUtil.putF(StringMaker().append(this.commonLabels.ITEM_LABEL).append(itemLabel).toString(), this, "itemStateChanged");
             if ((item is ChoiceGroup)) {
                 final GameFeatureUtil gameFeatureUtil = GameFeatureUtil.getInstance();
                 if (gameFeatureUtil.isExclusive(itemLabel)) {
-                    gameFeatureUtil.updateExclusiveForChoiceGroup((item as ChoiceGroup));
+                    gameFeatureUtil.updateExclusiveForChoiceGroup(((item as dynamic) as ChoiceGroup));
                 } else {
                     gameFeatureUtil.updateMultiple(item);
                 }
@@ -883,7 +883,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void setGameState(GameState gameState) {
+    void setGameState(covariant GameState gameState) {
         this.logUtil.putF(StringMaker().append(this.gameStrings.GAME_STATE).append(this.stringUtil.toString1(gameState)).toString(), this, this.gameStrings.SET_GAME_STATE);
         this.gameState = gameState;
         this.gameStateTimeHelper.setStartTimeTNT();
@@ -1065,7 +1065,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void setLoadStateHashtable(ABHashtable hashtable) {
+    void setLoadStateHashtable(covariant ABHashtable hashtable) {
         this.logUtil.putF(StringMaker().append(this.commonLabels.START_LABEL).append(this.stringUtil.toString1(hashtable)).toString(), this, "setLoadStateHashtable");
         this.hashtable = hashtable;
     }
@@ -1087,7 +1087,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void draw(Graphics graphics) {
+    void draw(covariant Graphics graphics) {
         this.colorFillPaintable.paint(graphics);
         this.basicSetColorUtil.setBasicColorP(graphics, this.gameLayerManager.getForegroundBasicColor());
         this.gameSpecificPaintable.paint(graphics);
@@ -1100,7 +1100,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         this.baseGameStatistics.nextRefresh();
         this.draw(graphics);
@@ -1110,7 +1110,7 @@ class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasI
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
     
 

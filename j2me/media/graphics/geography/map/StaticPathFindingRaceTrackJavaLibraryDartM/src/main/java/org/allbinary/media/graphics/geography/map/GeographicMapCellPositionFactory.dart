@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -42,10 +42,10 @@ class GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFact
     
 
     @override
-    BasicGeographicMapCellPositionFactory getInstance1(BasicGeographicMap geographicMapInterface) {
+    BasicGeographicMapCellPositionFactory getInstance1(covariant BasicGeographicMap geographicMapInterface) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
         final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        Object geographicMapCellPositionFactoryCanBeNull = GeographicMapCellPositionFactory.hashtable.get(allBinaryTiledLayer.getDataId());
+        dynamic geographicMapCellPositionFactoryCanBeNull = GeographicMapCellPositionFactory.hashtable.get(allBinaryTiledLayer.getDataId());
         if (geographicMapCellPositionFactoryCanBeNull == null) {
             this.logUtil.putF(StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint((allBinaryTiledLayer.getDataId()).toInt()).toString(), this, commonStrings.GET_INSTANCE);
             geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory(geographicMapInterface);

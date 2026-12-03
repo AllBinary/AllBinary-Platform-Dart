@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -54,7 +54,7 @@ class CollidableDamageWeaponBehavior extends CollidableDestroyableDamageableBeha
     
 
     @override
-    bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collisionLayer) {
+    bool isCollision(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collisionLayer) {
         if (this.collisionHelper.isCollidable(collisionLayer)) {
             if (ownerLayer.getGroupInterface()[0]! != collisionLayer.getGroupInterface()[0]!) {
                 return super.isCollision(ownerLayer, collisionLayer);
@@ -65,16 +65,16 @@ class CollidableDamageWeaponBehavior extends CollidableDestroyableDamageableBeha
     
 
     @override
-    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collisionLayer) {
+    void collide(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collisionLayer) {
         super.collide(ownerLayer, collisionLayer);
         this.collided = true;
     }
     
 
     @override
-    bool isCollisionInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
-        if (this.collisionHelper.isCollidable((collidableInterfaceCompositeInterface as CollidableCompositeLayer))) {
-            final AllBinaryLayer layerInterface = (collidableInterfaceCompositeInterface as AllBinaryLayer);
+    bool isCollisionInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+        if (this.collisionHelper.isCollidable(((collidableInterfaceCompositeInterface as dynamic) as CollidableCompositeLayer))) {
+            final AllBinaryLayer layerInterface = ((collidableInterfaceCompositeInterface as dynamic) as AllBinaryLayer);
             if (ownerLayer.getGroupInterface()[0]! != layerInterface.getGroupInterface()[0]!) {
                 if (this.layerCollisionUtil.isCollision(ownerLayer, layerInterface)) {
                     return true;
@@ -86,14 +86,14 @@ class CollidableDamageWeaponBehavior extends CollidableDestroyableDamageableBeha
     
 
     @override
-    void collideInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
-        this.damageUtil.process((ownerLayer as DamageableInterface), (collidableInterfaceCompositeInterface as DamageableInterface));
+    void collideInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+        this.damageUtil.process(((ownerLayer as dynamic) as DamageableInterface), ((collidableInterfaceCompositeInterface as dynamic) as DamageableInterface));
         this.collided = true;
     }
     
 
     @override
-    CollisionType getCollisionTypeWith(AllBinaryLayer layerInterface) {
+    CollisionType getCollisionTypeWith(covariant AllBinaryLayer layerInterface) {
         return CollisionTypeFactory.getInstance().COLLISION;
     }
     

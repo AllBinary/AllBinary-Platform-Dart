@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.item
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,7 +48,7 @@ class RTSLayerTextAnimation extends Animation implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -56,7 +56,7 @@ class RTSLayerTextAnimation extends Animation implements UpdateMyFontInterface {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.myFontProcessor.process(graphics);
         super.paintXY(graphics, x, y);
         final int adjustedCostY = this.image.getHeight() - this.fontHeight;

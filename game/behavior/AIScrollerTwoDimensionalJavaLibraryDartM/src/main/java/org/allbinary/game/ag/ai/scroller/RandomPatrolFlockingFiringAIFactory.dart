@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai.scroller
 
 import 'package:allbinary/allbinary_java.dart';
@@ -30,7 +30,7 @@ class RandomPatrolFlockingFiringAIFactory implements ArtificialIntelligenceInter
     
 
     @override
-    ArtificialIntelligenceInterface getInstance3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+    ArtificialIntelligenceInterface getInstance3(covariant ABHashtable hashtable, covariant AllBinaryLayer ownerLayerInterface, covariant GameInput gameInput) {
         final List<ArtificialIntelligenceInterface?> artificialIntelligenceInterface = List<ArtificialIntelligenceInterface?>.filled(2, null);
         artificialIntelligenceInterface[0] = RandomPatrolAI(hashtable, ownerLayerInterface, gameInput);
         artificialIntelligenceInterface[1] = TimedFireAI(1800, ownerLayerInterface, gameInput);

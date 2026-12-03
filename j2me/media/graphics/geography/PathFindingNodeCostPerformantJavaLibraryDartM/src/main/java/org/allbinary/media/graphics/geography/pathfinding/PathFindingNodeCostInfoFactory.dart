@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.pathfinding
 
 import 'package:allbinary/allbinary_java.dart';
@@ -31,17 +31,17 @@ class PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase 
     
 
     @override
-    void create(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition goingToGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd) {
+    void create(covariant BasicGeographicMap geographicMapInterface, covariant GeographicMapCellPosition goingToGeographicMapCellPosition, covariant GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd) {
     }
     
 
     @override
-    int getTotalCost(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition) {
+    int getTotalCost(covariant BasicGeographicMap geographicMapInterface, covariant GeographicMapCellPosition comingFromGeographicMapCellPosition, covariant GeographicMapCellPosition geographicMapCellPosition) {
         final GeographicMapCellType geographicMapCellType = geographicMapInterface.getCellTypeAt(comingFromGeographicMapCellPosition);
         final GeographicMapCellType geographicMapCellType2 = geographicMapInterface.getCellTypeAt(geographicMapCellPosition);
         final RaceTrackGeographicMapCellType raceTrackGeographicMapCellType = (geographicMapCellType as RaceTrackGeographicMapCellType);
         final RaceTrackGeographicMapCellType raceTrackGeographicMapCellType2 = (geographicMapCellType2 as RaceTrackGeographicMapCellType);
-        return raceTrackGeographicMapCellType.getTravelCost() + raceTrackGeographicMapCellType2.getTravelCost();
+        return (raceTrackGeographicMapCellType.getTravelCost() + raceTrackGeographicMapCellType2.getTravelCost()) as int;
     }
 }
 

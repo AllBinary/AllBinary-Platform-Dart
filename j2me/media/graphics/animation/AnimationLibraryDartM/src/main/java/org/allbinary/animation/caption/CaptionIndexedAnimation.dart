@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.caption
 
 import 'package:allbinary/allbinary_java.dart';
@@ -119,7 +119,7 @@ class CaptionIndexedAnimation extends IndexedAnimation {
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 
@@ -130,14 +130,14 @@ class CaptionIndexedAnimation extends IndexedAnimation {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.animationInterface.paintXY(graphics, x + this.captionDx, y + this.captionDy);
         this.movieIndexedAnimationInterface.paintXY(graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy);
     }
     
 
     @override
-    void paintThreedXYZ(Graphics graphics, int x, int y, int z) {
+    void paintThreedXYZ(covariant Graphics graphics, int x, int y, int z) {
         this.animationInterface.paintThreedXYZ(graphics, x + this.captionDx, y + this.captionDy, z);
         this.movieIndexedAnimationInterface.paintThreedXYZ(graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy, z);
     }

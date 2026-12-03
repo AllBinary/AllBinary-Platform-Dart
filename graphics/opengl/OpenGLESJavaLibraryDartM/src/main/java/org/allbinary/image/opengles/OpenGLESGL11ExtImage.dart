@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.image.opengles
 
 import 'package:allbinary/allbinary_java.dart';
@@ -55,7 +55,7 @@ class OpenGLESGL11ExtImage extends OpenGLESImage {
     void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent) {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onResize");
-            this.a = DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight();
+            this.a = (DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight()) as int;
         } catch (jcaught) {
             {
                 final dynamic e = jcaught;
@@ -66,9 +66,9 @@ class OpenGLESGL11ExtImage extends OpenGLESImage {
     
 
     @override
-    void set(GL gl) {
+    void set(covariant GL gl) {
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent);
-        final GL11 gl11 = (gl as GL11);
+        final GL11 gl11 = ((gl as dynamic) as GL11);
         if (super.initTexture(gl11)) {
             this.textureFactory.load(gl11, GL10.GL_TEXTURE_2D, 0, this, 0, true);
             gl11.glTexParameteriv(GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, this.rectangle, 0);
@@ -79,10 +79,10 @@ class OpenGLESGL11ExtImage extends OpenGLESImage {
     
 
     @override
-    void draw(GL10 gl, int x, int y, int z) {
+    void draw(covariant GL10 gl, int x, int y, int z) {
         gl.glEnable(GL10.GL_TEXTURE_2D);
         gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.textureID);
-        final GL11Ext gl11Ext = (gl as GL11Ext);
+        final GL11Ext gl11Ext = ((gl as dynamic) as GL11Ext);
         gl11Ext.glDrawTexfOES((x).toDouble(), ((this.a - y)).toDouble(), (z).toDouble(), (this.getWidth()).toDouble(), (this.getHeight()).toDouble());
         gl.glDisable(GL10.GL_TEXTURE_2D);
     }

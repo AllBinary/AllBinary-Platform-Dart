@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,7 +43,7 @@ class BaseGameBehavior extends DemoGameBehavior {
     
 
     @override
-    void pause(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void pause(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         final Features features = Features.getInstance();
         if (features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD)) {
             final CurrentDisplayableFactory currentDisplayableFactory = CurrentDisplayableFactory.getInstance();
@@ -53,7 +53,7 @@ class BaseGameBehavior extends DemoGameBehavior {
     
 
     @override
-    void unPause(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void unPause(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         if (Features.getInstance().isDefault(OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD)) {
             final CurrentDisplayableFactory currentDisplayableFactory = CurrentDisplayableFactory.getInstance();
             currentDisplayableFactory.setRunnable(allBinaryGameCanvas.gameRunnable);
@@ -63,49 +63,49 @@ class BaseGameBehavior extends DemoGameBehavior {
     
 
     @override
-    void updateTouch(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void updateTouch(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.updateTouch2();
     }
     
 
     @override
-    void updateScreenButtonPaintable(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void updateScreenButtonPaintable(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.updateScreenButtonPaintable2();
     }
     
 
     @override
-    void setGameState(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void setGameState(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.updateGameState();
     }
     
 
     @override
-    void removeAllGameKeyInputListeners(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void removeAllGameKeyInputListeners(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.removeAllGameKeyInputListeners2();
     }
     
 
     @override
-    void updateEndGameProcessor(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void updateEndGameProcessor(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.updateEndGameProcessor2();
     }
     
 
     @override
-    void buildGame(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void buildGame(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.buildGame2();
     }
     
 
     @override
-    void run(AllBinaryGameCanvas allBinaryGameCanvas) {
+    void run(covariant AllBinaryGameCanvas allBinaryGameCanvas) {
         allBinaryGameCanvas.run2();
     }
     
 
     @override
-    void setHighScore(AbeClientInformationInterface abeClientInformation, AllBinaryGameCanvas allBinaryGameCanvas, String name, int score, bool autoSubmit, bool isLast) {
+    void setHighScore(covariant AbeClientInformationInterface abeClientInformation, covariant AllBinaryGameCanvas allBinaryGameCanvas, covariant String name, int score, bool autoSubmit, bool isLast) {
         allBinaryGameCanvas.setHighScore2(abeClientInformation, name, score, autoSubmit, isLast);
     }
 }

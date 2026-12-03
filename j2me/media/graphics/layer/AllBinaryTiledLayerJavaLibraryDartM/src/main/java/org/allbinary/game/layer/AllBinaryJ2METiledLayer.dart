@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,7 +47,7 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.tiledLayerP.paint(graphics);
     }
     
@@ -68,9 +68,9 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
         final int tileWidth = this.tiledLayerP.getCellWidth();
         final CommonSeps commonSeps = CommonSeps.getInstance();
         final StringMaker stringMaker = StringMaker();
-        for (int rowIndex = firstRow; rowIndex < totalRows; rowIndex++, y += tileHeight) {
+        for (int rowIndex = firstRow; rowIndex < totalRows; rowIndex++, y += (tileHeight) as int) {
             x = x0;
-            for (int columnIndex = firstColumn; columnIndex < totalColumns; columnIndex++, x += tileWidth) {
+            for (int columnIndex = firstColumn; columnIndex < totalColumns; columnIndex++, x += (tileWidth) as int) {
                 tile = this.tiledLayerP.getCell(columnIndex, rowIndex);
                 if (tile < 0) {
                     tile = this.tiledLayerP.getAnimatedTile(tile);
@@ -95,7 +95,23 @@ class AllBinaryJ2METiledLayer extends AllBinaryTiledLayer {
     
 
     @override
-    void setPosition(int x, int y, int z) {
+    void setPosition([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p2, jnone) && p0 is int && p1 is int && p2 is int) {
+            this.setPosition$3(p0, p1, p2);
+            return;
+        }
+        if (!identical(p1, jnone) && identical(p2, jnone) && p0 is int && p1 is int) {
+            this.setPosition$2(p0, p1);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'setPosition');
+    }
+
+    dynamic setPosition$2(dynamic p0, dynamic p1) {
+        throw JException('AbstractMethodError', 'setPosition');
+    }
+
+    void setPosition$3(int x, int y, int z) {
         this.tiledLayerP.setPosition(x, y);
         super.setPosition(-x, -y, z);
     }

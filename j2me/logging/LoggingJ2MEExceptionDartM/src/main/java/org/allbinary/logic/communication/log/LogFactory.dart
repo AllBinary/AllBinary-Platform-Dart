@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.communication.log
 
 import 'package:allbinary/allbinary_java.dart';
@@ -33,12 +33,12 @@ class LogFactory {
     }
     
 
-    static Log getInstance4(String specialMessage, Object anyType, String functionName, Object exception) {
+    static Log getInstance4(String specialMessage, dynamic anyType, String functionName, dynamic exception) {
         return Log(specialMessage, anyType, functionName, exception);
     }
     
 
-    static Log getInstanceF(String specialMessage, Object anyType, String functionName) {
+    static Log getInstanceF(String specialMessage, dynamic anyType, String functionName) {
         return LogFactory.LOG;
     }
 }

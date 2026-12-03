@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.graphics.hud
 
 import 'package:allbinary/allbinary_java.dart';
@@ -96,7 +96,7 @@ class BasicHud implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         try {
             this.hudGraphicsPosition = this.getHudGraphicsPositionWH(this.displayInfo.getLastWidth(), this.displayInfo.getLastHeight(), this.updateMaxWidth, this.updateMaxHeight);
             this.x = this.hudGraphicsPosition.getPoint().getX();
@@ -128,19 +128,19 @@ class BasicHud implements UpdateMyFontInterface {
         int anchor = 0;
         final BasicHudFactory basicHudFactory = BasicHudFactory.getInstance();
         if (basicHudFactory.BOTTOMLEFT == this.getLocation()) {
-            x = this.bufferZone + 2;
-            y = height - maxHeight - this.bufferZone;
+            x = (this.bufferZone + 2) as int;
+            y = (height - maxHeight - this.bufferZone) as int;
             anchor = Graphics.BOTTOM & Graphics.LEFT;
         } else if (basicHudFactory.BOTTOMRIGHT == this.getLocation()) {
-            x = width - maxWidth;
-            y = height - maxHeight - this.bufferZone;
+            x = (width - maxWidth) as int;
+            y = (height - maxHeight - this.bufferZone) as int;
             anchor = Graphics.BOTTOM & Graphics.RIGHT;
         } else if (basicHudFactory.TOPLEFT == this.getLocation()) {
-            x = this.bufferZone + 2;
+            x = (this.bufferZone + 2) as int;
             y = this.bufferZoneY;
             anchor = Anchor.TOP_LEFT;
         } else if (basicHudFactory.TOPRIGHT == this.getLocation()) {
-            x = width - maxWidth;
+            x = (width - maxWidth) as int;
             y = this.bufferZoneY;
             anchor = Graphics.TOP & Graphics.RIGHT;
         } else if (basicHudFactory.TOPCENTER == this.getLocation()) {
@@ -149,7 +149,7 @@ class BasicHud implements UpdateMyFontInterface {
             anchor = Graphics.TOP & Graphics.HCENTER;
         } else if (basicHudFactory.BOTTOMCENTER == this.getLocation()) {
             x = ((width - maxWidth) ~/ 2);
-            y = height - maxHeight - this.bufferZone;
+            y = (height - maxHeight - this.bufferZone) as int;
             anchor = Graphics.BOTTOM & Graphics.HCENTER;
         } else if (basicHudFactory.ABSOLUTE == this.getLocation()) {
             x = maxHeight;
@@ -185,7 +185,7 @@ class BasicHud implements UpdateMyFontInterface {
         if (J2MEUtil.isHTML()) {
             this.bufferZoneY = this.bufferZone;
         } else {
-            this.bufferZoneY = this.bufferZone + 5;
+            this.bufferZoneY = (this.bufferZone + 5) as int;
         }
     }
     

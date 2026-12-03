@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic
 
 import 'package:allbinary/allbinary_java.dart';
@@ -44,7 +44,7 @@ import 'package:allbinary/org/allbinary/game/ag/layer/hud/basic/NextUnremoveable
 class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyFontInterface {
     late GameTickTimeDelayHelper gameTickTimeDelayHelper;
     late String EMPTY_STRING;
-    late DisplayInfoSingleton displayInfo;
+    late DisplayInfoSingleton displayInfo_jfield;
     late TimeDelayHelper timeDelayHelper;
     late CircularIndexUtil circularIndexUtil;
     late GameNotification gameNotification;
@@ -62,7 +62,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
     void initFieldsPlayerGameNotificationHud() {
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
     this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING;
-    this.displayInfo = DisplayInfoSingleton.getInstance();
+    this.displayInfo_jfield = DisplayInfoSingleton.getInstance();
     this.timeDelayHelper = TimeDelayHelper(0);
     
     this.gameNotification = GameNotification();
@@ -89,7 +89,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         try {
             super.updateMeasurement(graphics);
             final Font font = graphics.getFont();
@@ -117,7 +117,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
     
 
     @override
-    void add(String string, int seconds, BasicColor basicColor, bool permanent) {
+    void add(covariant String string, covariant int seconds, covariant BasicColor basicColor, covariant bool permanent) {
         if (permanent) {
             if (this.lastString != string) {
                 this.lastString = string;
@@ -158,7 +158,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
     
 
     void setAndRemoveProcess() {
-        this.setX((this.displayInfo.getLastWidth() - this.width) >> 1);
+        this.setX((this.displayInfo_jfield.getLastWidth() - this.width) >> 1);
         this.point.setX(this.getX());
         this.point.setY(this.getY());
         final int time = (this.gameNotification.timeList.removeAt(0) as int);
@@ -180,11 +180,11 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
 
     void setNextUnremoveableProcess() {
         final int index = this.circularIndexUtil.getIndex();
-        this.setX((this.displayInfo.getLastWidth() - this.width) >> 1);
+        this.setX((this.displayInfo_jfield.getLastWidth() - this.width) >> 1);
         this.point.setX(this.getX());
         this.point.setY(this.getY());
         int time = (this.permanentGameNotification.timeList.objectArray[index]! as int);
-        this.timeDelayHelper.delay = (time).toInt() * 1000;
+        this.timeDelayHelper.delay = ((time).toInt() * 1000) as int;
         this.setBasicColorP((this.permanentGameNotification.colorList.objectArray[index]! as BasicColor));
         this.circularIndexUtil.next();
     }
@@ -198,7 +198,7 @@ class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyF
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         super.paintString(graphics, this.string);
     }

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.text
 
 import 'package:allbinary/allbinary_java.dart';
@@ -54,7 +54,7 @@ class CustomTextAnimation extends TextAnimation implements TextInterface {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.myFontProcessor.process(graphics);
         final Font existingFont = graphics.getFont();
         this.fontDebugFactory.setFont(this.font, graphics);
@@ -74,13 +74,13 @@ class CustomTextAnimation extends TextAnimation implements TextInterface {
     
 
     @override
-    void setTextWithOnMeasure(String text, TextChangeListener textChangeListener) {
+    void setTextWithOnMeasure(covariant String text, covariant TextChangeListener textChangeListener) {
         super.setTextWithOnMeasure(text, textChangeListener);
     }
     
 
     @override
-    void setText(String text) {
+    void setText(covariant String text) {
         if (this.lastText != text) {
             this.hasChanged = true;
             this.lastText = text;

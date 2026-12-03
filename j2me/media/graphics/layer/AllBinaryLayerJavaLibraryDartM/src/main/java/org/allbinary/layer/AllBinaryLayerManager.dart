@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -64,7 +64,7 @@ class AllBinaryLayerManager extends LayerManager {
     
 
     @override
-    void append(AllBinaryLayer layerInterface) {
+    void append(covariant AllBinaryLayer layerInterface) {
         if (!this.contains(layerInterface)) {
             this.appendProcessors(layerInterface);
             super.append(layerInterface);
@@ -73,7 +73,7 @@ class AllBinaryLayerManager extends LayerManager {
     
 
     @override
-    void appendAt(AllBinaryLayer layerInterface, int index) {
+    void appendAt(covariant AllBinaryLayer layerInterface, int index) {
         if (!this.contains(layerInterface)) {
             this.appendProcessors(layerInterface);
             super.appendAt(layerInterface, index);
@@ -95,7 +95,7 @@ class AllBinaryLayerManager extends LayerManager {
     
 
     @override
-    void remove(AllBinaryLayer layerInterface) {
+    void remove(covariant AllBinaryLayer layerInterface) {
         this.deleteLayerManagerEvent.setLayerInterface(layerInterface);
         this.layerManagerEventHandler.fireDeleteEvent(this.deleteLayerManagerEvent);
         late LayerProcessor layerProcessorInterface;

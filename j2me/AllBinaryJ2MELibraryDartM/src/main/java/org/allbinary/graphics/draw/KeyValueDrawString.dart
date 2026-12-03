@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.draw
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,9 +48,9 @@ class KeyValueDrawString implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final int labelWidth = graphics.getFont().stringWidth(this.LABEL) - this.LABEL.length;
-        this.valueX = labelWidth + this.labelX;
+        this.valueX = (labelWidth + this.labelX) as int;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     

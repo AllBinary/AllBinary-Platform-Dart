@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration
 
 import 'package:allbinary/allbinary_java.dart';
@@ -111,7 +111,7 @@ class GameConfigurationCentral {
             final BasicArrayList list = keyValuePersistance.getIds();
             if (list.size() > 0) {
                 final ABHashtable hashtable = keyValuePersistance.get(0);
-                final Object anyType = (this.SCALE.getName() as Object);
+                final dynamic anyType = (this.SCALE.getName() as Object);
                 final String value = (hashtable.get(anyType) as String);
                 this.SCALE.setValue(smallIntegerSingletonFactory.getAt((int.parse(value)).toInt()));
             } else {

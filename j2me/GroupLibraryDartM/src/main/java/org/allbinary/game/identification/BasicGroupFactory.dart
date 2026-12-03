@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.identification
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,10 +37,10 @@ class BasicGroupFactory {
     void initFieldsBasicGroupFactory() {
     this.NAME = "GROUP_NAME";
     this.NO_SUCH_GROUP = "No Such Group: ";
-    this.GOOD = Group("Good Guys", (0).toSigned(16));
-    this.ENEMY = Group("Bad Guys", (1).toSigned(16));
-    this.ENEMY_ON_LEVEL = Group("Bad Guys on Level", (2).toSigned(16));
-    this.NONE = Group("Not On A Team", (3).toSigned(16));
+    this.GOOD = Group("Good Guys", 0);
+    this.ENEMY = Group("Bad Guys", 1);
+    this.ENEMY_ON_LEVEL = Group("Bad Guys on Level", 2);
+    this.NONE = Group("Not On A Team", 3);
     this.GOOD_ARRAY = <Group?>[this.GOOD];
     this.ENEMY_ARRAY = <Group?>[this.ENEMY];
     this.ENEMY_ON_LEVEL_ARRAY = <Group?>[this.ENEMY, this.ENEMY_ON_LEVEL];

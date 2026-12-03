@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.platform.opengl
 
 import 'package:allbinary/allbinary_java.dart';
@@ -29,7 +29,7 @@ class OpenGLTextureFactory extends PlatformTextureBaseFactory {
     
 
     @override
-    void load(GL10 gl, int target, int level, Image image, int border, bool flip) {
+    void load(covariant GL10 gl, int target, int level, covariant Image image, int border, bool flip) {
         throw JException('RuntimeException', '');
     }
 }

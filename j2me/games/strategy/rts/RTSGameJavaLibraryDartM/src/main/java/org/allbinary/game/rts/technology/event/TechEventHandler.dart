@@ -12,7 +12,7 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.rts.technology.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -35,8 +35,8 @@ class TechEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final TechEventListenerInterface techEventListenerInterface = ((eventListenerInterface as TechEventListenerInterface));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final TechEventListenerInterface techEventListenerInterface = (((eventListenerInterface as dynamic) as TechEventListenerInterface));
         techEventListenerInterface.onTechEvent(eventObject);
     }
 }

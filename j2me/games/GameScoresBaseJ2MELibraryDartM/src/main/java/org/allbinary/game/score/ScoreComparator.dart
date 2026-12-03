@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -46,7 +46,7 @@ class ScoreComparator implements RecordComparator {
     
 
     @override
-    int compare(List<int> recordOne, List<int> recordTwo) {
+    int compare(covariant List<int> recordOne, covariant List<int> recordTwo) {
         final ByteArrayInputStream byteArrayInputStreamOne = ByteArrayInputStream(recordOne);
         final DataInputStream inputStreamOne = DataInputStream(byteArrayInputStreamOne);
         final ByteArrayInputStream byteArrayInputStreamTwo = ByteArrayInputStream(recordTwo);

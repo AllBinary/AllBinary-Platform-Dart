@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.pickup.life
 
 import 'package:allbinary/allbinary_java.dart';
@@ -35,13 +35,13 @@ class LifeLayer extends AllBinaryLayer implements LifeVisitorInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
     }
     
 
     @override
-    void visit(Life lifeInterface) {
-        lifeInterface.add((1).toSigned(16));
+    void visit(covariant Life lifeInterface) {
+        lifeInterface.add(1);
     }
 }
 

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.building
 
 import 'package:allbinary/allbinary_java.dart';
@@ -92,7 +92,7 @@ class BuildingInfoHudPaintable extends SelectionHudPaintable {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         final int totalLength = this.HEALTH.length + MathUtil.getInstance().getTotalDigits(this.currentHealth);
         this.maxHealthHud.setX(this.textX + MyFontProcessor.defaultStringWidth(font, totalLength));
@@ -101,7 +101,7 @@ class BuildingInfoHudPaintable extends SelectionHudPaintable {
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         super.setBasicColorP(basicColor);
         this.productivityHud.setBasicColorP(basicColor);
         this.efficiencyHud.setBasicColorP(basicColor);
@@ -111,7 +111,7 @@ class BuildingInfoHudPaintable extends SelectionHudPaintable {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paint(graphics);
         this.myFontProcessor.process(graphics);
         this.productivityHud.paint(graphics);
@@ -170,7 +170,7 @@ class BuildingNumberHud extends NumberStringHud {
         
 
         @override
-        void updateMeasurement(Graphics graphics) {
+        void updateMeasurement(covariant Graphics graphics) {
             if (!this.positionBeforeMeasurement) {
                 super.updateMeasurement(graphics);
             }

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,13 +41,13 @@ class LayerProcessor implements LayerProcessorInterface {
     
 
     @override
-    void processAt(AllBinaryLayerManager allBinaryLayerManager, AllBinaryLayer layerInterface, int index) {
+    void processAt(covariant AllBinaryLayerManager allBinaryLayerManager, covariant AllBinaryLayer layerInterface, int index) {
         throw JException('Exception', this.commonStrings.NOT_IMPLEMENTED);
     }
     
 
     @override
-    bool isProcessorLayer(AllBinaryLayer layerInterface) {
+    bool isProcessorLayer(covariant AllBinaryLayer layerInterface) {
         throw JException('Exception', this.commonStrings.NOT_IMPLEMENTED);
     }
     
@@ -59,7 +59,7 @@ class LayerProcessor implements LayerProcessorInterface {
     
 
     @override
-    void process(AllBinaryLayerManager allBinaryLayerManager) {
+    void process(covariant AllBinaryLayerManager allBinaryLayerManager) {
         LayerManager layerManager = this.getLayerManager();
         int size = layerManager.getSize();
         for (int index = 0; index < size; index++) {

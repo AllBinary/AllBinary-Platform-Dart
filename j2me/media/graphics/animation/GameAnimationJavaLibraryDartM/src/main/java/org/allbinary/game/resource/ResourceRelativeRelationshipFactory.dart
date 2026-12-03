@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.resource
 
 import 'package:allbinary/allbinary_java.dart';
@@ -49,8 +49,8 @@ class ResourceRelativeRelationshipFactory implements ResourceRelativeRelationshi
     
 
     @override
-    BasicArrayList getResourceRelativeRelationshipList(String resource) {
-        final Object listCanBeNull = this.hashtable.get(resource);
+    BasicArrayList getResourceRelativeRelationshipList(covariant String resource) {
+        final dynamic listCanBeNull = this.hashtable.get(resource);
         if (listCanBeNull == null) {
             return this.basicArrayListUtil.getImmutableInstance();
         }
@@ -59,7 +59,7 @@ class ResourceRelativeRelationshipFactory implements ResourceRelativeRelationshi
     
 
     @override
-    void addResourceRelativeRelationship(String resource, RelativeRelationship hardPoint) {
+    void addResourceRelativeRelationship(covariant String resource, covariant RelativeRelationship hardPoint) {
         BasicArrayList list = this.getResourceRelativeRelationshipList(resource);
         if (list == this.basicArrayListUtil.getImmutableInstance()) {
             list = BasicArrayListD();

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.util.event.handler
 
 import 'package:allbinary/allbinary_java.dart';
@@ -55,7 +55,7 @@ class BasicEventHandler implements BasicEventHandlerInterface {
     
 
     @override
-    void addListeners(BasicArrayList vector) {
+    void addListeners(covariant BasicArrayList vector) {
         late EventListenerInterface eventListenerInterface;
         final int size = vector.size();
         for (int index = 0; index < size; index++) {
@@ -83,7 +83,7 @@ class BasicEventHandler implements BasicEventHandlerInterface {
     
 
     @override
-    void addListenerInterface(EventListenerInterface eventListenerInterface) {
+    void addListenerInterface(covariant EventListenerInterface eventListenerInterface) {
         if (!this.eventListenerInterfaceList.contains(eventListenerInterface)) {
             this.eventListenerInterfaceList.add(eventListenerInterface);
         }
@@ -96,13 +96,13 @@ class BasicEventHandler implements BasicEventHandlerInterface {
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.eventListenerInterfaceList.remove(eventListenerInterface);
     }
     
 
     @override
-    void fireEvent(AllBinaryEventObject eventObject) {
+    void fireEvent(covariant AllBinaryEventObject eventObject) {
         late EventListenerInterface eventListenerInterface;
         int index = 0;
         while (index < this.eventListenerInterfaceList.size()) {

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.draw
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,7 +65,7 @@ class DrawStringUtil {
                 int width = graphics.getFont().stringWidth(string);
                 int minTotalLines = 1;
                 if (width > maxWidth) {
-                    minTotalLines = (width ~/ maxWidth) + 1;
+                    minTotalLines = ((width ~/ maxWidth) + 1) as int;
                 }
                 int linePortion = string.length ~/ minTotalLines;
                 int offset = 0;
@@ -73,10 +73,10 @@ class DrawStringUtil {
                 int size = string.length;
                 while (offset < size) {
                     if (offset + currentLength > size) {
-                        currentLength = size - offset;
+                        currentLength = (size - offset) as int;
                     }
                     if (offset + currentLength != size) {
-                        while (currentLength > 0 && stringArray[index]!.codeUnitAt(offset + currentLength) != " ".codeUnitAt(0)) {
+                        while (currentLength > 0 && stringArray[index]!.codeUnitAt(offset + currentLength) != 32) {
                             currentLength--;
                         }
                         if (currentLength <= 4) {
@@ -84,7 +84,7 @@ class DrawStringUtil {
                         }
                     }
                     this.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + extraLines++) * charHeight));
-                    offset = offset + currentLength;
+                    offset = (offset + currentLength) as int;
                     currentLength = linePortion;
                 }
                 extraLines--;

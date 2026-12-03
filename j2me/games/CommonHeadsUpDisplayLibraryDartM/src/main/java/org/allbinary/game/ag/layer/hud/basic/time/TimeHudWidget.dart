@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic.time
 
 import 'package:allbinary/allbinary_java.dart';
@@ -36,7 +36,7 @@ class TimeHudWidget extends BasicHud {
     // Java field initializers run after the base constructor
     void initFieldsTimeHudWidget() {
     this.TIME_STRING = "Time ";
-    this.TIME_CHAR_ARRAY = <int>["T".codeUnitAt(0), "i".codeUnitAt(0), "m".codeUnitAt(0), "e".codeUnitAt(0), " ".codeUnitAt(0)];
+    this.TIME_CHAR_ARRAY = <int>[84, 105, 109, 101, 32];
     this.offset = 0;
     this.string = PrimitiveLongSingleton.getInstance().ZERO;
     this.totalDigits = 1;
@@ -59,10 +59,10 @@ class TimeHudWidget extends BasicHud {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.updateMaxWidth = font.getSize() * 5;
-        this.offset = font.stringWidth(this.TIME_STRING) + MyFontProcessor.defaultStringWidth(font, 3);
+        this.offset = (font.stringWidth(this.TIME_STRING) + MyFontProcessor.defaultStringWidth(font, 3)) as int;
         super.updateMeasurement(graphics);
     }
     

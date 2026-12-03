@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -50,16 +50,12 @@ class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
     this.done = false;
     this.list = this.basicArrayListUtil.getImmutableInstance();
     this.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT;
-    this.FIRST_RUNNABLE = FirstRunnable(this);
-    this.SECOND_RUNNABLE = SecondRunnable(this);
-    this.END_RUNNABLE = EndRunnable(this);
-    this.ALREADY_ENDED_RUNNABLE = ARunnable() /* Java anonymous class body: implement it as a named subclass
-        
-
-        @override
-        void run() {
+    this.FIRST_RUNNABLE = FirstRunnable(this, this);
+    this.SECOND_RUNNABLE = SecondRunnable(this, this);
+    this.END_RUNNABLE = EndRunnable(this, this);
+    this.ALREADY_ENDED_RUNNABLE = JMultipassWaypointPathRunnableAnon1((JMultipassWaypointPathRunnableAnon1 jthis) {
             throw JException('RuntimeException', '');
-        } */;
+        });
     this.currentPassRunnable = this.FIRST_RUNNABLE;
     }
     
@@ -190,6 +186,8 @@ class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
 }
 
 class FirstRunnable extends ARunnable {
+    covariant late MultipassWaypointPathRunnable jouter;
+
     late MultipassWaypointPathRunnable multipassWaypointPathRunnable;
 
     // Java field initializers run after the base constructor
@@ -198,7 +196,7 @@ class FirstRunnable extends ARunnable {
     }
         
 
-        FirstRunnable(MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
+        FirstRunnable(this.jouter, MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
             this.initFieldsFirstRunnable();
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
         }
@@ -212,6 +210,8 @@ class FirstRunnable extends ARunnable {
 
 //    private boolean first = true;
 class SecondRunnable extends ARunnable {
+    covariant late MultipassWaypointPathRunnable jouter;
+
     late MultipassWaypointPathRunnable multipassWaypointPathRunnable;
 
     // Java field initializers run after the base constructor
@@ -220,7 +220,7 @@ class SecondRunnable extends ARunnable {
     }
         
 
-        SecondRunnable(MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
+        SecondRunnable(this.jouter, MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
             this.initFieldsSecondRunnable();
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
         }
@@ -233,6 +233,8 @@ class SecondRunnable extends ARunnable {
 }
 
 class EndRunnable extends ARunnable {
+    covariant late MultipassWaypointPathRunnable jouter;
+
     late MultipassWaypointPathRunnable multipassWaypointPathRunnable;
 
     // Java field initializers run after the base constructor
@@ -241,7 +243,7 @@ class EndRunnable extends ARunnable {
     }
         
 
-        EndRunnable(MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
+        EndRunnable(this.jouter, MultipassWaypointPathRunnable multipassWaypointPathRunnable) {
             this.initFieldsEndRunnable();
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable;
         }
@@ -251,5 +253,17 @@ class EndRunnable extends ARunnable {
         void run() {
             this.multipassWaypointPathRunnable.processEndRunnable();
         }
+}
+
+// The Java anonymous class of ARunnable: its methods call the closures of the creation site
+class JMultipassWaypointPathRunnableAnon1 extends ARunnable {
+    final Function jf_run_1;
+
+    JMultipassWaypointPathRunnableAnon1(this.jf_run_1) : super();
+
+    @override
+    void run() {
+        this.jf_run_1(this);
+    }
 }
 

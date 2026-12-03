@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.mapping
 
 import 'package:allbinary/allbinary_java.dart';
@@ -78,7 +78,7 @@ class InputToGameKeyMapping extends InputMapping {
     
 
     @override
-    void addMapping(InputToGameKeyMapping inputToGameKeyMapping) {
+    void addMapping(covariant InputToGameKeyMapping inputToGameKeyMapping) {
         for (int index = inputToGameKeyMapping.getMaxMappable() - 1; index >= 0; index--) {
             final Input input = inputToGameKeyMapping.getInstance1(index);
             if (input != this.gameKeyFactory.NONE) {
@@ -97,14 +97,14 @@ class InputToGameKeyMapping extends InputMapping {
     
 
     @override
-    void add(Input input, Input mappedToInput) {
+    void add(covariant Input input, covariant Input mappedToInput) {
         super.add(input, mappedToInput);
         this.set(input, mappedToInput);
     }
     
 
     @override
-    void remove(Input input, Input mappedToInput) {
+    void remove(covariant Input input, covariant Input mappedToInput) {
         this.logUtil.putF(StringMaker().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString1(input)).append(" == ").append(StringUtil.getInstance().toString1(mappedToInput)).toString(), this, "InputToGameKeyMapping::remove");
         super.remove(input, mappedToInput);
         this.set(input, this.gameKeyFactory.NONE);
@@ -114,7 +114,7 @@ class InputToGameKeyMapping extends InputMapping {
     void set(Input input, Input mappedToInput) {
         int id = mappedToInput.getId();
         if (id >= 0 && id < this.platformToGameKeyMapping.length) {
-            this.platformToGameKeyMapping[id] = (input as GameKey);
+            this.platformToGameKeyMapping[id] = ((input as dynamic) as GameKey);
         }
     }
     

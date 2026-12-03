@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai.sequence
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,7 +40,7 @@ class NumberLayersSequenceAI extends SequenceAI {
     
 
     @override
-    void processAI(AllBinaryLayerManager allBinaryLayerManager) {
+    void processAI(covariant AllBinaryLayerManager allBinaryLayerManager) {
         if (this.getIndex() == 0) {
             if (allBinaryLayerManager.getSize() < this.numberOfLayersLeft) {
                 this.setIndex(1);

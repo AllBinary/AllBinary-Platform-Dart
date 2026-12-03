@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -56,7 +56,7 @@ class CheatGameInputProcessor extends PlayerGameInput {
             final BasicArrayList list = this.getGameKeyEventList();
             final int size = list.size();
             for (int index = 0; index < size; index++) {
-                final Object anyType = list.objectArray[index]!;
+                final dynamic anyType = list.objectArray[index]!;
                 final int key = GameKeyEventUtil.getKey(anyType);
                 if (key == this.gameKeyFactory.LEVEL_DOWN.getId()) {
                     CheatGameInputProcessor.inputProcessor.strafeLeft();

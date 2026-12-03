@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.io.path
 
 import 'package:allbinary/allbinary_java.dart';
@@ -88,7 +88,7 @@ class PathUtil {
     
 
     bool isValidStart(String path) {
-        if (path.codeUnitAt(0) == this.abPathData.SEPARATORCHAR || path.codeUnitAt(0) == ".".codeUnitAt(0)) {
+        if (path.codeUnitAt(0) == this.abPathData.SEPARATORCHAR || path.codeUnitAt(0) == 46) {
             return true;
         } else {
             return false;
@@ -131,7 +131,7 @@ class PathUtil {
             return this.abPathData.SEPARATOR;
         }
         if (JString.indexOf(path, "\\") >= 0) {
-            path = JString.replace(path, "\\".codeUnitAt(0), this.abPathData.SEPARATORCHAR);
+            path = JString.replace(path, 92, this.abPathData.SEPARATORCHAR);
         }
         return path;
     }

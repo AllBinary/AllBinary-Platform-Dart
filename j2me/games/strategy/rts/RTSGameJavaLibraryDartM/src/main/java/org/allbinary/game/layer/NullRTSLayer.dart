@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -42,7 +42,7 @@ class NullRTSLayer extends NullPathFindingLayer implements RTSPlayerLayerInterfa
     
 
     @override
-    void processInput(AllBinaryLayerManager layerManager) {
+    void processInput(covariant AllBinaryLayerManager layerManager) {
         throw JException('RuntimeException', '');
     }
     
@@ -66,7 +66,7 @@ class NullRTSLayer extends NullPathFindingLayer implements RTSPlayerLayerInterfa
     
 
     @override
-    void setCurrentScrollSelectionForm(ScrollSelectionForm currentScrollSelectionForm) {
+    void setCurrentScrollSelectionForm(covariant ScrollSelectionForm currentScrollSelectionForm) {
         throw JException('RuntimeException', '');
     }
     
@@ -84,19 +84,19 @@ class NullRTSLayer extends NullPathFindingLayer implements RTSPlayerLayerInterfa
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void onDestroyed(DestroyedEvent destroyedEvent) {
+    void onDestroyed(covariant DestroyedEvent destroyedEvent) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         throw JException('RuntimeException', '');
     }
     
@@ -114,7 +114,7 @@ class NullRTSLayer extends NullPathFindingLayer implements RTSPlayerLayerInterfa
     
 
     @override
-    void add(Sound sound) {
+    void add(dynamic sound) {
         throw JException('RuntimeException', '');
     }
     

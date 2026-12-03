@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.threed
 
 import 'package:allbinary/allbinary_java.dart';
@@ -29,12 +29,8 @@ class SWTJOGLProcessor implements Runnable {
 
     // Java field initializers run after the base constructor
     void initFieldsSWTJOGLProcessor() {
-    this.glHolder = GLHolder() /* Java anonymous class body: implement it as a named subclass
-        
-
-        @override
-        void run(Object renderer) {
-        } */;
+    this.glHolder = JSWTJOGLProcessorAnon1((JSWTJOGLProcessorAnon1 jthis, dynamic renderer) {
+        });
     }
 
     SWTJOGLProcessor() {
@@ -47,7 +43,7 @@ class SWTJOGLProcessor implements Runnable {
     }
     
 
-    void init(Object display, Object comp) {
+    void init(dynamic display, dynamic comp) {
     }
     
 
@@ -56,7 +52,7 @@ class SWTJOGLProcessor implements Runnable {
     }
     
 
-    void setRenderer(Object renderer) {
+    void setRenderer(dynamic renderer) {
     }
     
 
@@ -73,7 +69,7 @@ class SWTJOGLProcessor implements Runnable {
     }
     
 
-    void onSurfaceChangedForEvent(Object event) {
+    void onSurfaceChangedForEvent(dynamic event) {
     }
     
 
@@ -127,6 +123,18 @@ class SWTJOGLProcessor implements Runnable {
 
     int substringWidth(Font font, String str, int offset, int len) {
         throw JException('RuntimeException', '');
+    }
+}
+
+// The Java anonymous class of GLHolder: its methods call the closures of the creation site
+class JSWTJOGLProcessorAnon1 extends GLHolder {
+    final Function jf_run_1;
+
+    JSWTJOGLProcessorAnon1(this.jf_run_1) : super();
+
+    @override
+    void run(dynamic renderer) {
+        this.jf_run_1(this, renderer);
     }
 }
 

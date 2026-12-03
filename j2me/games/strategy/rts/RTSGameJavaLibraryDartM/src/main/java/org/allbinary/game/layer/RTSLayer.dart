@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -189,7 +189,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
         final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
@@ -261,7 +261,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         try {
             if (this.isCompleted()) {
                 this.processBuiltTick(allBinaryLayerManager);
@@ -278,7 +278,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void processInput(AllBinaryLayerManager layerManager) {
+    void processInput(covariant AllBinaryLayerManager layerManager) {
     }
     
 
@@ -295,7 +295,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paintFirst(graphics);
         final ViewPositionBase viewPosition = this.getViewPosition();
         final int viewX = viewPosition.getX();
@@ -419,10 +419,10 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void setTarget(PathFindingLayerInterface targetGameLayer) {
-        final int anotherTargetDistance = this.layerDistanceUtil.getDistance((this as AllBinaryLayer), (targetGameLayer as AllBinaryLayer));
+    void setTarget(covariant PathFindingLayerInterface targetGameLayer) {
+        final int anotherTargetDistance = this.layerDistanceUtil.getDistance((this as AllBinaryLayer), ((targetGameLayer as dynamic) as AllBinaryLayer));
         final WaypointBehaviorBase waypointBehaviorBase = this.getWaypointBehavior();
-        waypointBehaviorBase.setTargetWithDistance((targetGameLayer as PathFindingLayerInterface), anotherTargetDistance);
+        waypointBehaviorBase.setTargetWithDistance(((targetGameLayer as dynamic) as PathFindingLayerInterface), anotherTargetDistance);
     }
     
 
@@ -497,7 +497,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void handleCost(PathFindingLayerInterface ownerLayer) {
+    void handleCost(covariant PathFindingLayerInterface ownerLayer) {
     }
     
 
@@ -556,7 +556,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void init(GeographicMapCellHistory geographicMapCellHistory, BasicArrayList geographicMapCellPositionBasicArrayList) {
+    void init(covariant GeographicMapCellHistory geographicMapCellHistory, covariant BasicArrayList geographicMapCellPositionBasicArrayList) {
     }
     
 
@@ -573,18 +573,18 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    BasicArrayList getMoveOutOfBuildAreaPath(GeographicMapCellPosition geographicMapCellPosition) {
+    BasicArrayList getMoveOutOfBuildAreaPath(covariant GeographicMapCellPosition geographicMapCellPosition) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void setClosestGeographicMapCellHistory(BasicArrayList pathsList) {
+    void setClosestGeographicMapCellHistory(covariant BasicArrayList pathsList) {
     }
     
 
     @override
-    void teleportTo(GeographicMapCellPosition geographicMapCellPosition) {
+    void teleportTo(covariant GeographicMapCellPosition geographicMapCellPosition) {
     }
     
 
@@ -600,7 +600,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    void trackTo(String reason) {
+    void trackTo(covariant String reason) {
     }
     
 
@@ -622,7 +622,7 @@ class RTSLayer extends MultiPlayerGameLayer implements TickableInterface, GameIn
     
 
     @override
-    bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition) {
+    bool buildingChase(covariant AllBinaryLayer allbinaryLayer, covariant GeographicMapCellPosition cellPosition) {
         return false;
     }
     

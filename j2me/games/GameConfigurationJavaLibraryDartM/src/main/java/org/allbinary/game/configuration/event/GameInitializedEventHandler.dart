@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,9 +37,9 @@ class GameInitializedEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final GameInitializedListenerInterface gameInitializedListenerInterface = ((eventListenerInterface as GameInitializedListenerInterface));
-        gameInitializedListenerInterface.onGameInitialized((eventObject as GameInitializedEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final GameInitializedListenerInterface gameInitializedListenerInterface = (((eventListenerInterface as dynamic) as GameInitializedListenerInterface));
+        gameInitializedListenerInterface.onGameInitialized(((eventObject as dynamic) as GameInitializedEvent));
     }
 }
 

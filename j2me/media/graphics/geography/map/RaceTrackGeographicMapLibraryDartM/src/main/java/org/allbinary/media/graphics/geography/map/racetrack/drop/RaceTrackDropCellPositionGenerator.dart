@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 import 'package:allbinary/allbinary_java.dart';
@@ -68,7 +68,7 @@ class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
     
 
     @override
-    bool isDropAllowedAt(GeographicMapCellPosition geographicMapCellPosition) {
+    bool isDropAllowedAt(covariant GeographicMapCellPosition geographicMapCellPosition) {
         final RaceTrackGeographicMapCellType raceTrackGeographicMapCellType = (this.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition) as RaceTrackGeographicMapCellType);
         final RaceTrackGeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = (this.raceTrackGeographicMapCellTypeFactory as RaceTrackGeographicMapCellTypeFactory);
         if (raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE) {
@@ -79,9 +79,9 @@ class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
     
 
     @override
-    void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface) {
+    void update(covariant AllBinaryGameLayerManager allBinaryGameLayerManager, covariant BasicGeographicMap geographicMapInterface) {
         this.init();
-        final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = (geographicMapInterface as BaseRaceTrackGeographicMap);
+        final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = ((geographicMapInterface as dynamic) as BaseRaceTrackGeographicMap);
         this.raceTrackGeographicMap = baseRaceTrackGeographicMap;
         this.raceTrackGeographicMapCellTypeFactory = (baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory);
         final GeographicMapCellHistory roadGeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance();
@@ -114,7 +114,7 @@ class RaceTrackDropCellPositionGenerator extends BaseDropCellPositionGenerator {
     
 
     @override
-    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         if (this.timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime)) {
             int index = this.basicArrayListUtil.getRandomIndex(this.list);
             this.drop(allBinaryLayerManager, index);

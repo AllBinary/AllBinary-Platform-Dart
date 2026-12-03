@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -149,7 +149,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     late SpecialAnimation specialAnimationInterface;
     late Animation paintedSpecialAnimationInterface;
     late FullScreenUtil fullScreenUtil;
-    late AllBinaryGameCanvas gameCanvas;
+    dynamic gameCanvas;
     late HighScoresHelperBase highScoresHelper;
     late HighScoresPaintable realHighScoresPaintable;
     late Paintable highScoresPaintable;
@@ -247,13 +247,13 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent) {
+    void onDisplayChangeEvent(covariant DisplayChangeEvent displayChangeEvent) {
         try {
             this.logUtil.putF(StringMaker().append(this.commonLabels.START_LABEL).append(this.displayInfo.toString()).toString(), this, this.canvasStrings.ON_DISPLAY_CHANGE_EVENT);
             final ScrollSelectionForm scrollSelectionForm = this.getMenuForm();
@@ -310,7 +310,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
         this.removeAllCommands();
         final List<Object?> commandArray = this.getCustomCommands();
         final int size = commandArray.length;
@@ -332,7 +332,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     
 
     @override
-    void itemStateChanged(Item item) {
+    void itemStateChanged(covariant Item item) {
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this);
     }
     
@@ -489,7 +489,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     
 
     @override
-    void setLoadStateHashtable(ABHashtable hashtable) {
+    void setLoadStateHashtable(covariant ABHashtable hashtable) {
         this.logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", this, "setLoadStateHashtable");
     }
     
@@ -514,7 +514,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.paintableInterface.paint(graphics);
         this.paintedSpecialAnimationInterface.paintXY(graphics, 0, 0);
         this.highScoresPaintable.paint(graphics);
@@ -526,7 +526,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
         this.paintableInterface.paintThreed(graphics);
         this.paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0);
     }
@@ -808,7 +808,7 @@ class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, 
     
 
     @override
-    void setGameState(GameState gameState) {
+    void setGameState(covariant GameState gameState) {
     }
     
 

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.input.motion.button
 
 import 'package:allbinary/allbinary_java.dart';
@@ -28,7 +28,7 @@ class TouchScreenTypeFactory {
     }
     
 
-    void TouchScreenTypeFactory_Method() {
+    TouchScreenTypeFactory() {
         final TouchScreenFactory touchScreenFactory = TouchScreenFactory.getInstance();
         touchScreenFactory.setTouch(true);
     }

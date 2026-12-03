@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -81,7 +81,7 @@ class VectorBaseRotationAnimation extends RotationAnimation implements VectorAni
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 
@@ -92,7 +92,7 @@ class VectorBaseRotationAnimation extends RotationAnimation implements VectorAni
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.basicSetColorUtil.setBasicColorP(graphics, this.basicColor);
         try {
             int nextPointX = 0;
@@ -141,7 +141,7 @@ class VectorBaseRotationAnimation extends RotationAnimation implements VectorAni
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         super.setBasicColorP(basicColor);
     }
 }

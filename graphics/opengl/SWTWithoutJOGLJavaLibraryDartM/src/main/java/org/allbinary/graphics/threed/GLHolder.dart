@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.threed
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,15 +32,15 @@ class GLHolder {
     }
     
 
-    void runOnSurfaceCreated(Object renderer) {
+    void runOnSurfaceCreated(dynamic renderer) {
     }
     
 
-    void runOnSurfaceChanged(Object renderer, int width, int height) {
+    void runOnSurfaceChanged(dynamic renderer, int width, int height) {
     }
     
 
-    void run(Object renderer) {
+    void run(dynamic renderer) {
     }
 }
 

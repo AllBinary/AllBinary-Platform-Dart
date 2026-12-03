@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.part.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -56,7 +56,7 @@ class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
     
 
     @override
-    void processScore(AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface) {
+    void processScore(covariant AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, covariant WeaponProperties weaponProperties, covariant ScoreableInterface scoreableInterface) {
         final AllBinaryLayer sourceLayerInterface = this.getOwnerLayerInterface();
         final int reducedWidth = (sourceLayerInterface.getWidth() * 8 ~/ 10);
         final int halfWidth = (reducedWidth >> 1);
@@ -76,7 +76,7 @@ class StraightMultiProjectileWeaponPart extends BasicWeaponPart {
             beamY = -((cosine ~/ this.noDecimalTrigTable.SCALE)).toSigned(32);
             weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, angle, otherAngle, weaponProperties, scoreableInterface);
             allbinaryLayerManager.append(weaponLayer);
-            next += increment;
+            next += (increment) as int;
         }
     }
 }

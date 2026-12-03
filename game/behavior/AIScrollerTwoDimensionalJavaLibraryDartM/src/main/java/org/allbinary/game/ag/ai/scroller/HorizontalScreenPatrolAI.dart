@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai.scroller
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,7 +41,7 @@ class HorizontalScreenPatrolAI extends BasicAI {
     int MAX_FIRE = 0;
     late TimeDelayHelper timeDelayHelper;
     late PlayerQueue secondaryPlayerQueue;
-    late Sound sound;
+    dynamic sound;
 
     // Java field initializers run after the base constructor
     void initFieldsHorizontalScreenPatrolAI() {
@@ -67,7 +67,7 @@ class HorizontalScreenPatrolAI extends BasicAI {
     
 
     @override
-    void processAI(AllBinaryLayerManager allBinaryLayerManager) {
+    void processAI(covariant AllBinaryLayerManager allBinaryLayerManager) {
         super.processKeyAI(this.keyDirection);
         if (this.timeDelayHelper.isTimeTNT()) {
             AllBinaryLayer layerInterface = this.getOwnerLayerInterface();
@@ -76,12 +76,12 @@ class HorizontalScreenPatrolAI extends BasicAI {
                 int y = MyRandomFactory.getInstance().getAbsoluteNextIntAllowZero(50);
                 layerInterface.setPosition(this.displayInfoSingleton.getLastWidth() + layerInterface.getWidth() + 50, y, layerInterface.getZP());
                 this.firedIndex = 0;
-                this.firingX = this.displayInfoSingleton.getLastHalfWidth() + MyRandomFactory.getInstance().getNextInt(this.displayInfoSingleton.getLastHalfWidth());
+                this.firingX = (this.displayInfoSingleton.getLastHalfWidth() + MyRandomFactory.getInstance().getNextInt(this.displayInfoSingleton.getLastHalfWidth())) as int;
                 this.secondaryPlayerQueue.add(this.sound);
             }
             if (currentOwnerLayerX < this.firingX && currentOwnerLayerX > -layerInterface.getWidth()) {
                 super.processKeyAI(Canvas.KEY_NUM1);
-                final AllBinaryGameLayerManager gameLayerManager = (allBinaryLayerManager as AllBinaryGameLayerManager);
+                final AllBinaryGameLayerManager gameLayerManager = ((allBinaryLayerManager as dynamic) as AllBinaryGameLayerManager);
                 int FIRE = (gameLayerManager.getGameInfo().getCurrentLevel() + 12) >> 2;
                 if (FIRE > this.MAX_FIRE) {
                     FIRE = this.MAX_FIRE;

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.unit
 
 import 'package:allbinary/allbinary_java.dart';
@@ -55,7 +55,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     static const String TARGET_DISTANCE = "Target Distance";
     static const String TARGET_LAYER = "Target Layer";
     late LogUtil logUtil;
-    late UnitWaypointStrings unitWaypointStrings;
+    late UnitWaypointStrings unitWaypointStrings_jfield;
     late BasicColorFactory basicColorFactory;
     late LayerDistanceUtil layerDistanceUtil;
     late ThreadPool pathFindingThreadPool;
@@ -74,7 +74,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     // Java field initializers run after the base constructor
     void initFieldsUnitWaypointBehavior2() {
     this.logUtil = LogUtil.getInstance();
-    this.unitWaypointStrings = UnitWaypointStrings.getInstance();
+    this.unitWaypointStrings_jfield = UnitWaypointStrings.getInstance();
     this.basicColorFactory = BasicColorFactory.getInstance();
     this.layerDistanceUtil = LayerDistanceUtil.getInstance();
     this.pathFindingThreadPool = PathFindingThreadPool.getInstance();
@@ -88,7 +88,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     this.waitingOnTargetPath = false;
     this.waitingOnWaypointPath = false;
     this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance();
-    this.buildingSteeringVisitor = BuildingSteeringVisitor();
+    this.buildingSteeringVisitor = BuildingSteeringVisitor(this);
     }
     
 
@@ -106,7 +106,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     void initRange(int weaponRange) {
         super.initRange(weaponRange);
         this.closeRange = weaponRange;
-        this.sensorRange = weaponRange * 4;
+        this.sensorRange = (weaponRange * 4) as int;
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange(this.associatedAdvancedRTSGameLayer, this.closeRange, this.sensorRange);
     }
     
@@ -128,7 +128,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     
 
     @override
-    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         if (this.waypointPathRunnable.isRunning()) {
             if (this.waypointPathsListP != UnitWaypointBehavior2.runningWaypointPathList) {
                 this.waypointPathRunnable.setRunning(false);
@@ -199,9 +199,26 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     }
     
 
-    void setTarget(AdvancedRTSGameLayer layerInterface, int anotherTargetDistance) {
+    @override
+    void setTarget([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p1, jnone) && p0 is AdvancedRTSGameLayer && p1 is int) {
+            this.setTarget$2(p0, p1);
+            return;
+        }
+        if (!identical(p0, jnone) && identical(p1, jnone) && p0 is PathFindingLayerInterface) {
+            this.setTarget$1(p0);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'setTarget');
+    }
+
+    dynamic setTarget$1(dynamic p0) {
+        throw JException('AbstractMethodError', 'setTarget');
+    }
+
+    void setTarget$2(AdvancedRTSGameLayer layerInterface, int anotherTargetDistance) {
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
-        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.TARGET, BasicColorFactory.getInstance().GREEN);
+        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.TARGET, BasicColorFactory.getInstance().GREEN);
         this.associatedAdvancedRTSGameLayer.setLoad(0);
         this.setCurrentTargetDistance(anotherTargetDistance);
         this.setCurrentTargetLayerInterface(layerInterface);
@@ -226,7 +243,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
             if (this.currentTargetLayerInterfaceP.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPath(this.associatedAdvancedRTSGameLayer);
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
+                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.KILL, this.basicColorFactory.ORANGE);
                 this.clearTarget();
                 return;
             }
@@ -240,7 +257,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     
 
     @override
-    void setGeographicMapCellHistoryPath(BasicArrayList geographicMapCellPositionBasicArrayList) {
+    void setGeographicMapCellHistoryPath(covariant BasicArrayList geographicMapCellPositionBasicArrayList) {
         this.setCurrentPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION);
         this.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         super.setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList);
@@ -253,8 +270,8 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             final AdvancedRTSGameLayer targetLayer = (this.targetList.get(0) as AdvancedRTSGameLayer);
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypoint(this.associatedAdvancedRTSGameLayer, this, targetLayer, size);
             if (targetLayer.isDestroyed()) {
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory.YELLOW);
-                this.removeWaypoint(targetLayer, this.unitWaypointStrings.WAYPOINT_DESTROYED);
+                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory.YELLOW);
+                this.removeWaypoint(targetLayer, this.unitWaypointStrings_jfield.WAYPOINT_DESTROYED);
             } else {
                 final GeographicMapCellPosition geographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition();
                 if (this.isTrackingWaypoint()) {
@@ -265,15 +282,15 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
                     if (this.currentGeographicMapCellHistoryP.isAllVisited2() && this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
                         final AdvancedRTSGameLayer oldWaypointLayer = (this.currentTargetLayerInterfaceP as AdvancedRTSGameLayer);
                         oldWaypointLayer.getWaypointBehavior().getWaypoint().visit(this.associatedAdvancedRTSGameLayer);
-                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.ALL_VISITED_SHORT, this.basicColorFactory.GREEN);
-                        this.removeWaypoint((this.currentTargetLayerInterfaceP as AdvancedRTSGameLayer), this.unitWaypointStrings.ALL_VISITED);
+                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.ALL_VISITED_SHORT, this.basicColorFactory.GREEN);
+                        this.removeWaypoint((this.currentTargetLayerInterfaceP as AdvancedRTSGameLayer), this.unitWaypointStrings_jfield.ALL_VISITED);
                     }
                 } else if (this.currentTargetLayerInterfaceP == null || this.waypointOverridesAttacking) {
                     final BasicArrayList list = targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition);
                     this.setWaypointPathsList(list);
                     if (this.waypointPathsListP == null) {
                         this.waitingOnWaypointPath = true;
-                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.THINKING, this.basicColorFactory.GREEN);
+                        this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.THINKING, this.basicColorFactory.GREEN);
                         this.runWaypointPathTask(targetLayer);
                         return;
                     }
@@ -287,14 +304,14 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     void wander() {
         if (this.currentGeographicMapCellHistoryP.isAllVisited2()) {
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.wander(this.associatedAdvancedRTSGameLayer);
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.WANDERING, this.basicColorFactory.RED);
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.WANDERING, this.basicColorFactory.RED);
             this.wanderPathsList.clear();
             this.wanderPathsList.add(this.associatedAdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList());
             this.setRandomGeographicMapCellHistory(this.wanderPathsList);
         }
         this.visitIfAtMidPoint(this.getCurrentPathGeographicMapCellPosition());
         this.updateCurrentPathGeographicMapCellPosition();
-        this.associatedAdvancedRTSGameLayer.trackTo(this.unitWaypointStrings.NEXT_PATH_NODE);
+        this.associatedAdvancedRTSGameLayer.trackTo(this.unitWaypointStrings_jfield.NEXT_PATH_NODE);
     }
     
 
@@ -344,7 +361,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         }
         if (this.targetWithoutCachedPathLayerInterface != CollidableDestroyableDamageableLayer.getNullInstance()) {
             this.waitingOnTargetPath = true;
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.THINKING_ABOUT_TARGET, this.basicColorFactory.GREEN);
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.THINKING_ABOUT_TARGET, this.basicColorFactory.GREEN);
             this.runWaypointPathTask((this.currentTargetLayerInterfaceP as AdvancedRTSGameLayer));
         }
         this.getPossibleTargetList().clear();
@@ -355,7 +372,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
         if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && (this.isInSensorRange(this.currentTargetLayerInterfaceP, this.getCurrentTargetDistance()) || this.isTrackingWaypoint())) {
             if (this.currentTargetLayerInterfaceP.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.targetDestroyed(this.associatedAdvancedRTSGameLayer);
-                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.KILL, this.basicColorFactory.ORANGE);
+                this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.KILL, this.basicColorFactory.ORANGE);
                 this.clearTarget();
                 return;
             }
@@ -364,13 +381,13 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             if (this.isTrackingWaypoint()) {
                 this.updateCurrentPathGeographicMapCellPosition();
                 final GPoint point = this.nextUnvisitedPathGeographicMapCellPosition.getMidPoint();
-                dx = this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth() - point.getX();
-                dy = this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight() - point.getY();
+                dx = (this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth() - point.getX()) as int;
+                dy = (this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight() - point.getY()) as int;
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy);
             } else {
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy);
-                dx = (this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth());
-                dy = (this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight());
+                dx = ((this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth())) as int;
+                dy = ((this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight())) as int;
             }
             this.associatedAdvancedRTSGameLayer.trackToDXY(dx, dy);
         } else {
@@ -378,7 +395,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
                 this.wander();
             } else {
                 if (this.associatedAdvancedRTSGameLayer.showMoreCaptionStates) {
-                    this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.STOP, this.basicColorFactory.YELLOW);
+                    this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.STOP, this.basicColorFactory.YELLOW);
                 }
                 this.associatedAdvancedRTSGameLayer.allStop();
             }
@@ -405,8 +422,8 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
             this.setRandomGeographicMapCellHistory(this.waypointPathsListP);
         } else {
             waypointLayer.getWaypointBehavior().getWaypoint().visit(this.associatedAdvancedRTSGameLayer);
-            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.ALREADY_THERE_SHORT, this.basicColorFactory.YELLOW);
-            this.removeWaypoint(waypointLayer, this.unitWaypointStrings.ALREADY_THERE);
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.ALREADY_THERE_SHORT, this.basicColorFactory.YELLOW);
+            this.removeWaypoint(waypointLayer, this.unitWaypointStrings_jfield.ALREADY_THERE);
         }
     }
     
@@ -467,7 +484,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     
 
     @override
-    bool isInSensorRange(CollidableDestroyableDamageableLayer layerInterface, int targetDistance) {
+    bool isInSensorRange(covariant CollidableDestroyableDamageableLayer layerInterface, int targetDistance) {
         return targetDistance < this.sensorRange + layerInterface.getHalfHeight();
     }
     
@@ -489,7 +506,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     
 
     @override
-    void addWaypointFromUser(AdvancedRTSGameLayer advancedRTSGameLayer) {
+    void addWaypointFromUser(covariant AdvancedRTSGameLayer advancedRTSGameLayer) {
         if (advancedRTSGameLayer.isDestroyed()) {
             throw JException('Exception', "Trying to add a dead: " + jstr(advancedRTSGameLayer));
         }
@@ -501,7 +518,7 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
     
 
     @override
-    void addBuildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition) {
+    void addBuildingChase(covariant AllBinaryLayer allbinaryLayer, covariant GeographicMapCellPosition cellPosition) {
         if (!this.buildingSteeringVisitor.getList().contains(allbinaryLayer)) {
             this.buildingSteeringVisitor.getList().add(allbinaryLayer);
             this.buildingSteeringVisitor.getPositionList().add(cellPosition);
@@ -518,6 +535,8 @@ class UnitWaypointBehavior2 extends UnitWaypointBehavior {
 }
 
 class BuildingSteeringVisitor extends SteeringVisitor {
+    covariant late UnitWaypointBehavior2 jouter;
+
     late BasicArrayList positionList;
 
     // Java field initializers run after the base constructor
@@ -525,19 +544,19 @@ class BuildingSteeringVisitor extends SteeringVisitor {
         this.positionList = BasicArrayListD();
     }
 
-    BuildingSteeringVisitor() {
+    BuildingSteeringVisitor(this.jouter) {
         this.initFieldsBuildingSteeringVisitor();
     }
         
 
         @override
-        Object visit(Object anyType) {
+        Object visit(dynamic anyType) {
             final LogUtil logUtil = LogUtil.getInstance();
             try {
                 if (this.getList().size() > 0) {
                     final AllBinaryLayer allbinaryLayer = (this.getList().get(0) as AllBinaryLayer);
                     final GeographicMapCellPosition cellPosition = (this.getPositionList().get(0) as GeographicMapCellPosition);
-                    final bool clear = this.buildingChase(allbinaryLayer, cellPosition);
+                    final bool clear = this.jouter.buildingChase(allbinaryLayer, cellPosition);
                     if (clear) {
                         this.getList().clear();
                         this.positionList.clear();

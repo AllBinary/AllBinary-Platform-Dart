@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.waypoint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -45,13 +45,13 @@ class WaypointRunnableSelectedLogHelper extends WaypointRunnableLogHelper {
     
 
     @override
-    void start(PathFindingLayerInterface pathFindingLayerInterface) {
+    void start(covariant PathFindingLayerInterface pathFindingLayerInterface) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.START_RUNNABLE).toString(), this, this.commonStrings.RUN);
     }
     
 
     @override
-    void end(PathFindingLayerInterface pathFindingLayerInterface) {
+    void end(covariant PathFindingLayerInterface pathFindingLayerInterface) {
         this.logUtil.putF(StringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.END_RUNNABLE).toString(), this, this.commonStrings.RUN);
     }
 }

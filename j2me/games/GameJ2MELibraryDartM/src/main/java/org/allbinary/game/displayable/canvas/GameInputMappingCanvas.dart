@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -49,10 +49,10 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
     late InputMappingHelpPaintable helpPaintable;
     late ColorFillBasePaintable colorFillPaintable;
     late PersistentInputMapping inputMapping;
-    late GameKey NONE;
+    dynamic NONE;
     late AbeClientInformationInterface abeClientInformation;
     late GameKey selectedGameKey;
-    late Input selectedInput;
+    dynamic selectedInput;
     late InputFactory inputFactory;
 
     // Java field initializers run after the base constructor
@@ -69,7 +69,7 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
     }
     
 
-    GameInputMappingCanvas(AbeClientInformationInterface abeClientInformation, CommandListener commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager, HelpPaintable helpPaintable) : super(commandListener, GameInputMappingCanvas.NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor()) {
+    GameInputMappingCanvas(AbeClientInformationInterface abeClientInformation, CommandListener commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager, dynamic helpPaintable) : super(commandListener, GameInputMappingCanvas.NAME, allBinaryGameLayerManager.getBackgroundBasicColor(), allBinaryGameLayerManager.getForegroundBasicColor()) {
         this.initFieldsGameInputMappingCanvas();
         
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
@@ -77,7 +77,7 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
             throw JException('Exception', "Help Paintable Exception");
         }
         this.abeClientInformation = abeClientInformation;
-        this.helpPaintable = (helpPaintable as InputMappingHelpPaintable);
+        this.helpPaintable = ((helpPaintable as dynamic) as InputMappingHelpPaintable);
         this.inputMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance();
         this.paintable = ProcessPaintable();
         this.colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance2(allBinaryGameLayerManager.getBackgroundBasicColor(), false);
@@ -95,7 +95,7 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
     
 
     @override
-    void initCommands(CommandListener cmdListener) {
+    void initCommands(covariant CommandListener cmdListener) {
         this.removeAllCommands();
         this.addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS);
         this.addCommand(GameInputMappingCanvas.DEFAULT);
@@ -145,7 +145,7 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
     
 
     @override
-    void processInputMapping(GameKey gameKey, Input input) {
+    void processInputMapping(covariant GameKey gameKey, covariant Input input) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("Start Passed GameKey: ");
         stringBuffer.append(this.stringUtil.toString1(gameKey));
@@ -252,7 +252,7 @@ class GameInputMappingCanvas extends GameCommandCanvas implements InputMappingIn
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.colorFillPaintable.paint(graphics);
         this.helpPaintable.paint(graphics);
         this.paintable.paint(graphics);

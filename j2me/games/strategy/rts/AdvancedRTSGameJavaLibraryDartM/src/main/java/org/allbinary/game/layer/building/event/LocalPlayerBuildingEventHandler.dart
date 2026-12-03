@@ -12,7 +12,7 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.building.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -36,9 +36,9 @@ class LocalPlayerBuildingEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final BuildingEventListenerInterface buildingEventListenerInterface = ((eventListenerInterface as BuildingEventListenerInterface));
-        buildingEventListenerInterface.onBuildingEvent((eventObject as RTSLayerEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final BuildingEventListenerInterface buildingEventListenerInterface = (((eventListenerInterface as dynamic) as BuildingEventListenerInterface));
+        buildingEventListenerInterface.onBuildingEvent(((eventObject as dynamic) as RTSLayerEvent));
     }
 }
 

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.life
 
 import 'package:allbinary/allbinary_java.dart';
@@ -35,7 +35,7 @@ class Life implements LifeInterface {
 
     static Life createLife() {
         try {
-            return Life((0).toSigned(16), (0).toSigned(16));
+            return Life(0, 0);
         } catch (jcaught) {
             {
                 final dynamic e = jcaught;

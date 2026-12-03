@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.compound
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,7 +43,7 @@ class SimultaneousCompoundRotationAnimationInterfaceFactory extends CompoundAnim
     
 
     @override
-    Animation createAnimation(List<Animation?> animationInterfaceArray) {
+    Animation createAnimation(covariant List<Animation?> animationInterfaceArray) {
         return SimultaneousCompoundRotationAnimation((animationInterfaceArray as List<RotationAnimation?>), this.animationBehaviorFactory.getOrCreateInstance());
     }
 }

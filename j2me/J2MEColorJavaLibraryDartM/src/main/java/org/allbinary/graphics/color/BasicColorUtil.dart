@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.color
 
 import 'package:allbinary/allbinary_java.dart';
@@ -59,12 +59,12 @@ class BasicColorUtil {
     
 
     int getARGB(int alphaValue, int r, int g, int b) {
-        return ((alphaValue << 24) & this.ALPHA) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF);
+        return (((alphaValue << 24) & this.ALPHA) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF)) as int;
     }
     
 
     int get(int alphaValue, int color) {
-        return ((alphaValue << 24) & this.ALPHA) + color;
+        return (((alphaValue << 24) & this.ALPHA) + color) as int;
     }
     
 

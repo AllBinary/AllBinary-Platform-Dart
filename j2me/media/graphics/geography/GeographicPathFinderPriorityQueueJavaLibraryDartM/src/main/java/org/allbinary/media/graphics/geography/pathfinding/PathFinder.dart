@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.pathfinding
 
 import 'package:allbinary/allbinary_java.dart';
@@ -83,7 +83,7 @@ class PathFinder extends GeographicPathFinderBase {
     
 
     @override
-    BasicArrayList searchTotalPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, int totalPaths) {
+    BasicArrayList searchTotalPath(covariant BasicArrayList startPathFindingNodeList, covariant BasicArrayList endPathFindingNodeList, int totalPaths) {
         try {
             return this.search((startPathFindingNodeList.get(0) as PathFindingNode), (endPathFindingNodeList.get(0) as PathFindingNode));
         } catch (jcaught) {
@@ -98,7 +98,7 @@ class PathFinder extends GeographicPathFinderBase {
     
 
     @override
-    BasicArrayList searchTotalPathN(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, int totalPaths, MultipassState multipassState) {
+    BasicArrayList searchTotalPathN(covariant BasicArrayList startPathFindingNodeList, covariant BasicArrayList endPathFindingNodeList, int totalPaths, covariant MultipassState multipassState) {
         if (multipassState.step == 0) {
             multipassState.step++;
         } else if (multipassState.step == 1) {
@@ -147,7 +147,7 @@ class PathFinder extends GeographicPathFinderBase {
         final int sizeY = this.costArray[0]!.length;
         for (int column = 0; column < sizeX; column++) {
             for (int row = 0; row < sizeY; row++) {
-                discoveryCalculation = this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow);
+                discoveryCalculation = (this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow)) as int;
                 node = this.costArray[column]![row]!;
                 node.pathFindingNodeCostInfoP.totalCostP = 0;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
@@ -177,7 +177,7 @@ class PathFinder extends GeographicPathFinderBase {
                             continue;
                         }
                         neighborInfo = neighbor.pathFindingNodeCostInfoP;
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP;
+                        calculatedCost = (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP) as int;
                         if (calculatedCost < neighborInfo.totalCostP || !this.openPriorityQueue.contains(neighbor)) {
                             neighborInfo.totalCostP = calculatedCost;
                             neighbor.parent = current;
@@ -206,7 +206,7 @@ class PathFinder extends GeographicPathFinderBase {
         final int sizeY = this.costArray[0]!.length;
         for (int column = 0; column < sizeX; column++) {
             for (int row = 0; row < sizeY; row++) {
-                discoveryCalculation = this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow);
+                discoveryCalculation = (this.mathUtil.abs(column - targetColumn) + this.mathUtil.abs(row - targetRow)) as int;
                 node = this.costArray[column]![row]!;
                 node.pathFindingNodeCostInfoP.totalCostP = 0;
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation;
@@ -242,7 +242,7 @@ class PathFinder extends GeographicPathFinderBase {
                             continue;
                         }
                         neighborInfo = neighbor.pathFindingNodeCostInfoP;
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP;
+                        calculatedCost = (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP) as int;
                         if (calculatedCost < neighborInfo.totalCostP || !this.openPriorityQueue.contains(neighbor)) {
                             neighborInfo.totalCostP = calculatedCost;
                             neighbor.parent = current;

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,7 +41,7 @@ class HighScoresHelperBase implements HighScoresHelperBaseInterface {
     
 
     @override
-    void setHighScoresArray(List<HighScores?> highScoresArrayP) {
+    void setHighScoresArray(dynamic highScoresArrayP) {
         if (highScoresArrayP != null) {
             final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.putF(StringMaker().append(commonStrings.START).appendint(highScoresArrayP.length).toString(), this, "setHighScoresArray");
@@ -64,7 +64,7 @@ class HighScoresHelperBase implements HighScoresHelperBaseInterface {
     
 
     @override
-    void setSelectedHighScores(HighScores selectedHighScores) {
+    void setSelectedHighScores(covariant HighScores selectedHighScores) {
     }
     
 

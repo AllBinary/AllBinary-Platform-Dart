@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -38,13 +38,13 @@ class HighScoresBase implements HighScoresFactoryInterface {
     
 
     @override
-    void fetchHighScores(GameInfo gameInfo, HighScoresResultsListener highScoresResultsListener) {
+    void fetchHighScores(covariant GameInfo gameInfo, covariant HighScoresResultsListener highScoresResultsListener) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    void fetchHighScoresPreload(GameInfo gameInfo, HighScoresResultsListener highScoresResultsListener, bool preload) {
+    void fetchHighScoresPreload(covariant GameInfo gameInfo, covariant HighScoresResultsListener highScoresResultsListener, bool preload) {
         throw JException('RuntimeException', '');
     }
     

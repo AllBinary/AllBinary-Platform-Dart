@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.input.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,9 +47,9 @@ class VirtualKeyboardEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final VirtualKeyboardEventListenerInterface virtualKeyboardEventListenerInterface = (eventListenerInterface as VirtualKeyboardEventListenerInterface);
-        virtualKeyboardEventListenerInterface.onVirtualKeyboardEvent((eventObject as VirtualKeyboardEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final VirtualKeyboardEventListenerInterface virtualKeyboardEventListenerInterface = ((eventListenerInterface as dynamic) as VirtualKeyboardEventListenerInterface);
+        virtualKeyboardEventListenerInterface.onVirtualKeyboardEvent(((eventObject as dynamic) as VirtualKeyboardEvent));
     }
     
 

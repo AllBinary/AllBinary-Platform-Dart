@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai
 
 import 'package:allbinary/allbinary_java.dart';
@@ -46,7 +46,7 @@ class NumberOnOwnGroupSequenceAIFactory {
         final List<int?> integerArray = NumberInSameGroupSequence.getInstance().NUMBER_ON_SAME_TEAM_SEQUENCE;
         final BasicArrayList list = BasicArrayListD();
         for (int index = 0; index < integerArray.length; index++) {
-            Object integerCanBeNull = hashtable.get(integerArray[index]!);
+            dynamic integerCanBeNull = hashtable.get(integerArray[index]!);
             if (integerCanBeNull == null) {
                 break;
             }

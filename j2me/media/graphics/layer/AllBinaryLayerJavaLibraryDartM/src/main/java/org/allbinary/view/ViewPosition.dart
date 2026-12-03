@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.view
 
 import 'package:allbinary/allbinary_java.dart';
@@ -60,13 +60,13 @@ class ViewPosition extends ViewPositionBase {
 
     @override
     int getX2() {
-        return this.getX() + this.allbinaryLayer.getWidth();
+        return (this.getX() + this.allbinaryLayer.getWidth()) as int;
     }
     
 
     @override
     int getY2() {
-        return this.getY() + this.allbinaryLayer.getHeight();
+        return (this.getY() + this.allbinaryLayer.getHeight()) as int;
     }
     
 
@@ -77,8 +77,8 @@ class ViewPosition extends ViewPositionBase {
     
 
     @override
-    void setAllbinaryLayer(Object allbinaryLayer) {
-        this.allbinaryLayer = (allbinaryLayer as AllBinaryLayer);
+    void setAllbinaryLayer(dynamic allbinaryLayer) {
+        this.allbinaryLayer = ((allbinaryLayer as dynamic) as AllBinaryLayer);
     }
 }
 

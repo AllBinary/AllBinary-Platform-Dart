@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.image.opengles
 
 import 'package:allbinary/allbinary_java.dart';
@@ -57,8 +57,8 @@ class OpenGLImageCache extends ImageCache {
     
 
     @override
-    void addListener(Object renderer) {
-        this.renderer = (renderer as AllBinaryRendererBase3);
+    void addListener(dynamic renderer) {
+        this.renderer = ((renderer as dynamic) as AllBinaryRendererBase3);
     }
     
 
@@ -66,7 +66,7 @@ class OpenGLImageCache extends ImageCache {
         this.gl = gl;
         {
             for (int index = this.list.size() - 1; index >= 0; index--) {
-                OpenGLESImage openGLESImage = ((this.list.objectArray[index] as OpenGLESImage));
+                OpenGLESImage openGLESImage = ((this.list.objectArray[index]! as OpenGLESImage));
                 if (openGLESImage != OpenGLESImage.NULL_OPENGL_IMAGE) {
                     openGLESImage.set(gl);
                 }
@@ -76,7 +76,7 @@ class OpenGLImageCache extends ImageCache {
     
 
     @override
-    Image createImage(String caller, int width, int height) {
+    Image createImage(covariant String caller, int width, int height) {
         int textureSize = width;
         if (height > width) {
             textureSize = height;
@@ -98,7 +98,7 @@ class OpenGLImageCache extends ImageCache {
     
 
     @override
-    Image createImageFromInputStream(Object key, InputStream inputStream) {
+    Image createImageFromInputStream(dynamic key, covariant InputStream inputStream) {
         final Image cachedImage = this.imageCache.getWithKey(key);
         final Image image = this.preResourceImageUtil.encapsulate(cachedImage);
         {
@@ -116,7 +116,7 @@ class OpenGLImageCache extends ImageCache {
     
 
     @override
-    void init(Image image) {
+    void init(covariant Image image) {
         try {
             {
                 if (this.list.contains(image)) {

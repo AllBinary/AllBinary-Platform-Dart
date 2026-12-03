@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -112,7 +112,7 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
             this.move(0, diffY);
         } else if (anchor == Graphics.VCENTER) {
             this.logUtil.putF("Center", this, "scrollY");
-            int diffY = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight()) / 2;
+            int diffY = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight()) ~/ 2;
             this.move(0, diffY);
         } else {
             throw JException('Exception', "No Such Anchor Supported");
@@ -193,9 +193,9 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         if (terrainTiledLayer.getHeight() > displayInfo.getLastHeight()) {
-            return terrainTiledLayer.getHeight() - displayInfo.getLastHeight();
+            return (terrainTiledLayer.getHeight() - displayInfo.getLastHeight()) as int;
         } else {
-            return displayInfo.getLastHeight() - terrainTiledLayer.getHeight() + terrainTiledLayer.getCellHeight();
+            return (displayInfo.getLastHeight() - terrainTiledLayer.getHeight() + terrainTiledLayer.getCellHeight()) as int;
         }
     }
     
@@ -204,9 +204,9 @@ class ScrollMapPlayerGameInput extends PlayerGameInput {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         if (terrainTiledLayer.getWidth() > displayInfo.getLastWidth()) {
-            return terrainTiledLayer.getWidth() - displayInfo.getLastWidth();
+            return (terrainTiledLayer.getWidth() - displayInfo.getLastWidth()) as int;
         } else {
-            return displayInfo.getLastWidth() - terrainTiledLayer.getWidth() + terrainTiledLayer.getCellWidth();
+            return (displayInfo.getLastWidth() - terrainTiledLayer.getWidth() + terrainTiledLayer.getCellWidth()) as int;
         }
     }
     

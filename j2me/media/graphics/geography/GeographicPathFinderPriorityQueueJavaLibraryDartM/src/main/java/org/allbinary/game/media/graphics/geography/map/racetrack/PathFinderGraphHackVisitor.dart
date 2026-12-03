@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.media.graphics.geography.map.racetrack
 
 import 'package:allbinary/allbinary_java.dart';
@@ -31,27 +31,27 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
     
 
     @override
-    void visit(Object graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
+    void visit(dynamic graph, covariant BasicArrayList startPathFindingNodeList, covariant BasicArrayList endPathFindingNodeList) {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
         this.fixOverPassEdges(graph);
     }
     
 
-    void fixStart(Object graph, BasicArrayList startPathFindingNodeList) {
+    void fixStart(dynamic graph, BasicArrayList startPathFindingNodeList) {
     }
     
 
-    void fixEnd(Object graph, BasicArrayList endPathFindingNodeList) {
+    void fixEnd(dynamic graph, BasicArrayList endPathFindingNodeList) {
     }
     
 
-    void fixOverPassEdges(Object graph) {
+    void fixOverPassEdges(dynamic graph) {
     }
     
 
     @override
-    void fixPath(BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList, BasicArrayList pathList) {
+    void fixPath(covariant BasicArrayList startPathFindingNodeList, covariant BasicArrayList endPathFindingNodeList, covariant BasicArrayList pathList) {
     }
     
 
@@ -60,7 +60,7 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
     
 
     @override
-    bool isValid(Object graphPath) {
+    bool isValid(dynamic graphPath) {
         return false;
     }
 }

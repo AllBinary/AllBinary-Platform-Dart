@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.building
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,13 +37,13 @@ class SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactory {
     
 
     @override
-    int getEfficiencyPerLevel(BuildingLayer buildingLayer) {
+    int getEfficiencyPerLevel(covariant BuildingLayer buildingLayer) {
         return 0;
     }
     
 
     @override
-    DamageFloaters getDamageFloaters(BuildingLayer buildingLayer) {
+    DamageFloaters getDamageFloaters(covariant BuildingLayer buildingLayer) {
         final DamageFloaters damageFloaters = DamageFloaters.getInstance();
         this.damageFloatersPaintableInterface = damageFloaters;
         return damageFloaters;
@@ -51,7 +51,7 @@ class SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactory {
     
 
     @override
-    Paintable getHealthBar(BuildingLayer buildingLayer) {
+    Paintable getHealthBar(covariant BuildingLayer buildingLayer) {
         return NullPaintable.getInstance();
     }
     
@@ -63,7 +63,7 @@ class SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactory {
     
 
     @override
-    TrackingEvent getTrackingEvent(BuildingLayer buildingLayer) {
+    TrackingEvent getTrackingEvent(covariant BuildingLayer buildingLayer) {
         return TrackingEvent(TrackingEventHandler.getInstance());
     }
 }

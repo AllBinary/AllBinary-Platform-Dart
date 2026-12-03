@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -90,7 +90,7 @@ class GameCanvasInputProcessor extends InputProcessor {
     
 
     @override
-    void keyReleasedByDevice(Canvas canvas, int keyCode, int deviceId) {
+    void keyReleasedByDevice(covariant Canvas canvas, int keyCode, int deviceId) {
         this.removeGameKeyEvent(canvas, keyCode, deviceId, false);
     }
     
@@ -99,7 +99,7 @@ class GameCanvasInputProcessor extends InputProcessor {
         try {
             final GameKey gameKey = this.inputToGameKeyMapping.getInstanceForCanvas(canvas, keyCode);
             if (!identical(gameKey, this.NONE)) {
-                final GameKeyEventSourceInterface gameKeyEventSourceInterface = (canvas as GameKeyEventSourceInterface);
+                final GameKeyEventSourceInterface gameKeyEventSourceInterface = ((canvas as dynamic) as GameKeyEventSourceInterface);
                 final GameKeyEvent gameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey);
                 this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
                 this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);

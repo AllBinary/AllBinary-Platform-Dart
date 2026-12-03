@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.input.motion.gesture.observer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,9 +37,9 @@ class ScrolledMotionGesturesHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final BaseMotionGestureEventListener baseMotionGestureEventListener = (eventListenerInterface as BaseMotionGestureEventListener);
-        baseMotionGestureEventListener.onScrolledMotionGestureEvent((eventObject as MotionGestureEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final BaseMotionGestureEventListener baseMotionGestureEventListener = ((eventListenerInterface as dynamic) as BaseMotionGestureEventListener);
+        baseMotionGestureEventListener.onScrolledMotionGestureEvent(((eventObject as dynamic) as MotionGestureEvent));
     }
 }
 

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,16 +47,16 @@ class ImageCache extends ImageCacheBase {
     }
     
 
-    void addListener(Object renderer) {
+    void addListener(dynamic renderer) {
     }
     
 
-    int getIndex(Object key) {
+    int getIndex(dynamic key) {
         final GDResources gdResources = GDResources.getInstance();
         final List<String?> resourceStringArray = gdResources.resourceStringArray;
         final int size = resourceStringArray.length;
         for (int index = 0; index < size; index++) {
-            if (identical(resourceStringArray[index]!, key)) {
+            if (resourceStringArray[index]! == key) {
                 return index;
             }
         }
@@ -66,7 +66,7 @@ class ImageCache extends ImageCacheBase {
     
 
     @override
-    Image get(String caller, int width, int height) {
+    Image get(covariant String caller, int width, int height) {
         int foundIndex = this.getIndexWH(width, height);
         Image image = this.getFromAvailable(foundIndex, width, height);
         if (image == NullImage.NULL_IMAGE) {
@@ -92,11 +92,11 @@ class ImageCache extends ImageCacheBase {
     
 
     @override
-    Image getWithKey(Object key) {
+    Image getWithKey(dynamic key) {
         Image image = this.getImage(key);
         if (image == NullImage.NULL_IMAGE) {
             final ResourceUtil resourceUtil = ResourceUtil.getInstance();
-            final InputStream resourceInputStream = resourceUtil.getResourceAsStream((key as String));
+            final InputStream resourceInputStream = resourceUtil.getResourceAsStream(((key as dynamic) as String));
             if (resourceInputStream == null) {
                 throw JException('RuntimeException', StringMaker().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString1(key)).toString());
             }

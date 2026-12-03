@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,7 +48,7 @@ class PolygonRasterizer {
             minY = 0;
         }
         if (maxY >= height) {
-            maxY = height - 1;
+            maxY = (height - 1) as int;
         }
         List<int> scanlineX = List<int>.filled(numPoints, 0);
         for (int scanY = minY; scanY <= maxY; scanY++) {
@@ -75,7 +75,7 @@ class PolygonRasterizer {
                     }
                 }
             }
-            for (int i = 0; i < intersectCount; i += 2) {
+            for (int i = 0; i < intersectCount; i += (2) as int) {
                 if (i + 1 >= intersectCount) {
                     break;
                 }
@@ -85,7 +85,7 @@ class PolygonRasterizer {
                     startX = 0;
                 }
                 if (endX >= width) {
-                    endX = width - 1;
+                    endX = (width - 1) as int;
                 }
                 int rowOffset = scanY * width;
                 for (int pixelX = startX; pixelX <= endX; pixelX++) {

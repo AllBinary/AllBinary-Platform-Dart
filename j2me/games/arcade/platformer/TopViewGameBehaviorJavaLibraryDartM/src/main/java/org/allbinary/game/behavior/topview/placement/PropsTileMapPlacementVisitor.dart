@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.behavior.topview.placement
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,7 +40,7 @@ class PropsTileMapPlacementVisitor extends TileMapPlacementVisitor {
     
 
     @override
-    void visit(TiledMap lastMap, List<List<int>?> mapData) {
+    void visit(covariant TiledMap lastMap, covariant List<List<int>?> mapData) {
         final int layerIndex = 0;
         final TileLayer tileLayer = ((lastMap.getLayer(layerIndex) as TileLayer));
         final List<List<int>?> mapArray = tileLayer.getMapArray();

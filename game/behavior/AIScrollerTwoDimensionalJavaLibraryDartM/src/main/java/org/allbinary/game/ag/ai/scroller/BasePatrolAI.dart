@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai.scroller
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,7 +65,7 @@ class BasePatrolAI extends BasicAI {
     void updateTotalDistance() {
         final VelocityInterfaceCompositeInterface velocityInterfaceCompositeInterface = (this.getOwnerLayerInterface() as VelocityInterfaceCompositeInterface);
         final BasicVelocityProperties velocityProperties = velocityInterfaceCompositeInterface.getVelocityProperties();
-        this.xTotalDistance += velocityProperties.getVelocityXBasicDecimalP().getScaled();
+        this.xTotalDistance += (velocityProperties.getVelocityXBasicDecimalP().getScaled()) as int;
     }
     
 

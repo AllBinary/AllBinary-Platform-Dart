@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.thread
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,17 +26,17 @@ class ThreadObjectUtil {
     }
     
 
-    void notifyObject(Object anyType) {
+    void notifyObject(dynamic anyType) {
         anyType.notify();
     }
     
 
-    void waitObject(Object anyType) {
+    void waitObject(dynamic anyType) {
         anyType.wait();
     }
     
 
-    void waitObjectFor(Object anyType, int delay) {
+    void waitObjectFor(dynamic anyType, int delay) {
         TsUtil.getInstance().waitFor(anyType, delay);
     }
     

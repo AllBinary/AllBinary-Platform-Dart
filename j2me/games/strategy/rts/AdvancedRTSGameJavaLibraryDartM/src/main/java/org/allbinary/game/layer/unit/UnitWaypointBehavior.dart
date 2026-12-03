@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.unit
 
 import 'package:allbinary/allbinary_java.dart';
@@ -107,13 +107,13 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onWaypointEvent(RTSLayerEvent event) {
+    void onWaypointEvent(covariant RTSLayerEvent event) {
         final AdvancedRTSGameLayer advancedRTSGameLayer = (event.getRtsLayer() as AdvancedRTSGameLayer);
         this.associatedAdvancedRTSGameLayer.waypointLogHelperP.onWaypointEvent(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
         if (this.associatedAdvancedRTSGameLayer.isSelected()) {
@@ -230,7 +230,7 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
             return true;
         }
         if (this.repeatedToLong.isTimeTNT()) {
-            final String message = "Repeating too long: " + jstr(this.getMovementLogicAsString());
+            final String message = "Repeating too long: " + this.getMovementLogicAsString();
             ForcedLogUtil.log(message, this.associatedAdvancedRTSGameLayer);
         }
         return false;
@@ -267,7 +267,7 @@ class UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEvent
     
 
     @override
-    void setWaypointPathsList(BasicArrayList waypointPathsList) {
+    void setWaypointPathsList(covariant BasicArrayList waypointPathsList) {
         this.waypointPathsListP = waypointPathsList;
     }
     

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,7 +32,7 @@ class PCGameInputMapping extends PersistentInputMapping {
     
 
     @override
-    void init(AbeClientInformationInterface abeClientInformation) {
+    void init(covariant AbeClientInformationInterface abeClientInformation) {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT);
         PCKeyFactory.getInstance();
         super.init(abeClientInformation);
@@ -44,7 +44,7 @@ class PCGameInputMapping extends PersistentInputMapping {
     
 
     @override
-    bool isDelete(Input input) {
+    bool isDelete(covariant Input input) {
         if (input == PCKeyFactory.getInstance().DEL) {
             return true;
         } else {
@@ -54,7 +54,7 @@ class PCGameInputMapping extends PersistentInputMapping {
     
 
     @override
-    bool isSystemInput(Input input) {
+    bool isSystemInput(covariant Input input) {
         return false;
     }
 }

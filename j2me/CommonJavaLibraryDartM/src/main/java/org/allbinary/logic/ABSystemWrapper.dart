@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic
 
 import 'package:allbinary/allbinary_java.dart';
@@ -27,7 +27,7 @@ class ABSystemWrapper {
     }
     
 
-    void arraycopy(Object src, int srcPos, Object dest, int destPos, int length) {
+    void arraycopy(dynamic src, int srcPos, dynamic dest, int destPos, int length) {
         JSystem.arraycopy(src, srcPos, dest, destPos, length);
     }
     

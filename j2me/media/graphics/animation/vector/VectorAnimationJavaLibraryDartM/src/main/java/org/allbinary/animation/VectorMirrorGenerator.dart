@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -76,7 +76,7 @@ class VectorMirrorGenerator {
                 pointsBasicArrayList.add(pointBasicArrayList);
             }
             for (int index = 0; index < points.length; index++) {
-                pointsBasicArrayList.add(this.getInstance2((pointsBasicArrayList.objectArray[index]! as BasicArrayList), width));
+                pointsBasicArrayList.add(this.getInstance2$2$BasicArrayList_I((pointsBasicArrayList.objectArray[index]! as BasicArrayList), width));
             }
             List<List<List<int>?>?> newPoints = this.vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList);
             return newPoints;

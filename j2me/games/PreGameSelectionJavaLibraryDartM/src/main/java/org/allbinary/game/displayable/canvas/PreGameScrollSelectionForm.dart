@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,7 +32,24 @@ class PreGameScrollSelectionForm extends ScrollCurrentSelectionForm {
     }
     
 
-    void init(Rectangle rectangle) {
+    @override
+    void init([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p0, jnone) && identical(p1, jnone) && p0 is Rectangle) {
+            this.init$1(p0);
+            return;
+        }
+        if (!identical(p1, jnone) && p0 is Rectangle) {
+            this.init$2(p0, p1);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'init');
+    }
+
+    dynamic init$2(dynamic p0, dynamic p1) {
+        return super.init(p0, p1);
+    }
+
+    void init$1(Rectangle rectangle) {
         super.init(rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM);
     }
 }

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,8 +32,8 @@ class ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation {
     }
     
 
-    static ImageArrayRotationAnimation createAnimation(Object anyType, AnimationBehavior animationBehavior) {
-        final ImageArrayRotationAnimationInfo imageRotationAnimationInfo = (anyType as ImageArrayRotationAnimationInfo);
+    static ImageArrayRotationAnimation createAnimation(dynamic anyType, AnimationBehavior animationBehavior) {
+        final ImageArrayRotationAnimationInfo imageRotationAnimationInfo = ((anyType as dynamic) as ImageArrayRotationAnimationInfo);
         return ImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), animationBehavior);
     }
     
@@ -55,7 +55,7 @@ class ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation {
     
 
     @override
-    void setImageArray(List<Image?> imageArray) {
+    void setImageArray(covariant List<Image?> imageArray) {
         super.setImageArray(imageArray);
         this.angleInfo.adjustAngle(0);
     }

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.paint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -72,7 +72,7 @@ class AboutPaintable extends Paintable implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.charHeight = font.getHeight();
         this.aboutBeginWidth = (font.stringWidth(this.ABOUT) >> 1);
@@ -94,7 +94,7 @@ class AboutPaintable extends Paintable implements UpdateMyFontInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final int halfWidth = this.displayInfoSingleton.getLastHalfWidth();
         graphics.drawString(this.ABOUT, halfWidth - this.aboutBeginWidth, 2 * this.charHeight, this.anchor);

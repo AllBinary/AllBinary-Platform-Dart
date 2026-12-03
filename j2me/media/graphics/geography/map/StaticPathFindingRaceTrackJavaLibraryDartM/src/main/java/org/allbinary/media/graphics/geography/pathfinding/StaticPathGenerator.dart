@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.pathfinding
 
 import 'package:allbinary/allbinary_java.dart';
@@ -53,7 +53,7 @@ class StaticPathGenerator implements PathGeneratorInterface {
     }
     
 
-    void init(Object geographicMapInterface, int totalPaths) {
+    void init(dynamic geographicMapInterface, int totalPaths) {
     }
     
 
@@ -72,7 +72,7 @@ class StaticPathGenerator implements PathGeneratorInterface {
     
 
     @override
-    BasicArrayList createList(BasicGeographicMap geographicMapInterface, GeographicMapCellHistory geographicMapCellHistory, PathFindingInfo pathFindingInfo, int totalPaths) {
+    BasicArrayList createList(covariant BasicGeographicMap geographicMapInterface, covariant GeographicMapCellHistory geographicMapCellHistory, covariant PathFindingInfo pathFindingInfo, int totalPaths) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
         try {
             final PathCacheFactory pathCacheFactory = PathCacheFactory.getInstance();

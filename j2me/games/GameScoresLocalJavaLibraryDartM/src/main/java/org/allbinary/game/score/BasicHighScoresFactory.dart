@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,14 +43,14 @@ class BasicHighScoresFactory extends HighScoresBase {
     
 
     @override
-    void fetchHighScores(GameInfo gameInfo, HighScoresResultsListener highScoresResultsListener) {
+    void fetchHighScores(covariant GameInfo gameInfo, covariant HighScoresResultsListener highScoresResultsListener) {
         this.logUtil.putF("Getting Local HighScores", this, this.FETCH);
         this.fetchHighScoresPreload(gameInfo, highScoresResultsListener, true);
     }
     
 
     @override
-    void fetchHighScoresPreload(GameInfo gameInfo, HighScoresResultsListener highScoresResultsListener, bool preload) {
+    void fetchHighScoresPreload(covariant GameInfo gameInfo, covariant HighScoresResultsListener highScoresResultsListener, bool preload) {
         try {
             this.highScoresArray[0] = RecordStoreHighScores.getInstance6(this.abeClientInformation, gameInfo, this.TOP, this.PERSONAL_HIGH_SCORES, this.SCORES, ScoreComparator(true));
             highScoresResultsListener.setHighScoresArray(this.highScoresArray);

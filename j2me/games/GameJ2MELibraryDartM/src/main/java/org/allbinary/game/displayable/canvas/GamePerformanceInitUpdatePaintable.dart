@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -51,7 +51,7 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements 
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.defaultStringWidth = MyFontProcessor.defaultStringWidth(font, 2);
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -70,7 +70,7 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements 
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         graphics.setColor(this.RED);
         late List<int> charArray;
@@ -78,7 +78,7 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements 
         int size2 = 0;
         int size3 = 0;
         final int size = this.baseRefreshHelperCharArray.length - 2;
-        for (int index = size; index >= 0; index -= 2) {
+        for (int index = size; index >= 0; index -= (2) as int) {
             charArray = this.baseRefreshHelperCharArray[index]!;
             charArray2 = this.baseRefreshHelperCharArray[index + 1]!;
             size2 = charArray.length;

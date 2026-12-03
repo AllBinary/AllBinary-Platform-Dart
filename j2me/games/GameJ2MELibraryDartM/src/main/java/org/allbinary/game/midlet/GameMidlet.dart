@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.midlet
 
 import 'package:allbinary/allbinary_java.dart';
@@ -296,7 +296,7 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
             gameAdState.getAdvertisements().startAll();
             final String START_APP = "startApp";
             this.logUtil.putF(this.commonStrings.START, this, START_APP);
-            final Object gameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface;
+            final dynamic gameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface;
             if (gameCanvasRunnableInterface == NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
                 this.gameMidletStateFactory.setCurrentGameState(this.gameStateFactory.NO_GAME_STATE);
                 this.setDemo();
@@ -320,7 +320,7 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
     
 
     @override
-    void commandAction(Command command, Displayable displayable) {
+    void commandAction(dynamic command, dynamic displayable) {
         try {
             String displayableAsString = this.NO_DISPLAYABLE;
             if (displayable != null) {
@@ -333,14 +333,14 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
             PreLogUtil.put(StringMaker().append(this.COMMAND_NAME).append(label).append(this.DISPLAYABLE).append(displayableAsString).toString(), this, this.COMMAND_ACTION);
             final GameCommandsFactory gameCommandsFactory = GameCommandsFactory.getInstance();
             final GameCanvasRunnableInterface allbinaryGameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface;
-            final Object gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface;
+            final dynamic gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface;
             if (command == gameCommandsFactory.SHOW_GAME_CANVAS) {
                 if (this.getDisplay().getCurrent() != gameCanvasRunnableInterface && allbinaryGameCanvasRunnableInterface.getType() != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE.getType()) {
                     this.setDisplay((gameCanvasRunnableInterface as Displayable));
                 }
                 this.unPauseAppBackground(false);
             } else if (command == gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS) {
-                final MenuListener menuListener = (displayable as MenuListener);
+                final MenuListener menuListener = ((displayable as dynamic) as MenuListener);
                 menuListener.close();
                 this.setDisplay((gameCanvasRunnableInterface as Displayable));
                 this.unPauseAppBackground(false);
@@ -379,7 +379,7 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
             } else if (command == gameCommandsFactory.QUIT_COMMAND) {
                 if (this.gameStartTimeHelper.isTimeTNT()) {
                     if ((displayable is HighScoreTextBox)) {
-                        final MenuListener menuListener = (displayable as MenuListener);
+                        final MenuListener menuListener = ((displayable as dynamic) as MenuListener);
                         menuListener.close();
                     }
                     this.stopGameCanvasRunnableInterface();
@@ -395,7 +395,7 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
                 this.setDisplay(displayable);
             } else if (command == gameCommandsFactory.SET_MENU_DISPLAYABLE) {
                 this.pauseAppBackground(false);
-                final MenuListener menuListener = (displayable as MenuListener);
+                final MenuListener menuListener = ((displayable as dynamic) as MenuListener);
                 menuListener.open();
                 this.setDisplay(displayable);
             } else if (command == gameCommandsFactory.START_TRACE) {
@@ -431,7 +431,7 @@ class GameMidlet extends ProgressMidlet implements CommandListener {
             } else if (command == HighScoreCommands.getInstance().DISPLAY) {
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, this.createHighScoresCanvas());
             } else if (command == GameInputMappingInstructionsCanvas.CLOSE) {
-                final MenuListener menuListener = (displayable as MenuListener);
+                final MenuListener menuListener = ((displayable as dynamic) as MenuListener);
                 menuListener.close();
                 this.commandAction(GameInputMappingCanvas.DISPLAY, NullCanvas.NULL_CANVAS);
             } else if (command == GameInputMappingCanvas.DISPLAY) {

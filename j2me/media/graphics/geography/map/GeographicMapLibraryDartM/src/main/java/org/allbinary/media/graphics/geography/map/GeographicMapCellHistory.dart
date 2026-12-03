@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -63,7 +63,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     this.totalVisited = 0;
     this.halfWidth = 0;
     this.fontHeight = 0;
-    this.RED = (BasicColorFactory.getInstance().RED).toInt();
+    this.RED = BasicColorFactory.getInstance().RED.intValue();
     }
     
 
@@ -76,7 +76,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -89,7 +89,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
     
 
     int getTotalNotVisited() {
-        return this.getSize() - this.totalVisited;
+        return (this.getSize() - this.totalVisited) as int;
     }
     
 
@@ -232,7 +232,7 @@ class GeographicMapCellHistory implements UpdateMyFontInterface {
 
     bool isPortionVisited(BasicDecimal basicDecimal) {
         final int size = this.getSize();
-        final int numberRequired = (size << basicDecimal.getScaledFactor()) ~/ basicDecimal.getUnscaled();
+        final int numberRequired = (size << basicDecimal.getScaledFactor()) ~/ (basicDecimal.getUnscaled()).toSigned(32);
         final int numberNotVisited = this.getSize() - 1 - this.totalVisited;
         if (size - numberNotVisited > numberRequired) {
             return true;

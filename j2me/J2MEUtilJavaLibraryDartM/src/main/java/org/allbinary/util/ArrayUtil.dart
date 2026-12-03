@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.util
 
 import 'package:allbinary/allbinary_java.dart';
@@ -115,7 +115,7 @@ class ArrayUtil {
         for (int y = 0; y <= length ~/ 2; y++) {
             for (int x = 0; x < width; x++) {
                 rowIndex = ((length - y) * width);
-                index = x + (y * width);
+                index = (x + (y * width)) as int;
                 temp = intArray[index];
                 intArray[index] = intArray[rowIndex + x];
                 intArray[rowIndex + x] = temp;

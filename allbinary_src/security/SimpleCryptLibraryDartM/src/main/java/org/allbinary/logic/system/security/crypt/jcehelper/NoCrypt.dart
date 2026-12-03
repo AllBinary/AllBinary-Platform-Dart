@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.system.security.crypt.jcehelper
 
 import 'package:allbinary/allbinary_java.dart';
@@ -23,13 +23,13 @@ class NoCrypt implements CryptInterface {
     
 
     @override
-    List<int> encrypt(List<int> array) {
+    List<int> encrypt(covariant List<int> array) {
         return array;
     }
     
 
     @override
-    List<int> decrypt(List<int> array) {
+    List<int> decrypt(covariant List<int> array) {
         return array;
     }
 }

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.waypoint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -62,7 +62,7 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
     }
     
@@ -72,7 +72,7 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
     
 
     @override
-    PathFindingInfo getPathFindingInfo(GeographicMapCellPosition geographicMapCellPosition) {
+    PathFindingInfo getPathFindingInfo(covariant GeographicMapCellPosition geographicMapCellPosition) {
         final GeographicMapCellPosition startGeographicMapCellPosition = geographicMapCellPosition;
         final GeographicMapCellPosition endGeographicMapCellPosition = this.getEndGeographicMapCellPosition(startGeographicMapCellPosition);
         if (endGeographicMapCellPosition == null) {
@@ -100,7 +100,7 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
     
 
     @override
-    BasicArrayList getPathsList(GeographicMapCellPosition geographicMapCellPosition, PathFindingInfo pathFindingInfo, MultipassState multipassState) {
+    BasicArrayList getPathsList(covariant GeographicMapCellPosition geographicMapCellPosition, dynamic pathFindingInfo, covariant MultipassState multipassState) {
         try {
             if (pathFindingInfo == null) {
                 this.logUtil.putF("pathFindingInfo: " + jstr(pathFindingInfo), this, "getPathsList");
@@ -143,13 +143,13 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onBuildingEvent(RTSLayerEvent event) {
+    void onBuildingEvent(covariant RTSLayerEvent event) {
     }
     
 
@@ -160,8 +160,8 @@ class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEventList
     
 
     @override
-    void visit(PathFindingLayerInterface unitLayer) {
-        if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
+    void visit(covariant PathFindingLayerInterface unitLayer) {
+        if (unitLayer.getGroupInterface()[0]! != this.ownerLayer.getGroupInterface()[0]!) {
             return;
         }
         final int size = this.getConnectedWaypointList().size();

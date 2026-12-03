@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,9 +40,9 @@ class ImageArrayRotationAnimationPool extends BasicArrayListResetablePool {
     
 
     @override
-    CacheableInterface remove(Object key) {
+    CacheableInterface remove(dynamic key) {
         final CacheableInterface cacheableInterface = super.remove(key);
-        final ImageArrayRotationAnimationInfo allBinaryImageRotationAnimationInfo = (key as ImageArrayRotationAnimationInfo);
+        final ImageArrayRotationAnimationInfo allBinaryImageRotationAnimationInfo = ((key as dynamic) as ImageArrayRotationAnimationInfo);
         final ImageArrayRotationAnimationCacheable imageArrayRotationAnimationCacheable = ((cacheableInterface as ImageArrayRotationAnimationCacheable));
         imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray());
         return cacheableInterface;

@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -69,7 +69,7 @@ class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implemen
     
 
     @override
-    void init(Rectangle rectangle, FormType formType) {
+    void init(covariant Rectangle rectangle, covariant FormType formType) {
         super.init(rectangle, formType);
         final FormTypeFactory formTypeFactory = FormTypeFactory.getInstance();
         if (formType == formTypeFactory.HORIZONTAL_FORM) {
@@ -84,7 +84,7 @@ class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implemen
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -113,7 +113,7 @@ class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implemen
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         try {
             this.myFontProcessor.process(graphics);
             final int start = this.getStartIndex();

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.thread
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,7 +65,7 @@ class ThreadFactoryUtil {
         final CommonStrings commonStrings = CommonStrings.getInstance();
         if (J2MEUtil.isHTML()) {
             if (type == DemoCanvas.TYPE || type == AllBinaryGameCanvas.TYPE) {
-                final RunnableCanvasSingleThreadStartRunnable demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable((runnable as RunnableCanvas));
+                final RunnableCanvasSingleThreadStartRunnable demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable(((runnable as dynamic) as RunnableCanvas));
                 PreLogUtil.put(StringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil.getInstance().toString1(runnable)).toString(), this, commonStrings.CONSTRUCTOR);
                 final ThreadPool primaryThreadPool = PrimaryThreadPool.getInstance();
                 primaryThreadPool.runTask(demoGameSingleThreadStartRunnable);

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 import 'package:allbinary/allbinary_java.dart';
@@ -63,7 +63,7 @@ class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPosition
     
 
     @override
-    void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface) {
+    void update(covariant AllBinaryGameLayerManager allBinaryGameLayerManager, covariant BasicGeographicMap geographicMapInterface) {
         super.update(allBinaryGameLayerManager, geographicMapInterface);
         AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         this.cellWidth = tiledLayer.getCellWidth() ~/ this.cellsPerRowOrColumn;
@@ -72,7 +72,7 @@ class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPosition
     
 
     @override
-    void drop(AllBinaryLayerManager allBinaryLayerManager, int index) {
+    void drop(covariant AllBinaryLayerManager allBinaryLayerManager, int index) {
         GeographicMapCellPosition geographicMapCellPosition = (this.list.get(index) as GeographicMapCellPosition);
         GPoint point = geographicMapCellPosition.getPoint();
         int randomCell = this.myRandomFactory.getAbsoluteNextInt(this.totalCells);

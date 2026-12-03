@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration
 
 import 'package:allbinary/allbinary_java.dart';
@@ -130,7 +130,7 @@ class GameConfigurationUtil {
     void updateCompetitionValue() {
         this.logUtil.putF(this.commonStrings.START, this, "updateCompetitionValue");
         GameConfigurationCentral gameConfigurationCentral = GameConfigurationCentral.getInstance();
-        this.COMPETITION_VALUE = (gameConfigurationCentral.COLLIDE_DAMAGE.getValue()).toInt() + (gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()).toInt();
+        this.COMPETITION_VALUE = ((gameConfigurationCentral.COLLIDE_DAMAGE.getValue()).toInt() + (gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()).toInt() + (gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()).toInt()) as int;
         this.COMPETITION_VALUE = (this.COMPETITION_VALUE >> 2);
     }
     

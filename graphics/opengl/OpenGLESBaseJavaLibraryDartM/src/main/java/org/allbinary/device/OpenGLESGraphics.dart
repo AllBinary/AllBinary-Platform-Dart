@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.device
 
 import 'package:allbinary/allbinary_java.dart';
@@ -34,7 +34,7 @@ class OpenGLESGraphics extends Graphics implements OpenGLSurfaceChangedInterface
     
 
     @override
-    void set(GL gl) {
+    void set(covariant GL gl) {
     }
     
 
@@ -60,7 +60,7 @@ class OpenGLESGraphics extends Graphics implements OpenGLSurfaceChangedInterface
     
 
     @override
-    void setFontDebug(Font font, FontDebugBase fontDebug) {
+    void setFontDebug(covariant Font font, covariant FontDebugBase fontDebug) {
         throw JException('RuntimeException', '');
     }
 }

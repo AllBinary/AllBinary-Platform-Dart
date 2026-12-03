@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.thread
 
 import 'package:allbinary/allbinary_java.dart';
@@ -36,24 +36,24 @@ class PathFindingThreadPool extends ThreadPool {
     
 
     @override
-    void runTaskWithPriority(PriorityRunnable task) {
+    void runTaskWithPriority(covariant PriorityRunnable task) {
         super.runTaskWithPriority(task);
     }
     
 
     @override
-    void runTask(Runnable task) {
+    void runTask(covariant Runnable task) {
         super.runTask(task);
     }
     
 
     @override
-    void startTask(Runnable task) {
+    void startTask(covariant Runnable task) {
     }
     
 
     @override
-    void completedTask(Runnable task) {
+    void completedTask(covariant Runnable task) {
     }
 }
 

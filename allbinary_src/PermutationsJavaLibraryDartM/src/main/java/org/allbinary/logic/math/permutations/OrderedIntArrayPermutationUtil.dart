@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.math.permutations
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,11 +47,11 @@ class OrderedIntArrayPermutationUtil {
         int length = data.length;
         int i = length - 1;
         while (data[i - 1] >= data[i]) {
-            i = i - 1;
+            i = (i - 1) as int;
         }
         int j = length;
         while (data[j - 1] <= data[i - 1]) {
-            j = j - 1;
+            j = (j - 1) as int;
         }
         this.swap(data, i - 1, j - 1);
         i++;
@@ -75,7 +75,7 @@ class OrderedIntArrayPermutationUtil {
         int temp = 1;
         if (dataLength > 1) {
             for (int i = 1; i <= dataLength; i++) {
-                temp *= i;
+                temp *= (i) as int;
             }
         }
         return temp;

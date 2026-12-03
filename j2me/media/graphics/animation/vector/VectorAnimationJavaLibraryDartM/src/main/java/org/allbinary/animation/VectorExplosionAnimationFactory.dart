@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,8 +47,8 @@ class VectorExplosionAnimationFactory implements ProceduralAnimationInterfaceFac
     
 
     @override
-    Animation getInstanceAnimation(Animation animationInterface) {
-        final VectorAnimationInterface vectorRotationAnimationInterface = (animationInterface as VectorAnimationInterface);
+    Animation getInstanceAnimation(covariant Animation animationInterface) {
+        final VectorAnimationInterface vectorRotationAnimationInterface = ((animationInterface as dynamic) as VectorAnimationInterface);
         final int frame = vectorRotationAnimationInterface.getFrame();
         final List<List<int>?> framePoints = vectorRotationAnimationInterface.getPoints(frame);
         final List<List<List<int>?>?> points = this.vectorExplosionGenerator.getInstance3(framePoints, 6, this.vectorExplosionGenerator.ROTATION);

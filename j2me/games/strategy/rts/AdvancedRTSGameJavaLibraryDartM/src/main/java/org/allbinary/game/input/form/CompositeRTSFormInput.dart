@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -58,9 +58,9 @@ class CompositeRTSFormInput extends RTSFormInput {
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         final int size = this.rtsFormInputArray.length;
         for (int index = 0; index < size; index++) {
@@ -70,7 +70,7 @@ class CompositeRTSFormInput extends RTSFormInput {
     
 
     @override
-    void processAtPoint(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point) {
+    void processAtPoint(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant GPoint point) {
         ScrollSelectionForm scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm();
         int index = scrollSelectionForm.getSelectedIndexForPoint(point);
         if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
@@ -84,9 +84,9 @@ class CompositeRTSFormInput extends RTSFormInput {
     
 
     @override
-    void processGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index) {
+    void processGameSpecific(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant ABCustomItem item, int index) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(jstr(CommonLabels.getInstance().INDEX_LABEL + index) + " > " + jstr(this.itemIndex[0]), this, commonStrings.PROCESS);
+        this.logUtil.putF(CommonLabels.getInstance().INDEX_LABEL + jstr(index) + " > " + jstr(this.itemIndex[0]), this, commonStrings.PROCESS);
         if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
             if (this.getSelectedStickyItemIndex() <= this.itemIndex[0]) {
                 this.rtsFormInputArray[0]!.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
@@ -98,13 +98,13 @@ class CompositeRTSFormInput extends RTSFormInput {
     
 
     @override
-    bool processSticky(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point) {
+    bool processSticky(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant GPoint point) {
         return this.rtsFormInputArray[0]!.processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
     }
     
 
     @override
-    void processStickyGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index) {
+    void processStickyGameSpecific(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant ABCustomItem item, int index) {
         this.rtsFormInputArray[0]!.processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);
     }
     
@@ -134,7 +134,7 @@ class CompositeRTSFormInput extends RTSFormInput {
     
 
     @override
-    void setSelectedStickyItem(ABCustomItem selectedStickyItem) {
+    void setSelectedStickyItem(covariant ABCustomItem selectedStickyItem) {
         this.rtsFormInputArray[0]!.setSelectedStickyItem(selectedStickyItem);
     }
 }

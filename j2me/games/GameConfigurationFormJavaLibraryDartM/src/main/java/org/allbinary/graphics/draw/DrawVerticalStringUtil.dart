@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.draw
 
 import 'package:allbinary/allbinary_java.dart';
@@ -61,12 +61,12 @@ class DrawVerticalStringUtil {
         this.charHeight = font.getHeight();
         this.offsetY = 0;
         if (J2MEUtil.isHTML()) {
-            this.charHeight += 1;
+            this.charHeight += (1) as int;
         } else if (openGLFeatureUtil.isAnyThreed()) {
-            this.charHeight += 2;
+            this.charHeight += (2) as int;
             if (AndroidUtil.isAndroid()) {
             } else {
-                this.offsetY = 2 + (this.charHeight * 2 ~/ 3);
+                this.offsetY = (2 + (this.charHeight * 2 ~/ 3)) as int;
             }
         }
         final int size = string.length;
@@ -113,7 +113,7 @@ class DrawVerticalStringUtil {
                 int width = graphics.getFont().stringWidth(string);
                 int minTotalLines = 1;
                 if (width > maxWidth) {
-                    minTotalLines = (width ~/ maxWidth) + 1;
+                    minTotalLines = ((width ~/ maxWidth) + 1) as int;
                 }
                 int linePortion = string.length ~/ minTotalLines;
                 int offset = 0;
@@ -121,10 +121,10 @@ class DrawVerticalStringUtil {
                 int size = string.length;
                 while (offset < size) {
                     if (offset + currentLength > size) {
-                        currentLength = size - offset;
+                        currentLength = (size - offset) as int;
                     }
                     if (offset + currentLength != size) {
-                        while (currentLength > 0 && stringArray[index]!.codeUnitAt(offset + currentLength) != " ".codeUnitAt(0)) {
+                        while (currentLength > 0 && stringArray[index]!.codeUnitAt(offset + currentLength) != 32) {
                             currentLength--;
                         }
                         if (currentLength <= 4) {
@@ -132,7 +132,7 @@ class DrawVerticalStringUtil {
                         }
                     }
                     this.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + extraLines++) * this.charHeight));
-                    offset = offset + currentLength;
+                    offset = (offset + currentLength) as int;
                     currentLength = linePortion;
                 }
                 extraLines--;

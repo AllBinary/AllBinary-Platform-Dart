@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai
 
 import 'package:allbinary/allbinary_java.dart';
@@ -60,7 +60,7 @@ class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEventListe
     late List<int> directionToKeyMap;
     bool initialDropped = false;
     bool diveP = false;
-    late Direction directionOfTarget;
+    dynamic directionOfTarget;
     int MIN_DISTANCE = 0;
     late AllBinaryLayer lastTrackingLayerInterface;
     late ArtificialIntelligenceInterface artificialIntelligenceInterface;
@@ -103,7 +103,7 @@ class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEventListe
     
 
     @override
-    void processAI(AllBinaryLayerManager allBinaryLayerManager) {
+    void processAI(covariant AllBinaryLayerManager allBinaryLayerManager) {
         if (this.isBeyondTarget()) {
             this.init();
             this.velocityInterface.zero();
@@ -285,19 +285,19 @@ class DiveAndDirectionalTrackingAI extends BasicAI implements TrackingEventListe
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onMovement(TrackingEvent trackingEvent) {
+    void onMovement(covariant TrackingEvent trackingEvent) {
         this.list.add(trackingEvent);
     }
     
 
     @override
-    void onDestroyed(DestroyedEvent destroyedEvent) {
+    void onDestroyed(covariant DestroyedEvent destroyedEvent) {
         if (this.getOwnerLayerInterface() == destroyedEvent.getLayerInterface()) {
             TrackingEventHandler.getInstance().removeListener(this);
             DestroyedEventHandler.getInstance().removeListener(this);

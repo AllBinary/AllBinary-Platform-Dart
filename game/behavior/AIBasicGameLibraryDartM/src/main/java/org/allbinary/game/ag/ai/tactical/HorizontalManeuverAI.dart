@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai.tactical
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,7 +43,7 @@ class HorizontalManeuverAI extends BasicAI {
     
 
     @override
-    void processAI(AllBinaryLayerManager allBinaryLayerManager) {
+    void processAI(covariant AllBinaryLayerManager allBinaryLayerManager) {
         AllBinaryLayer ownerLayerInterface = this.getOwnerLayerInterface();
         int x = ownerLayerInterface.getXP();
         if (ownerLayerInterface.getXP() - this.currentSpeed <= 0) {
@@ -56,9 +56,9 @@ class HorizontalManeuverAI extends BasicAI {
             this.drop();
         }
         if (this.currentRelativeAngle == 0) {
-            x += this.currentSpeed;
+            x += (this.currentSpeed) as int;
         } else if (this.currentRelativeAngle == 180) {
-            x -= this.currentSpeed;
+            x -= (this.currentSpeed) as int;
         }
         ownerLayerInterface.setPosition(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP());
         if (this.currentRelativeAngle == 0) {
@@ -91,7 +91,7 @@ class HorizontalManeuverAI extends BasicAI {
         if (ownerLayerInterface.getY2() + ownerLayerInterface.getHeight() > DisplayInfoSingleton.getInstance().getLastHeight()) {
             y = 0;
         } else {
-            y += ownerLayerInterface.getHeight() + 1;
+            y += (ownerLayerInterface.getHeight() + 1) as int;
         }
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP());
     }

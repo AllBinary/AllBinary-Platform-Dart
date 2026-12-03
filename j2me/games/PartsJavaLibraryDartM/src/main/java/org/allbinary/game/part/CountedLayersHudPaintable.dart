@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.part
 
 import 'package:allbinary/allbinary_java.dart';
@@ -64,7 +64,7 @@ class CountedLayersHudPaintable implements PaintableInterface, UpdateMyFontInter
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.height = font.getHeight();
         if (this.dropSize > font.getHeight()) {
@@ -79,7 +79,7 @@ class CountedLayersHudPaintable implements PaintableInterface, UpdateMyFontInter
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final int lastWidth = this.displayInfoSingleton.getLastWidth();
         final int widthEdge = lastWidth - this.dropSize;
@@ -95,7 +95,7 @@ class CountedLayersHudPaintable implements PaintableInterface, UpdateMyFontInter
             if (countedLayerInterfaceFactory.getTotal() > 0) {
                 pickedUpLayerInterfaceFactoryInterface = countedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory();
                 layerInterface = pickedUpLayerInterfaceFactoryInterface.getIconLayer();
-                y = 40 + (count * this.height);
+                y = (40 + (count * this.height)) as int;
                 layerInterface.setPosition(widthEdge, y, layerInterface.getZP());
                 layerInterface.paint(graphics);
                 graphics.setColor(this.countedTotalStringColor);
@@ -113,7 +113,7 @@ class CountedLayersHudPaintable implements PaintableInterface, UpdateMyFontInter
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
 }
 

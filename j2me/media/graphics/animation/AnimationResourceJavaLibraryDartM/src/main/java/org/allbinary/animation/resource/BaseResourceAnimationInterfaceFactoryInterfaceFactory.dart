@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.resource
 
 import 'package:allbinary/allbinary_java.dart';
@@ -78,7 +78,7 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory implements FeatureRe
     
 
     void add(String resource, BasicAnimationInterfaceFactoryInterface animationInterfaceFactoryInterface) {
-        if (this.hashtable.containsKey((resource as Object))) {
+        if (this.hashtable.containsKey(((resource as dynamic) as Object))) {
             throw JException('Exception', StringMaker().append("Resource Already Created: ").append(resource).toString());
         }
         this.hashtable.put(resource, animationInterfaceFactoryInterface);
@@ -86,8 +86,8 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory implements FeatureRe
     
 
     @override
-    BasicAnimationInterfaceFactoryInterface getBasicAnimationInterfaceFactoryInstance(String resource) {
-        final Object basicAnimationInterfaceFactoryInterfaceCanBeNull = this.hashtable.get(resource);
+    BasicAnimationInterfaceFactoryInterface getBasicAnimationInterfaceFactoryInstance(covariant String resource) {
+        final dynamic basicAnimationInterfaceFactoryInterfaceCanBeNull = this.hashtable.get(resource);
         if (basicAnimationInterfaceFactoryInterfaceCanBeNull == null) {
             return NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY;
         }
@@ -96,8 +96,8 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory implements FeatureRe
     
 
     @override
-    Rectangle getRectangle(String resource) {
-        final Object rectangleCanBeNull = this.rectangleHashtable.get(resource);
+    Rectangle getRectangle(covariant String resource) {
+        final dynamic rectangleCanBeNull = this.rectangleHashtable.get(resource);
         if (rectangleCanBeNull == null) {
             return RectangleFactory.SINGLETON;
         }
@@ -111,8 +111,8 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory implements FeatureRe
     
 
     @override
-    List<List<Rectangle?>?> getRectangleArrayOfArrays(String resource) {
-        Object valueCanBeNull = this.rectangleArrayOfArraysHashtable.get(resource);
+    List<List<Rectangle?>?> getRectangleArrayOfArrays(covariant String resource) {
+        dynamic valueCanBeNull = this.rectangleArrayOfArraysHashtable.get(resource);
         if (valueCanBeNull != null) {
             final List<List<Rectangle?>?> rectangleArrayOfArrays = (valueCanBeNull as List<List<Rectangle?>?>);
             return rectangleArrayOfArrays;

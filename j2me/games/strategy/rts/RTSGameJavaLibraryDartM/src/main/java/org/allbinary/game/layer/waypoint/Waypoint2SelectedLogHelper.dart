@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.waypoint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -71,7 +71,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void initRange(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int closeRange, int sensorRange) {
+    void initRange(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, int closeRange, int sensorRange) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.CLOSE_RANGE);
@@ -83,8 +83,8 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processPossibleTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase, PathFindingLayerInterface layerInterface, int anotherTargetDistance, bool isShorterThanCurrentTargetDistance, bool isCurrentTargetDestroyed) {
-        if (waypointBehaviorBase.isWaypointListEmptyOrOnlyTargets() && waypointBehaviorBase.isInSensorRange((layerInterface as CollidableDestroyableDamageableLayer), anotherTargetDistance)) {
+    void processPossibleTarget(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase waypointBehaviorBase, covariant PathFindingLayerInterface layerInterface, int anotherTargetDistance, bool isShorterThanCurrentTargetDistance, bool isCurrentTargetDestroyed) {
+        if (waypointBehaviorBase.isWaypointListEmptyOrOnlyTargets() && waypointBehaviorBase.isInSensorRange(((layerInterface as dynamic) as CollidableDestroyableDamageableLayer), anotherTargetDistance)) {
             final StringMaker stringBuffer = StringMaker();
             stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
             stringBuffer.append(this.ONLY_TARGETS);
@@ -101,7 +101,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processSetTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase, PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
+    void processSetTarget(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase waypointBehaviorBase, covariant PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
@@ -115,7 +115,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processPossibleTargetCloser(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase, PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
+    void processPossibleTargetCloser(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase waypointBehaviorBase, covariant PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
@@ -129,7 +129,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void setTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase, PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
+    void setTarget(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase waypointBehaviorBase, covariant PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
@@ -145,13 +145,13 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void setTargetPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+    void setTargetPath(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
         this.logUtil.putF("Target Destroyed", this, "selected: setTargetPath");
     }
     
 
     @override
-    void setTargetPathIgnoreNewPath(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase) {
+    void setTargetPathIgnoreNewPath(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase waypointBehaviorBase) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Set Path To Target: ");
@@ -163,7 +163,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase, PathFindingLayerInterface targetLayer, int size) {
+    void processWaypoint(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase waypointBehaviorBase, covariant PathFindingLayerInterface targetLayer, int size) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Size: ");
@@ -181,7 +181,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processWaypointTracked(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase waypointBehaviorBase) {
+    void processWaypointTracked(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase waypointBehaviorBase) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" currentPathGeographicMapCellPosition: ");
@@ -195,7 +195,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processWaypointTrackedVisit(PathFindingLayerInterface associatedAdvancedRTSGameLayer, GeographicMapCellPosition geographicMapCellPosition) {
+    void processWaypointTrackedVisit(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant GeographicMapCellPosition geographicMapCellPosition) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Visited: ");
@@ -205,25 +205,25 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processWaypointTrackedWithoutProgress(PathFindingLayerInterface associatedAdvancedRTSGameLayer, String reason) {
+    void processWaypointTrackedWithoutProgress(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant String reason) {
         this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(reason).toString(), this, "turnTo");
     }
     
 
     @override
-    void wander(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+    void wander(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
         this.logUtil.putF(associatedAdvancedRTSGameLayer.getName(), this, "wander");
     }
     
 
     @override
-    void targetDestroyed(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+    void targetDestroyed(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
         this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Target Destroyed").toString(), this, "selected: processTargeting");
     }
     
 
     @override
-    void processTargeting(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy) {
+    void processTargeting(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
@@ -237,7 +237,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void processTargetingNonWayPoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy) {
+    void processTargetingNonWayPoint(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, int dx, int dy) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Targeting Non Waypoint ");
@@ -251,7 +251,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void removeWaypoint(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, PathFindingLayerInterface waypointLayer, String reason) {
+    void removeWaypoint(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase unitWaypointBehavior2, covariant PathFindingLayerInterface waypointLayer, covariant String reason) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
@@ -265,7 +265,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void removeWaypointList(PathFindingLayerInterface associatedAdvancedRTSGameLayer, WaypointBehaviorBase unitWaypointBehavior2, BasicArrayList list) {
+    void removeWaypointList(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant WaypointBehaviorBase unitWaypointBehavior2, covariant BasicArrayList list) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(this.commonSeps.SPACE);
@@ -277,19 +277,19 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void removeWaypointClear(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+    void removeWaypointClear(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
         this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Clearing removed waypoint").toString(), this, "selected: removeWaypoint");
     }
     
 
     @override
-    void clearTarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+    void clearTarget(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
         this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Cleared Target").toString(), this, "selected: clearTarget");
     }
     
 
     @override
-    void addWaypointFromUser(PathFindingLayerInterface associatedAdvancedRTSGameLayer, PathFindingLayerInterface advancedRTSGameLayer) {
+    void addWaypointFromUser(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer, covariant PathFindingLayerInterface advancedRTSGameLayer) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName());
         stringBuffer.append(" Adding Waypoint to Selected: ");
@@ -303,7 +303,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
     
 
     @override
-    void targetMovedSoRetarget(PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
+    void targetMovedSoRetarget(covariant PathFindingLayerInterface associatedAdvancedRTSGameLayer) {
         this.logUtil.putF(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" - target moved so retargeting").toString(), this, "turnTo");
     }
 }

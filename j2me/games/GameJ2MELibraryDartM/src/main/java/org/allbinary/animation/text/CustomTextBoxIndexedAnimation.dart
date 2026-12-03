@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.text
 
 import 'package:allbinary/allbinary_java.dart';
@@ -52,26 +52,26 @@ class CustomTextBoxIndexedAnimation extends IndexedAnimation implements RawKeyEv
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         this.customTextBox.getTextFieldItem().setForegroundBasicColorP(basicColor);
     }
     
 
     @override
-    void setBackgroundBasicColorP(BasicColor basicColor) {
+    void setBackgroundBasicColorP(covariant BasicColor basicColor) {
         this.customTextBox.getTextFieldItem().setBackgroundBasicColorP(basicColor);
     }
     
 
     @override
-    void setTextWithOnMeasure(String text, TextChangeListener textChangeListener) {
+    void setTextWithOnMeasure(covariant String text, covariant TextChangeListener textChangeListener) {
         this.setText(text);
         this.textChangeListener = textChangeListener;
     }
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.textChangeListener.onMeasure();
         this.textChangeListener = TextChangeListener.getInstance();
@@ -79,7 +79,7 @@ class CustomTextBoxIndexedAnimation extends IndexedAnimation implements RawKeyEv
     
 
     @override
-    void setText(String text) {
+    void setText(covariant String text) {
         if (this.lastText != text) {
             this.hasChanged = true;
             this.lastText = text;
@@ -107,13 +107,13 @@ class CustomTextBoxIndexedAnimation extends IndexedAnimation implements RawKeyEv
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.customTextBox.paintXY(graphics, x, y);
     }
     
 
     @override
-    void paintThreedXYZ(Graphics graphics, int x, int y, int z) {
+    void paintThreedXYZ(covariant Graphics graphics, int x, int y, int z) {
     }
     
 

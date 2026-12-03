@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.special
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,7 +40,7 @@ class CollidableDestroyableDamageableBehavior extends CollidableBaseBehavior {
     
 
     @override
-    bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collisionLayer) {
+    bool isCollision(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collisionLayer) {
         if (ownerLayer.getGroupInterface()[0]! != collisionLayer.getGroupInterface()[0]!) {
             return super.isCollision(ownerLayer, collisionLayer);
         }
@@ -49,22 +49,22 @@ class CollidableDestroyableDamageableBehavior extends CollidableBaseBehavior {
     
 
     @override
-    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
-        final CollidableDestroyableDamageableLayer ownerCollidableDestroyableDamageableLayer = (ownerLayer as CollidableDestroyableDamageableLayer);
-        final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = (collidableInterfaceCompositeInterface as CollidableDestroyableDamageableLayer);
+    void collide(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+        final CollidableDestroyableDamageableLayer ownerCollidableDestroyableDamageableLayer = ((ownerLayer as dynamic) as CollidableDestroyableDamageableLayer);
+        final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = ((collidableInterfaceCompositeInterface as dynamic) as CollidableDestroyableDamageableLayer);
         ownerCollidableDestroyableDamageableLayer.damage(collidableDestroyableDamageableLayer.getDamage(0), 0);
     }
     
 
     @override
-    bool isCollisionInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+    bool isCollisionInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
         ForcedLogUtil.log("No Longer Used", this);
         return false;
     }
     
 
     @override
-    void collideInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+    void collideInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
         ForcedLogUtil.log("No Longer Used", this);
     }
 }

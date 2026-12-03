@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -31,20 +31,20 @@ class AllBinaryTiledLayerFactory implements AllBinaryTiledLayerFactoryInterface 
     
 
     @override
-    AllBinaryTiledLayer getInstance2(RaceTrackInfo raceTrackInfo, RaceTrackData raceTrackData) {
+    AllBinaryTiledLayer getInstance2(covariant RaceTrackInfo raceTrackInfo, covariant RaceTrackData raceTrackData) {
         late AllBinaryTiledLayer allbinaryTiledLayer;
         final TiledLayer tiledLayer = TiledLayerFactory().getInstance1(raceTrackData);
-        allbinaryTiledLayer = AllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), (BasicColorFactory.getInstance().RED).toInt());
+        allbinaryTiledLayer = AllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue());
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
         return allbinaryTiledLayer;
     }
     
 
     @override
-    AllBinaryTiledLayer getMiniInstance(RaceTrackData raceTrackData) {
+    AllBinaryTiledLayer getMiniInstance(covariant RaceTrackData raceTrackData) {
         final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
         final TiledLayer tiledLayer = TiledLayerFactory().getMiniInstance(raceTrackData);
-        final AllBinaryTiledLayer allbinaryTiledLayer = AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt((raceTrackData.getId()).toInt() + 100 + 1), tiledLayer, raceTrackData.getMapArray(), (BasicColorFactory.getInstance().RED).toInt());
+        final AllBinaryTiledLayer allbinaryTiledLayer = AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt((raceTrackData.getId()).toInt() + 100 + 1), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue());
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray());
         return allbinaryTiledLayer;
     }

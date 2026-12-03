@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.part.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -50,7 +50,7 @@ class BasicProjectileWeaponPart extends BasicWeaponPart {
     
 
     @override
-    void processScore(AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface) {
+    void processScore(covariant AllBinaryLayerManager allbinaryLayerManager, int angle, int otherAngle, covariant WeaponProperties weaponProperties, covariant ScoreableInterface scoreableInterface) {
         final WeaponLayer weaponLayer = this.weaponLayerCircularStaticPool.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship.getX(), this.relativeRelationship.getY(), this.relativeRelationship.getZ(), angle, otherAngle, weaponProperties, scoreableInterface);
         allbinaryLayerManager.append(weaponLayer);
     }

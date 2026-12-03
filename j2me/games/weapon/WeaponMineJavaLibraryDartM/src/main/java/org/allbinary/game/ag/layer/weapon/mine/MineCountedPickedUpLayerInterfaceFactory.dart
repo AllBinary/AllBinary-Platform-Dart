@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.weapon.mine
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,7 +40,7 @@ class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInter
     // Java field initializers run after the base constructor
     void initFieldsMineCountedPickedUpLayerInterfaceFactory() {
     this.weaponLayerCircularStaticPool = MineLayerCircularStaticPool.getInstance();
-    this.weaponProperties = WeaponProperties(-1, -1, 0, 8000, (10).toSigned(16));
+    this.weaponProperties = WeaponProperties(-1, -1, 0, 8000, 10);
     this.smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
     }
     
@@ -68,7 +68,7 @@ class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInter
     
 
     @override
-    AllBinaryLayer getNextInstance(ABHashtable hashtable, int x, int y, int z) {
+    AllBinaryLayer getNextInstance(covariant ABHashtable hashtable, int x, int y, int z) {
         final AllBinaryLayer sourceLayerInterface = (hashtable.get((this.smallIntegerSingletonFactory.getAt(0) as Object)) as AllBinaryLayer);
         final int angle = (hashtable.get((this.smallIntegerSingletonFactory.getAt(1) as Object)) as int);
         final ScoreableInterface scoreableInterface = (sourceLayerInterface as ScoreableInterface);

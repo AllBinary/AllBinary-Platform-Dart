@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.geological.resources
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,7 +41,7 @@ class GeologicalGeographicMapCellPositionFactory implements GeographicMapCellPos
     
 
     @override
-    GeographicMapCellPosition getInstance7(BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height) {
+    GeographicMapCellPosition getInstance7(covariant BasicGeographicMap geographicMapInterface, int i_column, int i_row, int columns, int rows, int width, int height) {
         AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         int resources = this.resourcePerMapCellType[tiledLayer.getCell(i_column, i_row)] + MyRandomFactory.getInstance().getAbsoluteNextInt(1000);
         return GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, GeologicalResource(resources));

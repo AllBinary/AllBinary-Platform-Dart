@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.waypoint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -68,9 +68,9 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         if (this.paths != this.basicArrayListUtil.NULL_ARRAY_OF_ARRAY) {
@@ -95,13 +95,13 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     
 
     @override
-    BasicArrayList getPathsListFromCacheOnly(GeographicMapCellPosition geographicMapCellPosition) {
+    BasicArrayList getPathsListFromCacheOnly(covariant GeographicMapCellPosition geographicMapCellPosition) {
         return this.paths[geographicMapCellPosition.getColumn()]![geographicMapCellPosition.getRow()]!;
     }
     
 
     @override
-    BasicArrayList getPathsListRunnable(GeographicMapCellPosition geographicMapCellPosition) {
+    BasicArrayList getPathsListRunnable(covariant GeographicMapCellPosition geographicMapCellPosition) {
         BasicArrayList pathsList = this.paths[geographicMapCellPosition.getColumn()]![geographicMapCellPosition.getRow()]!;
         if (pathsList == this.basicArrayListUtil.getImmutableInstance()) {
             pathsList = this.createPaths(geographicMapCellPosition);
@@ -159,13 +159,13 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onBuildingEvent(RTSLayerEvent event) {
+    void onBuildingEvent(covariant RTSLayerEvent event) {
         this.clearPaths();
     }
     
@@ -187,8 +187,8 @@ class Waypoint extends WaypointBase implements BuildingEventListenerInterface {
     
 
     @override
-    void visit(PathFindingLayerInterface unitLayer) {
-        if (unitLayer.getGroupInterface()[0] != this.ownerLayer.getGroupInterface()[0]) {
+    void visit(covariant PathFindingLayerInterface unitLayer) {
+        if (unitLayer.getGroupInterface()[0]! != this.ownerLayer.getGroupInterface()[0]!) {
             return;
         }
         final int size = this.getConnectedWaypointList().size();

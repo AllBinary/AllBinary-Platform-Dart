@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.displayable.screen
 
 import 'package:allbinary/allbinary_java.dart';
@@ -101,7 +101,7 @@ class CommandForm extends Form implements MyCommandInterface, MenuListener {
     
 
     @override
-    void addCommand(Command command) {
+    void addCommand(covariant Command command) {
         this.commandStack.push(command);
         super.addCommand(command);
     }

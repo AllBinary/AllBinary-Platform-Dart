@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.geological.resources
 
 import 'package:allbinary/allbinary_java.dart';
@@ -27,7 +27,7 @@ import 'package:allbinary/org/allbinary/game/layer/geological/resources/Geologic
 
 class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
     static const String RESOURCES = "Resources: ";
-    late KeyValueDrawCharArray keyvalueDrawString;
+    late KeyValueDrawCharArray keyvalueDrawString_jfield;
     int fontHeight = 0;
 
     // Java field initializers run after the base constructor
@@ -39,12 +39,12 @@ class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
 
     GeologicalResourceInfoHudPaintable() {
         this.initFieldsGeologicalResourceInfoHudPaintable();
-        this.keyvalueDrawString = KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
+        this.keyvalueDrawString_jfield = KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
     }
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.fontHeight = (2 * font.getHeight());
@@ -59,16 +59,16 @@ class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable {
         int total = 0;
         for (int index = list.size(); --index >= 0; ) {
             GeologicalGeographicMapCellPosition geographicMapCellPosition = (list.get(index) as GeologicalGeographicMapCellPosition);
-            total += geographicMapCellPosition.getGeologicalResource().getTotal();
+            total += (geographicMapCellPosition.getGeologicalResource().getTotal()) as int;
         }
-        this.keyvalueDrawString.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits());
+        this.keyvalueDrawString_jfield.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits());
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paint(graphics);
-        this.keyvalueDrawString.paint(graphics, (this.y + this.fontHeight));
+        this.keyvalueDrawString_jfield.paint(graphics, (this.y + this.fontHeight));
     }
 }
 

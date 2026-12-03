@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.data.resource
 
 import 'package:allbinary/allbinary_java.dart';
@@ -57,7 +57,7 @@ class ResourceUtil {
                 inputStream = this.getResourceAsStreamAtStart(resource, 1);
                 if (inputStream == null) {
                     final StringMaker stringMaker = StringMaker();
-                    final int index = JString.lastIndexOf(resource, "/".codeUnitAt(0));
+                    final int index = JString.lastIndexOf(resource, 47);
                     String resourcePath = resource.substring(index + 1);
                     inputStream = jClassName(resource).getResourceAsStream(resourcePath);
                     if (inputStream == null) {

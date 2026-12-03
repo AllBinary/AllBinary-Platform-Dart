@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.media.graphics.geography.map.racetrack
 
 import 'package:allbinary/allbinary_java.dart';
@@ -78,7 +78,7 @@ class PathFindingInfoFactory extends BasePathFindingInfoFactory {
     
 
     @override
-    PathFindingInfo getInstancePathFindingInfo(BasicGeographicMap geographicMapInterface, List<List<int>?> mapArray) {
+    PathFindingInfo getInstancePathFindingInfo(covariant BasicGeographicMap geographicMapInterface, covariant List<List<int>?> mapArray) {
         final PathFindingInfo pathFindingInfo = PathFindingInfo(this.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface(), BasicArrayListS(1), BasicArrayListS(1));
         RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init();
         this.init(geographicMapInterface, pathFindingInfo, mapArray);
@@ -88,7 +88,7 @@ class PathFindingInfoFactory extends BasePathFindingInfoFactory {
     }
     
 
-    void init(BasicGeographicMap geographicMapInterface, PathFindingInfo pathFindingInfo, List<List<int>?> mapArray) {
+    void init(dynamic geographicMapInterface, dynamic pathFindingInfo, dynamic mapArray) {
         super.init(geographicMapInterface, pathFindingInfo, mapArray);
         this.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray);
     }

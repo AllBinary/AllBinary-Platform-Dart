@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.unit
 
 import 'package:allbinary/allbinary_java.dart';
@@ -44,7 +44,7 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
     // Java field initializers run after the base constructor
     void initFieldsCollidableUnitBehavior() {
     this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
-    this.simpleSteeringVisitor = SimpleSteeringVisitor();
+    this.simpleSteeringVisitor = SimpleSteeringVisitor(this);
     }
     
 
@@ -55,9 +55,9 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
     
 
     @override
-    void collideNone(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+    void collideNone(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collidableInterfaceCompositeInterface) {
         this.chase(ownerLayer, collidableInterfaceCompositeInterface);
-        final AdvancedRTSGameLayer rtsLayer = (collidableInterfaceCompositeInterface as AdvancedRTSGameLayer);
+        final AdvancedRTSGameLayer rtsLayer = ((collidableInterfaceCompositeInterface as dynamic) as AdvancedRTSGameLayer);
         if (rtsLayer.getType() == UnitLayer.getStaticType()) {
             this.collideUnit(ownerLayer, (rtsLayer as UnitLayer));
         }
@@ -65,8 +65,8 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
     
 
     bool steer(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
-        final UnitLayer ownerUnitLayer = (ownerLayer as UnitLayer);
-        final UnitLayer unitLayer = (collidableInterfaceCompositeInterface as UnitLayer);
+        final UnitLayer ownerUnitLayer = ((ownerLayer as dynamic) as UnitLayer);
+        final UnitLayer unitLayer = ((collidableInterfaceCompositeInterface as dynamic) as UnitLayer);
         final AngleInfo angleInfo2 = unitLayer.getRotationAnimationInterface().getAngleInfoP();
         final AngleInfo angleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP();
         final int angle = angleInfo.getAngle() - angleInfo2.getAngle();
@@ -81,12 +81,12 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
     
 
     void chase(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
-        final AdvancedRTSGameLayer rtsLayer = (collidableInterfaceCompositeInterface as AdvancedRTSGameLayer);
+        final AdvancedRTSGameLayer rtsLayer = ((collidableInterfaceCompositeInterface as dynamic) as AdvancedRTSGameLayer);
         if (rtsLayer.getType() == UnitLayer.getStaticType()) {
             if (!this.simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface)) {
                 this.simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface);
             }
-            final UnitLayer ownerUnitLayer = (ownerLayer as UnitLayer);
+            final UnitLayer ownerUnitLayer = ((ownerLayer as dynamic) as UnitLayer);
             final BasicArrayList list = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList();
             if (!list.contains(this.simpleSteeringVisitor)) {
                 list.add(this.simpleSteeringVisitor);
@@ -96,7 +96,7 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
     
 
     void collideUnit(CollidableCompositeLayer ownerLayer, UnitLayer unitLayer) {
-        final UnitLayer ownerUnitLayer = (ownerLayer as UnitLayer);
+        final UnitLayer ownerUnitLayer = ((ownerLayer as dynamic) as UnitLayer);
         final BasicArrayList partialPositionList = UnitLayer.getPartialpositionlist();
         final GeographicMapCompositeInterface geographicMapCompositeInterface = (ownerUnitLayer.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
@@ -146,16 +146,20 @@ class CollidableUnitBehavior extends CollidableRTSBehavior {
 }
 
 class SimpleSteeringVisitor extends SteeringVisitor {
+    covariant late CollidableUnitBehavior jouter;
+
+
+    SimpleSteeringVisitor(this.jouter);
         
 
         @override
-        Object visit(Object anyType) {
+        Object visit(dynamic anyType) {
             final LogUtil logUtil = LogUtil.getInstance();
             try {
-                final CollidableCompositeLayer ownerLayer = (anyType as CollidableCompositeLayer);
+                final CollidableCompositeLayer ownerLayer = ((anyType as dynamic) as CollidableCompositeLayer);
                 if (this.getList().size() > 0) {
                     final CollidableCompositeLayer allbinaryLayer = (this.getList().get(0) as CollidableCompositeLayer);
-                    bool clear = this.steer(ownerLayer, allbinaryLayer);
+                    bool clear = this.jouter.steer(ownerLayer, allbinaryLayer);
                     if (clear) {
                         this.getList().clear();
                         return NullUtil.getInstance().NULL_OBJECT;

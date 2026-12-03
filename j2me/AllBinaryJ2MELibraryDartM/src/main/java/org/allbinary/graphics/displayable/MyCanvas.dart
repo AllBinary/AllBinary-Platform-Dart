@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.displayable
 
 import 'package:allbinary/allbinary_java.dart';
@@ -111,7 +111,7 @@ class MyCanvas extends Canvas implements DisplayableInterface, MyCommandInterfac
     
 
     @override
-    void addCommand(Command command) {
+    void addCommand(covariant Command command) {
         if (!this.commandStack.contains(command)) {
             this.commandStack.push(command);
             super.addCommand(command);
@@ -120,7 +120,7 @@ class MyCanvas extends Canvas implements DisplayableInterface, MyCommandInterfac
     
 
     @override
-    void removeCommand(Command command) {
+    void removeCommand(covariant Command command) {
         this.commandStack.removeElement(command);
         super.removeCommand(command);
     }
@@ -136,7 +136,7 @@ class MyCanvas extends Canvas implements DisplayableInterface, MyCommandInterfac
     
 
     @override
-    void setCommandListener(CommandListener l) {
+    void setCommandListener(covariant CommandListener l) {
         super.setCommandListener(l);
         this.commandListener = l;
     }
@@ -179,7 +179,7 @@ class MyCanvas extends Canvas implements DisplayableInterface, MyCommandInterfac
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
     }
     
 

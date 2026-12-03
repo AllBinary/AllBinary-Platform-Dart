@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -109,7 +109,7 @@ class ImageCopyUtil {
             image = SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.image.getImageData()));
         }
         image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
-        return image;
+        return (image) as dynamic;
     }
     
 
@@ -136,7 +136,7 @@ class ImageCopyUtil {
                 final ImageData imageData = imageData2.scaledTo(width, height);
                 image = SwtMutableImage(SwtDeviceComponent.createImage(imageData));
             } else {
-                image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage));
+                image = SwtMutableImage.with2(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage));
             }
         } else {
             final SwtImmutableImage originalImmutableImage = (originalImage2 as SwtImmutableImage);
@@ -144,17 +144,17 @@ class ImageCopyUtil {
                 final ImageData imageData2 = originalImmutableImage.image.getImageData();
                 if (width > 0 && height > 0) {
                     final ImageData imageData = imageData2.scaledTo(width, height);
-                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
+                    image = SwtImmutableImage.with2(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
                 } else {
                     this.logUtil.putF(this.UNABLE, this, this.commonStrings.CONSTRUCTOR);
-                    image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
+                    image = SwtImmutableImage.with2(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
                 }
             } else {
-                image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
+                image = SwtImmutableImage.with2(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
             }
         }
         image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
-        return image;
+        return (image) as dynamic;
     }
     
 
@@ -194,8 +194,8 @@ class ImageCopyUtil {
                 if (image.getName().startsWith(this.INFORMATION)) {
                     openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate();
                     final OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate = (openGLESImage.openGLESImageTranslate as OpenGLESDeviceImageTranslate);
-                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4 / openGLESImageProperties.scaleX;
-                    openGLESDeviceImageTranslate.translateY = displayInfoSingleton.getLastHeight() / 4 / openGLESImageProperties.scaleY;
+                    openGLESDeviceImageTranslate.translateX = (displayInfoSingleton.getLastWidth()).toDouble() / 1.4 / openGLESImageProperties.scaleX;
+                    openGLESDeviceImageTranslate.translateY = (displayInfoSingleton.getLastHeight() ~/ 4).toDouble() / openGLESImageProperties.scaleY;
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25;
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25;
                 } else {
@@ -204,7 +204,7 @@ class ImageCopyUtil {
                     if (image.getName().startsWith(this.LEADERBOARD)) {
                         openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate();
                         final OpenGLESDeviceImageTranslate openGLESDeviceImageTranslate = (openGLESImage.openGLESImageTranslate as OpenGLESDeviceImageTranslate);
-                        openGLESDeviceImageTranslate.translateX = -displayInfoSingleton.getLastWidth() / 40 / openGLESImageProperties.scaleX;
+                        openGLESDeviceImageTranslate.translateX = (-displayInfoSingleton.getLastWidth() ~/ 40).toDouble() / openGLESImageProperties.scaleX;
                     }
                     if (image.getName().startsWith(this.LEADERBOARD)) {
                     } else {
@@ -222,21 +222,21 @@ class ImageCopyUtil {
                     final ImageData imageData = imageData2.scaledTo(width, height);
                     image = SwtMutableImage(SwtDeviceComponent.createImage(imageData));
                 } else {
-                    image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage));
+                    image = SwtMutableImage.with2(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage));
                 }
             } else {
                 final SwtImmutableImage originalImmutableImage = (originalImage2 as SwtImmutableImage);
                 if (originalImmutableImage.getImage() != null) {
                     final ImageData imageData2 = originalImmutableImage.image.getImageData();
                     final ImageData imageData = imageData2.scaledTo(width, height);
-                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
+                    image = SwtImmutableImage.with2(originalImage.getName(), SwtDeviceComponent.createImage(imageData));
                 } else {
-                    image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
+                    image = SwtImmutableImage.with2(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage));
                 }
             }
             image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
         }
-        return image;
+        return (image) as dynamic;
     }
     
 

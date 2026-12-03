@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.displayable
 
 import 'package:allbinary/allbinary_java.dart';
@@ -218,8 +218,8 @@ class DisplayInfoSingleton {
         }
         stringMaker.delete(0, stringMaker.length());
         this.logUtil.putF(stringMaker.append(this.LAST_WIDTH).appendint(aLastWidth).append(this.LAST_HEIGHT).appendint(aLastHeight).toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
-        this.xOffset = aFullWidth - aLastWidth;
-        this.yOffset = aFullHeight - aLastHeight;
+        this.xOffset = (aFullWidth - aLastWidth) as int;
+        this.yOffset = (aFullHeight - aLastHeight) as int;
         this.left = this.scalableListener.getLeft(this.xOffset);
         this.top = this.scalableListener.getTop(this.yOffset);
         this.full[this.WIDTH] = aFullWidth;
@@ -336,8 +336,8 @@ class DisplayInfoSingleton {
                 }
                 stringMaker.delete(0, stringMaker.length());
                 this.logUtil.putF(stringMaker.append(this.UPDATE_FROM_ORIENTATION_CHANGE).append(this.LAST_WIDTH).appendint(aLastWidth).append(this.LAST_HEIGHT).appendint(aLastHeight).toString(), this, this.commonStrings.UPDATE);
-                this.xOffset = aFullWidth - aLastWidth;
-                this.yOffset = aFullHeight - aLastHeight;
+                this.xOffset = (aFullWidth - aLastWidth) as int;
+                this.yOffset = (aFullHeight - aLastHeight) as int;
                 this.left = this.scalableListener.getLeft(this.xOffset);
                 this.top = this.scalableListener.getTop(this.yOffset);
                 this.full[this.WIDTH] = aFullWidth;

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.media.graphics.geography.map.racetrack
 
 import 'package:allbinary/allbinary_java.dart';
@@ -47,7 +47,25 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
     }
     
 
-    void visit(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
+    @override
+    void visit([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p2, jnone) && p0 is SimpleWeightedGraph && p1 is BasicArrayList && p2 is BasicArrayList) {
+            this.visit$3$SimpleWeightedGraph_BasicArrayList_BasicArrayList(p0, p1, p2);
+            return;
+        }
+        if (!identical(p2, jnone) && p1 is BasicArrayList && p2 is BasicArrayList) {
+            this.visit$3$O_BasicArrayList_BasicArrayList(p0, p1, p2);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'visit');
+    }
+
+    dynamic visit$3$O_BasicArrayList_BasicArrayList(dynamic p0, dynamic p1, dynamic p2) {
+        throw JException('AbstractMethodError', 'visit');
+    }
+
+    @override
+    void visit$3$SimpleWeightedGraph_BasicArrayList_BasicArrayList(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
         this.fixStart(graph, startPathFindingNodeList);
         this.fixEnd(graph, endPathFindingNodeList);
         this.fixOverPassEdges(graph);
@@ -138,7 +156,23 @@ class PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor {
     }
     
 
-    bool isValid(GraphPath graphPath) {
+    @override
+    bool isValid([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is GraphPath) {
+            return this.isValid$1$GraphPath(p0);
+        }
+        if (!identical(p0, jnone)) {
+            return this.isValid$1$O(p0);
+        }
+        throw JException('NoSuchMethodError', 'isValid');
+    }
+
+    dynamic isValid$1$O(dynamic p0) {
+        throw JException('AbstractMethodError', 'isValid');
+    }
+
+    @override
+    bool isValid$1$GraphPath(GraphPath graphPath) {
         if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
             return true;
         } else {

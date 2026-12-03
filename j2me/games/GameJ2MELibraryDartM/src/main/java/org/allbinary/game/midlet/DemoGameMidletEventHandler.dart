@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.midlet
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,9 +37,9 @@ class DemoGameMidletEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final DemoGameMidletEventListener demoGameMidletEventListener = (eventListenerInterface as DemoGameMidletEventListener);
-        demoGameMidletEventListener.onDemoGameMidletEvent((eventObject as DemoGameMidletEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final DemoGameMidletEventListener demoGameMidletEventListener = ((eventListenerInterface as dynamic) as DemoGameMidletEventListener);
+        demoGameMidletEventListener.onDemoGameMidletEvent(((eventObject as dynamic) as DemoGameMidletEvent));
     }
 }
 

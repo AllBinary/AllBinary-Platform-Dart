@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,7 +43,7 @@ class RTSFormInput {
     late GroupCommonFactory groupCommonFactory;
     late ABHashtable hashtable;
     late List<CollidableDestroyableDamageableLayer?> newUnconstructedRTSLayerInterfaceArray;
-    dynamic groupInterfaceArray;
+    late List<Group?> groupInterfaceArray;
     late GeographicMapCellPosition selectedGeographicCellPosition;
     bool stickyItemSelected = false;
     int selectedStickyItemIndex = 0;
@@ -63,7 +63,7 @@ class RTSFormInput {
     }
     
 
-    RTSFormInput(List<Group?> groupInterfaceArray) {
+    RTSFormInput(dynamic groupInterfaceArray) {
         this.initFieldsRTSFormInput();
         final int size = this.newUnconstructedRTSLayerInterfaceArray.length;
         for (int index = 0; index < size; index++) {
@@ -96,7 +96,7 @@ class RTSFormInput {
     
 
     void process(AllBinaryLayerManager layerManager) {
-        this.setAllBinaryGameLayerManager((layerManager as AllBinaryGameLayerManager));
+        this.setAllBinaryGameLayerManager(((layerManager as dynamic) as AllBinaryGameLayerManager));
     }
     
 
@@ -138,7 +138,7 @@ class RTSFormInput {
     
 
     CollidableDestroyableDamageableLayer getInstance3(AllBinaryLayerManager layerManager, ABCustomItem aItem, GeographicMapCellPosition geographicMapCellPosition) {
-        final LayerInterfaceFactoryImageItem item = (aItem as LayerInterfaceFactoryImageItem);
+        final LayerInterfaceFactoryImageItem item = ((aItem as dynamic) as LayerInterfaceFactoryImageItem);
         final LayerInterfaceFactoryInterface layerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface();
         final GPoint cellPoint = geographicMapCellPosition.getPoint();
         if (layerInterfaceFactoryInterface != null) {

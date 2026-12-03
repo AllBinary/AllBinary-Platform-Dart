@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -36,8 +36,8 @@ class AdjustedImageArrayRotationAnimation extends ImageArrayRotationAnimation {
     }
     
 
-    static AdjustedImageArrayRotationAnimation createAdjustedImageArrayRotationAnimationInfo(Object anyType, AnimationBehavior animationBehavior) {
-        final ImageArrayRotationAnimationInfo imageRotationAnimationInfo = (anyType as ImageArrayRotationAnimationInfo);
+    static AdjustedImageArrayRotationAnimation createAdjustedImageArrayRotationAnimationInfo(dynamic anyType, AnimationBehavior animationBehavior) {
+        final ImageArrayRotationAnimationInfo imageRotationAnimationInfo = ((anyType as dynamic) as ImageArrayRotationAnimationInfo);
         return AdjustedImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), imageRotationAnimationInfo.getDx(), imageRotationAnimationInfo.getDy(), animationBehavior);
     }
     
@@ -61,7 +61,7 @@ class AdjustedImageArrayRotationAnimation extends ImageArrayRotationAnimation {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         super.paintXY(graphics, x + this.dx, y + this.dy);
     }
     

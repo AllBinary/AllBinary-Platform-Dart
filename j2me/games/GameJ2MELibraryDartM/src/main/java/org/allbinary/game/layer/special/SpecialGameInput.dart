@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.special
 
 import 'package:allbinary/allbinary_java.dart';
@@ -56,42 +56,42 @@ class SpecialGameInput implements SpecialGameInputInterface {
     
 
     @override
-    void fire(AllBinaryLayerManager layerManager, GameKeyEvent gameKeyEvent) {
+    void fire(covariant AllBinaryLayerManager layerManager, covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void special1(AllBinaryLayerManager layerManager, GameKeyEvent gameKeyEvent) {
+    void special1(covariant AllBinaryLayerManager layerManager, covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void special2(AllBinaryLayerManager layerManager, GameKeyEvent gameKeyEvent) {
+    void special2(covariant AllBinaryLayerManager layerManager, covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void special3(AllBinaryLayerManager layerManager, GameKeyEvent gameKeyEvent) {
+    void special3(covariant AllBinaryLayerManager layerManager, covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void special4(AllBinaryLayerManager layerManager, GameKeyEvent gameKeyEvent) {
+    void special4(covariant AllBinaryLayerManager layerManager, covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void special5(AllBinaryLayerManager layerManager, GameKeyEvent gameKeyEvent) {
+    void special5(covariant AllBinaryLayerManager layerManager, covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
     }
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
 }
 

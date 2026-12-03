@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,7 +37,7 @@ class InGameFeatures extends Init {
         final BasicArrayList exclusiveOrientationSensorVector = (GameFeatureChoiceGroups.getExclusiveInstance().get().get((orientationData.ORIENTATION_SENSOR_INPUT as Object)) as BasicArrayList);
         final InGameFeatureChoiceGroups inGameFeatureChoiceGroups = InGameFeatureChoiceGroups.getExclusiveInstance();
         if (exclusiveOrientationSensorVector != null) {
-            final Object inGameExclusiveOrientationSensorVectorCanBeNull = inGameFeatureChoiceGroups.get().get((orientationData.ORIENTATION_SENSOR_INPUT as Object));
+            final dynamic inGameExclusiveOrientationSensorVectorCanBeNull = inGameFeatureChoiceGroups.get().get((orientationData.ORIENTATION_SENSOR_INPUT as Object));
             if (inGameExclusiveOrientationSensorVectorCanBeNull == null) {
                 this.addToInGameMenu();
             } else {

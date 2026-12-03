@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.device
 
 import 'package:allbinary/allbinary_java.dart';
@@ -94,19 +94,19 @@ class NullGL10 implements GL10 {
     
 
     @override
-    void glColorPointer(int size, int type, int stride, Buffer pointer) {
+    void glColorPointer(int size, int type, int stride, covariant Buffer pointer) {
         return;
     }
     
 
     @override
-    void glCompressedTexImage2D(int target, int level, int internalformat, int width, int height, int border, int imageSize, Buffer data) {
+    void glCompressedTexImage2D(int target, int level, int internalformat, int width, int height, int border, int imageSize, covariant Buffer data) {
         return;
     }
     
 
     @override
-    void glCompressedTexSubImage2D(int target, int level, int xoffset, int yoffset, int width, int height, int format, int imageSize, Buffer data) {
+    void glCompressedTexSubImage2D(int target, int level, int xoffset, int yoffset, int width, int height, int format, int imageSize, covariant Buffer data) {
         return;
     }
     
@@ -143,13 +143,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glDeleteTextures$3(int n, List<int> textures, int offset) {
+    void glDeleteTextures$3(int n, covariant List<int> textures, int offset) {
         return;
     }
     
 
     @override
-    void glDeleteTextures$2(int n, IntBuffer textures) {
+    void glDeleteTextures$2(int n, covariant IntBuffer textures) {
         return;
     }
     
@@ -191,7 +191,7 @@ class NullGL10 implements GL10 {
     
 
     @override
-    void glDrawElements(int mode, int count, int type, Buffer indices) {
+    void glDrawElements(int mode, int count, int type, covariant Buffer indices) {
         return;
     }
     
@@ -240,13 +240,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glFogfv$3(int pname, List<double> params, int offset) {
+    void glFogfv$3(int pname, covariant List<double> params, int offset) {
         return;
     }
     
 
     @override
-    void glFogfv$2(int pname, FloatBuffer params) {
+    void glFogfv$2(int pname, covariant FloatBuffer params) {
         return;
     }
     
@@ -277,13 +277,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glGenTextures$3(int n, List<int> textures, int offset) {
+    void glGenTextures$3(int n, covariant List<int> textures, int offset) {
         return;
     }
     
 
     @override
-    void glGenTextures$2(int n, IntBuffer textures) {
+    void glGenTextures$2(int n, covariant IntBuffer textures) {
         return;
     }
     
@@ -308,13 +308,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glGetIntegerv$3(int pname, List<int> params, int offset) {
+    void glGetIntegerv$3(int pname, covariant List<int> params, int offset) {
         return;
     }
     
 
     @override
-    void glGetIntegerv$2(int pname, IntBuffer params) {
+    void glGetIntegerv$2(int pname, covariant IntBuffer params) {
         return;
     }
     
@@ -351,13 +351,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glLightModelfv$3(int pname, List<double> params, int offset) {
+    void glLightModelfv$3(int pname, covariant List<double> params, int offset) {
         return;
     }
     
 
     @override
-    void glLightModelfv$2(int pname, FloatBuffer params) {
+    void glLightModelfv$2(int pname, covariant FloatBuffer params) {
         return;
     }
     
@@ -382,13 +382,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glLightfv$4(int light, int pname, List<double> params, int offset) {
+    void glLightfv$4(int light, int pname, covariant List<double> params, int offset) {
         return;
     }
     
 
     @override
-    void glLightfv$3(int light, int pname, FloatBuffer params) {
+    void glLightfv$3(int light, int pname, covariant FloatBuffer params) {
         return;
     }
     
@@ -419,13 +419,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glLoadMatrixf$2(List<double> m, int offset) {
+    void glLoadMatrixf$2(covariant List<double> m, int offset) {
         return;
     }
     
 
     @override
-    void glLoadMatrixf$1(FloatBuffer m) {
+    void glLoadMatrixf$1(covariant FloatBuffer m) {
         return;
     }
     
@@ -456,13 +456,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glMaterialfv$4(int face, int pname, List<double> params, int offset) {
+    void glMaterialfv$4(int face, int pname, covariant List<double> params, int offset) {
         return;
     }
     
 
     @override
-    void glMaterialfv$3(int face, int pname, FloatBuffer params) {
+    void glMaterialfv$3(int face, int pname, covariant FloatBuffer params) {
         return;
     }
     
@@ -487,13 +487,13 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glMultMatrixf$2(List<double> m, int offset) {
+    void glMultMatrixf$2(covariant List<double> m, int offset) {
         return;
     }
     
 
     @override
-    void glMultMatrixf$1(FloatBuffer m) {
+    void glMultMatrixf$1(covariant FloatBuffer m) {
         return;
     }
     
@@ -511,7 +511,7 @@ class NullGL10 implements GL10 {
     
 
     @override
-    void glNormalPointer(int type, int stride, Buffer pointer) {
+    void glNormalPointer(int type, int stride, covariant Buffer pointer) {
         return;
     }
     
@@ -553,7 +553,7 @@ class NullGL10 implements GL10 {
     
 
     @override
-    void glReadPixels(int x, int y, int width, int height, int format, int type, Buffer pixels) {
+    void glReadPixels(int x, int y, int width, int height, int format, int type, covariant Buffer pixels) {
         return;
     }
     
@@ -619,7 +619,7 @@ class NullGL10 implements GL10 {
     
 
     @override
-    void glTexCoordPointer(int size, int type, int stride, Buffer pointer) {
+    void glTexCoordPointer(int size, int type, int stride, covariant Buffer pointer) {
         return;
     }
     
@@ -644,19 +644,19 @@ class NullGL10 implements GL10 {
     }
 
     @override
-    void glTexEnvfv$4(int target, int pname, List<double> params, int offset) {
+    void glTexEnvfv$4(int target, int pname, covariant List<double> params, int offset) {
         return;
     }
     
 
     @override
-    void glTexEnvfv$3(int target, int pname, FloatBuffer params) {
+    void glTexEnvfv$3(int target, int pname, covariant FloatBuffer params) {
         return;
     }
     
 
     @override
-    void glTexImage2D(int target, int level, int internalformat, int width, int height, int border, int format, int type, Buffer pixels) {
+    void glTexImage2D(int target, int level, int internalformat, int width, int height, int border, int format, int type, covariant Buffer pixels) {
         return;
     }
     
@@ -674,7 +674,7 @@ class NullGL10 implements GL10 {
     
 
     @override
-    void glTexSubImage2D(int target, int level, int xoffset, int yoffset, int width, int height, int format, int type, Buffer pixels) {
+    void glTexSubImage2D(int target, int level, int xoffset, int yoffset, int width, int height, int format, int type, covariant Buffer pixels) {
         return;
     }
     
@@ -686,7 +686,7 @@ class NullGL10 implements GL10 {
     
 
     @override
-    void glVertexPointer(int size, int type, int stride, Buffer pointer) {
+    void glVertexPointer(int size, int type, int stride, covariant Buffer pointer) {
         return;
     }
     

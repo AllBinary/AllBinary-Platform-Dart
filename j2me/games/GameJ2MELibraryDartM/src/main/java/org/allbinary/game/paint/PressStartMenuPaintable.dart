@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.paint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -72,16 +72,16 @@ class PressStartMenuPaintable extends Paintable implements UpdateMyFontInterface
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.beginWidth = (graphics.getFont().stringWidth(this.startString) >> 1);
-        this.line = (4 * MyFontProcessor.defaultCharWidth(font)) + (font.getHeight() >> 1);
+        this.line = ((4 * MyFontProcessor.defaultCharWidth(font)) + (font.getHeight() >> 1)) as int;
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         if (this.timeDelayHelper.isTimeTNT()) {
             if (this.isFlash()) {
                 this.setFlash(false);

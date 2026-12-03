@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.racetrack
 
 import 'package:allbinary/allbinary_java.dart';
@@ -90,7 +90,7 @@ class RaceTrackGeographicMapCellTypeFactory extends GeographicMapCellTypeFactory
     
 
     @override
-    bool isPath(GeographicMapCellType cellType) {
+    bool isPath(covariant GeographicMapCellType cellType) {
         if (!identical(cellType, this.EMPTY_CELL_TYPE) && !identical(cellType, this.EASY_CELL_TYPE)) {
             return true;
         }

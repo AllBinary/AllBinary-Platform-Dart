@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.resources
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,10 +40,10 @@ class KeyValueFactory {
     
 
     String get(String key) {
-        if (!this.MAP.containsKey((key as Object))) {
+        if (!this.MAP.containsKey(((key as dynamic) as Object))) {
             return key;
         }
-        return (this.MAP.get((key as Object)) as String);
+        return (this.MAP.get(((key as dynamic) as Object)) as String);
     }
 }
 

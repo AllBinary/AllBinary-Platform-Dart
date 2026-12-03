@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.compound
 
 import 'package:allbinary/allbinary_java.dart';
@@ -74,7 +74,7 @@ class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 
@@ -93,7 +93,7 @@ class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         int size = this.animationInterfaceArray.length;
         for (int index = 0; index < size; index++) {
             this.animationInterfaceArray[index]!.paintXY(graphics, x, y);
@@ -102,7 +102,7 @@ class SimultaneousCompoundIndexedAnimation extends IndexedAnimation {
     
 
     @override
-    void paintThreedXYZ(Graphics graphics, int x, int y, int z) {
+    void paintThreedXYZ(covariant Graphics graphics, int x, int y, int z) {
         int size = this.animationInterfaceArray.length;
         for (int index = 0; index < size; index++) {
             this.animationInterfaceArray[index]!.paintThreedXYZ(graphics, x, y, z);

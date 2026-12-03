@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package javax.microedition.lcdui
 
 import 'package:allbinary/allbinary_java.dart';
@@ -12,7 +12,7 @@ class NullCommandListener implements CommandListener {
     
 
     @override
-    void commandAction(Command c, Displayable d) {
+    void commandAction(covariant Command c, covariant Displayable d) {
     }
 }
 

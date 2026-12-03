@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,12 +26,12 @@ import 'package:allbinary/org/allbinary/animation/image/ImageSegmentAnimation.da
 
 class LeftToRightImageAnimation extends ImageSegmentAnimation {
     int currentWidth = 0;
-    int anchor = 0;
+    int anchor_jfield = 0;
 
     // Java field initializers run after the base constructor
     void initFieldsLeftToRightImageAnimation() {
     
-    this.anchor = Anchor.TOP_LEFT;
+    this.anchor_jfield = Anchor.TOP_LEFT;
     }
     
 
@@ -80,8 +80,8 @@ class LeftToRightImageAnimation extends ImageSegmentAnimation {
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
-        graphics.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x, y, this.anchor);
+    void paintXY(covariant Graphics graphics, int x, int y) {
+        graphics.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x, y, this.anchor_jfield);
     }
 }
 

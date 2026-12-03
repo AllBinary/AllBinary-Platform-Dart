@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,14 +48,14 @@ class PlayerGameInput extends GameInput implements GameKeyEventListenerInterface
     
 
     @override
-    void onPressGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onPressGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
         this.add(gameKeyEvent);
         this.addForRemoval(gameKeyEvent);
     }
     
 
     @override
-    void onDownGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onDownGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
         this.add(gameKeyEvent);
     }
     
@@ -72,7 +72,7 @@ class PlayerGameInput extends GameInput implements GameKeyEventListenerInterface
     
 
     @override
-    void onUpGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onUpGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
         this.addForRemoval(gameKeyEvent);
     }
     
@@ -82,7 +82,7 @@ class PlayerGameInput extends GameInput implements GameKeyEventListenerInterface
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     

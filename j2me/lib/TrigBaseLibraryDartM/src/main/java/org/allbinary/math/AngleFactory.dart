@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.math
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,22 +65,22 @@ class AngleFactory {
         this.initFieldsAngleFactory();
         final CommonPhoneStrings commonPhoneStrings = CommonPhoneStrings.getInstance();
         final int total = (this.angleArray.length).toSigned(16);
-        this.UP = NamedAngle((0).toSigned(16), commonPhoneStrings.UP);
+        this.UP = NamedAngle(0, commonPhoneStrings.UP);
         this.angleArray[0] = this.UP;
         for (int index = 1; index < 90; index++) {
             this.angleArray[index] = Angle((index).toSigned(16));
         }
-        this.RIGHT = NamedAngle((90).toSigned(16), commonPhoneStrings.RIGHT);
+        this.RIGHT = NamedAngle(90, commonPhoneStrings.RIGHT);
         this.angleArray[90] = this.RIGHT;
         for (int index = 91; index < 180; index++) {
             this.angleArray[index] = Angle((index).toSigned(16));
         }
-        this.DOWN = NamedAngle((180).toSigned(16), commonPhoneStrings.DOWN);
+        this.DOWN = NamedAngle(180, commonPhoneStrings.DOWN);
         this.angleArray[180] = this.DOWN;
         for (int index = 181; index < 270; index++) {
             this.angleArray[index] = Angle((index).toSigned(16));
         }
-        this.LEFT = NamedAngle((270).toSigned(16), commonPhoneStrings.LEFT);
+        this.LEFT = NamedAngle(270, commonPhoneStrings.LEFT);
         this.angleArray[270] = this.LEFT;
         for (int index = 271; index < total; index++) {
             this.angleArray[index] = Angle((index).toSigned(16));

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -62,18 +62,18 @@ class GeographicMapCellPositionEventHandler extends BasicEventHandler {
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
     }
     
 
     @override
-    void fireEvent(AllBinaryEventObject eventObject) {
+    void fireEvent(covariant AllBinaryEventObject eventObject) {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 MiniMapLayer miniMapLayer = (this.list.get(index) as MiniMapLayer);
-                miniMapLayer.onGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
+                miniMapLayer.onGeographicMapCellPositionEvent(((eventObject as dynamic) as GeographicMapCellPositionEvent));
             } catch (jcaught) {
                 {
                     final dynamic e = jcaught;
@@ -90,7 +90,7 @@ class GeographicMapCellPositionEventHandler extends BasicEventHandler {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 MiniMapLayer miniMapLayer = (this.list.get(index) as MiniMapLayer);
-                miniMapLayer.onRemoveGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
+                miniMapLayer.onRemoveGeographicMapCellPositionEvent(((eventObject as dynamic) as GeographicMapCellPositionEvent));
             } catch (jcaught) {
                 {
                     final dynamic e = jcaught;
@@ -105,7 +105,7 @@ class GeographicMapCellPositionEventHandler extends BasicEventHandler {
             try {
                 eventListenerInterface = (list.get(index) as EventListenerInterface);
                 geographicMapCellPositionEventListenerInterface = ((eventListenerInterface as GeographicMapCellPositionEventListenerInterface));
-                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
+                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(((eventObject as dynamic) as GeographicMapCellPositionEvent));
             } catch (jcaught) {
                 {
                     final dynamic e = jcaught;
@@ -117,9 +117,9 @@ class GeographicMapCellPositionEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        GeographicMapCellPositionEventListenerInterface geographicMapCellPositionEventListenerInterface = ((eventListenerInterface as GeographicMapCellPositionEventListenerInterface));
-        geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent((eventObject as GeographicMapCellPositionEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        GeographicMapCellPositionEventListenerInterface geographicMapCellPositionEventListenerInterface = (((eventListenerInterface as dynamic) as GeographicMapCellPositionEventListenerInterface));
+        geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent(((eventObject as dynamic) as GeographicMapCellPositionEvent));
     }
 }
 

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.io.file
 
 import 'package:allbinary/allbinary_java.dart';
@@ -82,7 +82,7 @@ class SimpleFileUtil {
     }
     
 
-    BasicArrayList loadFileAsListReturnLine(InputStream inputStream, int max, List<int> byteArray1, int includeReturnLine) {
+    BasicArrayList loadFileAsListReturnLine(dynamic inputStream, int max, List<int> byteArray1, int includeReturnLine) {
         final BasicArrayList stringList = BasicArrayListD();
         if (inputStream == null) {
             return stringList;
@@ -108,11 +108,11 @@ class SimpleFileUtil {
         int returnLine = 0;
         while (index < size) {
             startIndex = index;
-            while (index < size - 1 && byteArray[index] != ("\n".codeUnitAt(0)).toSigned(8)) {
+            while (index < size - 1 && byteArray[index] != 10) {
                 index++;
             }
             if (includeReturnLine == 0) {
-                if (index > 0 && byteArray[index - 1] == ("\r".codeUnitAt(0)).toSigned(8)) {
+                if (index > 0 && byteArray[index - 1] == 13) {
                     returnLine = 1;
                 } else {
                     returnLine = 0;

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -28,13 +28,13 @@ import 'package:allbinary/org/allbinary/animation/image/ImageSegmentAnimation.da
 class BottomToTopImageAnimation extends ImageSegmentAnimation {
     int startHeight = 0;
     int currentHeight = 0;
-    int anchor = 0;
+    int anchor_jfield = 0;
 
     // Java field initializers run after the base constructor
     void initFieldsBottomToTopImageAnimation() {
     this.startHeight = 0;
     this.currentHeight = 0;
-    this.anchor = Anchor.TOP_LEFT;
+    this.anchor_jfield = Anchor.TOP_LEFT;
     }
     
 
@@ -68,13 +68,13 @@ class BottomToTopImageAnimation extends ImageSegmentAnimation {
 
     void update() {
         this.startHeight = this.getDrawHeight() * this.getFrame() ~/ this.getSize();
-        this.currentHeight = this.getDrawHeight() - this.startHeight;
+        this.currentHeight = (this.getDrawHeight() - this.startHeight) as int;
     }
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
-        graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y + this.startHeight, this.anchor);
+    void paintXY(covariant Graphics graphics, int x, int y) {
+        graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y + this.startHeight, this.anchor_jfield);
     }
 }
 

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.image.opengles
 
 import 'package:allbinary/allbinary_java.dart';
@@ -73,8 +73,8 @@ class OpenGLESGL11VBOImage extends OpenGLESImage {
     
 
     @override
-    void set(GL gl) {
-        final GL10 gl10 = (gl as GL10);
+    void set(covariant GL gl) {
+        final GL10 gl10 = ((gl as dynamic) as GL10);
         if (super.initTexture(gl10)) {
             this.textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true);
             gl10.glDisable(GL10.GL_TEXTURE_2D);
@@ -84,7 +84,7 @@ class OpenGLESGL11VBOImage extends OpenGLESImage {
     
 
     @override
-    void drawRegion(GL10 gl, int viewHeight, double x_src, double y_src, double width, double height, int x, int y, int z) {
+    void drawRegion(covariant GL10 gl, int viewHeight, double x_src, double y_src, double width, double height, int x, int y, int z) {
         this.regionRectangleFloatArray[0] = (x).toDouble();
         this.regionRectangleFloatArray[7] = (viewHeight - y).toDouble();
         this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - height;
@@ -93,12 +93,12 @@ class OpenGLESGL11VBOImage extends OpenGLESImage {
         this.regionRectangleFloatArray[6] = (x).toDouble();
         this.regionRectangleFloatArray[9] = this.regionRectangleFloatArray[3];
         this.regionRectangleFloatArray[10] = this.regionRectangleFloatArray[7];
-        this.regionTextureRectangleFloatArray[0] = x_src / this.getWidth();
-        this.regionTextureRectangleFloatArray[1] = (y_src + height) / this.getHeight();
-        this.regionTextureRectangleFloatArray[2] = (x_src + width) / this.getWidth();
+        this.regionTextureRectangleFloatArray[0] = x_src / (this.getWidth()).toDouble();
+        this.regionTextureRectangleFloatArray[1] = (y_src + height) / (this.getHeight()).toDouble();
+        this.regionTextureRectangleFloatArray[2] = (x_src + width) / (this.getWidth()).toDouble();
         this.regionTextureRectangleFloatArray[3] = this.regionTextureRectangleFloatArray[1];
         this.regionTextureRectangleFloatArray[4] = this.regionTextureRectangleFloatArray[0];
-        this.regionTextureRectangleFloatArray[5] = y_src / this.getHeight();
+        this.regionTextureRectangleFloatArray[5] = y_src / (this.getHeight()).toDouble();
         this.regionTextureRectangleFloatArray[6] = this.regionTextureRectangleFloatArray[2];
         this.regionTextureRectangleFloatArray[7] = this.regionTextureRectangleFloatArray[5];
         this.glUtil.position(this.regionRectangleVertexFloatBuffer, 0);
@@ -117,10 +117,10 @@ class OpenGLESGL11VBOImage extends OpenGLESImage {
     
 
     @override
-    void draw(GL10 gl, int x, int y, int z) {
+    void draw(covariant GL10 gl, int x, int y, int z) {
         this.regionRectangleFloatArray[0] = (x).toDouble();
         this.regionRectangleFloatArray[7] = ((DisplayInfoSingleton.getInstance().getLastHeight() - y)).toDouble();
-        this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - this.getHeight();
+        this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - (this.getHeight()).toDouble();
         this.regionRectangleFloatArray[3] = ((x + this.getWidth())).toDouble();
         this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1];
         this.regionRectangleFloatArray[6] = (x).toDouble();

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -37,7 +37,7 @@ class AdvancedRTSGameLayerPositionFinder implements LayerPositionFinderInterface
     
 
     @override
-    AllBinaryLayer getLayerInterface(GeographicMapCellPosition geographicMapCellPosition) {
+    AllBinaryLayer getLayerInterface(covariant GeographicMapCellPosition geographicMapCellPosition) {
         AllBinaryLayer layerInterface = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition);
         if (layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER) {
             layerInterface = WaypointCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition);

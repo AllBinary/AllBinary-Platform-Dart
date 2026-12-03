@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score.displayable
 
 import 'package:allbinary/allbinary_java.dart';
@@ -71,7 +71,7 @@ class HighScoreUtil implements HighScoresResultsListener {
     
 
     @override
-    void setHighScoresArray(List<HighScores?> highScoresArray) {
+    void setHighScoresArray(covariant List<HighScores?> highScoresArray) {
         this.highScoresArray = highScoresArray;
         this.firstTime = false;
         this.saveHighScore();

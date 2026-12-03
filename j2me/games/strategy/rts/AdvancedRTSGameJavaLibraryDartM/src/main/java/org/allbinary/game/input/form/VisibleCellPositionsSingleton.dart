@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -79,19 +79,19 @@ class VisibleCellPositionsSingleton implements BuildingEventListenerInterface, S
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onBuildingEvent(RTSLayerEvent event) {
+    void onBuildingEvent(covariant RTSLayerEvent event) {
         this.paintSimpleTiledLayer = this.simpleTiledLayer;
     }
     
 
     @override
-    void onMoveEvent(ScrollMapEvent scrollMapEvent) {
+    void onMoveEvent(covariant ScrollMapEvent scrollMapEvent) {
         this.move(scrollMapEvent.getDx(), scrollMapEvent.getDy());
     }
     

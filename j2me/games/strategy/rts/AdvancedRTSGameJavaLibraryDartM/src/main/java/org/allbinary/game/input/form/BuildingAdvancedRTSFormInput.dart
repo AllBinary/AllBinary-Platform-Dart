@@ -12,7 +12,7 @@
  * Created By: Travis Berthelot  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -59,9 +59,9 @@ class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.atLeastOneHouseGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
     }
@@ -78,8 +78,8 @@ class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
     
 
     @override
-    bool isBuildAttemptValid(RTSPlayerLayerInterface rtsPlayerLayerInterface, RTSLayer layerInterface) {
-        AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = (rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface);
+    bool isBuildAttemptValid(covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant RTSLayer layerInterface) {
+        AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = ((rtsPlayerLayerInterface as dynamic) as AdvancedRTSPlayerLayerInterface);
         AdvancedPlayerOwnedRTSLayers advancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers();
         int totalHouses = advancedPlayerOwnedRTSLayers.getHouseList().size();
         if (totalHouses < 1 && layerInterface.getName().indexOf(" House") < 0) {
@@ -94,10 +94,10 @@ class BuildingAdvancedRTSFormInput extends BuildingRTSFormInput {
     
 
     @override
-    void add(RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, RTSLayer layerInterface) {
+    void add(covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant RTSLayer layerInterface) {
         this.BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer(layerInterface);
         BuildingEventHandler.getInstance().fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT);
-        if (((rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface)).isLocalPlayer()) {
+        if ((((rtsPlayerLayerInterface as dynamic) as AdvancedRTSPlayerLayerInterface)).isLocalPlayer()) {
             LocalPlayerBuildingEventHandler.getInstance().fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT);
         }
         super.add(rtsPlayerLayerInterface, layerManager, layerInterface);

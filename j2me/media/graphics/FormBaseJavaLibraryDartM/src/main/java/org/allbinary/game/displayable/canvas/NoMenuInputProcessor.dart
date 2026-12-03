@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -38,17 +38,17 @@ class NoMenuInputProcessor extends BasicMenuInputProcessor {
     
 
     @override
-    void onDownGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onDownGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void onUpGameKeyEvent(GameKeyEvent gameKeyEvent) {
+    void onUpGameKeyEvent(covariant GameKeyEvent gameKeyEvent) {
     }
     
 
     @override
-    void onMotionGestureEvent(MotionGestureEvent motionGestureEvent) {
+    void onMotionGestureEvent(covariant MotionGestureEvent motionGestureEvent) {
     }
 }
 

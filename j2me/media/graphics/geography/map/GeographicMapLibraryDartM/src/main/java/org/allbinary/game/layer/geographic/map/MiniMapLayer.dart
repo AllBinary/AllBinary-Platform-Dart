@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.geographic.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -80,13 +80,13 @@ class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEv
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onRemoveGeographicMapCellPositionEvent(GeographicMapCellPositionEvent geographicMapCellPositionEvent) {
+    void onRemoveGeographicMapCellPositionEvent(covariant GeographicMapCellPositionEvent geographicMapCellPositionEvent) {
         final ColorCompositeInterface colorCompositeInterface = (geographicMapCellPositionEvent.getSource() as ColorCompositeInterface);
         final int index = this.list.indexOf(colorCompositeInterface);
         if (index >= 0) {
@@ -98,7 +98,7 @@ class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEv
     
 
     @override
-    void onGeographicMapCellPositionEvent(GeographicMapCellPositionEvent geographicMapCellPositionEvent) {
+    void onGeographicMapCellPositionEvent(covariant GeographicMapCellPositionEvent geographicMapCellPositionEvent) {
         final ColorCompositeInterface colorCompositeInterface = (geographicMapCellPositionEvent.getSource() as ColorCompositeInterface);
         int layerIndex = -1;
         int size = this.list.size();
@@ -117,7 +117,7 @@ class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEv
             BasicColor basicColor = colorCompositeInterface.getBasicColorP();
             this.basicColorList.add(basicColor);
             this.positionList.add(point);
-            layerIndex = this.basicColorList.size() - 1;
+            layerIndex = (this.basicColorList.size() - 1) as int;
         } else {
             this.positionList.set(layerIndex, point);
         }
@@ -133,7 +133,7 @@ class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEv
         for (int index = length; --index >= 0; ) {
             point = (localPositionList.get(index) as GPoint);
             basicColor = (localBasicColorList.get(index) as BasicColor);
-            graphics.setColor((basicColor).toInt());
+            graphics.setColor(basicColor.intValue());
             this.animationInterface.setBasicColorP(basicColor);
             this.animationInterface.paintXY(graphics, point.getX() + this.x, point.getY() + this.y);
         }
@@ -141,7 +141,7 @@ class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEv
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.allBinaryTiledLayer.paint(graphics);
         this.paintDots(graphics);
     }

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.collision.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -34,8 +34,8 @@ class CollidableInterfaceLayerProcessor extends LayerProcessor {
     
 
     @override
-    void processAt(AllBinaryLayerManager allBinaryLayerManager, AllBinaryLayer layerInterface, int index) {
-        CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface = (layerInterface as CollidableInterfaceCompositeInterface);
+    void processAt(covariant AllBinaryLayerManager allBinaryLayerManager, covariant AllBinaryLayer layerInterface, int index) {
+        CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface = ((layerInterface as dynamic) as CollidableInterfaceCompositeInterface);
         if (collidableInterfaceCompositeInterface.getCollidableInferface().isCollidable((collidableInterfaceCompositeInterface as CollidableCompositeLayer))) {
             AllBinaryCollisionManager.getInstance().process(this.getLayerManager(), collidableInterfaceCompositeInterface, index);
         }
@@ -43,7 +43,7 @@ class CollidableInterfaceLayerProcessor extends LayerProcessor {
     
 
     @override
-    bool isProcessorLayer(AllBinaryLayer layerInterface) {
+    bool isProcessorLayer(covariant AllBinaryLayer layerInterface) {
         if (layerInterface.implmentsCollidableInterface()) {
             return true;
         } else {

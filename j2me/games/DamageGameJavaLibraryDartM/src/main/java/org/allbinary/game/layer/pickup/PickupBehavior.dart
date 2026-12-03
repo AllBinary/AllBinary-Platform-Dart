@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.pickup
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,7 +65,7 @@ class PickupBehavior implements PickupBehaviorInterface {
     
 
     @override
-    void doPickup(PickupProcessorInterface pickupProcessorInterface) {
+    void doPickup(covariant PickupProcessorInterface pickupProcessorInterface) {
         try {
             final HealthInterfaceCompositeInterface healthInterfaceCompositeInterface = (this.ownerLayerInterface as HealthInterfaceCompositeInterface);
             if (healthInterfaceCompositeInterface.getHealthInterface().isAlive()) {
@@ -82,7 +82,7 @@ class PickupBehavior implements PickupBehaviorInterface {
     
 
     @override
-    void doPickupLayer(PickedUpLayerInterface pickupLayerInterface) {
+    void doPickupLayer(covariant PickedUpLayerInterface pickupLayerInterface) {
         try {
             final PickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactoryInterface = pickupLayerInterface.getPickedUpLayerInterfaceFactoryInterface();
             final PickedUpLayerType pickedUpLayerType = pickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType();

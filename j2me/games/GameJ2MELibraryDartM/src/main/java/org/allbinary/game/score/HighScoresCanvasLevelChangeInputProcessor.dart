@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -55,7 +55,7 @@ class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasInputPro
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         this.myFontProcessor = MyFontProcessor.getInstance();
@@ -79,7 +79,7 @@ class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasInputPro
         final BasicArrayList list = this.getGameKeyEventList();
         final int size = list.size();
         for (int index = 0; index < size; index++) {
-            final Object anyType = list.objectArray[index]!;
+            final dynamic anyType = list.objectArray[index]!;
             final int key = GameKeyEventUtil.getKey(anyType);
             if (key == Canvas.RIGHT) {
                 this.getHighScoresCanvas().getGameInfo().nextGameLevel();
@@ -93,7 +93,7 @@ class HighScoresCanvasLevelChangeInputProcessor extends HighScoresCanvasInputPro
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final int width = this.displayInfoSingleton.getLastWidth();
         final int topScoresWidth = (graphics.getFont().stringWidth(this.INSTRUCTIONS) >> 1);

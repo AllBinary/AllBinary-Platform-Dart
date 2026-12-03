@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.tick
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,14 +32,14 @@ class TickableLayerProcessor extends LayerProcessor {
     
 
     @override
-    void processAt(AllBinaryLayerManager allBinaryLayerManager, AllBinaryLayer layerInterface, int index) {
-        TickableInterface tickableInterface = (layerInterface as TickableInterface);
+    void processAt(covariant AllBinaryLayerManager allBinaryLayerManager, covariant AllBinaryLayer layerInterface, int index) {
+        TickableInterface tickableInterface = ((layerInterface as dynamic) as TickableInterface);
         tickableInterface.processTick(allBinaryLayerManager);
     }
     
 
     @override
-    bool isProcessorLayer(AllBinaryLayer layerInterface) {
+    bool isProcessorLayer(covariant AllBinaryLayer layerInterface) {
         if (layerInterface.implmentsTickableInterface()) {
             return true;
         } else {

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -52,7 +52,7 @@ class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements 
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         this.updateAll(graphics, this.getAllitems());
         super.updateMeasurement(graphics);
     }
@@ -160,7 +160,7 @@ class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements 
     
 
     @override
-    int append(ABCustomItem item) {
+    int append(covariant ABCustomItem item) {
         int result = super.append(item);
         this.addAt(result, item);
         return result;
@@ -181,33 +181,33 @@ class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements 
     
 
     @override
-    void insert(int itemNum, ABCustomItem item) {
+    void insert(int itemNum, covariant ABCustomItem item) {
         super.insert(itemNum, item);
     }
     
 
     @override
-    void set(int itemNum, ABCustomItem item) {
+    void set(int itemNum, covariant ABCustomItem item) {
         super.set(itemNum, item);
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         super.paint(graphics);
     }
     
 
     @override
-    int paintItem(Graphics graphics, int index, ABCustomItem item, int x, int y) {
+    int paintItem(covariant Graphics graphics, int index, covariant ABCustomItem item, int x, int y) {
         this.selectedAnimationArray[index]!.paintXY(graphics, x, y);
         return super.paintItem(graphics, index, item, x, y);
     }
     
 
     @override
-    int paintUnselectedItem(Graphics graphics, int index, ABCustomItem item, int x, int y) {
+    int paintUnselectedItem(covariant Graphics graphics, int index, covariant ABCustomItem item, int x, int y) {
         this.unSelectedAnimationArray[index]!.paintXY(graphics, x, y);
         return super.paintUnselectedItem(graphics, index, item, x, y);
     }

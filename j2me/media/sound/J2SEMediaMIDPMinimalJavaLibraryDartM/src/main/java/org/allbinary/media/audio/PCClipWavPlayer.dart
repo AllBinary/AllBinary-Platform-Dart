@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.audio
 
 import 'package:allbinary/allbinary_java.dart';
@@ -28,15 +28,22 @@ import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
 import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart';
 import 'package:allbinary/org/allbinary/logic/string/StringUtil.dart';
 import 'package:allbinary/org/allbinary/thread/MusicThreadPool.dart';
+import 'package:allbinary/javax/sound/sampled/sampled.dart' hide Control;
 import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
 import 'package:allbinary/org/allbinary/media/audio/NullAudioFormat.dart';
 import 'package:allbinary/org/allbinary/media/audio/NullClip.dart';
 import 'package:allbinary/org/allbinary/media/audio/NullControl.dart';
+import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
+import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
+import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
+import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
+import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
+import 'package:allbinary/org/allbinary/media/audio/BasicPlayer.dart';
 
 class PCClipWavPlayer extends BasicPlayer implements LineListener {
     late LogUtil logUtil;
     late AudioInputStream audioInputStream;
-    dynamic clip;
+    late Clip clip;
 
     // Java field initializers run after the base constructor
     void initFieldsPCClipWavPlayer() {
@@ -70,20 +77,16 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
     @override
     void close() {
-        MusicThreadPool.getInstance().runTask(ARunnable() /* Java anonymous class body: implement it as a named subclass
-            
-
-            @override
-            void run() {
+        MusicThreadPool.getInstance().runTask(JPCClipWavPlayerAnon1((JPCClipWavPlayerAnon1 jthis) {
                 try {
                     this.close2();
                 } catch (jcaught) {
                     {
                         final dynamic e = jcaught;
-                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, jthis, this.commonStrings.PROCESS, e);
                     }
                 }
-            } */);
+            }));
     }
     
 
@@ -102,20 +105,16 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
     @override
     void start() {
-        MusicThreadPool.getInstance().runTask(ARunnable() /* Java anonymous class body: implement it as a named subclass
-            
-
-            @override
-            void run() {
+        MusicThreadPool.getInstance().runTask(JPCClipWavPlayerAnon2((JPCClipWavPlayerAnon2 jthis) {
                 try {
                     this.start2();
                 } catch (jcaught) {
                     {
                         final dynamic e = jcaught;
-                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, jthis, this.commonStrings.PROCESS, e);
                     }
                 }
-            } */);
+            }));
     }
     
 
@@ -127,7 +126,7 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
     }
     
 
-    Clip create(AudioInputStream audioInputStream) {
+    Clip create(dynamic audioInputStream) {
         final Clip clip = AudioSystem.getClip();
         clip.addLineListener(this);
         clip.open(audioInputStream);
@@ -137,20 +136,16 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
 
     @override
     void stop() {
-        MusicThreadPool.getInstance().runTask(ARunnable() /* Java anonymous class body: implement it as a named subclass
-            
-
-            @override
-            void run() {
+        MusicThreadPool.getInstance().runTask(JPCClipWavPlayerAnon3((JPCClipWavPlayerAnon3 jthis) {
                 try {
                     this.stop2();
                 } catch (jcaught) {
                     {
                         final dynamic e = jcaught;
-                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, jthis, this.commonStrings.PROCESS, e);
                     }
                 }
-            } */);
+            }));
     }
     
 
@@ -161,7 +156,7 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
     
 
     @override
-    Control getControl(String controlType) {
+    Control getControl(covariant String controlType) {
         return NullControl();
     }
     
@@ -200,7 +195,7 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
     
 
     @override
-    void update(LineEvent event) {
+    void update(covariant LineEvent event) {
         if (event.getType().equals(LineEvent.Type.STOP)) {
             final int size = this.listenersList.size();
             for (int index = 0; index < size; index++) {
@@ -208,6 +203,42 @@ class PCClipWavPlayer extends BasicPlayer implements LineListener {
                 listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, null);
             }
         }
+    }
+}
+
+// The Java anonymous class of ARunnable: its methods call the closures of the creation site
+class JPCClipWavPlayerAnon1 extends ARunnable {
+    final Function jf_run_1;
+
+    JPCClipWavPlayerAnon1(this.jf_run_1) : super();
+
+    @override
+    void run() {
+        this.jf_run_1(this);
+    }
+}
+
+// The Java anonymous class of ARunnable: its methods call the closures of the creation site
+class JPCClipWavPlayerAnon2 extends ARunnable {
+    final Function jf_run_1;
+
+    JPCClipWavPlayerAnon2(this.jf_run_1) : super();
+
+    @override
+    void run() {
+        this.jf_run_1(this);
+    }
+}
+
+// The Java anonymous class of ARunnable: its methods call the closures of the creation site
+class JPCClipWavPlayerAnon3 extends ARunnable {
+    final Function jf_run_1;
+
+    JPCClipWavPlayerAnon3(this.jf_run_1) : super();
+
+    @override
+    void run() {
+        this.jf_run_1(this);
     }
 }
 

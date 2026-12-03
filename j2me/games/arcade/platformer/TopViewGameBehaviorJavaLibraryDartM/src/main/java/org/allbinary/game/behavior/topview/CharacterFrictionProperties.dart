@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.behavior.topview
 
 import 'package:allbinary/allbinary_java.dart';
@@ -35,9 +35,9 @@ class CharacterFrictionProperties extends FrictionProperties {
 
     CharacterFrictionProperties(int airFriction, int waterFriction, int collisionFriction) {
         this.initFieldsCharacterFrictionProperties();
-        this.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction;
-        this.COLLISION_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - collisionFriction;
-        this.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - waterFriction;
+        this.AIR_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - airFriction) as int;
+        this.COLLISION_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - collisionFriction) as int;
+        this.WATER_FRICTION_NOMINATOR = (FrictionData.getFrictionDenominator() - waterFriction) as int;
     }
     
 

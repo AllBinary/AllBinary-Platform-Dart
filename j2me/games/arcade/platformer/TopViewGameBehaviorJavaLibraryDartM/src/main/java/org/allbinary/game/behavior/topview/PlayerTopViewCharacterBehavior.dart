@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.behavior.topview
 
 import 'package:allbinary/allbinary_java.dart';
@@ -43,13 +43,13 @@ class PlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
     
 
     @override
-    void terrainEvent(AllBinaryLayer layer, Direction direction, int x, int y, List<BasicGeographicMap?> geographicMapInterfaceArray, GeographicMapCellPosition geographicMapCellPosition) {
+    void terrainEvent(covariant AllBinaryLayer layer, covariant Direction direction, int x, int y, covariant List<BasicGeographicMap?> geographicMapInterfaceArray, covariant GeographicMapCellPosition geographicMapCellPosition) {
         TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer));
     }
     
 
     @override
-    void terrainMove(AllBinaryLayer layer, List<BasicGeographicMap?> geographicMapInterfaceArray, int x, int y) {
+    void terrainMove(covariant AllBinaryLayer layer, covariant List<BasicGeographicMap?> geographicMapInterfaceArray, int x, int y) {
         final BasicGeographicMapUtil basicGeographicMapUtil = BasicGeographicMapUtil.getInstance();
         basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y);
     }

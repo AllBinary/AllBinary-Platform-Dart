@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.paint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -58,7 +58,7 @@ class SimpleTextPaintable extends Paintable implements UpdateMyFontInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.topScoresWidth = (font.stringWidth(this.text) >> 1);
         this.fontHeight = font.getHeight();
@@ -67,7 +67,7 @@ class SimpleTextPaintable extends Paintable implements UpdateMyFontInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final int width = this.displayInfoSingleton.getLast()[this.displayInfoSingleton.WIDTH];
         graphics.setColor(this.getBasicColorP().intValue());
@@ -76,7 +76,7 @@ class SimpleTextPaintable extends Paintable implements UpdateMyFontInterface {
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         this.basicColor = basicColor;
     }
     

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.media.graphics.geography.map.racetrack
 
 import 'package:allbinary/allbinary_java.dart';
@@ -62,7 +62,10 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
         throw JException('NoSuchMethodError', 'visit');
     }
 
-    @override
+    dynamic visit$3$O_BasicArrayList_BasicArrayList(dynamic p0, dynamic p1, dynamic p2) {
+        return super.visit(p0, p1, p2);
+    }
+
     void visit$3$SimpleWeightedGraph_BasicArrayList_BasicArrayList(SimpleWeightedGraph graph, BasicArrayList startPathFindingNodeList, BasicArrayList endPathFindingNodeList) {
     }
     
@@ -87,7 +90,10 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
         throw JException('NoSuchMethodError', 'isValid');
     }
 
-    @override
+    dynamic isValid$1$O(dynamic p0) {
+        return super.isValid(p0);
+    }
+
     bool isValid$1$GraphPath(GraphPath graphPath) {
         if (graphPath.getEdgeList().size() > this.edgeMinimum && graphPath.getWeight() < this.maxPathWeight && graphPath.getWeight() > this.minPathWeight) {
             return true;
@@ -108,7 +114,10 @@ class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
         throw JException('NoSuchMethodError', 'getInvalidReason');
     }
 
-    @override
+    dynamic getInvalidReason$1$O(dynamic p0) {
+        return super.getInvalidReason(p0);
+    }
+
     String getInvalidReason$1$GraphPath(GraphPath graphPath) {
         final StringMaker stringBuffer = StringMaker();
         if (graphPath.getEdgeList().size() < this.edgeMinimum) {

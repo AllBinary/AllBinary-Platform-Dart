@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,8 +41,8 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
     late StdUtil stdUtil;
     late ABSystemWrapper systemWrapper;
     late TsUtil tsUtil;
-    late Thread thread;
-    late Thread currentThread;
+    dynamic thread;
+    dynamic currentThread;
     bool running = false;
     late TimeDelayHelper loopTimeHelper;
     late Processor runnableCanvasRefreshHelper;
@@ -85,7 +85,7 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
     }
     
 
-    RunnableCanvas(CommandListener commandListener, BasicArrayList childNameList, bool hasParam) : super(CommonStrings.getInstance().UNKNOWN, childNameList) {
+    RunnableCanvas(dynamic commandListener, BasicArrayList childNameList, bool hasParam) : super(CommonStrings.getInstance().UNKNOWN, childNameList) {
         this.initFieldsRunnableCanvas();
         
         this.logUtil.putF(StringMaker().append("RunnableCanvas delay: ").appendint(this.loopTimeHelper.delay).toString(), this, this.commonStrings.CONSTRUCTOR);
@@ -113,7 +113,7 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
     
 
     @override
-    void setThread(Thread thread) {
+    void setThread(covariant Thread thread) {
         this.thread = thread;
     }
     
@@ -158,7 +158,7 @@ class RunnableCanvas extends MyCanvas implements RunnableInterface {
 
     void setWait(int wait) {
         this.loopTimeHelper.delay = wait;
-        this.pauseWait = wait * 3;
+        this.pauseWait = (wait * 3) as int;
         this.logUtil.putF(StringMaker().append("setWait - delay: ").appendint(this.loopTimeHelper.delay).toString(), this, this.commonStrings.CONSTRUCTOR);
     }
     

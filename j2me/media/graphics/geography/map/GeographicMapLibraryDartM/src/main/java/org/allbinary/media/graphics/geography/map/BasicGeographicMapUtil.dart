@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -49,9 +49,9 @@ class BasicGeographicMapUtil {
             case 1:
                 return oldGeographicMapCellPosition.getRow();
             case 2:
-                return oldGeographicMapCellPosition.getRow() + LOCATION_CHANGE;
+                return (oldGeographicMapCellPosition.getRow() + LOCATION_CHANGE) as int;
             case 3:
-                return oldGeographicMapCellPosition.getRow() - LOCATION_CHANGE;
+                return (oldGeographicMapCellPosition.getRow() - LOCATION_CHANGE) as int;
             default:
                 throw JException('Exception', "Only Four Directions");
         }
@@ -62,9 +62,9 @@ class BasicGeographicMapUtil {
         final int LOCATION_CHANGE = 1;
         switch (direction) {
             case 0:
-                return oldGeographicMapCellPosition.getColumn() - LOCATION_CHANGE;
+                return (oldGeographicMapCellPosition.getColumn() - LOCATION_CHANGE) as int;
             case 1:
-                return oldGeographicMapCellPosition.getColumn() + LOCATION_CHANGE;
+                return (oldGeographicMapCellPosition.getColumn() + LOCATION_CHANGE) as int;
             case 2:
                 return oldGeographicMapCellPosition.getColumn();
             case 3:

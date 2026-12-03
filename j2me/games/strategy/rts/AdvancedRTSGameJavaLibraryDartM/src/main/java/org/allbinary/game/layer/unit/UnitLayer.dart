@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.unit
 
 import 'package:allbinary/allbinary_java.dart';
@@ -139,7 +139,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     late BasicColorFactory basicColorFactory;
     late GroupCommonFactory groupCommonFactory;
     late LayerPartialCellPositionsUtil layerPartialCellPositionsUtil;
-    late LayerDistanceUtil layerDistanceUtil;
+    late LayerDistanceUtil layerDistanceUtil_jfield;
     late AngleFactory angleFactory;
     late CellPositionFactory cellPositionFactory;
     int maxResourceLoad = 0;
@@ -172,7 +172,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     this.basicColorFactory = BasicColorFactory.getInstance();
     this.groupCommonFactory = GroupCommonFactory.getInstance();
     this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance();
-    this.layerDistanceUtil = LayerDistanceUtil.getInstance();
+    this.layerDistanceUtil_jfield = LayerDistanceUtil.getInstance();
     this.angleFactory = AngleFactory.getInstance();
     this.cellPositionFactory = CellPositionFactory.getInstance();
     
@@ -235,14 +235,14 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
         this.initPathAnimation.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
     }
     
 
     @override
-    void updateWaypointBehavior(BasicGeographicMap geographicMapInterface) {
+    void updateWaypointBehavior(covariant BasicGeographicMap geographicMapInterface) {
         final ABHashtable hashtable = StdUtil.getInstance().createHashtable();
         hashtable.put(this.groupCommonFactory.ID, this.getGroupInterface());
         hashtable.put(Layer.ID, this);
@@ -257,10 +257,10 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+    void construct(covariant RTSPlayerLayerInterface rtsPlayerLayerInterface) {
         super.construct(rtsPlayerLayerInterface);
         TrackingEventHandler.getInstance().addListenerInterface(this);
-        WaypointEventHandlerFactory.getInstance1(this.getGroupInterface()[0]).addListenerInterface(this.getUnitWaypointBehavior());
+        WaypointEventHandlerFactory.getInstance1(this.getGroupInterface()[0]!).addListenerInterface(this.getUnitWaypointBehavior());
         BuildingEventHandler.getInstance().addListenerInterface(this);
         this.getUnitWaypointBehavior().setCurrentPathGeographicMapCellPosition(this.getCurrentGeographicMapCellPosition());
         this.updateSensorGeographicMapCellPositionList();
@@ -346,7 +346,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void setClosestGeographicMapCellHistory(BasicArrayList pathsList) {
+    void setClosestGeographicMapCellHistory(covariant BasicArrayList pathsList) {
         this.rtsLogHelper.setClosestGeographicMapCellHistory(this, pathsList);
         int closestIndex = -1;
         int shortestDistance = Integer.MAX_VALUE;
@@ -354,7 +354,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         for (int index = pathsList.size() - 1; index >= 0; index--) {
             final BasicArrayList geographicMapCellPositionBasicArrayList = (pathsList.get(index) as BasicArrayList);
             final GeographicMapCellPosition geographicMapCellPosition = (geographicMapCellPositionBasicArrayList.get(geographicMapCellPositionBasicArrayList.size() - 1) as GeographicMapCellPosition);
-            currentDistance = this.layerDistanceUtil.getDistanceAt(this, geographicMapCellPosition.getMidPoint());
+            currentDistance = this.layerDistanceUtil_jfield.getDistanceAt(this, geographicMapCellPosition.getMidPoint());
             if (currentDistance < shortestDistance) {
                 shortestDistance = currentDistance;
                 closestIndex = index;
@@ -369,16 +369,16 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void init(GeographicMapCellHistory geographicMapCellHistory, BasicArrayList geographicMapCellPositionBasicArrayList) {
+    void init(covariant GeographicMapCellHistory geographicMapCellHistory, covariant BasicArrayList geographicMapCellPositionBasicArrayList) {
         geographicMapCellHistory.trackAll(geographicMapCellPositionBasicArrayList);
     }
     
 
     @override
-    void onMovement(TrackingEvent trackingEvent) {
+    void onMovement(covariant TrackingEvent trackingEvent) {
         try {
             final AdvancedRTSGameLayer layerInterface = (trackingEvent.getLayerInterface() as AdvancedRTSGameLayer);
-            if (layerInterface.getGroupInterface()[0] != this.getGroupInterface()[0]) {
+            if (layerInterface.getGroupInterface()[0]! != this.getGroupInterface()[0]!) {
                 this.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface);
                 layerInterface.onMovementFound(this.getTrackingEvent());
             }
@@ -392,28 +392,28 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void onMovementFound(TrackingEvent trackingEvent) {
+    void onMovementFound(covariant TrackingEvent trackingEvent) {
         final AdvancedRTSGameLayer layerInterface = (trackingEvent.getLayerInterface() as AdvancedRTSGameLayer);
-        if (layerInterface.getGroupInterface()[0] != this.getGroupInterface()[0]) {
+        if (layerInterface.getGroupInterface()[0]! != this.getGroupInterface()[0]!) {
             this.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface);
         }
     }
     
 
     void initRangeHack() {
-        final BasicWeaponPart basicWeaponPart = (this.getPartInterfaceArray()[0] as BasicWeaponPart);
+        final BasicWeaponPart basicWeaponPart = (this.getPartInterfaceArray()[0]! as BasicWeaponPart);
         final WeaponProperties weaponProperties = basicWeaponPart.getWeaponProperties();
         this.weaponRange = weaponProperties.getRange();
         this.initRangeAnimation = AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory.GREEN);
         final int sensorRange = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
         this.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory.RED);
         this.getUnitWaypointBehavior().initRange(this.weaponRange);
-        this.fireTimeHelper.delay = (weaponProperties.getReloadTime());
+        this.fireTimeHelper.delay = ((weaponProperties.getReloadTime()).toSigned(32));
     }
     
 
     @override
-    void processBuiltTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processBuiltTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         if (!this.getHealthInterface().isAlive()) {
             if (this.isReadyForExplosion()) {
                 final int currentFrame = this.destroyAnimationInterface.getFrame();
@@ -441,7 +441,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void teleportTo(GeographicMapCellPosition geographicMapCellPosition) {
+    void teleportTo(covariant GeographicMapCellPosition geographicMapCellPosition) {
         final GPoint point = geographicMapCellPosition.getMidPoint();
         this.setPosition(point.getX() - this.getHalfWidth(), point.getY() - this.getHalfHeight(), this.z);
     }
@@ -461,7 +461,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void fire(AllBinaryLayerManager layerManager, GameKeyEvent gameKeyEvent) {
+    void fire(covariant AllBinaryLayerManager layerManager, covariant GameKeyEvent gameKeyEvent) {
         if (this.fireTimeHelper.isTimeTNT()) {
             this.fireAll(layerManager);
         } else {
@@ -517,11 +517,11 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void processInput(AllBinaryLayerManager layerManager) {
+    void processInput(covariant AllBinaryLayerManager layerManager) {
         final BasicArrayList list = this.getGameKeyEventList();
         final int size = list.size();
         for (int index = 0; index < size; index++) {
-            Object anyType = list.get(index);
+            dynamic anyType = list.get(index);
             int key = GameKeyEventUtil.getKey(anyType);
             this.inputProcessorArray[key]!.processEvent(layerManager, GameKeyEvent.NONE);
         }
@@ -540,8 +540,8 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         final AngleInfo angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();
         final int angle = (angleInfo.getAngle() + this.slightAngle);
         this.hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(AngleFactory.getInstance().getAt(angle).getValue()));
-        final SalvoInterface salvoInterface = (this.getPartInterfaceArray()[0] as SalvoInterface);
-        salvoInterface.process(layerManager, (angle).toSigned(16), (90).toSigned(16));
+        final SalvoInterface salvoInterface = (this.getPartInterfaceArray()[0]! as SalvoInterface);
+        salvoInterface.process(layerManager, (angle).toSigned(16), 90);
     }
     
 
@@ -567,7 +567,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void trackTo(String reason) {
+    void trackTo(covariant String reason) {
         final WaypointBehaviorBase waypointBehaviorBase = (this.waypointBehaviorBase as WaypointBehaviorBase);
         final GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition();
         final GPoint point = nextUnvisitedPathGeographicMapCellPosition.getMidPoint();
@@ -592,7 +592,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         if (this.getUnitWaypointBehavior().getSensorAction() == SensorActionFactory.getInstance().EVADE) {
             this.rtsLogHelper.evade(this);
             evading = true;
-            targetAngle += 180;
+            targetAngle += (180) as int;
         }
         final AngleInfo angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();
         final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() - 270);
@@ -686,7 +686,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         if (list.size() > 0) {
             for (int index = list.size() - 1; index >= 0; index--) {
                 final SteeringVisitor steeringVisitor = (list.get(index) as SteeringVisitor);
-                final Object anyType = steeringVisitor.visit(this);
+                final dynamic anyType = steeringVisitor.visit(this);
                 if (anyType == null) {
                     list.removeAt(index);
                 }
@@ -717,7 +717,24 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void move() {
+    void move([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            this.move$0();
+            return;
+        }
+        if (!identical(p1, jnone) && p0 is int && p1 is int) {
+            this.move$2(p0, p1);
+            return;
+        }
+        throw JException('NoSuchMethodError', 'move');
+    }
+
+    dynamic move$2(dynamic p0, dynamic p1) {
+        throw JException('AbstractMethodError', 'move');
+    }
+
+    @override
+    void move$0() {
         try {
             final VelocityProperties velocityProperties = this.getVehicleProperties().getVelocityProperties();
             final int velocityXScaled = velocityProperties.getVelocityXBasicDecimalP().getScaled();
@@ -769,7 +786,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         if (this.isVisible()) {
             super.paint(graphics);
             final ViewPositionBase viewPosition = this.getViewPosition();
@@ -788,7 +805,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     @override
-    void onBuildingEvent(RTSLayerEvent event) {
+    void onBuildingEvent(covariant RTSLayerEvent event) {
         BuildingLayer buildingLayer = (event.getRtsLayer() as BuildingLayer);
         this.getUnitWaypointBehavior().moveAwayFromBuilding(buildingLayer);
     }
@@ -820,7 +837,7 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
         this.logUtil.putF(this.commonStrings.START, this, "setDestroyed");
         super.setDestroyed(destroyed);
         if (this.isDestroyed()) {
-            WaypointEventHandlerFactory.getInstance1(this.getGroupInterface()[0]).removeListener(this.getUnitWaypointBehavior());
+            WaypointEventHandlerFactory.getInstance1(this.getGroupInterface()[0]!).removeListener(this.getUnitWaypointBehavior());
             TrackingEventHandler.getInstance().removeListener(this);
             BuildingEventHandler.getInstance().removeListener(this);
             if (!this.getHealthInterface().isAlive()) {
@@ -865,15 +882,15 @@ class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInt
     
 
     void addLoad(int resource) {
-        this.resourceLoad += resource;
+        this.resourceLoad += (resource) as int;
     }
     
 
     @override
-    void handleCost(PathFindingLayerInterface ownerLayer) {
+    void handleCost(covariant PathFindingLayerInterface ownerLayer) {
         if (this.getLoad() > 0) {
             this.CAPITAL_EVENT.setValue(this.getLoad());
-            CapitalEventHandlerFactory.getInstance1(ownerLayer.getGroupInterface()[0]).fireEvent(this.CAPITAL_EVENT);
+            CapitalEventHandlerFactory.getInstance1(ownerLayer.getGroupInterface()[0]!).fireEvent(this.CAPITAL_EVENT);
             this.setLoad(0);
         }
     }

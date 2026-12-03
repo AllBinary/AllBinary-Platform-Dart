@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai
 
 import 'package:allbinary/allbinary_java.dart';
@@ -39,7 +39,7 @@ class ReverseVelocityBoundsVisitor implements BoundsVisitorInterface {
     ReverseVelocityBoundsVisitor(LayerInterface layerInterface) {
         this.initFieldsReverseVelocityBoundsVisitor();
         this.layerInterface = layerInterface;
-        VelocityInterfaceCompositeInterface velocityInterfaceCompositeInterface = (layerInterface as VelocityInterfaceCompositeInterface);
+        VelocityInterfaceCompositeInterface velocityInterfaceCompositeInterface = ((layerInterface as dynamic) as VelocityInterfaceCompositeInterface);
         this.velocityInterface = (velocityInterfaceCompositeInterface.getVelocityProperties() as VelocityInterface);
     }
     

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -68,8 +68,8 @@ class ImageCacheBase {
     }
     
 
-    Image getImage(Object resourceId) {
-        final Object imageCanBeNull = this.hashtable.get(resourceId);
+    Image getImage(dynamic resourceId) {
+        final dynamic imageCanBeNull = this.hashtable.get(resourceId);
         if (imageCanBeNull == null) {
             return NullImage.NULL_IMAGE;
         }
@@ -115,7 +115,7 @@ class ImageCacheBase {
     }
     
 
-    Image getWithKey(Object key) {
+    Image getWithKey(dynamic key) {
         throw JException('RuntimeException', '');
     }
     
@@ -125,7 +125,7 @@ class ImageCacheBase {
     }
     
 
-    Image createImageFromInputStream(Object key, InputStream inputStream) {
+    Image createImageFromInputStream(dynamic key, InputStream inputStream) {
         return this.imageFactory.createImageFromInputStream(key, inputStream);
     }
     

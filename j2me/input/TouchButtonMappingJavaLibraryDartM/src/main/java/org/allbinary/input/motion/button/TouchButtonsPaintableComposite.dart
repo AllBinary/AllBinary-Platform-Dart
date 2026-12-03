@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.input.motion.button
 
 import 'package:allbinary/allbinary_java.dart';
@@ -73,17 +73,17 @@ class TouchButtonsPaintableComposite extends ProcessPaintable implements Complet
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEvent completeMotionGestureInputEvent) {
+    void onCompleteMotionGestureInputEvent(covariant CompleteMotionGestureInputEvent completeMotionGestureInputEvent) {
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onCompleteMotionGestureInputEvent");
             final TouchMotionGestureFactory touchMotionGestureFactory = TouchMotionGestureFactory.getInstance();
-            final GameKeyCompleteMotionGestureInputEvent gameKeyCompleteMotionGestureInputEvent = (completeMotionGestureInputEvent as GameKeyCompleteMotionGestureInputEvent);
+            final GameKeyCompleteMotionGestureInputEvent gameKeyCompleteMotionGestureInputEvent = ((completeMotionGestureInputEvent as dynamic) as GameKeyCompleteMotionGestureInputEvent);
             final GameKey gameKey = gameKeyCompleteMotionGestureInputEvent.getGameKey();
             final MotionGestureInput motionGestureInput = completeMotionGestureInputEvent.getMotionGestureInput();
             if (motionGestureInput == touchMotionGestureFactory.RELEASED) {

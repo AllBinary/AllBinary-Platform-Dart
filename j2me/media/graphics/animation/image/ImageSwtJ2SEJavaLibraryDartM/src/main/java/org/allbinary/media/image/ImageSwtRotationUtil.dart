@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -76,12 +76,12 @@ class ImageSwtRotationUtil {
     
 
     Image rotateImage(Image originalSwtImage, Image newSwtImage, GC gc, int totalAngle) {
-        return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle);
+        return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, (totalAngle).toDouble());
     }
     
 
     Image getRotatedImageSWT(Image bufferedImage, Image newSwtImage, GC gc, int totalAngle) {
-        return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle);
+        return this.getRotatedImage2(bufferedImage, newSwtImage, gc, (totalAngle).toDouble());
     }
     
 
@@ -90,7 +90,7 @@ class ImageSwtRotationUtil {
         int angle = 0;
         final int size = bufferedImageArray.length;
         for (int index = 0; index < size; index++) {
-            angle = (totalAngle ~/ size) * index;
+            angle = ((totalAngle ~/ size) * index) as int;
             bufferedImageArray[index] = this.getRotatedImage(bufferedImage, angle);
         }
         return bufferedImageArray;
@@ -111,7 +111,7 @@ class ImageSwtRotationUtil {
         final Image firstBufferedImage = bufferedImageArray[0]!;
         ImageData imageData = firstBufferedImage.getImageData();
         final Image bufferedImage = this.imageUtil.create(imageData.width * columns, imageData.height * rows);
-        final GC gc = GC(bufferedImage);
+        final GC gc = GC.with1(bufferedImage);
         gc.setAntialias(SWT.ON);
         gc.setInterpolation(SWT.HIGH);
         int columnIndex = 0;

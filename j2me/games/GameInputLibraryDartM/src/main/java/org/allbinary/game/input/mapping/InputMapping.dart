@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.mapping
 
 import 'package:allbinary/allbinary_java.dart';
@@ -119,7 +119,7 @@ class InputMapping {
     
 
     BasicArrayList getMappedInput(Input id) {
-        final Object mappingInputCanBeNullList = this.hashtable.get(id);
+        final dynamic mappingInputCanBeNullList = this.hashtable.get(id);
         if (mappingInputCanBeNullList == null) {
             final BasicArrayList list = BasicArrayListD();
             this.hashtable.put(id, list);

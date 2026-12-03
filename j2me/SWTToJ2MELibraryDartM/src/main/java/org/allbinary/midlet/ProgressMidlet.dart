@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.midlet
 
 import 'package:allbinary/allbinary_java.dart';
@@ -29,12 +29,12 @@ import 'package:allbinary/org/allbinary/midlet/ExitRunnable.dart';
 
 //SWTForJ2ME
 class ProgressMidlet extends AllBinaryMidlet {
-    late LogUtil logUtil;
+    late LogUtil logUtil_jfield;
     late AbeClientInformationInterface abeClientInformation;
 
     // Java field initializers run after the base constructor
     void initFieldsProgressMidlet() {
-    this.logUtil = LogUtil.getInstance();
+    this.logUtil_jfield = LogUtil.getInstance();
     
     }
     
@@ -59,13 +59,13 @@ class ProgressMidlet extends AllBinaryMidlet {
         } catch (jcaught) {
             {
                 final dynamic e = jcaught;
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e);
+            this.logUtil_jfield.put(this.commonStrings.EXCEPTION, this, "exit", e);
             try {
                 processor.process();
             } catch (jcaught) {
                 {
                     final dynamic e2 = jcaught;
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e);
+                this.logUtil_jfield.put(this.commonStrings.EXCEPTION, this, "exit", e);
                 }
             }
             }

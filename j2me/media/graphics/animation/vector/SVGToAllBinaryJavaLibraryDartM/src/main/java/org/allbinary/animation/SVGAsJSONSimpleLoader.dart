@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -85,20 +85,20 @@ class SVGAsJSONSimpleLoader {
     }
     
 
-    List<List<int>?> load(String svgAsJson) {
+    List<List<int>?> load(dynamic svgAsJson) {
         if (svgAsJson == null) {
             return this.EMPTY_POINTS;
         }
         try {
-            final JSONObject root = JSONObject(svgAsJson);
-            final Object svgValue = root.opt(this.KEY_SVG);
+            final JSONObject root = JSONObject.with1(svgAsJson);
+            final dynamic svgValue = root.opt(this.KEY_SVG);
             final JSONObject svg = (svgValue == null ? root : this.asObject(svgValue, this.KEY_SVG));
             final BasicArrayList pointVector = BasicArrayListD();
             final List<Object?> objectArray = svg.keysAsArray();
             final int size = objectArray.length;
             for (int index = 0; index < size; index++) {
                 final String key = (objectArray[index]! as String);
-                final Object value = svg.opt(key);
+                final dynamic value = svg.opt(key);
                 if (this.shapeTypeFactory.KEY_LINE.equals(key)) {
                     this.addShapes(pointVector, value, this.shapeTypeFactory.LINE);
                 } else if (this.shapeTypeFactory.equals(key)) {
@@ -119,7 +119,7 @@ class SVGAsJSONSimpleLoader {
     }
     
 
-    void addShapes(BasicArrayList pointVector, Object value, ShapeType shapeType) {
+    void addShapes(BasicArrayList pointVector, dynamic value, ShapeType shapeType) {
         if ((value is JSONArray)) {
             final JSONArray array = value;
             final int size = array.length();
@@ -132,7 +132,7 @@ class SVGAsJSONSimpleLoader {
     }
     
 
-    void addShape(BasicArrayList pointVector, Object value, ShapeType shapeType) {
+    void addShape(BasicArrayList pointVector, dynamic value, ShapeType shapeType) {
         final JSONObject shape = this.asObject(value, shapeType.getName());
         if (shapeType == this.shapeTypeFactory.LINE) {
             this.addLine(pointVector, shape);
@@ -156,7 +156,7 @@ class SVGAsJSONSimpleLoader {
         final int cy = this.readInt(circle, this.KEY_CY);
         final int radius = this.readInt(circle, this.KEY_R);
         for (int index = 0; index <= this.CIRCLE_SEGMENTS; index++) {
-            final double angle = (Math.PI * 2.0 * index) / this.CIRCLE_SEGMENTS;
+            final double angle = (JMath.PI * 2.0 * index) / this.CIRCLE_SEGMENTS;
             final int x = JMath.round((cx).toDouble() + (JMath.cos(angle) * (radius).toDouble()));
             final int y = JMath.round((cy).toDouble() + (JMath.sin(angle) * (radius).toDouble()));
             this.addPoint(pointVector, x, y);
@@ -200,7 +200,7 @@ class SVGAsJSONSimpleLoader {
     }
 
     int readInt$2(JSONObject anyType, String key) {
-        final Object value = anyType.get(key);
+        final dynamic value = anyType.get(key);
         if (value == null) {
             throw JException('IllegalArgumentException', this.ERROR_MISSING_KEY_PREFIX + key);
         }
@@ -211,7 +211,7 @@ class SVGAsJSONSimpleLoader {
     int readInt$3(JSONObject anyType, String key, int defaultValue) {
         try {
             if (anyType.has(key)) {
-                final Object value = anyType.get(key);
+                final dynamic value = anyType.get(key);
                 return this.toInt(value, key);
             }
         } catch (jcaught) {
@@ -224,7 +224,7 @@ class SVGAsJSONSimpleLoader {
     }
     
 
-    int toInt(Object value, String key) {
+    int toInt(dynamic value, String key) {
         if ((value is num)) {
             return JMath.round(((value)).toDouble());
         }
@@ -235,7 +235,7 @@ class SVGAsJSONSimpleLoader {
     }
     
 
-    JSONObject asObject(Object value, String name) {
+    JSONObject asObject(dynamic value, String name) {
         if ((value is JSONObject)) {
             return value;
         }

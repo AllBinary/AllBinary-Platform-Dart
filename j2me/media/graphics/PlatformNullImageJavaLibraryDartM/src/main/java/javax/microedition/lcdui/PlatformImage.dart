@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package javax.microedition.lcdui
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,17 +26,17 @@ import 'package:allbinary/javax/microedition/lcdui/Graphics.dart';
 class PlatformImage {
     
 
-    Object getImage(Object graphicsSurface2) {
+    Object getImage(dynamic graphicsSurface2) {
         return NullImage.NULL_IMAGE;
     }
     
 
-    int getSurfaceWidth(Object graphicsSurface2, int width) {
+    int getSurfaceWidth(dynamic graphicsSurface2, int width) {
         return width;
     }
     
 
-    int getSurfaceHeight(Object graphicsSurface2, int height) {
+    int getSurfaceHeight(dynamic graphicsSurface2, int height) {
         return height;
     }
     
@@ -51,12 +51,12 @@ class PlatformImage {
     }
     
 
-    Graphics getGraphics(Object graphicsSurface, int width, int height, Image image) {
+    Graphics getGraphics(dynamic graphicsSurface, int width, int height, Image image) {
         throw JException('RuntimeException', '');
     }
     
 
-    void drawImage(Image image, int x, int y, int anchor, Graphics g2, Object g) {
+    void drawImage(Image image, int x, int y, int anchor, Graphics g2, dynamic g) {
     }
     
 

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.opengles.shader
 
 import 'package:allbinary/allbinary_java.dart';
@@ -40,7 +40,7 @@ class ShaderInitializer {
     }
     
 
-    int init(GL10 gl, List<Shader?> shader, List<String?> attributeArray) {
+    int init(dynamic gl, dynamic shader, dynamic attributeArray) {
         return -1;
     }
 }

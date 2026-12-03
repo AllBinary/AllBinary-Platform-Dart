@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.input.motion.button
 
 import 'package:allbinary/allbinary_java.dart';
@@ -91,7 +91,7 @@ class TouchButton extends Paintable {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.animationInterface.paintXY(graphics, this.animationX, this.animationY);
     }
     
@@ -105,7 +105,7 @@ class TouchButton extends Paintable {
             final GPoint point = this.rectangleP.getPoint();
             this.animationX = point.getX();
             this.animationY = point.getY();
-            this.hintAnimationY = this.animationY - 32;
+            this.hintAnimationY = (this.animationY - 32) as int;
         } catch (jcaught) {
             {
                 final dynamic e = jcaught;

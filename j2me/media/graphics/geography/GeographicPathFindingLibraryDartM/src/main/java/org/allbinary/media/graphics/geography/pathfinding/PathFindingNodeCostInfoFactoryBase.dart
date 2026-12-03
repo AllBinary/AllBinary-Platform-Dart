@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.pathfinding
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,13 +26,13 @@ class PathFindingNodeCostInfoFactoryBase implements PathFindingNodeCostInfoFacto
     
 
     @override
-    void create(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd) {
+    void create(covariant BasicGeographicMap geographicMapInterface, covariant GeographicMapCellPosition comingFromGeographicMapCellPosition, covariant GeographicMapCellPosition geographicMapCellPosition, int costFromStart, int costToEnd) {
         throw JException('RuntimeException', '');
     }
     
 
     @override
-    int getTotalCost(BasicGeographicMap geographicMapInterface, GeographicMapCellPosition comingFromGeographicMapCellPosition, GeographicMapCellPosition geographicMapCellPosition) {
+    int getTotalCost(covariant BasicGeographicMap geographicMapInterface, covariant GeographicMapCellPosition comingFromGeographicMapCellPosition, covariant GeographicMapCellPosition geographicMapCellPosition) {
         throw JException('RuntimeException', '');
     }
 }

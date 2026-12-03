@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.view.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -62,18 +62,18 @@ class ViewPositionEventHandler extends BasicEventHandler {
     
 
     @override
-    void removeListener(EventListenerInterface eventListenerInterface) {
+    void removeListener(covariant EventListenerInterface eventListenerInterface) {
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
     }
     
 
     @override
-    void fireEvent(AllBinaryEventObject eventObject) {
+    void fireEvent(covariant AllBinaryEventObject eventObject) {
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 AllBinaryLayer layerInterface = (this.list.objectArray[index]! as AllBinaryLayer);
-                layerInterface.onChangeEvent((eventObject as ViewPositionEvent));
+                layerInterface.onChangeEvent(((eventObject as dynamic) as ViewPositionEvent));
             } catch (jcaught) {
                 {
                     final dynamic e = jcaught;
@@ -86,9 +86,9 @@ class ViewPositionEventHandler extends BasicEventHandler {
     
 
     @override
-    void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface) {
-        final ViewPositionEventListenerInterface viewPositionEventListenerInterface = ((eventListenerInterface as ViewPositionEventListenerInterface));
-        viewPositionEventListenerInterface.onChangeEvent((eventObject as ViewPositionEvent));
+    void process(covariant AllBinaryEventObject eventObject, covariant EventListenerInterface eventListenerInterface) {
+        final ViewPositionEventListenerInterface viewPositionEventListenerInterface = (((eventListenerInterface as dynamic) as ViewPositionEventListenerInterface));
+        viewPositionEventListenerInterface.onChangeEvent(((eventObject as dynamic) as ViewPositionEvent));
     }
 }
 

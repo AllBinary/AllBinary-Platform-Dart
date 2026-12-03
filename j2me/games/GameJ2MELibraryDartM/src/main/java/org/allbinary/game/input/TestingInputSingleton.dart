@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -66,42 +66,24 @@ class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInter
     void initInputProcessorsForTestInput(TestInputInterface aTestInputInterface) {
         final TestInputInterface testInputInterface = aTestInputInterface;
         this.testInputPaintable = testInputInterface;
-        this.inputProcessorArray[Canvas.UP] = GameInputProcessor() /* Java anonymous class body: implement it as a named subclass
-            
-
-            void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
+        this.inputProcessorArray[Canvas.UP] = JTestingInputSingletonAnon1((JTestingInputSingletonAnon1 jthis, dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
                 testInputInterface.up();
-            } */;
-        this.inputProcessorArray[Canvas.DOWN] = GameInputProcessor() /* Java anonymous class body: implement it as a named subclass
-            
-
-            void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
+            });
+        this.inputProcessorArray[Canvas.DOWN] = JTestingInputSingletonAnon2((JTestingInputSingletonAnon2 jthis, dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
                 testInputInterface.down();
-            } */;
-        this.inputProcessorArray[Canvas.LEFT] = GameInputProcessor() /* Java anonymous class body: implement it as a named subclass
-            
-
-            void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
+            });
+        this.inputProcessorArray[Canvas.LEFT] = JTestingInputSingletonAnon3((JTestingInputSingletonAnon3 jthis, dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
                 testInputInterface.left();
-            } */;
-        this.inputProcessorArray[Canvas.RIGHT] = GameInputProcessor() /* Java anonymous class body: implement it as a named subclass
-            
-
-            void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
+            });
+        this.inputProcessorArray[Canvas.RIGHT] = JTestingInputSingletonAnon4((JTestingInputSingletonAnon4 jthis, dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
                 testInputInterface.right();
-            } */;
-        this.inputProcessorArray[Canvas.KEY_NUM7] = GameInputProcessor() /* Java anonymous class body: implement it as a named subclass
-            
-
-            void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
+            });
+        this.inputProcessorArray[Canvas.KEY_NUM7] = JTestingInputSingletonAnon5((JTestingInputSingletonAnon5 jthis, dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
                 testInputInterface.strafeLeft();
-            } */;
-        this.inputProcessorArray[Canvas.KEY_NUM9] = GameInputProcessor() /* Java anonymous class body: implement it as a named subclass
-            
-
-            void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {
+            });
+        this.inputProcessorArray[Canvas.KEY_NUM9] = JTestingInputSingletonAnon6((JTestingInputSingletonAnon6 jthis, dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
                 testInputInterface.strafeRight();
-            } */;
+            });
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
     
@@ -119,14 +101,14 @@ class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInter
     
 
     @override
-    void processInput(AllBinaryLayerManager allbinaryLayerManager) {
+    void processInput(covariant AllBinaryLayerManager allbinaryLayerManager) {
         this.processInputList(allbinaryLayerManager, this.getGameKeyEventList());
         this.getGameKeyEventList().clear();
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.testInputPaintable.paint(graphics);
     }
     
@@ -134,6 +116,72 @@ class TestingInputSingleton extends AllBinaryGameLayer implements GameInputInter
     @override
     bool implmentsGameInputInterface() {
         return true;
+    }
+}
+
+// The Java anonymous class of GameInputProcessor: its methods call the closures of the creation site
+class JTestingInputSingletonAnon1 extends GameInputProcessor {
+    final Function jf_processEvent_1;
+
+    JTestingInputSingletonAnon1(this.jf_processEvent_1) : super();
+
+    void processEvent(dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
+        this.jf_processEvent_1(this, allbinaryLayerManager, gameKeyEvent);
+    }
+}
+
+// The Java anonymous class of GameInputProcessor: its methods call the closures of the creation site
+class JTestingInputSingletonAnon2 extends GameInputProcessor {
+    final Function jf_processEvent_1;
+
+    JTestingInputSingletonAnon2(this.jf_processEvent_1) : super();
+
+    void processEvent(dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
+        this.jf_processEvent_1(this, allbinaryLayerManager, gameKeyEvent);
+    }
+}
+
+// The Java anonymous class of GameInputProcessor: its methods call the closures of the creation site
+class JTestingInputSingletonAnon3 extends GameInputProcessor {
+    final Function jf_processEvent_1;
+
+    JTestingInputSingletonAnon3(this.jf_processEvent_1) : super();
+
+    void processEvent(dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
+        this.jf_processEvent_1(this, allbinaryLayerManager, gameKeyEvent);
+    }
+}
+
+// The Java anonymous class of GameInputProcessor: its methods call the closures of the creation site
+class JTestingInputSingletonAnon4 extends GameInputProcessor {
+    final Function jf_processEvent_1;
+
+    JTestingInputSingletonAnon4(this.jf_processEvent_1) : super();
+
+    void processEvent(dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
+        this.jf_processEvent_1(this, allbinaryLayerManager, gameKeyEvent);
+    }
+}
+
+// The Java anonymous class of GameInputProcessor: its methods call the closures of the creation site
+class JTestingInputSingletonAnon5 extends GameInputProcessor {
+    final Function jf_processEvent_1;
+
+    JTestingInputSingletonAnon5(this.jf_processEvent_1) : super();
+
+    void processEvent(dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
+        this.jf_processEvent_1(this, allbinaryLayerManager, gameKeyEvent);
+    }
+}
+
+// The Java anonymous class of GameInputProcessor: its methods call the closures of the creation site
+class JTestingInputSingletonAnon6 extends GameInputProcessor {
+    final Function jf_processEvent_1;
+
+    JTestingInputSingletonAnon6(this.jf_processEvent_1) : super();
+
+    void processEvent(dynamic allbinaryLayerManager, dynamic gameKeyEvent) {
+        this.jf_processEvent_1(this, allbinaryLayerManager, gameKeyEvent);
     }
 }
 

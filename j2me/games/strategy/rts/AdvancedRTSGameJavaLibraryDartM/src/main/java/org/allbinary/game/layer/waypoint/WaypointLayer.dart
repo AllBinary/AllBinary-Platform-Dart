@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.waypoint
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,14 +48,14 @@ class WaypointLayer extends AdvancedRTSGameLayer {
     
 
     @override
-    void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+    void construct(covariant RTSPlayerLayerInterface rtsPlayerLayerInterface) {
         this.percentCompleteP = 100;
         this.initVisibility(rtsPlayerLayerInterface);
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         if (this.isVisible()) {
             super.paint(graphics);
         }
@@ -63,7 +63,7 @@ class WaypointLayer extends AdvancedRTSGameLayer {
     
 
     @override
-    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
         try {
             this.indexedButShouldBeRotationAnimationInterface.nextFrame();
         } catch (jcaught) {

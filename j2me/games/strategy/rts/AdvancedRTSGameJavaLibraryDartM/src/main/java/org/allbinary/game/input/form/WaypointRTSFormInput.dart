@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -99,9 +99,9 @@ class WaypointRTSFormInput extends RTSFormInput {
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.dragToSpotGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
         this.spotTakenGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
@@ -113,11 +113,11 @@ class WaypointRTSFormInput extends RTSFormInput {
     
 
     @override
-    void processAtPoint(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, GPoint point) {
+    void processAtPoint(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant GPoint point) {
         super.process(layerManager);
         if (this.isStickyItemSelected() || associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
             if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
-                final GeographicMapCompositeInterface geographicMapCompositeInterface = (layerManager as GeographicMapCompositeInterface);
+                final GeographicMapCompositeInterface geographicMapCompositeInterface = ((layerManager as dynamic) as GeographicMapCompositeInterface);
                 final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
                 final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
                 int x = point.getX() + allBinaryTiledLayer.getXP();
@@ -154,17 +154,17 @@ class WaypointRTSFormInput extends RTSFormInput {
     
 
     @override
-    void processStickyGameSpecific(CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index) {
+    void processStickyGameSpecific(covariant CollidableDestroyableDamageableLayer associatedRtsLayer, covariant RTSPlayerLayerInterface rtsPlayerLayerInterface, covariant AllBinaryLayerManager layerManager, covariant ABCustomItem item, int index) {
         this.logUtil.putF("Set Sticking Item: " + jstr(item), this, "processSticky");
         this.setSelectedStickyItem(item);
         this.setSelectedStickyItemIndex(index);
         this.setStickyItemSelected(true);
-        this.stickyAssociatedRtsLayer = (associatedRtsLayer as RTSLayer);
+        this.stickyAssociatedRtsLayer = ((associatedRtsLayer as dynamic) as RTSLayer);
         this.getHashtable().put(Layer.ID, associatedRtsLayer);
     }
     
 
-    bool attemptBuild(RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, RTSLayer layerInterface, int itemIndex) {
+    bool attemptBuild(RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, dynamic layerInterface, int itemIndex) {
         this.logUtil.putF("Layer: " + jstr(layerInterface), this, "attemptBuild");
         if (layerInterface == null) {
             this.logUtil.put("Layer was null", this, "attemptBuild", JException('Exception', ''));
@@ -179,7 +179,7 @@ class WaypointRTSFormInput extends RTSFormInput {
             }
             return false;
         }
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (layerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((layerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         final RaceTrackGeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = (geographicMapInterface.getGeographicMapCellTypeFactory() as RaceTrackGeographicMapCellTypeFactory);
         late GeographicMapCellType geographicMapCellType;
@@ -209,11 +209,11 @@ class WaypointRTSFormInput extends RTSFormInput {
             capital.removeMoney(cost);
             WaypointCellPositionHistory.getInstance().addList(list, layerInterface);
             final GeographicMapCellPosition geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layerInterface.getXP(), layerInterface.getYP());
-            final WaypointLayer waypointLayer = (layerInterface as WaypointLayer);
+            final WaypointLayer waypointLayer = ((layerInterface as dynamic) as WaypointLayer);
             this.addWayPoint(waypointLayer);
             final RTSPlayerGameInput rtsPlayerGameInput = (rtsPlayerLayerInterface.getPlayerGameInput() as RTSPlayerGameInput);
             rtsPlayerGameInput.setSelectedRTSLayer(layerInterface, geographicMapCellPosition);
-            final AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = (rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface);
+            final AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = ((rtsPlayerLayerInterface as dynamic) as AdvancedRTSPlayerLayerInterface);
             advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers().addWaypoint(layerInterface);
             layerManager.append(layerInterface);
             final AdvancedRTSGameLayer waypointAvancedRTSGameLayer = (waypointLayer as AdvancedRTSGameLayer);

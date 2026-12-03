@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.displayable.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -82,13 +82,13 @@ class FormInputProcessor extends InputProcessor {
     
 
     @override
-    void keyReleasedByDevice(Canvas canvas, int keyCode, int deviceId) {
+    void keyReleasedByDevice(covariant Canvas canvas, int keyCode, int deviceId) {
         try {
             final Input input = this.inputFactory.getInstanceById(keyCode);
             if (this.platformKeyFactory.isEnter(input)) {
                 PreLogUtil.put(StringMaker().append(this.inputFactory.KEY_CODE_LABEL).appendint(keyCode).append(CommonSeps.getInstance().SPACE).append(this.inputFactory.DEVICE_ID_LABEL).appendint(deviceId).toString(), this, this.gameInputStrings.KEY_RELEASED);
                 final GameKey gameKey = GameKeyFactory.getInstance().KEY_NUM0;
-                final GameKeyEventSourceInterface gameKeyEventSourceInterface = (canvas as GameKeyEventSourceInterface);
+                final GameKeyEventSourceInterface gameKeyEventSourceInterface = ((canvas as dynamic) as GameKeyEventSourceInterface);
                 final GameKeyEvent gameKeyEvent = this.gameKeyEventFactory.getInstanceForInput(gameKeyEventSourceInterface, gameKey);
                 this.upGameKeyEventHandler.fireEvent(gameKeyEvent);
                 this.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent);

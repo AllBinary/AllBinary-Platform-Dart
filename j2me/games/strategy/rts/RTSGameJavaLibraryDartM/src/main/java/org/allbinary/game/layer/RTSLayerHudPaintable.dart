@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -56,7 +56,7 @@ class RTSLayerHudPaintable extends SelectionHudPaintable implements UpdateMyFont
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
@@ -72,14 +72,14 @@ class RTSLayerHudPaintable extends SelectionHudPaintable implements UpdateMyFont
     @override
     void updateSelectionInfo() {
         this.setName(this.getRtsLayer().getName());
-        final BasicWeaponPart partInterface = (this.getRtsLayer().getPartInterfaceArray()[0] as BasicWeaponPart);
+        final BasicWeaponPart partInterface = (this.getRtsLayer().getPartInterfaceArray()[0]! as BasicWeaponPart);
         this.weaponProperties = partInterface.getWeaponProperties().toStringArray();
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paint(graphics);
         final int size = this.weaponProperties.length;
         for (int index = 0; index < size; index++) {

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.opengles
 
 import 'package:allbinary/allbinary_java.dart';
@@ -226,7 +226,7 @@ class OpenGLConfiguration {
         if (gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS || gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD) {
             if (features.isFeature(gameFeature)) {
                 if (!identical(gameFeature, this.getType())) {
-                    this.setType((gameFeature as OpenGLFeature));
+                    this.setType(((gameFeature as dynamic) as OpenGLFeature));
                     modified = true;
                 }
             }
@@ -234,7 +234,7 @@ class OpenGLConfiguration {
         if (gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888) {
             if (features.isFeature(gameFeature)) {
                 if (!identical(this.getImageColor(), gameFeature)) {
-                    this.setImageColor((gameFeature as OpenGLFeature));
+                    this.setImageColor(((gameFeature as dynamic) as OpenGLFeature));
                     if (colorLocked) {
                         if (gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444) {
                             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444);
@@ -251,14 +251,14 @@ class OpenGLConfiguration {
         if (gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888) {
             if (features.isFeature(gameFeature)) {
                 if (!identical(this.getColor(), gameFeature)) {
-                    this.setColor((gameFeature as OpenGLFeature));
+                    this.setColor(((gameFeature as dynamic) as OpenGLFeature));
                     modified = true;
                 }
             }
         }
         if (gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT || gameFeature == openGLFeatureFactory.OPENGL_MINIMUM) {
             if (features.isFeature(gameFeature)) {
-                this.setVersionSelector((gameFeature as OpenGLFeature));
+                this.setVersionSelector(((gameFeature as dynamic) as OpenGLFeature));
             }
             modified = true;
         }

@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package javax.microedition.khronos.opengles
 
 import 'package:allbinary/allbinary_java.dart';
@@ -164,7 +164,7 @@ abstract interface class GL11 implements GL10 {
     
 
     @override
-    void glColorPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
+    dynamic glColorPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
         if (!identical(p3, jnone) && p0 is int && p1 is int && p2 is int && p3 is int) {
             this.glColorPointer$4$I_I_I_I(p0, p1, p2, p3);
             return;
@@ -200,7 +200,7 @@ abstract interface class GL11 implements GL10 {
     
 
     @override
-    void glDrawElements([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
+    dynamic glDrawElements([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
         if (!identical(p3, jnone) && p0 is int && p1 is int && p2 is int && p3 is int) {
             this.glDrawElements$4$I_I_I_I(p0, p1, p2, p3);
             return;
@@ -389,7 +389,7 @@ abstract interface class GL11 implements GL10 {
     
 
     @override
-    void glNormalPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+    dynamic glNormalPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
         if (!identical(p2, jnone) && p0 is int && p1 is int && p2 is int) {
             this.glNormalPointer$3$I_I_I(p0, p1, p2);
             return;
@@ -428,7 +428,7 @@ abstract interface class GL11 implements GL10 {
     
 
     @override
-    void glTexCoordPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
+    dynamic glTexCoordPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
         if (!identical(p3, jnone) && p0 is int && p1 is int && p2 is int && p3 is int) {
             this.glTexCoordPointer$4$I_I_I_I(p0, p1, p2, p3);
             return;
@@ -503,7 +503,7 @@ abstract interface class GL11 implements GL10 {
     
 
     @override
-    void glVertexPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
+    dynamic glVertexPointer([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone, dynamic p3 = jnone]) {
         if (!identical(p3, jnone) && p0 is int && p1 is int && p2 is int && p3 is int) {
             this.glVertexPointer$4$I_I_I_I(p0, p1, p2, p3);
             return;

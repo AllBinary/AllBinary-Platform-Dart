@@ -13,10 +13,11 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.audio
 
 import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/javax/sound/sampled/sampled.dart';
 import 'package:allbinary/org/allbinary/media/audio/NullJ2SEControl.dart';
 import 'package:allbinary/org/allbinary/media/audio/NullAudioFormat.dart';
 
@@ -40,11 +41,11 @@ class NullClip implements Clip {
         throw JException('NoSuchMethodError', 'open');
     }
 
-    void open$4(AudioFormat format, List<int> data, int offset, int bufferSize) {
+    void open$4(covariant AudioFormat format, covariant List<int> data, int offset, int bufferSize) {
     }
     
 
-    void open$1(AudioInputStream stream) {
+    void open$1(covariant AudioInputStream stream) {
     }
     
 
@@ -182,24 +183,24 @@ class NullClip implements Clip {
     
 
     @override
-    bool isControlSupported(Type control) {
+    bool isControlSupported(covariant Type control) {
         return false;
     }
     
 
     @override
-    Control getControl(Type control) {
+    Control getControl(covariant Type control) {
         return NullClip.NULL_CONTROL;
     }
     
 
     @override
-    void addLineListener(LineListener listener) {
+    void addLineListener(covariant LineListener listener) {
     }
     
 
     @override
-    void removeLineListener(LineListener listener) {
+    void removeLineListener(covariant LineListener listener) {
     }
 }
 

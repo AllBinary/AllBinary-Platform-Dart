@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.drop
 
 import 'package:allbinary/allbinary_java.dart';
@@ -45,7 +45,7 @@ class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
     
 
     @override
-    void update(AllBinaryGameLayerManager allBinaryGameLayerManager, BasicGeographicMap geographicMapInterface) {
+    void update(covariant AllBinaryGameLayerManager allBinaryGameLayerManager, covariant BasicGeographicMap geographicMapInterface) {
         this.geographicMapInterface = geographicMapInterface;
         final BasicGeographicMapCellPositionFactory basicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory();
         final MyRandomFactory randomFactory = MyRandomFactory.getInstance();
@@ -66,7 +66,7 @@ class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
     
 
     @override
-    void processTick(AllBinaryLayerManager allBinaryLayerManager) {
+    void processTick(covariant AllBinaryLayerManager allBinaryLayerManager) {
     }
 }
 

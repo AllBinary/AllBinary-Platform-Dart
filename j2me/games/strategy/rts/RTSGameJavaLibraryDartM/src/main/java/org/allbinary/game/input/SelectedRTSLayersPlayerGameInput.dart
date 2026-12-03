@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -98,7 +98,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
     
 
     void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.upgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
         this.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
@@ -224,7 +224,7 @@ class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
     }
     
 
-    void setSelectedRTSLayer(CollidableDestroyableDamageableLayer selectedLayer) {
+    void setSelectedRTSLayer(dynamic selectedLayer) {
         final StringMaker stringBuffer = StringMaker();
         stringBuffer.append("Selected Layer: ");
         if (selectedLayer != null) {

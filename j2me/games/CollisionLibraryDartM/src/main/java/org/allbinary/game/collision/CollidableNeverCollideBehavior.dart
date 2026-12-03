@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.collision
 
 import 'package:allbinary/allbinary_java.dart';
@@ -30,23 +30,23 @@ class CollidableNeverCollideBehavior extends CollidableBaseBehavior {
     
 
     @override
-    bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer allbinaryCollidableLayer) {
+    bool isCollision(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer allbinaryCollidableLayer) {
         return false;
     }
     
 
     @override
-    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer allbinaryCollidableLayer) {
+    void collide(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer allbinaryCollidableLayer) {
     }
     
 
     @override
-    void collideInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+    void collideInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
     }
     
 
     @override
-    bool isCollisionInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+    bool isCollisionInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
         return false;
     }
 }

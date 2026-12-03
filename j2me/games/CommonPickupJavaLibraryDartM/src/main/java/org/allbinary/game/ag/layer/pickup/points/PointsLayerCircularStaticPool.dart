@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.pickup.points
 
 import 'package:allbinary/allbinary_java.dart';
@@ -33,7 +33,7 @@ class PointsLayerCircularStaticPool extends AllBinaryLayerCircularPool {
 
     void visit(AllBinaryLayer sourceLayerInterface) {
         PointsLayer pointsLayer = (this.getNextInstance() as PointsLayer);
-        ScoreableInterface scoreableInterface = (sourceLayerInterface as ScoreableInterface);
+        ScoreableInterface scoreableInterface = ((sourceLayerInterface as dynamic) as ScoreableInterface);
         pointsLayer.visit(scoreableInterface);
     }
 }

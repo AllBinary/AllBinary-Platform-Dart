@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map.racetrack
 
 import 'package:allbinary/allbinary_java.dart';
@@ -57,7 +57,7 @@ class NullRaceTrackGeographicMap implements RaceTrackGeographicMapInterface {
     
 
     @override
-    bool getCellPositionsAt(Layer layer, List<List<GeographicMapCellPosition?>?> currentCellPositionArray, List<List<GeographicMapCellPosition?>?> cellPositionArray) {
+    bool getCellPositionsAt(covariant Layer layer, covariant List<List<GeographicMapCellPosition?>?> currentCellPositionArray, covariant List<List<GeographicMapCellPosition?>?> cellPositionArray) {
         throw JException('RuntimeException', '');
     }
     
@@ -87,7 +87,7 @@ class NullRaceTrackGeographicMap implements RaceTrackGeographicMapInterface {
     
 
     @override
-    GeographicMapCellType getCellTypeAt(GeographicMapCellPosition geographicMapCellPosition) {
+    GeographicMapCellType getCellTypeAt(covariant GeographicMapCellPosition geographicMapCellPosition) {
         throw JException('RuntimeException', '');
     }
     
@@ -123,7 +123,7 @@ class NullRaceTrackGeographicMap implements RaceTrackGeographicMapInterface {
     
 
     @override
-    void setRaceTrackInfo(RaceTrackInfo aRaceTrackInfo) {
+    void setRaceTrackInfo(covariant RaceTrackInfo aRaceTrackInfo) {
         throw JException('RuntimeException', '');
     }
     
@@ -135,7 +135,7 @@ class NullRaceTrackGeographicMap implements RaceTrackGeographicMapInterface {
     
 
     @override
-    void setRaceTrackData(RaceTrackData raceTrackData) {
+    void setRaceTrackData(covariant RaceTrackData raceTrackData) {
         throw JException('RuntimeException', '');
     }
 }

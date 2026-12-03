@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -49,28 +49,28 @@ class CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior 
     
 
     @override
-    void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
+    void collide(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collidableInterfaceCompositeInterface) {
         final CollisionTypeFactory collisionTypeFactory = CollisionTypeFactory.getInstance();
         final CollisionType collisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer);
         if (collisionType == collisionTypeFactory.PICKUP) {
-            final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = ((ownerLayer as CollidableDestroyableDamageableLayer));
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer((collidableInterfaceCompositeInterface as PickedUpLayerInterface));
+            final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = (((ownerLayer as dynamic) as CollidableDestroyableDamageableLayer));
+            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(((collidableInterfaceCompositeInterface as dynamic) as PickedUpLayerInterface));
         } else if (collisionType == collisionTypeFactory.COLLISION) {
             super.collide(ownerLayer, collidableInterfaceCompositeInterface);
         } else {
-            this.collideVehicle(ownerLayer, (collidableInterfaceCompositeInterface as VehiclePropertiesCompositeInterface));
+            this.collideVehicle(ownerLayer, ((collidableInterfaceCompositeInterface as dynamic) as VehiclePropertiesCompositeInterface));
         }
     }
     
 
     @override
-    void collideInterface(CollidableCompositeLayer ownerLayer, CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
+    void collideInterface(covariant CollidableCompositeLayer ownerLayer, covariant CollidableInterfaceCompositeInterface collidableInterfaceCompositeInterface) {
         ForcedLogUtil.log("Don't Use Interface Version It Is Slower", this);
     }
     
 
     void collideVehicle(CollidableCompositeLayer ownerLayer, VehiclePropertiesCompositeInterface vehiclePropertiesCompositeInterface) {
-        final VehiclePropertiesCompositeInterface ownerVehicleLayerInterface = ((ownerLayer as VehiclePropertiesCompositeInterface));
+        final VehiclePropertiesCompositeInterface ownerVehicleLayerInterface = (((ownerLayer as dynamic) as VehiclePropertiesCompositeInterface));
         final VehicleProperties ownerVehicleProperties = ownerVehicleLayerInterface.getVehicleProperties();
         final VehicleProperties vehicleProperties = vehiclePropertiesCompositeInterface.getVehicleProperties();
         final int impactVelocityX = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
@@ -89,7 +89,7 @@ class CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior 
         }
         this.collideFriction(ownerVehicleLayerInterface);
         this.collideFriction(vehiclePropertiesCompositeInterface);
-        this.totalImpactVelocity = impactVelocityX + impactVelocityY;
+        this.totalImpactVelocity = (impactVelocityX + impactVelocityY) as int;
     }
     
 

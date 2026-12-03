@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.canvas
 
 import 'package:allbinary/allbinary_java.dart';
@@ -53,10 +53,10 @@ class BaseGameStatistics {
     this.NOT = "Not enough Time to Calculate";
     this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING;
     this.STRING_ARRAY = <String?>[" Total Time: ", this.EMPTY_STRING, " Total Frames: ", this.EMPTY_STRING, " Frames/10 Sec: ", this.EMPTY_STRING, " Total Paints: ", this.EMPTY_STRING, " Paints/10 Sec: ", this.EMPTY_STRING];
-    this.SPACE_CHAR = " ".codeUnitAt(0);
-    this.PLUS_CHAR = "+".codeUnitAt(0);
-    this.X_CHAR = "X".codeUnitAt(0);
-    this.CHAR_ARRAY = <List<int>>[<int>["F".codeUnitAt(0), "r".codeUnitAt(0), "a".codeUnitAt(0), "m".codeUnitAt(0), "e".codeUnitAt(0), "s".codeUnitAt(0), "/".codeUnitAt(0), "1".codeUnitAt(0), "0".codeUnitAt(0), " ".codeUnitAt(0), "S".codeUnitAt(0), "e".codeUnitAt(0), "c".codeUnitAt(0), ":".codeUnitAt(0)], <int>["X".codeUnitAt(0), "X".codeUnitAt(0)], <int>["P".codeUnitAt(0), "a".codeUnitAt(0), "i".codeUnitAt(0), "n".codeUnitAt(0), "t".codeUnitAt(0), "s".codeUnitAt(0), "/".codeUnitAt(0), "1".codeUnitAt(0), "0".codeUnitAt(0), " ".codeUnitAt(0), "S".codeUnitAt(0), "e".codeUnitAt(0), "c".codeUnitAt(0), ":".codeUnitAt(0)], <int>["X".codeUnitAt(0), "X".codeUnitAt(0)]];
+    this.SPACE_CHAR = 32;
+    this.PLUS_CHAR = 43;
+    this.X_CHAR = 88;
+    this.CHAR_ARRAY = <List<int>>[<int>[70, 114, 97, 109, 101, 115, 47, 49, 48, 32, 83, 101, 99, 58], <int>[88, 88], <int>[80, 97, 105, 110, 116, 115, 47, 49, 48, 32, 83, 101, 99, 58], <int>[88, 88]];
     this.primitiveLongSingleton = PrimitiveLongSingleton.getInstance();
     }
     

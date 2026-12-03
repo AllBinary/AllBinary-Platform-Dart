@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -59,7 +59,7 @@ class MapSelectionGameInputProcessor extends Processor implements GameInputProce
     this.inputTimeHelper = TimeDelayHelper(650);
     
     
-    this.abRunnable = MapSelectionRunnable(this);
+    this.abRunnable = MapSelectionRunnable(this, this);
     }
     
 
@@ -80,10 +80,10 @@ class MapSelectionGameInputProcessor extends Processor implements GameInputProce
     
 
     @override
-    void onInput(BasicArrayList list) {
+    void onInput(covariant BasicArrayList list) {
         int size = list.size();
         for (int index = 0; index < size; index++) {
-            Object anyType = list.get(index);
+            dynamic anyType = list.get(index);
             int key = GameKeyEventUtil.getKey(anyType);
             if (key == Canvas.LEFT || key == Canvas.RIGHT || key == Canvas.UP || key == Canvas.DOWN) {
                 if (this.inputTimeHelper.isTimeTNT()) {
@@ -109,7 +109,7 @@ class MapSelectionGameInputProcessor extends Processor implements GameInputProce
     
 
     @override
-    void processInput(AllBinaryLayerManager layerManager) {
+    void processInput(covariant AllBinaryLayerManager layerManager) {
     }
     
 
@@ -131,6 +131,8 @@ class MapSelectionGameInputProcessor extends Processor implements GameInputProce
 }
 
 class MapSelectionRunnable extends ABRunnable {
+    covariant late MapSelectionGameInputProcessor jouter;
+
     late MapSelectionGameInputProcessor inputProcessor;
 
     // Java field initializers run after the base constructor
@@ -139,7 +141,7 @@ class MapSelectionRunnable extends ABRunnable {
     }
         
 
-        MapSelectionRunnable(MapSelectionGameInputProcessor inputProcessor) {
+        MapSelectionRunnable(this.jouter, MapSelectionGameInputProcessor inputProcessor) {
             this.initFieldsMapSelectionRunnable();
             this.inputProcessor = inputProcessor;
         }

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.time
 
 import 'package:allbinary/allbinary_java.dart';
@@ -88,12 +88,12 @@ class TimeDelayHelper {
     
 
     int getElapsedTNT() {
-        return JSystem.currentTimeMillis() - this.startTime;
+        return (JSystem.currentTimeMillis() - this.startTime) as int;
     }
     
 
     int getElapsed(int currentTime) {
-        return currentTime - this.startTime;
+        return (currentTime - this.startTime) as int;
     }
     
 
@@ -138,7 +138,7 @@ class TimeDelayHelper {
 
     bool resume() {
         if (this.elapsedTimeAtPause != Long.MIN_VALUE) {
-            this.startTime = JSystem.currentTimeMillis() + this.elapsedTimeAtPause;
+            this.startTime = (JSystem.currentTimeMillis() + this.elapsedTimeAtPause) as int;
             this.elapsedTimeAtPause = Long.MIN_VALUE;
             this.setStartTimeTNT();
             return true;

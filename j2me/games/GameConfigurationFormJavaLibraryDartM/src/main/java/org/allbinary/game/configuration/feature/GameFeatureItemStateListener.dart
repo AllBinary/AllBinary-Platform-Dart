@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.configuration.feature
 
 import 'package:allbinary/allbinary_java.dart';
@@ -68,7 +68,7 @@ class GameFeatureItemStateListener implements ItemStateListener {
     
 
     @override
-    void itemStateChanged(Item item) {
+    void itemStateChanged(covariant Item item) {
         try {
             String itemLabel = item.getLabel();
             this.logUtil.putF(StringMaker().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel).toString(), this, "itemStateChanged");
@@ -77,7 +77,7 @@ class GameFeatureItemStateListener implements ItemStateListener {
             } else if ((item is ChoiceGroup)) {
                 GameFeatureUtil gameFeatureUtil = GameFeatureUtil.getInstance();
                 if (gameFeatureUtil.isExclusive(itemLabel)) {
-                    gameFeatureUtil.updateExclusiveForChoiceGroup((item as ChoiceGroup));
+                    gameFeatureUtil.updateExclusiveForChoiceGroup(((item as dynamic) as ChoiceGroup));
                 } else {
                     gameFeatureUtil.updateMultiple(item);
                 }

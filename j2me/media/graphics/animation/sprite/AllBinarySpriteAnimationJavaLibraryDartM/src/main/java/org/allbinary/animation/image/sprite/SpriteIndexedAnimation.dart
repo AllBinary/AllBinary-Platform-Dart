@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image.sprite
 
 import 'package:allbinary/allbinary_java.dart';
@@ -61,7 +61,7 @@ class SpriteIndexedAnimation extends IndexedAnimation implements ColorCompositeI
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         for (int index = 0; index < this.basicColorArray.length; index++) {
             if (identical(basicColor, this.basicColorArray[index]!)) {
                 this.setFrame(index);
@@ -89,7 +89,7 @@ class SpriteIndexedAnimation extends IndexedAnimation implements ColorCompositeI
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.sprite.setPosition(x, y);
         this.sprite.paint(graphics);
     }
@@ -146,7 +146,7 @@ class SpriteIndexedAnimation extends IndexedAnimation implements ColorCompositeI
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 

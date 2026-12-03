@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -106,14 +106,14 @@ class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInt
     
 
     @override
-    void updateWaypointBehavior(BasicGeographicMap geographicMapInterface) {
+    void updateWaypointBehavior(covariant BasicGeographicMap geographicMapInterface) {
         super.updateWaypointBehavior(geographicMapInterface);
         this.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP);
     }
     
 
     void initVisibility(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
-        AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = (rtsPlayerLayerInterface as AdvancedRTSPlayerLayerInterface);
+        AdvancedRTSPlayerLayerInterface advancedRTSPlayerLayerInterface = ((rtsPlayerLayerInterface as dynamic) as AdvancedRTSPlayerLayerInterface);
         if (advancedRTSPlayerLayerInterface.isLocalPlayer() || advancedRTSPlayerLayerInterface.getGameType() == GameTypeFactory.getInstance().BOT) {
             this.setVisible(true);
         } else {
@@ -123,7 +123,7 @@ class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInt
     
 
     @override
-    void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
+    void construct(covariant RTSPlayerLayerInterface rtsPlayerLayerInterface) {
         super.construct(rtsPlayerLayerInterface);
         this.initVisibility(rtsPlayerLayerInterface);
         BuildingEventHandler.getInstance().addListenerInterface(this.getWaypointBehavior().getWaypoint());
@@ -204,7 +204,7 @@ class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInt
     
 
     @override
-    bool buildingChase(AllBinaryLayer allbinaryLayer, GeographicMapCellPosition cellPosition) {
+    bool buildingChase(covariant AllBinaryLayer allbinaryLayer, covariant GeographicMapCellPosition cellPosition) {
         final GeographicMapCellPosition geographicMapCellPosition = this.getCurrentGeographicMapCellPosition();
         final Direction buildingDirection = GeographicMapDirectionUtil.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition);
         final AngleInfo angleInfo = this.getRotationAnimationInterface().getAngleInfoP();
@@ -304,7 +304,7 @@ class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventListenerInt
     
 
     @override
-    void onDestroyed(DestroyedEvent destroyedEvent) {
+    void onDestroyed(covariant DestroyedEvent destroyedEvent) {
         try {
             AllBinaryLayer layerInterface = destroyedEvent.getLayerInterface();
             if (layerInterface == this) {

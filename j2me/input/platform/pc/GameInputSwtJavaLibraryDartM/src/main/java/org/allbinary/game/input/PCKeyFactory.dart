@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,7 +26,7 @@ import 'package:allbinary/org/allbinary/game/input/Input.dart';
 class PCKeyFactory {
     static final PCKeyFactory SINGLETON = PCKeyFactory();
     late PCGameKey UNKNOWN;
-    late PCGameKey ENTER;
+    dynamic ENTER;
     late PCGameKey u_A;
     late PCGameKey u_B;
     late PCGameKey u_C;
@@ -89,22 +89,22 @@ class PCKeyFactory {
     late PCGameKey SEVEN;
     late PCGameKey EIGHT;
     late PCGameKey NINE;
-    late PCGameKey DPAD_UP;
-    late PCGameKey DPAD_DOWN;
-    late PCGameKey DPAD_LEFT;
-    late PCGameKey DPAD_RIGHT;
-    late PCGameKey DPAD_UP2;
-    late PCGameKey DPAD_DOWN2;
-    late PCGameKey DPAD_LEFT2;
-    late PCGameKey DPAD_RIGHT2;
+    dynamic DPAD_UP;
+    dynamic DPAD_DOWN;
+    dynamic DPAD_LEFT;
+    dynamic DPAD_RIGHT;
+    dynamic DPAD_UP2;
+    dynamic DPAD_DOWN2;
+    dynamic DPAD_LEFT2;
+    dynamic DPAD_RIGHT2;
     late PCGameKey COMMA;
     late PCGameKey SPACE;
-    late PCGameKey DEL;
+    dynamic DEL;
     late PCGameKey STAR;
     late PCGameKey QUESTION;
     late PCGameKey PERIOD;
     late PCGameKey ESCAPE;
-    late PCGameKey BACK_SPACE;
+    dynamic BACK_SPACE;
 
     // Java field initializers run after the base constructor
     void initFieldsPCKeyFactory() {

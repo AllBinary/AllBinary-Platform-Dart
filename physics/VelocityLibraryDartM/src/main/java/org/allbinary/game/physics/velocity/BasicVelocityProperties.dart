@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.physics.velocity
 
 import 'package:allbinary/allbinary_java.dart';
@@ -82,7 +82,7 @@ class BasicVelocityProperties implements BasicVelocityInterface {
     
 
     @override
-    void setVelocityWithBigDecimalAndDirection(BasicDecimal magnitudeBasicDecimal, Direction direction, Direction otherDirection) {
+    void setVelocityWithBigDecimalAndDirection(covariant BasicDecimal magnitudeBasicDecimal, covariant Direction direction, covariant Direction otherDirection) {
         final Angle angle = this.directionUtil.getAngle(direction);
         final Angle otherAngle = this.directionUtil.getAngle(otherDirection);
         this.setVelocityWithBigDecimal(magnitudeBasicDecimal, angle, otherAngle);
@@ -90,7 +90,7 @@ class BasicVelocityProperties implements BasicVelocityInterface {
     
 
     @override
-    void setVelocityWithDirection(int magnitude, Direction direction, Direction otherDirection) {
+    void setVelocityWithDirection(int magnitude, covariant Direction direction, covariant Direction otherDirection) {
         final Angle angle = this.directionUtil.getAngle(direction);
         final Angle otherAngle = this.directionUtil.getAngle(otherDirection);
         this.setVelocity(magnitude, angle, otherAngle);
@@ -98,7 +98,7 @@ class BasicVelocityProperties implements BasicVelocityInterface {
     
 
     @override
-    void addVelocityWithBigDecimalAndDirection(BasicDecimal magnitudeBasicDecimal, Direction direction, Direction otherDirection) {
+    void addVelocityWithBigDecimalAndDirection(covariant BasicDecimal magnitudeBasicDecimal, covariant Direction direction, covariant Direction otherDirection) {
         final Angle angle = this.directionUtil.getAngle(direction);
         final Angle otherAngle = this.directionUtil.getAngle(otherDirection);
         this.addVelocityWithBigDecimal(magnitudeBasicDecimal, angle, otherAngle);
@@ -106,7 +106,7 @@ class BasicVelocityProperties implements BasicVelocityInterface {
     
 
     @override
-    void addVelocityWithDirection(int magnitude, Direction direction, Direction otherDirection) {
+    void addVelocityWithDirection(int magnitude, covariant Direction direction, covariant Direction otherDirection) {
         final Angle angle = this.directionUtil.getAngle(direction);
         final Angle otherAngle = this.directionUtil.getAngle(otherDirection);
         this.addVelocity(magnitude, angle, otherAngle);
@@ -114,27 +114,27 @@ class BasicVelocityProperties implements BasicVelocityInterface {
     
 
     @override
-    void setVelocityWithBigDecimal(BasicDecimal magnitudeBasicDecimal, Angle angle, Angle otherAngle) {
+    void setVelocityWithBigDecimal(covariant BasicDecimal magnitudeBasicDecimal, covariant Angle angle, covariant Angle otherAngle) {
         final int magnitude = magnitudeBasicDecimal.getUnscaled();
         this.setVelocity(magnitude, angle, otherAngle);
     }
     
 
     @override
-    void addVelocityWithBigDecimal(BasicDecimal magnitudeBasicDecimal, Angle angle, Angle otherAngle) {
+    void addVelocityWithBigDecimal(covariant BasicDecimal magnitudeBasicDecimal, covariant Angle angle, covariant Angle otherAngle) {
         final int magnitude = magnitudeBasicDecimal.getUnscaled();
         this.addVelocity(magnitude, angle, otherAngle);
     }
     
 
     @override
-    void setVelocity(int magnitude, Angle angle, Angle otherAngle) {
+    void setVelocity(int magnitude, covariant Angle angle, covariant Angle otherAngle) {
         this.setVelocityi(magnitude, angle.getValue(), otherAngle.getValue());
     }
     
 
     @override
-    void addVelocity(int magnitude, Angle angle, Angle otherAngle) {
+    void addVelocity(int magnitude, covariant Angle angle, covariant Angle otherAngle) {
         this.addVelocityi(magnitude, angle.getValue(), otherAngle.getValue());
     }
     

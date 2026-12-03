@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -118,8 +118,8 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     @override
-    void setAllBinaryGameLayerManager(AllBinaryGameLayerManager allBinaryGameLayerManager) {
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = (allBinaryGameLayerManager as GeographicMapCompositeInterface);
+    void setAllBinaryGameLayerManager(covariant AllBinaryGameLayerManager allBinaryGameLayerManager) {
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((allBinaryGameLayerManager as dynamic) as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         this.notYoursGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor());
     }
@@ -232,7 +232,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     @override
-    void processMotionInput(AllBinaryLayerManager layerManager) {
+    void processMotionInput(covariant AllBinaryLayerManager layerManager) {
         if (this.getMotionGestureInputList().size() > 0) {
             bool endDrag = this.processDraggingMotionInput(layerManager);
             if (!this.isDragging) {
@@ -247,7 +247,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     @override
-    void setSelectedRtsFormInput(RTSFormInput selectedRtsFormInput) {
+    void setSelectedRtsFormInput(covariant RTSFormInput selectedRtsFormInput) {
         final LogUtil logUtil = LogUtil.getInstance();
         this.logUtil.putF(StringMaker().append(CommonLabels.getInstance().START).append(StringUtil.getInstance().toString1(selectedRtsFormInput)).toString(), this, "setSelectedRtsFormInput");
         super.setSelectedRtsFormInput(selectedRtsFormInput);
@@ -257,7 +257,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
 
     void updateFormForLayer(RTSLayer rtsLayer) {
         final ScrollSelectionForm scrollSelectionForm = rtsLayer.getScrollSelectionForm();
-        if (scrollSelectionForm != ScrollSelectionForm.getNullScrollSelectionForm() && this.getRtsPlayerLayerInterface().getGroupInterface()[0] == rtsLayer.getGroupInterface()[0]) {
+        if (scrollSelectionForm != ScrollSelectionForm.getNullScrollSelectionForm() && this.getRtsPlayerLayerInterface().getGroupInterface()[0]! == rtsLayer.getGroupInterface()[0]!) {
             this.updateForm(scrollSelectionForm, rtsLayer.getRTSFormInput());
             this.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance());
             this.setSelectedRtsLayer(rtsLayer);
@@ -276,8 +276,8 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     @override
-    void setSelectedRTSLayer(CollidableDestroyableDamageableLayer rtSLayer, GeographicMapCellPosition geographicMapCellPosition) {
-        if (rtSLayer != CollidableDestroyableDamageableLayer.getNullInstance() && this.getRtsPlayerLayerInterface().getGroupInterface()[0] != rtSLayer.getGroupInterface()[0]) {
+    void setSelectedRTSLayer(covariant CollidableDestroyableDamageableLayer rtSLayer, covariant GeographicMapCellPosition geographicMapCellPosition) {
+        if (rtSLayer != CollidableDestroyableDamageableLayer.getNullInstance() && this.getRtsPlayerLayerInterface().getGroupInterface()[0]! != rtSLayer.getGroupInterface()[0]!) {
             this.getRtsPlayerLayerInterface().add(ErrorSound.getInstance());
             GameNotificationEventHandler.getInstance().fireEvent(this.notYoursGameNotificationEvent);
             return;
@@ -285,7 +285,7 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
         final AllBinaryGameCanvas gameCanvas = this.getGameCanvas();
         if (rtSLayer != CollidableDestroyableDamageableLayer.getNullInstance()) {
             this.getRtsPlayerLayerInterface().add(SelectBuildingSound.getInstance());
-            final RTSLayer rtsLayer = (rtSLayer as RTSLayer);
+            final RTSLayer rtsLayer = ((rtSLayer as dynamic) as RTSLayer);
             rtsLayer.select();
             this.updateFormForLayer(rtsLayer);
             if (gameCanvas.getGameState() == this.gameStateFactory.PLAYING_GAME_STATE) {
@@ -341,10 +341,10 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paint(graphics);
         if (this.startPoint != PointFactory.getInstance().ZERO_ZERO && this.endPoint != PointFactory.getInstance().ZERO_ZERO) {
-            graphics.setColor((BasicColorFactory.getInstance().RED).toInt());
+            graphics.setColor(BasicColorFactory.getInstance().RED.intValue());
             int rectX1 = this.startPoint.getX();
             int rectY1 = this.startPoint.getY();
             int rectX2 = this.endPoint.getX();
@@ -363,13 +363,13 @@ class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseMotionGe
     
 
     @override
-    void onMotionGestureEvent(MotionGestureEvent motionGestureEvent) {
+    void onMotionGestureEvent(covariant MotionGestureEvent motionGestureEvent) {
         this.getMotionGestureInputList().add(motionGestureEvent);
     }
     
 
     @override
-    void onScrolledMotionGestureEvent(MotionGestureEvent motionGestureEvent) {
+    void onScrolledMotionGestureEvent(covariant MotionGestureEvent motionGestureEvent) {
     }
     
 

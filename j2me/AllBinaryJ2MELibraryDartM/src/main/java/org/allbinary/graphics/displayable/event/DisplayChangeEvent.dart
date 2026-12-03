@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.displayable.event
 
 import 'package:allbinary/allbinary_java.dart';
@@ -22,7 +22,7 @@ import 'package:allbinary/org/allbinary/logic/util/event/AllBinaryEventObject.da
 class DisplayChangeEvent extends AllBinaryEventObject {
     
 
-    DisplayChangeEvent(Object anyType) : super(anyType) {
+    DisplayChangeEvent(dynamic anyType) : super(anyType) {
         
     }
 }

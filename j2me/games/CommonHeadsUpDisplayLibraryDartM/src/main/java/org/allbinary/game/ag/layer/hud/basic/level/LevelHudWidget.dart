@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.layer.hud.basic.level
 
 import 'package:allbinary/allbinary_java.dart';
@@ -65,10 +65,10 @@ class LevelHudWidget extends BasicHud implements PaintableInterface {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         this.updateMaxWidth = font.getSize() * 4;
-        this.offset = font.charsWidth(this.levelString, 0, this.levelString.length) + font.getSize();
+        this.offset = (font.charsWidth(this.levelString, 0, this.levelString.length) + font.getSize()) as int;
         super.updateMeasurement(graphics);
     }
     
@@ -110,13 +110,13 @@ class LevelHudWidget extends BasicHud implements PaintableInterface {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         super.paintDX(graphics, this.levelString, 0, this.levelString.length, this.levelNumberCharArray, 0, this.levelNumberTotalDigits, this.offset);
     }
     
 
     @override
-    void paintThreed(Graphics graphics) {
+    void paintThreed(covariant Graphics graphics) {
     }
 }
 

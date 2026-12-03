@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -59,7 +59,7 @@ class PreGameSelectionGameInputProcessor extends Processor implements GameInputP
     
     
     
-    this.abRunnable = PreGameSelectionRunnable(this);
+    this.abRunnable = PreGameSelectionRunnable(this, this);
     }
     
 
@@ -80,10 +80,10 @@ class PreGameSelectionGameInputProcessor extends Processor implements GameInputP
     
 
     @override
-    void onInput(BasicArrayList list) {
+    void onInput(covariant BasicArrayList list) {
         int size = list.size();
         for (int index = 0; index < size; index++) {
-            Object anyType = list.get(index);
+            dynamic anyType = list.get(index);
             int key = GameKeyEventUtil.getKey(anyType);
             if (key == Canvas.LEFT || key == Canvas.RIGHT || key == Canvas.UP || key == Canvas.DOWN) {
                 if (this.inputTimeHelper.isTimeTNT()) {
@@ -114,7 +114,7 @@ class PreGameSelectionGameInputProcessor extends Processor implements GameInputP
     
 
     @override
-    void processInput(AllBinaryLayerManager layerManager) {
+    void processInput(covariant AllBinaryLayerManager layerManager) {
     }
     
 
@@ -136,6 +136,8 @@ class PreGameSelectionGameInputProcessor extends Processor implements GameInputP
 }
 
 class PreGameSelectionRunnable extends ABRunnable {
+    covariant late PreGameSelectionGameInputProcessor jouter;
+
     late PreGameSelectionGameInputProcessor inputProcessor;
 
     // Java field initializers run after the base constructor
@@ -144,7 +146,7 @@ class PreGameSelectionRunnable extends ABRunnable {
     }
         
 
-        PreGameSelectionRunnable(PreGameSelectionGameInputProcessor inputProcessor) {
+        PreGameSelectionRunnable(this.jouter, PreGameSelectionGameInputProcessor inputProcessor) {
             this.initFieldsPreGameSelectionRunnable();
             this.inputProcessor = inputProcessor;
         }

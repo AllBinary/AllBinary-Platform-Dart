@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.paint.help
 
 import 'package:allbinary/allbinary_java.dart';
@@ -88,7 +88,7 @@ class InputMappingHelpPaintable extends HelpPaintable {
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         final UpdateMyFontProperties updateMyFontProperties = UpdateMyFontProperties();
         updateMyFontProperties.charHeight = font.getHeight();
@@ -213,7 +213,7 @@ class InputMappingHelpPaintable extends HelpPaintable {
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         final int halfWidth = this.displayInfo.getLastHalfWidth();
         graphics.setColor(this.basicColor.intValue());
@@ -229,7 +229,7 @@ class InputMappingHelpPaintable extends HelpPaintable {
         late String sep;
         int beginWidth = 0;
         for (int index = 0; index < size; index++) {
-            y = (index + 3) * this.updateMyFontProperties.charHeight;
+            y = ((index + 3) * this.updateMyFontProperties.charHeight) as int;
             deltaX = 0;
             list = this.keyMappingArray[index]!;
             size2 = list.size();
@@ -237,16 +237,16 @@ class InputMappingHelpPaintable extends HelpPaintable {
             graphics.setColor(this.actionBasicColor[index]!.intValue());
             actionString = this.updateMyFontProperties.actionStringArray[index]!;
             graphics.drawString(actionString, halfWidth - beginWidth + deltaX, y, this.anchor);
-            deltaX += this.updateMyFontProperties.actionStringDeltaXArray[index];
+            deltaX += (this.updateMyFontProperties.actionStringDeltaXArray[index]) as int;
             for (int index2 = 0; index2 < size2; index2++) {
                 input = (list.objectArray[index2]! as Input);
                 graphics.setColor(this.inputBasicColorArray[index]![index2]!.intValue());
                 graphics.drawString(input.getName(), halfWidth - beginWidth + deltaX, y, this.anchor);
-                deltaX += this.updateMyFontProperties.inputDeltaXArray[index]![index2];
+                deltaX += (this.updateMyFontProperties.inputDeltaXArray[index]![index2]) as int;
                 sep = this.updateMyFontProperties.sepArray[index]![index2]!;
                 graphics.setColor(this.basicColor.intValue());
                 graphics.drawString(sep, halfWidth - beginWidth + deltaX, y, this.anchor);
-                deltaX += this.updateMyFontProperties.sepWidthArray[index]![index2];
+                deltaX += (this.updateMyFontProperties.sepWidthArray[index]![index2]) as int;
             }
         }
     }

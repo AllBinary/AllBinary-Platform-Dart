@@ -1,5 +1,5 @@
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.math.permutations
 
 import 'package:allbinary/allbinary_java.dart';
@@ -27,7 +27,7 @@ class ObjectPermutationVisitor extends Visitor {
     
 
     @override
-    Object visit(Object anyType) {
+    Object visit(dynamic anyType) {
         this.stringBuilder.delete(0, this.stringBuilder.length());
         this.print(this.data, this.stringBuilder);
         return NullUtil.getInstance().NULL_OBJECT;

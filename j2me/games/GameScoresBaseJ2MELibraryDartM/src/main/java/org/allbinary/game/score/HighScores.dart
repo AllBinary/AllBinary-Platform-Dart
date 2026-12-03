@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.score
 
 import 'package:allbinary/allbinary_java.dart';
@@ -73,7 +73,7 @@ class HighScores implements HighScoresInterface {
     
 
     @override
-    void addHighScore(HighScore newHighScore) {
+    void addHighScore(covariant HighScore newHighScore) {
         this.orderedHighScoresList.add(newHighScore);
     }
     
@@ -94,7 +94,7 @@ class HighScores implements HighScoresInterface {
     
 
     @override
-    bool isBestScore(HighScore newHighScore) {
+    bool isBestScore(covariant HighScore newHighScore) {
         return false;
     }
     

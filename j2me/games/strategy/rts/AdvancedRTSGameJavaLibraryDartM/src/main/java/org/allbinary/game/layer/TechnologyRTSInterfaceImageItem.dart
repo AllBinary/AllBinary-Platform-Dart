@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -36,7 +36,7 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
     late String LEVEL;
     late String COST;
     late String DOLLAR;
-    late MyFontProcessor myFontProcessor;
+    late MyFontProcessor myFontProcessor_jfield;
     late List<int> costString;
     int costLength = 0;
     late List<int> levelString;
@@ -54,7 +54,7 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
     this.LEVEL = "Level";
     this.COST = "Cost";
     this.DOLLAR = "\$";
-    this.myFontProcessor = UpdateMyFontProcessor(this);
+    this.myFontProcessor_jfield = UpdateMyFontProcessor(this);
     this.costString = CharArrayFactory.getInstance().getZeroCharArray();
     this.costLength = 0;
     this.levelString = CharArrayFactory.getInstance().getZeroCharArray();
@@ -76,7 +76,7 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final Font font = graphics.getFont();
         final int fontHeight = font.getHeight();
         int imageHeight = 0;
@@ -84,12 +84,12 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
         if (image != NullImage.NULL_IMAGE) {
             imageHeight = image.getHeight();
         }
-        this.adjustedCostLabelY = -this.yOffset + imageHeight - (3 * fontHeight);
-        this.adjustedCostY = -this.yOffset + imageHeight - (2 * fontHeight);
-        this.adjustedCostX = 2 + (this.DOLLAR.length * (fontHeight - 1));
-        this.adjustedLevelY = -this.yOffset + imageHeight - fontHeight;
-        this.adjustedLevelX = 2 + (this.LEVEL.length * (fontHeight - 1));
-        this.myFontProcessor = MyFontProcessor.getInstance();
+        this.adjustedCostLabelY = (-this.yOffset + imageHeight - (3 * fontHeight)) as int;
+        this.adjustedCostY = (-this.yOffset + imageHeight - (2 * fontHeight)) as int;
+        this.adjustedCostX = (2 + (this.DOLLAR.length * (fontHeight - 1))) as int;
+        this.adjustedLevelY = (-this.yOffset + imageHeight - fontHeight) as int;
+        this.adjustedLevelX = (2 + (this.LEVEL.length * (fontHeight - 1))) as int;
+        this.myFontProcessor_jfield = MyFontProcessor.getInstance();
     }
     
 
@@ -105,8 +105,8 @@ class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implements Updat
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
-        this.myFontProcessor.process(graphics);
+    void paintXY(covariant Graphics graphics, int x, int y) {
+        this.myFontProcessor_jfield.process(graphics);
         super.paintXY(graphics, x, y);
         int xa = x + 2;
         graphics.drawString(this.COST, xa, y + this.adjustedCostLabelY, 0);

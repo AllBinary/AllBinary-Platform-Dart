@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.communication.log
 
 import 'package:allbinary/allbinary_java.dart';
@@ -70,7 +70,7 @@ class LogFormatUtil {
     }
     
 
-    String get(String className, String functionName, String specialMessage, Object exception) {
+    String get(String className, String functionName, String specialMessage, dynamic exception) {
         final StringMaker stringBuffer = this.getF(className, functionName);
         stringBuffer.append(this.getO(exception));
         stringBuffer.append(this.SPECIAL_MESSAGE);
@@ -101,7 +101,7 @@ class LogFormatUtil {
     }
     
 
-    String getO(Object exception) {
+    String getO(dynamic exception) {
         if (exception != this.nullUtil.NULL_OBJECT) {
             final StringMaker stringBuffer = StringMaker();
             stringBuffer.append(this.LOG_ERROR);
@@ -109,7 +109,7 @@ class LogFormatUtil {
             stringBuffer.append(exceptionAsString);
             stringBuffer.append(this.STACK_TRACE);
             if (exception != this.nullUtil.NULL_OBJECT) {
-                stringBuffer.append(this.exceptionUtil.getStackTrace((exception as JException)));
+                stringBuffer.append(this.exceptionUtil.getStackTrace(((exception as dynamic) as JException)));
             } else {
                 stringBuffer.append(this.stringUtil.NULL_STRING);
             }

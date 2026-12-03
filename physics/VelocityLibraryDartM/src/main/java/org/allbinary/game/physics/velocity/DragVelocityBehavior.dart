@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.physics.velocity
 
 import 'package:allbinary/allbinary_java.dart';
@@ -26,7 +26,7 @@ class DragVelocityBehavior extends VelocityBehaviorBase {
     
 
     @override
-    void reduce(BasicVelocityProperties velocityProperties, int nominator, int denominator) {
+    void reduce(covariant BasicVelocityProperties velocityProperties, int nominator, int denominator) {
         if (velocityProperties.getVelocityXBasicDecimalP().getUnscaled() != 0) {
             final BasicDecimal basicDecimal = velocityProperties.getVelocityXBasicDecimalP();
             basicDecimal.multiplyint(nominator);
@@ -41,7 +41,7 @@ class DragVelocityBehavior extends VelocityBehaviorBase {
     
 
     @override
-    void reduceX(BasicVelocityProperties velocityProperties, int nominator, int denominator) {
+    void reduceX(covariant BasicVelocityProperties velocityProperties, int nominator, int denominator) {
         final BasicDecimal basicDecimal = velocityProperties.getVelocityXBasicDecimalP();
         if (basicDecimal.getUnscaled() != 0) {
             basicDecimal.multiplyint(nominator);
@@ -51,7 +51,7 @@ class DragVelocityBehavior extends VelocityBehaviorBase {
     
 
     @override
-    void reduceY(BasicVelocityProperties velocityProperties, int nominator, int denominator) {
+    void reduceY(covariant BasicVelocityProperties velocityProperties, int nominator, int denominator) {
         if (velocityProperties.getVelocityYBasicDecimalP().getUnscaled() != 0) {
             final BasicDecimal basicDecimal = velocityProperties.getVelocityYBasicDecimalP();
             basicDecimal.multiplyint(nominator);

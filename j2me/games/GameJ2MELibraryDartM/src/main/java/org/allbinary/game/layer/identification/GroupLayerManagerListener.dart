@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer.identification
 
 import 'package:allbinary/allbinary_java.dart';
@@ -155,13 +155,13 @@ class GroupLayerManagerListener extends LayerManagerEventListener {
     
 
     @override
-    void onEvent(AllBinaryEventObject eventObject) {
+    void onEvent(covariant AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
 
     @override
-    void onCreateLayerManagerEvent(LayerManagerEvent layerManagerEvent) {
+    void onCreateLayerManagerEvent(covariant LayerManagerEvent layerManagerEvent) {
         final AllBinaryLayer layerInterface = layerManagerEvent.getLayerInterface();
         final List<Group?> groupInterfaceArray = layerInterface.getGroupInterface();
         final int size = groupInterfaceArray.length;
@@ -182,7 +182,7 @@ class GroupLayerManagerListener extends LayerManagerEventListener {
     
 
     @override
-    void onDeleteLayerManagerEvent(LayerManagerEvent layerManagerEvent) {
+    void onDeleteLayerManagerEvent(covariant LayerManagerEvent layerManagerEvent) {
         final AllBinaryLayer layerInterface = layerManagerEvent.getLayerInterface();
         final List<Group?> groupInterfaceArray = layerInterface.getGroupInterface();
         final int size = groupInterfaceArray.length;

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -57,7 +57,7 @@ class VectorAnimation extends IndexedAnimation implements VectorAnimationInterfa
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         bool changed = false;
         if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
             changed = true;
@@ -70,7 +70,7 @@ class VectorAnimation extends IndexedAnimation implements VectorAnimationInterfa
     
 
     @override
-    void changeBasicColor(BasicColor basicColor) {
+    void changeBasicColor(covariant BasicColor basicColor) {
         bool changed = false;
         if (this.getChangeBasicColor() == null || this.getChangeBasicColor().intValue() != basicColor.intValue()) {
             changed = true;
@@ -122,7 +122,7 @@ class VectorAnimation extends IndexedAnimation implements VectorAnimationInterfa
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 
@@ -174,7 +174,7 @@ class VectorAnimation extends IndexedAnimation implements VectorAnimationInterfa
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.basicSetColorUtil.setBasicColorP(graphics, this.basicColor);
         this.paintVectors(graphics, x, y);
     }

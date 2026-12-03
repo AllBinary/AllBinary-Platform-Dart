@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.communication.xmlrpc
 
 import 'package:allbinary/allbinary_java.dart';
@@ -87,8 +87,8 @@ class XmlRpcAbeClient {
         this.remoteMethod = remoteMethod;
         this.clientInfo = clientInfo;
         if (clientInfo.getNumberOfLicenseServers() > 1) {
-            this.maxServers = clientInfo.getNumberOfLicenseServers() - 2;
-            this.start = this.myRandomFactory.getAbsoluteNextInt(this.maxServers) + 1;
+            this.maxServers = (clientInfo.getNumberOfLicenseServers() - 2) as int;
+            this.start = (this.myRandomFactory.getAbsoluteNextInt(this.maxServers) + 1) as int;
         } else if (clientInfo.getNumberOfLicenseServers() == 1) {
             this.maxServers = 0;
             this.start = 0;
@@ -104,13 +104,13 @@ class XmlRpcAbeClient {
     }
     
 
-    Object get(Object anyType) {
+    Object get(dynamic anyType) {
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this);
         return NullUtil.getInstance().NULL_OBJECT;
     }
     
 
-    Object tryAnother(Object anyType) {
+    Object tryAnother(dynamic anyType) {
         if (this.getServer() < this.getMaxServers()) {
             this.setServer(this.getServer() + 1);
         } else {

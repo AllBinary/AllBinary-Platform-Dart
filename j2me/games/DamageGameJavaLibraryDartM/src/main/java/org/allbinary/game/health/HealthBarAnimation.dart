@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.health
 
 import 'package:allbinary/allbinary_java.dart';
@@ -79,9 +79,9 @@ class HealthBarAnimation extends Animation {
     int getY() {
         final BasicHudFactory basicHudFactory = BasicHudFactory.getInstance();
         if (this.location == basicHudFactory.TOPLEFT) {
-            return this.allbinaryLayer.getViewPosition().getY() - 4;
+            return (this.allbinaryLayer.getViewPosition().getY() - 4) as int;
         } else if (this.location == basicHudFactory.BOTTOMLEFT) {
-            return this.allbinaryLayer.getViewPosition().getY2() + 4;
+            return (this.allbinaryLayer.getViewPosition().getY2() + 4) as int;
         }
         return -1;
     }

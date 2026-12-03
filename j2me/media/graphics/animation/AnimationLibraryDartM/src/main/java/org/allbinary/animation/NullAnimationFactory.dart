@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -31,11 +31,8 @@ class NullAnimationFactory implements AnimationInterfaceFactoryInterface, Proced
 
     // Java field initializers run after the base constructor
     void initFieldsNullAnimationFactory() {
-    this.NULL_ANIMATION = Animation() /* Java anonymous class body: implement it as a named subclass
-        
-
-        void paintXY(Graphics graphics, int x, int y) {
-        } */;
+    this.NULL_ANIMATION = JNullAnimationFactoryAnon1((JNullAnimationFactoryAnon1 jthis, dynamic graphics, dynamic x, dynamic y) {
+        });
     this.EMPTY_ARRAY = List<Animation?>.filled(0, null);
     }
     
@@ -57,13 +54,24 @@ class NullAnimationFactory implements AnimationInterfaceFactoryInterface, Proced
     
 
     @override
-    Animation getInstanceAnimation(Animation animationInterface) {
+    Animation getInstanceAnimation(covariant Animation animationInterface) {
         return this.NULL_ANIMATION;
     }
     
 
     @override
-    void setInitialScale(ScaleProperties scaleProperties) {
+    void setInitialScale(covariant ScaleProperties scaleProperties) {
+    }
+}
+
+// The Java anonymous class of Animation: its methods call the closures of the creation site
+class JNullAnimationFactoryAnon1 extends Animation {
+    final Function jf_paintXY_1;
+
+    JNullAnimationFactoryAnon1(this.jf_paintXY_1) : super();
+
+    void paintXY(dynamic graphics, dynamic x, dynamic y) {
+        this.jf_paintXY_1(this, graphics, x, y);
     }
 }
 

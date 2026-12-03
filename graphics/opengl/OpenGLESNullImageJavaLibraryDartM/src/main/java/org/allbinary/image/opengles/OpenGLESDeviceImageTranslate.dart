@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.image.opengles
 
 import 'package:allbinary/allbinary_java.dart';
@@ -41,13 +41,13 @@ class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
     
 
     @override
-    void translate(GL10 gl, OpenGLESImage openGLESImage, double x, double y) {
+    void translate(covariant GL10 gl, covariant OpenGLESImage openGLESImage, double x, double y) {
         openGLESImage.imageProcessor.translate(gl, this.translateX + (openGLESImage.openGLESImageProperties.scaleX * x), this.translateY + (openGLESImage.openGLESImageProperties.scaleY * y));
     }
     
 
     @override
-    void translate2(GL10 gl, OpenGLESImage openGLESImage) {
+    void translate2(covariant GL10 gl, covariant OpenGLESImage openGLESImage) {
         openGLESImage.imageProcessor.translate(gl, this.translateX2, this.translateY2);
     }
 }

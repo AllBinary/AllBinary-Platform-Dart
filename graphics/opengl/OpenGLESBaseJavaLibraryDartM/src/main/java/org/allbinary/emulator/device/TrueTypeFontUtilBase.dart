@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.emulator.device
 
 import 'package:allbinary/allbinary_java.dart';
@@ -48,7 +48,7 @@ class TrueTypeFontUtilBase {
     this.u_characterWidth = List<int>.filled(this.pattern.length, 0);
     this.characterArray = List<int>.filled(1, 0);
     this.size = this.pattern.length;
-    this.lastCapIndex = JString.indexOf(this.pattern, "Z".codeUnitAt(0));
+    this.lastCapIndex = JString.indexOf(this.pattern, 90);
     this.currentFont = Font.getDefaultFont();
     
     
@@ -73,9 +73,9 @@ class TrueTypeFontUtilBase {
         this.shortPattern = shortPattern;
         this.scale = scale;
         this.CELLS_PER_ROW = 16;
-        this.fontSize = (20 + 6) * this.scale;
-        this.baseCharWidth = this.fontSize + (6 * this.scale);
-        this.cellSize = this.fontSize + (6 * this.scale);
+        this.fontSize = ((20 + 6) * this.scale) as int;
+        this.baseCharWidth = (this.fontSize + (6 * this.scale)) as int;
+        this.cellSize = (this.fontSize + (6 * this.scale)) as int;
         this.textureSize = this.getAsTextureSize(this.CELLS_PER_ROW * this.cellSize);
         this.actualCellsPerRow = this.textureSize ~/ this.cellSize;
     }

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.graphics.geography.map
 
 import 'package:allbinary/allbinary_java.dart';
@@ -107,7 +107,7 @@ class BasicGeographicMapCellPositionFactory {
     
 
     GeographicMapCellPosition createInstance(int i_column, int i_row, int width, int height) {
-        Object cellPositionCanBeNull = this.geographicMapCellPositionArray[i_row]![i_column]!;
+        dynamic cellPositionCanBeNull = this.geographicMapCellPositionArray[i_row]![i_column]!;
         if (cellPositionCanBeNull == null) {
             cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstance7(this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height);
             this.geographicMapCellPositionArray[i_row]![i_column] = (cellPositionCanBeNull as GeographicMapCellPosition);

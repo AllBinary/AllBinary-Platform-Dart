@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.combat.damage
 
 import 'package:allbinary/allbinary_java.dart';
@@ -51,7 +51,7 @@ class DamageUtil {
     
 
     void debugDamage(CollidableCompositeLayer collidableInterfaceCompositeInterface1, CollidableCompositeLayer collidableInterfaceCompositeInterface) {
-        final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = (collidableInterfaceCompositeInterface as CollidableDestroyableDamageableLayer);
+        final CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = ((collidableInterfaceCompositeInterface as dynamic) as CollidableDestroyableDamageableLayer);
         int damage = collidableDestroyableDamageableLayer.getDamage(0);
         if (damage > 20000) {
             StringMaker stringBuffer = StringMaker();

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -27,7 +27,7 @@ import 'package:allbinary/org/allbinary/animation/image/ImageArrayRotationAnimat
 class ImageArrayRotationAnimationCacheable extends AdjustedImageArrayRotationAnimation implements CacheableInterface {
     
 
-    ImageArrayRotationAnimationCacheable(Object anyType, AnimationBehavior animationBehavior) : super(((anyType as ImageArrayRotationAnimationInfo)).getImageArray(), ((anyType as ImageArrayRotationAnimationInfo)).getAngleInfoP(), ((anyType as ImageArrayRotationAnimationInfo)).getTotalAngle(), ((anyType as ImageArrayRotationAnimationInfo)).getDx(), ((anyType as ImageArrayRotationAnimationInfo)).getDy(), animationBehavior) {
+    ImageArrayRotationAnimationCacheable(dynamic anyType, AnimationBehavior animationBehavior) : super((((anyType as dynamic) as ImageArrayRotationAnimationInfo)).getImageArray(), (((anyType as dynamic) as ImageArrayRotationAnimationInfo)).getAngleInfoP(), (((anyType as dynamic) as ImageArrayRotationAnimationInfo)).getTotalAngle(), (((anyType as dynamic) as ImageArrayRotationAnimationInfo)).getDx(), (((anyType as dynamic) as ImageArrayRotationAnimationInfo)).getDy(), animationBehavior) {
         
     }
     

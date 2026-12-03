@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.media.image
 
 import 'package:allbinary/allbinary_java.dart';
@@ -62,10 +62,10 @@ class ImageModifierUtil {
     void setColor(Image unusedOriginalImage, Image image, int imageIndex, BasicColor basicColor) {
         late Image newBufferedImage;
         if (image.isMutable()) {
-            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            final SwtMutableImage swtImage = ((image as dynamic) as SwtMutableImage);
             newBufferedImage = (swtImage.getImage() as Image);
         } else {
-            final SwtImmutableImage swtImage = (image as SwtImmutableImage);
+            final SwtImmutableImage swtImage = ((image as dynamic) as SwtImmutableImage);
             newBufferedImage = (swtImage.getImage() as Image);
         }
         final int r = basicColor.red;
@@ -81,7 +81,7 @@ class ImageModifierUtil {
             int index3 = 0;
             for (int index = 0; index < width; index++) {
                 for (int index2 = 0; index2 < height; index2++) {
-                    index3 = (index2 * imageData.bytesPerLine) + (index * 4);
+                    index3 = ((index2 * imageData.bytesPerLine) + (index * 4)) as int;
                     rx = (imageData.data[index3] & 0xFF) << 16;
                     gx = (imageData.data[index3 + 1] & 0xFF) << 8;
                     bx = (imageData.data[index3 + 2] & 0xFF);
@@ -109,10 +109,10 @@ class ImageModifierUtil {
         }
         late Image newBufferedImage;
         if (image.isMutable()) {
-            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            final SwtMutableImage swtImage = ((image as dynamic) as SwtMutableImage);
             newBufferedImage = (swtImage.getImage() as Image);
         } else {
-            final SwtImmutableImage swtImage = (image as SwtImmutableImage);
+            final SwtImmutableImage swtImage = ((image as dynamic) as SwtImmutableImage);
             newBufferedImage = (swtImage.getImage() as Image);
         }
         final double MAX = 255.0;
@@ -125,7 +125,7 @@ class ImageModifierUtil {
         final ImageData imageData = newBufferedImage.getImageData();
         if (imageData.depth == 24) {
             final int size = imageData.data.length;
-            for (int index = 0; index < size; index += 4) {
+            for (int index = 0; index < size; index += (4) as int) {
                 rx = (imageData.data[index] & 0xFF) << 16;
                 gx = (imageData.data[index + 1] & 0xFF) << 8;
                 bx = (imageData.data[index + 2] & 0xFF);
@@ -157,10 +157,10 @@ class ImageModifierUtil {
         int alpha = (alphaInt).toSigned(8);
         late Image newBufferedImage;
         if (image.isMutable()) {
-            final SwtMutableImage swtImage = (image as SwtMutableImage);
+            final SwtMutableImage swtImage = ((image as dynamic) as SwtMutableImage);
             newBufferedImage = (swtImage.getImage() as Image);
         } else {
-            final SwtImmutableImage swtImage = (image as SwtImmutableImage);
+            final SwtImmutableImage swtImage = ((image as dynamic) as SwtImmutableImage);
             newBufferedImage = (swtImage.getImage() as Image);
         }
         newBufferedImage.getImageData().alpha = alpha;

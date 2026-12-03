@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.combat.weapon
 
 import 'package:allbinary/allbinary_java.dart';
@@ -25,7 +25,7 @@ import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
 import 'package:allbinary/org/allbinary/game/combat/weapon/SimpleWeaponProperties.dart';
 
 class WeaponProperties extends SimpleWeaponProperties {
-    static final WeaponProperties NULL_WEAPON_PROPERTIES = WeaponProperties(0, 0, 0, 0, (0).toSigned(16));
+    static final WeaponProperties NULL_WEAPON_PROPERTIES = WeaponProperties(0, 0, 0, 0, 0);
     static bool messageSent = false;
     static const String DAMAGE = "Damage: ";
     static const String RANGE = "Range: ";
@@ -99,7 +99,7 @@ class WeaponProperties extends SimpleWeaponProperties {
     
 
     int getDamageI(int range) {
-        return this.getDamage() - ((this.getDissipation() * range) ~/ this.speed.getScaled());
+        return (this.getDamage() - ((this.getDissipation() * range) ~/ this.speed.getScaled())) as int;
     }
     
 

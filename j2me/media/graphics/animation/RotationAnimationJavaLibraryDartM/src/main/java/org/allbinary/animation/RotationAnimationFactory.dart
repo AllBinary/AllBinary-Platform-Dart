@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation
 
 import 'package:allbinary/allbinary_java.dart';
@@ -58,13 +58,13 @@ class RotationAnimationFactory implements AnimationInterfaceFactoryInterface, Pr
     
 
     @override
-    Animation getInstanceAnimation(Animation animationInterface) {
+    Animation getInstanceAnimation(covariant Animation animationInterface) {
         return NullRotationAnimation.createTotalAngle(AngleInfo.getInstance1(this.angleIncrement), this.totalAngle, AnimationBehavior.getInstance());
     }
     
 
     @override
-    void setInitialScale(ScaleProperties scaleProperties) {
+    void setInitialScale(covariant ScaleProperties scaleProperties) {
     }
 }
 

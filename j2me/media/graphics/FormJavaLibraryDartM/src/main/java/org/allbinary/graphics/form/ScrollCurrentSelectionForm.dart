@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.graphics.form
 
 import 'package:allbinary/allbinary_java.dart';
@@ -68,7 +68,7 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
     
 
     @override
-    void init(Rectangle rectangle, FormType formType) {
+    void init(covariant Rectangle rectangle, covariant FormType formType) {
         super.init(rectangle, formType);
         final FormTypeFactory formTypeFactory = FormTypeFactory.getInstance();
         if (formType == formTypeFactory.TEMP_HORIZONTAL_FORM) {
@@ -89,13 +89,13 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
     
 
     void processTempHorizontalForm() {
-        this.dx = this.x - 30 + (this.rectangle.getWidth() >> 1);
+        this.dx = (this.x - 30 + (this.rectangle.getWidth() >> 1)) as int;
         this.dy = this.y;
     }
     
@@ -106,10 +106,10 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
         late ABCustomItem item;
         for (int index = 0; index < size; index++) {
             item = this.get(index);
-            totalWidth += item.getMinimumWidth() + this.border;
+            totalWidth += (item.getMinimumWidth() + this.border) as int;
         }
-        this.dx = this.x + (this.rectangle.getWidth() >> 1) - (totalWidth >> 1);
-        this.dy = this.y + (this.rectangle.getHeight() >> 1);
+        this.dx = (this.x + (this.rectangle.getWidth() >> 1) - (totalWidth >> 1)) as int;
+        this.dy = (this.y + (this.rectangle.getHeight() >> 1)) as int;
         if (this.moveForSmallScreen) {
             int maxTitleHeight = 175;
             if (this.dy < maxTitleHeight) {
@@ -128,11 +128,11 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
             if (this.maxWidth < item2.getMinimumWidth()) {
                 this.maxWidth = item2.getMinimumWidth();
             }
-            totalHeight += item2.getMinimumHeight() + this.border;
+            totalHeight += (item2.getMinimumHeight() + this.border) as int;
         }
         this.dx = ((this.rectangle.getWidth() - this.maxWidth) ~/ 2);
         if (this.size() > 0) {
-            this.dy = this.y + ((this.rectangle.getHeight() - totalHeight) ~/ 2);
+            this.dy = (this.y + ((this.rectangle.getHeight() - totalHeight) ~/ 2)) as int;
             if (this.moveForSmallScreen) {
                 int maxTitleHeight = 175;
                 if (this.dy < maxTitleHeight) {
@@ -156,12 +156,12 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
     
 
     int getXVerticalForm(int index, ABCustomItem item, int dx, int dy) {
-        return this.getDiffX(item) + this.halfBorder;
+        return (this.getDiffX(item) + this.halfBorder) as int;
     }
     
 
     @override
-    int getDiffX(ABCustomItem item) {
+    int getDiffX(covariant ABCustomItem item) {
         return ((this.maxWidth - item.getMinimumWidth()) >> 1);
     }
     
@@ -179,7 +179,7 @@ class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMy
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         try {
             this.processor.process();
             int delta = 0;

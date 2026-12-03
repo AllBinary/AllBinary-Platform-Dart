@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.string.tokens
 
 import 'package:allbinary/allbinary_java.dart';
@@ -64,7 +64,7 @@ class Tokenizer {
                 int end = JString.indexOf(string, this.endSep, index + this.sep.length);
                 if (end != -1) {
                     tokenList.add(string.substring(index + this.sep.length, end - (this.endSep.length - 1)));
-                    index = end + this.endSep.length;
+                    index = (end + this.endSep.length) as int;
                 } else {
                 }
             } else {
@@ -82,7 +82,7 @@ class Tokenizer {
             end = JString.indexOf(string, this.sep, index);
             if (end != -1) {
                 tokenVector.add(string.substring(index, end));
-                index = end + this.sep.length;
+                index = (end + this.sep.length) as int;
             } else {
                 tokenVector.add(string.substring(index, string.length));
                 break;

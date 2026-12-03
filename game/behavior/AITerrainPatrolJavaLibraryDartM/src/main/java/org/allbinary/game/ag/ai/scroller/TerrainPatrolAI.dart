@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.ag.ai.scroller
 
 import 'package:allbinary/allbinary_java.dart';
@@ -32,7 +32,7 @@ import 'package:allbinary/org/allbinary/game/ag/ai/scroller/PacePatrolAI.dart';
 
 class TerrainPatrolAI extends PacePatrolAI {
     late TerrainEventListener terrainEventListener;
-    late Angle DOWN;
+    dynamic DOWN;
     late BasicTerrainInfo CLIFF;
 
     // Java field initializers run after the base constructor

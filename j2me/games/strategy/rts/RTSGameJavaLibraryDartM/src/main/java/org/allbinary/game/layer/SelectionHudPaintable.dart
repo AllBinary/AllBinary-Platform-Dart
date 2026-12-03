@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.layer
 
 import 'package:allbinary/allbinary_java.dart';
@@ -64,7 +64,7 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
     this.height = 0;
     this.name = StringUtil.getInstance().EMPTY_STRING;
     this.animationInterface = NullAnimationFactory.getFactoryInstance().getInstance1(0);
-    this.backgroundColor = (BasicColorFactory.getInstance().GREY).toInt();
+    this.backgroundColor = BasicColorFactory.getInstance().GREY.intValue();
     }
     
 
@@ -76,7 +76,7 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
     
 
     @override
-    void updateMeasurement(Graphics graphics) {
+    void updateMeasurement(covariant Graphics graphics) {
         final CommonButtons commonButtons = CommonButtons.getInstance();
         final Font font = graphics.getFont();
         this.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight());
@@ -89,10 +89,10 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
         final CommonButtons commonButtons = CommonButtons.getInstance();
         final TouchButtonLocationHelper touchButtonLocationHelper = TouchButtonLocationHelper();
         final DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
-        this.x = commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf();
-        this.textX = this.getX() + 4;
-        this.width = displayInfoSingleton.getLastWidth() - this.getX() * 2;
-        this.imageX = this.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf() - 10;
+        this.x = (commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()) as int;
+        this.textX = (this.getX() + 4) as int;
+        this.width = (displayInfoSingleton.getLastWidth() - this.getX() * 2) as int;
+        this.imageX = (this.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf() - 10) as int;
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     
@@ -131,9 +131,9 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
     
 
     @override
-    void setBasicColorP(BasicColor basicColor) {
+    void setBasicColorP(covariant BasicColor basicColor) {
         this.basicColor = basicColor;
-        this.setColor((basicColor).toInt());
+        this.setColor(basicColor.intValue());
     }
     
 
@@ -173,7 +173,7 @@ class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontI
     
 
     @override
-    void paint(Graphics graphics) {
+    void paint(covariant Graphics graphics) {
         this.myFontProcessor.process(graphics);
         graphics.setColor(this.backgroundColor);
         graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());

@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.animation.compound
 
 import 'package:allbinary/allbinary_java.dart';
@@ -96,7 +96,7 @@ class CompoundRotationAnimation extends RotationAnimation implements CompoundAni
     
 
     @override
-    void setSequence(List<int> sequence) {
+    void setSequence(covariant List<int> sequence) {
     }
     
 
@@ -107,13 +107,13 @@ class CompoundRotationAnimation extends RotationAnimation implements CompoundAni
     
 
     @override
-    void paintXY(Graphics graphics, int x, int y) {
+    void paintXY(covariant Graphics graphics, int x, int y) {
         this.animationInterfaceArray[this.circularIndexUtil.getIndex()]!.paintXY(graphics, x, y);
     }
     
 
     @override
-    void paintThreedXYZ(Graphics graphics, int x, int y, int z) {
+    void paintThreedXYZ(covariant Graphics graphics, int x, int y, int z) {
         this.animationInterfaceArray[this.circularIndexUtil.getIndex()]!.paintThreedXYZ(graphics, x, y, z);
     }
     
@@ -149,19 +149,19 @@ class CompoundRotationAnimation extends RotationAnimation implements CompoundAni
     
 
     @override
-    void setFrameByDirection(Direction direction) {
+    void setFrameByDirection(covariant Direction direction) {
         this.animationInterfaceArray[this.circularIndexUtil.getIndex()]!.setFrameByDirection(direction);
     }
     
 
     @override
-    void setFrameToAngle(Angle angle) {
+    void setFrameToAngle(covariant Angle angle) {
         this.animationInterfaceArray[this.circularIndexUtil.getIndex()]!.setFrameToAngle(angle);
     }
     
 
     @override
-    void adjustFrameToAngle(Angle newAngle) {
+    void adjustFrameToAngle(covariant Angle newAngle) {
         this.adjustFrame(newAngle.getValue());
     }
     
@@ -189,7 +189,7 @@ class CompoundRotationAnimation extends RotationAnimation implements CompoundAni
     
 
     @override
-    void set(GL gl) {
+    void set(covariant GL gl) {
         for (int index = this.animationInterfaceArray.length; --index >= 0; ) {
             this.animationInterfaceArray[index]!.set(gl);
         }

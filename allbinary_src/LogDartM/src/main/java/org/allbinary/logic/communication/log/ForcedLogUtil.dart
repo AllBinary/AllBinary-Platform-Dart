@@ -13,7 +13,7 @@
  *  
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.logic.communication.log
 
 import 'package:allbinary/allbinary_java.dart';
@@ -23,7 +23,7 @@ import 'package:allbinary/org/allbinary/logic/communication/log/PreLogUtil.dart'
 class ForcedLogUtil {
     
 
-    static void log(String message, Object anyType) {
+    static void log(String message, dynamic anyType) {
         try {
             throw JException('Exception', message);
         } catch (jcaught) {

@@ -13,7 +13,7 @@
  *   
  */
 // Generated Code Do Not Modify
-// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast
+// ignore_for_file: unused_import, unnecessary_import, unused_local_variable, unnecessary_null_comparison, unnecessary_cast, duplicate_import, unused_element, unused_field, dead_code, unnecessary_type_check
 // package org.allbinary.game.input
 
 import 'package:allbinary/allbinary_java.dart';
@@ -225,7 +225,7 @@ class RTSPlayerGameInput extends PlayerGameInput {
         final GeographicMapCompositeInterface geographicMapCompositeInterface = (this.gameCanvas.getLayerManager() as GeographicMapCompositeInterface);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
         final AllBinaryTiledLayer allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-        graphics.setColor((BasicColorFactory.getInstance().GREEN).toInt());
+        graphics.setColor(BasicColorFactory.getInstance().GREEN.intValue());
         BasicArrayList list = this.getSelectedBuildingPlayerGameInput().getPaintSelectedRTSLayersList();
         int width = 0;
         int height = 0;
